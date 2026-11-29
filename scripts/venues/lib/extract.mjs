@@ -170,7 +170,7 @@ function unknownTermsIn(line, heading, table, ctxOk) {
 // before matching (found in the 29 Nov 2026 bar audit: "Atotonilco El Alto", "Alto Adige", "Castilla-La Mancha").
 export const NEGATIVE_PHRASES = [
   /atotonilco\s+el\s+alto/gi, /\blos\s+altos\b/gi, /\baltos\b/gi, /patr[oó]n\s+el\s+alto/gi, /alto\s+adi[gq]e/gi, /puente\s+alto/gi,
-  /castilla[\s-]+la[\s-]+mancha/gi, /castilla\s+y\s+le[oó]n/gi,
+  /castilla[\s,-]+la[\s-]+mancha/gi, /castilla\s+y\s+le[oó]n/gi, /castilla,?\s+(spain|esp)\b/gi, /fernando\s+de\s+castilla/gi, /cava\s+castilla/gi,
   /\b(chile|salsa|mole|molito|pozole|ceviche|enchiladas?|tomatillo)\s+verde\b/gi, /vinho\s+verde/gi,
   // "Verde" is a brand word far more often than a species (Amarás Verde and Mezcal Verde are espadín). Keep it only as "maguey verde" or "agave verde".
   /(?<!maguey\s|agave\s)\bverde\b/gi,
@@ -257,8 +257,10 @@ export function analyzeMenu(input, table) {
       if (listLike) reasons.push("multi_species_line");
       if (TEQUILA_LINE_RE.test(folded) && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_line");
       if (headingKind === "tequila" && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_section");
-      if (e.slug === "weber_azul" && !/mezcal|maguey|destilado/.test(folded)) reasons.push("weber_azul_without_mezcal");
+      if (e.slug === "weber_azul" && (!/mezcal|maguey|destilado/.test(folded) || line.length > 120)) reasons.push("weber_azul_without_mezcal_listing");
       if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
+      // A page title or venue name ("Cuishe Cocina Mexicana | Mexican Restaurant") is not a pour.
+      if (/\b(restaurant|restaurante|cocina|kitchen|taquer[ia]a|cantina|grill)\b/.test(folded) && feats.count === 0) reasons.push("venue_name_or_title");
       // "Maguey verde (salmiana)" is one plant, not two.
       if (e.slug === "verde" && /salmiana/.test(folded)) reasons.push("verde_is_salmiana_here");
 

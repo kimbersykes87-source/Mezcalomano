@@ -210,3 +210,14 @@ test("maguey verde salmiana is one species; Nobel Coyote is a brand", () => {
   assert.deepEqual(t('## Mezcal\nMaguey verde "salmiana" / 42.1% - $21'), ["salmiana"]);
   assert.deepEqual(t("## Mezcal\nNobel Coyote Jabalí - 34"), ["jabali"]);
 });
+
+test("weber azul in a long description does not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  const prose = "Mezcal je slovo používané pro široké spektrum destilátů vyráběného z agáve, například Agave tequilana Weber azul, 40% a dalších druhů.";
+  assert.deepEqual(t(`## Mezcal\n${prose}\nBRUXO 3 (Barril, OAXACA) 14`), ["cuishe_group"]);
+});
+
+test("a venue name or page title is not a pour", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nCuishe Cocina Mexicana | Mexican Restaurant in Stone Oak\nTOBALA 1 oz 12"), ["tobala"]);
+});
