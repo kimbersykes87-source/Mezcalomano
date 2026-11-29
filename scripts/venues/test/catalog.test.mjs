@@ -50,7 +50,7 @@ test("brand phrase does not count as a species", () => {
 test("everyday word needs a spirit signal in the title", () => {
   const weak = analyzeCatalog(shop([["Verde Momento Blanco"], ["Mezcal Tobalá 750ml"]]), table);
   assert.equal(weak.claims.some((c) => c.species_slug === "verde" && c.counts), false);
-  const ok = analyzeCatalog(shop([["Mal Bien Verde Mezcal 750ml"], ["Mezcal Tobalá 750ml"]]), table);
+  const ok = analyzeCatalog(shop([["Mal Bien Maguey Verde Mezcal 750ml"], ["Mezcal Tobalá 750ml"]]), table);
   assert.ok(storeQualifies(ok));
 });
 

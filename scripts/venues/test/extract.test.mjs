@@ -185,5 +185,17 @@ test("bar audit false positives: tequila towns, wine regions, dishes", () => {
 test("alto and verde need mezcal on the same line; vinho verde never counts", () => {
   const t = (text) => analyzeMenu({ text, format: "pdf" }, table).distinctNonEspadin;
   assert.deepEqual(t("## Mezcal\nAltos Plata, or Alto Reposado 8\nLucero Verde 40\nVINHO VERDE 14\nTobalá 750ml 20"), ["tobala"]);
-  assert.ok(t("## Mezcal\nMal Bien Verde Mezcal 750ml 18\nTobalá 750ml 20").includes("verde"));
+  assert.ok(t("## Mezcal\nMal Bien Maguey Verde Mezcal 750ml 18\nTobalá 750ml 20").includes("verde"));
+});
+
+test("tequila sections and bare Cimarron do not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Tequila\nCimarron | 7.00\nTobala Reposado | 12\n## Mezcal\nCómplice Tobalá | 24"), ["tobala"]);
+  assert.deepEqual(t("## Mezcal\nCimarron | 7.00\nCómplice Tobalá | 24"), ["tobala"]);
+});
+
+test("verde counts only as maguey verde or agave verde", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nAmaras Verde Espadin Mezcal $18\nTobalá 750ml 20"), ["tobala"]);
+  assert.ok(t("## Mezcal\nMaguey Verde mezcal, San Luis Potosí 14\nTobalá 750ml 20").includes("verde"));
 });

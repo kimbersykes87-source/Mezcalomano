@@ -112,6 +112,8 @@ function detectFeatures(line) {
 function headingKindOf(heading) {
   const f = foldAccents(heading);
   if (HEADING_COCKTAIL_RE.test(f) && !HEADING_AGAVE_RE.test(f)) return "cocktail";
+  // A tequila section is not mezcal evidence (Denver sweep: "Cimarron | 7.00" was a tequila).
+  if (/\btequilas?\b/.test(f) && !/\bmezcal(es)?\b|\bmescal\b|\bmaguey\b|\bdestilados?\b/.test(f)) return "tequila";
   if (HEADING_AGAVE_RE.test(f)) return "agave";
   return "other";
 }
@@ -170,10 +172,12 @@ export const NEGATIVE_PHRASES = [
   /atotonilco\s+el\s+alto/gi, /\blos\s+altos\b/gi, /\baltos\b/gi, /patr[oó]n\s+el\s+alto/gi, /alto\s+adi[gq]e/gi, /puente\s+alto/gi,
   /castilla[\s-]+la[\s-]+mancha/gi, /castilla\s+y\s+le[oó]n/gi,
   /\b(chile|salsa|mole|molito|pozole|ceviche|enchiladas?|tomatillo)\s+verde\b/gi, /vinho\s+verde/gi,
+  // "Verde" is a brand word far more often than a species (Amarás Verde and Mezcal Verde are espadín). Keep it only as "maguey verde" or "agave verde".
+  /(?<!maguey\s|agave\s)\bverde\b/gi,
 ];
 // Words that are also brands or everyday words in Spanish and English. They count only when the same line
 // says mezcal, agave, maguey or destilado (29 Nov audit: "Alto Reposado" was tequila, "Lucero Verde" unclear).
-export const STRICT_LINE_ALIASES = new Set(["alto", "verde"]);
+export const STRICT_LINE_ALIASES = new Set(["alto", "verde", "cimarron"]);
 export function stripNegatives(line) {
   return NEGATIVE_PHRASES.reduce((t, re) => t.replace(re, (m) => " ".repeat(m.length)), String(line));
 }
@@ -249,6 +253,7 @@ export function analyzeMenu(input, table) {
       if (m.needsContext && !ctxOk) reasons.push("ambiguous_word_no_context");
       if (listLike) reasons.push("multi_species_line");
       if (TEQUILA_LINE_RE.test(folded) && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_line");
+      if (headingKind === "tequila" && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_section");
       if (e.slug === "weber_azul" && !/mezcal|maguey|destilado/.test(folded)) reasons.push("weber_azul_without_mezcal");
       if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
 

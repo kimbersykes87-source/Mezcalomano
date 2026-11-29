@@ -24,14 +24,16 @@ const DIR = path.resolve(".cache/venues/licences");
 const SOCIAL = { castilla: /\bcastilla\b/i, madrecuixe: /madre[\s-]?cui[sx]he/i, sierra_negra: /sierra\s+negra/i, pulquero: /\bpulquero\b/i };
 const NAME_RE = /\b(mezcal|mezcaler[ií]a|agave|maguey)/i;
 
-const licence = Object.fromEntries(["NY", "TX", "CA", "CO"].map((s) => [s, JSON.parse(fs.readFileSync(path.join(DIR, `${s}.json`), "utf8"))]));
 const jobs = [];
+const seenSites = new Set();
+if (!process.env.JOBS_FILE) {
+const licence = Object.fromEntries(["NY", "TX", "CA", "CO"].map((s) => [s, JSON.parse(fs.readFileSync(path.join(DIR, `${s}.json`), "utf8"))]));
 for (const v of JSON.parse(fs.readFileSync(baselineFile, "utf8")).filter((x) => x.type !== "store")) {
   jobs.push({ group: "baseline", state: v.state, type: v.type, name: v.name, website: v.website });
 }
 const tx = licence.TX.filter((r) => r.licence_type === "MB" && r.website && r.chain_status === "independent").sort(() => Math.random() - 0.5).slice(0, 40);
 for (const r of tx) jobs.push({ group: "baseline", state: "TX", type: "bar_or_restaurant", name: r.name, website: r.website });
-const seenSites = new Set(jobs.map((j) => j.website));
+for (const j of jobs) seenSites.add(j.website);
 for (const [st, rows] of Object.entries(licence)) {
   for (const r of rows) {
     if (r.venue_type === "store" || !r.website || !NAME_RE.test(`${r.name} ${r.legal_name ?? ""}`) || seenSites.has(r.website)) continue;
@@ -39,9 +41,10 @@ for (const [st, rows] of Object.entries(licence)) {
     jobs.push({ group: "discovery_name", state: st, type: r.venue_type ?? "bar_or_restaurant", name: r.name, website: r.website, city: r.city });
   }
 }
+}
 // Overture places whose name says mezcal, agave or maguey and that are not already in the sample (discovery only).
 const placesCsv = process.argv[4];
-if (placesCsv && fs.existsSync(placesCsv)) {
+if (!process.env.JOBS_FILE && placesCsv && fs.existsSync(placesCsv)) {
   const rootOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const seenRoots = new Set([...seenSites].map(rootOf));
   for (const p of Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data) {
@@ -54,6 +57,8 @@ if (placesCsv && fs.existsSync(placesCsv)) {
     jobs.push({ group: "discovery_overture", state: p.region, type: /bar|pub|lounge|tavern/.test(p.category ?? "") ? "bar" : "restaurant", name: p.name, website: site, city: p.city });
   }
 }
+// City sweeps pass a prepared job list instead (JOBS_FILE), so the same reader runs city by city.
+if (process.env.JOBS_FILE) jobs.push(...JSON.parse(fs.readFileSync(process.env.JOBS_FILE, "utf8")));
 const TEXT_DIR = path.resolve(".cache/venues/menu_text");
 fs.mkdirSync(TEXT_DIR, { recursive: true });
 console.log(`${jobs.length} venues: baseline ${jobs.filter((j) => j.group === "baseline").length}, discovery ${jobs.filter((j) => j.group !== "baseline").length}`);
@@ -107,6 +112,6 @@ await Promise.all(Array.from({ length: conc }, async () => {
     if (results.length % 50 === 0) console.log(`${results.length}/${jobs.length}`);
   }
 }));
-const file = path.resolve(`.cache/venues/bar_rerun_${new Date().toISOString().slice(0, 10)}.json`);
+const file = path.resolve(process.env.OUT_FILE || `.cache/venues/bar_rerun_${new Date().toISOString().slice(0, 10)}.json`);
 fs.writeFileSync(file, JSON.stringify(results));
 console.log(`wrote ${file}`);
