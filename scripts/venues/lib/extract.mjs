@@ -175,7 +175,7 @@ export const NEGATIVE_PHRASES = [
   // "Verde" is a brand word far more often than a species (Amarás Verde and Mezcal Verde are espadín). Keep it only as "maguey verde" or "agave verde".
   /(?<!maguey\s|agave\s)\bverde\b/gi,
   // Brand names and food words seen in the Dallas sweep: Noble Coyote is a brand; chocolate mexicano is a dessert.
-  /\bnob(le|ole|el)\s+coyote\b/gi,
+  /\bnob(le|ole|el)\s+coyote\b/gi, /\brayo\s+seco\b/gi,
   /\b(chocolate|caf[eé]|arroz|pan|estilo|plato|sabor|torta|desayuno|queso|caldo|frijoles?|combo|platillo)\s+mexicano\b/gi,
 ];
 // Words that are also brands or everyday words in Spanish and English. They count only when the same line
@@ -187,6 +187,26 @@ export function stripNegatives(line) {
 // A line about tequila (and not mezcal) never counts toward a mezcal species.
 const TEQUILA_LINE_RE = /\btequila\b|\bjalisco\b|\bhighlands?\b|\blowlands?\b/;
 const MEZCAL_LINE_RE = /mezcal|maguey|destilado|raicilla|bacanora|sotol|oaxaca|durango|guerrero|puebla|michoacan|san luis|zacatecas|tamaulipas/;
+
+// A name that lacks its own price or agave word ("Dixeebe Pulquero", "Bozal Madrecuishe") still counts when it
+// sits inside a list of counted mezcal lines: at least NEIGHBOUR_MIN counted claims from other lines within
+// NEIGHBOUR_SPAN lines. Only these two reasons can be lifted; tequila, cocktail, prose and brand rules still hold.
+export const NEIGHBOUR_SPAN = 4;
+export const NEIGHBOUR_MIN = 2;
+const LIFTABLE = new Set(["ambiguous_word_no_context", "no_listing_signal"]);
+function promoteByNeighbours(claims, format) {
+  if (format === "ocr") return;
+  const counted = claims.filter((c) => c.counts);
+  for (const c of claims) {
+    if (c.counts || c.reasons.length === 0 || !c.reasons.every((r) => LIFTABLE.has(r))) continue;
+    const near = new Set(counted.filter((o) => o.line_no !== c.line_no && Math.abs(o.line_no - c.line_no) <= NEIGHBOUR_SPAN).map((o) => o.line_no));
+    if (near.size >= NEIGHBOUR_MIN) {
+      c.counts = true;
+      c.confidence = "normal";
+      c.lifted_by = "neighbour_lines";
+    }
+  }
+}
 
 export function analyzeMenu(input, table) {
   const format = input.format || "html";
@@ -212,7 +232,9 @@ export function analyzeMenu(input, table) {
   const seen = new Set();
   const unknown = new Map();
 
+  let lineNo = -1;
   for (const line of lines) {
+    lineNo += 1;
     const folded = foldAccents(line);
     const matchText = toMatchText(line);
     if (HEADING_AGAVE_RE.test(folded)) sawMezcalWord = true;
@@ -275,6 +297,7 @@ export function analyzeMenu(input, table) {
         features: { price: feats.price, volume: feats.volume, abv: feats.abv, origin: feats.origin },
         blend: isBlend,
         reasons,
+        line_no: lineNo,
       };
       const isEspadin = e.type === "species" && e.slug === ESPADIN_SLUG;
       if (isEspadin) {
@@ -299,6 +322,7 @@ export function analyzeMenu(input, table) {
     }
   }
 
+  promoteByNeighbours(result.claims, format);
   result.distinctNonEspadin = countDistinct(result.claims);
   result.unknownTerms = [...unknown.values()];
   result.mezcalLines = result.mezcalLines.slice(0, 60);

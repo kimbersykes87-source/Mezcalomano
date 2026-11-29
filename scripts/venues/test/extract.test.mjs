@@ -221,3 +221,17 @@ test("a venue name or page title is not a pour", () => {
   const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
   assert.deepEqual(t("## Mezcal\nCuishe Cocina Mexicana | Mexican Restaurant in Stone Oak\nTOBALA 1 oz 12"), ["tobala"]);
 });
+
+test("a bare name inside a counted mezcal list is lifted; a lone one is not", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  const list = "## Mezcal\nRey Campero Tepeztate $19\nDixeebe Pulquero\nDel Maguey Tobala $27\nBozal Jabali $24";
+  assert.ok(t(list).includes("pulquero"));
+  assert.equal(t("## Drinks\nDixeebe Pulquero\nHouse margarita 12").includes("pulquero"), false);
+  // tequila rule is never lifted
+  assert.equal(t("## Tequila\nCimarron | 7.00\n## Mezcal\nTepeztate $19\nTobala $20\nJabali $24").includes("cimarron"), false);
+});
+
+test("Rayo Seco is a brand on menus too", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.equal(t("## Mezcal\nRayo Seco, Sacatoro $12/ $19\nTepeztate $19\nTobala $20").includes("rayo"), false);
+});
