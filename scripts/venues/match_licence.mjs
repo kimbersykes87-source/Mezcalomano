@@ -6,7 +6,17 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import Papa from "papaparse";
 import { haversineM, nameScore } from "./lib/website_finder.mjs";
+
+// Street number plus first street word, for "same address" checks ("1080 E 10th Ave" -> "1080 10th").
+export function addressKey(a) {
+  const m = String(a ?? "").toLowerCase().replace(/[.,#]/g, " ").match(/^\s*(\d+[a-z]?)\s+(?:(?:n|s|e|w|north|south|east|west)\s+)?([a-z0-9]+)/);
+  return m ? `${m[1]} ${m[2]}` : null;
+}
+const placesCsv = process.argv[2] || "/tmp/claude-0/ov/places_email.csv";
+const placeAddr = new Map();
+if (fs.existsSync(placesCsv)) for (const p of Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data) placeAddr.set(p.id, p.address);
 
 const D = path.resolve(".cache/venues/city");
 const root = (u) => { try { return new URL(/^https?:/.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return null; } };
@@ -25,7 +35,13 @@ for (const v of verified.values()) {
       .map((r) => ({ r, d: haversineM(Number(v.lat), Number(v.lng), r.lat, r.lng), s: nameScore(v.name, r.name) }))
       .filter((x) => x.d <= 100).sort((a, b) => b.s - a.s || a.d - b.d);
     if (near[0] && near[0].s >= 0.67) { m = near[0].r; how = "name_and_distance"; dist = Math.round(near[0].d); }
-    else if (near[0] && near[0].d <= 60) { m = near[0].r; how = "candidate"; dist = Math.round(near[0].d); }
+    else {
+      // Same street address as a bar or restaurant licence within 100 m: the licence is under another name (legal or old name).
+      const ak = addressKey(placeAddr.get(v.place_id));
+      const same = ak ? near.find((x) => addressKey(x.r.address) === ak) : null;
+      if (same) { m = same.r; how = "same_address"; dist = Math.round(same.d); }
+      else if (near[0] && near[0].d <= 60) { m = near[0].r; how = "candidate"; dist = Math.round(near[0].d); }
+    }
   }
   out.push({ ...v, licence_match: m ? { how, distance_m: dist, licence_state: m.licence_state, licence_number: m.licence_number, licence_type: m.licence_type, licence_status: m.licence_status, licence_expires_on: m.licence_expires_on, chain_status: m.chain_status, email: m.overture_email ?? null } : { how: "none" } });
 }

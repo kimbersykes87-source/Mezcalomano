@@ -18,7 +18,7 @@ const audit = [];
 for (const v of runs) {
   if (!v.text_id) continue;
   const sources = JSON.parse(fs.readFileSync(path.join(TEXT_DIR, `${v.text_id}.json`), "utf8"));
-  const counted = new Set(), named = new Set();
+  const counted = new Set(), named = new Set(), countedLines = new Set();
   let mezcal = false;
   for (const s of sources) {
     if (!s.text) continue;
@@ -27,7 +27,7 @@ for (const v of runs) {
     for (const c of r.claims) {
       const sp = c.species_slug || c.species_group;
       const ok = c.counts && !c.angustifolia_variant;
-      if (ok) counted.add(sp);
+      if (ok) { counted.add(sp); countedLines.add(c.line_text); }
       if (ok || Object.values(FOUR).some((re) => re.test(c.line_text))) {
         named.add(sp);
         audit.push({ venue_ref: v.text_id, group: v.group, state: v.state, city: v.city ?? "", type: v.type, species: sp, counts: ok ? "yes" : "no",
@@ -36,7 +36,8 @@ for (const v of runs) {
       }
     }
   }
-  Object.assign(v, { mezcal_seen: mezcal, counted: [...counted], qualifies: counted.size >= 2 });
+  // Two species from one ensemble bottle is one product: verification needs counted lines from 2 or more products.
+  Object.assign(v, { mezcal_seen: mezcal, counted: [...counted], counted_lines: countedLines.size, qualifies: counted.size >= 2 && countedLines.size >= 2 });
 }
 const out = file.replace(/\.json$/, "_reanalysed.json");
 fs.writeFileSync(out, JSON.stringify(runs));
