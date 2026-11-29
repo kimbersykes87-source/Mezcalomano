@@ -199,3 +199,14 @@ test("verde counts only as maguey verde or agave verde", () => {
   assert.deepEqual(t("## Mezcal\nAmaras Verde Espadin Mezcal $18\nTobalá 750ml 20"), ["tobala"]);
   assert.ok(t("## Mezcal\nMaguey Verde mezcal, San Luis Potosí 14\nTobalá 750ml 20").includes("verde"));
 });
+
+test("Noble Coyote brand and chocolate mexicano do not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nVolando Mezcal Joven Noble Coyote Jabali 14\nCHOCOLATE MEXICANO ........ 6"), ["jabali"]);
+});
+
+test("maguey verde salmiana is one species; Nobel Coyote is a brand", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t('## Mezcal\nMaguey verde "salmiana" / 42.1% - $21'), ["salmiana"]);
+  assert.deepEqual(t("## Mezcal\nNobel Coyote Jabalí - 34"), ["jabali"]);
+});

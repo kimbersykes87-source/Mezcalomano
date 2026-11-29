@@ -174,6 +174,9 @@ export const NEGATIVE_PHRASES = [
   /\b(chile|salsa|mole|molito|pozole|ceviche|enchiladas?|tomatillo)\s+verde\b/gi, /vinho\s+verde/gi,
   // "Verde" is a brand word far more often than a species (Amarás Verde and Mezcal Verde are espadín). Keep it only as "maguey verde" or "agave verde".
   /(?<!maguey\s|agave\s)\bverde\b/gi,
+  // Brand names and food words seen in the Dallas sweep: Noble Coyote is a brand; chocolate mexicano is a dessert.
+  /\bnob(le|ole|el)\s+coyote\b/gi,
+  /\b(chocolate|caf[eé]|arroz|pan|estilo|plato|sabor|torta|desayuno|queso|caldo|frijoles?|combo|platillo)\s+mexicano\b/gi,
 ];
 // Words that are also brands or everyday words in Spanish and English. They count only when the same line
 // says mezcal, agave, maguey or destilado (29 Nov audit: "Alto Reposado" was tequila, "Lucero Verde" unclear).
@@ -256,6 +259,8 @@ export function analyzeMenu(input, table) {
       if (headingKind === "tequila" && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_section");
       if (e.slug === "weber_azul" && !/mezcal|maguey|destilado/.test(folded)) reasons.push("weber_azul_without_mezcal");
       if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
+      // "Maguey verde (salmiana)" is one plant, not two.
+      if (e.slug === "verde" && /salmiana/.test(folded)) reasons.push("verde_is_salmiana_here");
 
       if (reasons.length > 0) confidence = "weak";
       else confidence = feats.count >= 2 ? "strong" : "normal";
