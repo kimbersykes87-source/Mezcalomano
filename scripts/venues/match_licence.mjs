@@ -8,12 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
 import { haversineM, nameScore } from "./lib/website_finder.mjs";
+import { addressKey, sameAddressOk } from "./lib/address.mjs";
 
-// Street number plus first street word, for "same address" checks ("1080 E 10th Ave" -> "1080 10th").
-export function addressKey(a) {
-  const m = String(a ?? "").toLowerCase().replace(/[.,#]/g, " ").match(/^\s*(\d+[a-z]?)\s+(?:(?:n|s|e|w|north|south|east|west)\s+)?([a-z0-9]+)/);
-  return m ? `${m[1]} ${m[2]}` : null;
-}
 const placesCsv = process.argv[2] || "/tmp/claude-0/ov/places_email.csv";
 const placeAddr = new Map();
 if (fs.existsSync(placesCsv)) for (const p of Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data) placeAddr.set(p.id, p.address);
@@ -38,7 +34,8 @@ for (const v of verified.values()) {
     else {
       // Same street address as a bar or restaurant licence within 100 m: the licence is under another name (legal or old name).
       const ak = addressKey(placeAddr.get(v.place_id));
-      const same = ak ? near.find((x) => addressKey(x.r.address) === ak) : null;
+      const sameBiz = (r) => sameAddressOk(v.name, r);
+      const same = ak ? near.find((x) => addressKey(x.r.address) === ak && sameBiz(x.r)) : null;
       if (same) { m = same.r; how = "same_address"; dist = Math.round(same.d); }
       else if (near[0] && near[0].d <= 60) { m = near[0].r; how = "candidate"; dist = Math.round(near[0].d); }
     }

@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+// Stage one venue dataset (plan v3) from local results, with the auto-publish decision for each venue.
+// Sources: city sweeps (.cache/venues/city), the 29 Nov bar re-run, and verified stores. Nothing is written
+// to the database. Outputs in .cache/venues/staging/:
+//   staged_venues.json  every candidate with decision, reasons, evidence and licence (internal)
+//   venues_public.geojson  only "publish" venues, public fields only (no email, no licence number)
+//   review.csv  one row per venue for a person to check
+// Menu PDFs are dated by their Last-Modified header; a PDF older than 12 months stops counting.
+// Usage: node scripts/venues/stage_dataset.mjs   (NODE_USE_ENV_PROXY=1 behind a proxy)
+
+import fs from "node:fs";
+import path from "node:path";
+import Papa from "papaparse";
+import { decideVenue } from "./lib/autopublish.mjs";
+import { politeGet } from "./lib/http.mjs";
+import { haversineM, nameScore } from "./lib/website_finder.mjs";
+import { addressKey, sameAddressOk } from "./lib/address.mjs";
+import { newestYearInText } from "./lib/freshness.mjs";
+
+const C = path.resolve(".cache/venues");
+const OUT = path.join(C, "staging");
+fs.mkdirSync(OUT, { recursive: true });
+const NOW = new Date();
+const root = (u) => { try { return new URL(/^https?:/.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return null; } };
+const licByState = Object.fromEntries(["NY", "TX", "CA", "CO"].map((s) => [s, JSON.parse(fs.readFileSync(path.join(C, `licences/${s}.json`), "utf8"))]));
+const licByNumber = new Map();
+const licBySite = new Map();
+for (const rows of Object.values(licByState)) for (const r of rows) {
+  licByNumber.set(`${r.licence_state}|${r.licence_number}`, r);
+  if (r.website) { const k = root(r.website); if (!licBySite.has(k)) licBySite.set(k, []); licBySite.get(k).push(r); }
+}
+
+// Overture street address by place id (for same-address licence checks).
+const placeAddr = new Map();
+const placesCsv = process.env.PLACES_CSV || "/tmp/claude-0/ov/places_email.csv";
+const placeZip = new Map();
+if (fs.existsSync(placesCsv)) for (const p of Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data) { placeAddr.set(p.id, p.address); placeZip.set(p.id, String(p.zip ?? "").slice(0, 5)); }
+
+// Claims by venue_ref from every claims CSV.
+const claimsByRef = new Map();
+const claimFiles = [...fs.readdirSync(path.join(C, "city")).filter((f) => f.endsWith("_claims.csv")).map((f) => path.join(C, "city", f))];
+if (fs.existsSync(path.join(C, "bar_rerun_2026-11-29_claims.csv"))) claimFiles.push(path.join(C, "bar_rerun_2026-11-29_claims.csv"));
+for (const f of claimFiles) for (const c of Papa.parse(fs.readFileSync(f, "utf8"), { header: true, skipEmptyLines: true }).data) {
+  if (c.counts !== "yes") continue;
+  if (!claimsByRef.has(c.venue_ref)) claimsByRef.set(c.venue_ref, []);
+  claimsByRef.get(c.venue_ref).push(c);
+}
+
+// Candidate venues: anything that counted at least one species.
+const cand = new Map();
+const add = (v) => { const k = root(v.website); if (k && !cand.has(k)) cand.set(k, { ...v, address: placeAddr.get(v.place_id) ?? null, zip: placeZip.get(v.place_id) ?? null }); };
+for (const v of JSON.parse(fs.readFileSync(path.join(C, "city/verified_with_licence.json"), "utf8"))) add(v);
+const rerun = path.join(C, "bar_rerun_2026-11-29_reanalysed.json");
+if (fs.existsSync(rerun)) for (const v of JSON.parse(fs.readFileSync(rerun, "utf8")).filter((x) => x.counted?.length >= 1)) add(v);
+
+// Date each PDF source once.
+const pdfDate = new Map();
+const pdfByYear = new Set();
+async function sourceDate(url, kind) {
+  if (kind !== "pdf_text") return NOW.toISOString();
+  if (pdfDate.has(url)) return pdfDate.get(url);
+  let iso = NOW.toISOString();
+  const r = await politeGet(url);
+  if (r.ok && r.lastModified) iso = new Date(r.lastModified).toISOString();
+  else if (r.ok) { const y = newestYearInText(r.body?.toString("latin1") ?? ""); if (y && y < NOW.getUTCFullYear()) { iso = `${y}-12-31T00:00:00Z`; pdfByYear.add(url); } }
+  pdfDate.set(url, iso);
+  return iso;
+}
+
+const staged = [];
+for (const v of cand.values()) {
+  const lm = v.licence_match;
+  let lic = lm && lm.how !== "none" ? licByNumber.get(`${lm.licence_state}|${lm.licence_number}`) : null;
+  let how = lm?.how ?? "none";
+  const vlat = Number(v.lat) || null, vlng = Number(v.lng) || null;
+  // A group with several locations shares one website: take the licence nearest this venue's point,
+  // and if that is still over 100 m, look for a licence at this point by name or street address.
+  const siteLics = licBySite.get(root(v.website)) ?? [];
+  if ((how === "website" || !lic) && siteLics.length) {
+    const near = vlat ? [...siteLics].filter((r) => r.lat != null).sort((a, b) => haversineM(vlat, vlng, a.lat, a.lng) - haversineM(vlat, vlng, b.lat, b.lng)) : siteLics;
+    lic = near[0] ?? siteLics[0]; how = "website";
+  }
+  if (vlat && (!lic || (lic.lat != null && haversineM(vlat, vlng, lic.lat, lic.lng) > 100))) {
+    const here = licByState[v.state].filter((r) => r.lat != null && r.venue_type !== "store" && haversineM(vlat, vlng, r.lat, r.lng) <= 100);
+    const byName = here.filter((r) => nameScore(v.name, r.name) >= 0.67)[0];
+    const ak = addressKey(v.address);
+    // Shopping centres share one street address: a different trading name at the same address only counts when
+    // the licence is held under a company name (LLC, Inc, Corp) or the names overlap.
+    const sameBiz = (r) => sameAddressOk(v.name, r);
+    const byAddr = ak ? here.find((r) => addressKey(r.address) === ak && sameBiz(r)) : null;
+    if (byName) { lic = byName; how = "name_and_distance"; }
+    else if (byAddr) { lic = byAddr; how = "same_address"; }
+    else if (v.zip) {
+      // Licences that could not be geocoded: same zip and same street address, or same zip and a strong name match.
+      const zipped = licByState[v.state].filter((r) => r.lat == null && r.zip === v.zip && r.venue_type !== "store");
+      const z = (ak && zipped.find((r) => addressKey(r.address) === ak && sameBiz(r))) || zipped.find((r) => nameScore(v.name, r.name) >= 0.8);
+      if (z) { lic = z; how = "zip_and_address_or_name"; }
+    }
+  }
+  const lat = vlat || lic?.lat || null, lng = vlng || lic?.lng || null;
+  const pin = lic?.lat != null && lat ? Math.round(haversineM(lat, lng, lic.lat, lic.lng)) : null;
+  const claims = [];
+  for (const c of claimsByRef.get(v.text_id) ?? []) {
+    claims.push({ species_slug: c.species, counts: true, line_text: c.evidence_line, source_kind: c.source_kind, source_url: c.source_url, observed_at: await sourceDate(c.source_url, c.source_kind) });
+  }
+  const venue = {
+    venue_type: v.type === "bar" ? "bar" : v.type === "store" ? "store" : "restaurant",
+    chain_status: lic?.chain_status ?? "independent", licence_status: lic?.licence_status ?? null,
+    licence_expires_on: lic?.licence_expires_on ?? null, website: v.website,
+    // Overture-found venues: the pin is the Overture point; it must sit within 100 m of the licence address.
+    pin_distance_m: lic ? (how === "zip_and_address_or_name" ? 0 : pin ?? 0) : null, closed_signals: [],
+  };
+  const d = decideVenue({ venue, claims }, NOW);
+  const reasons = [...d.reasons];
+  if (!lic) reasons.push("no_licence_match");
+  if (how === "candidate") reasons.push("licence_match_needs_person");
+  if (lic && pin != null && pin > 100 && how === "website") reasons.push("licence_is_another_location");
+  let decision = d.decision === "publish" && (!lic || how === "candidate") ? "hold" : d.decision;
+  // A PDF dated only by the years printed in it is a weaker signal than a Last-Modified header: hold, do not hide.
+  if (decision === "hide" && reasons.includes("evidence_expired") && claims.every((c) => c.source_kind !== "pdf_text" || pdfByYear.has(c.source_url))) {
+    decision = "hold"; reasons.push("pdf_may_be_old");
+  }
+  staged.push({
+    name: v.name, city: v.city ?? lic?.city ?? "", state: v.state, venue_type: venue.venue_type, chain_status: venue.chain_status,
+    website: v.website, lat, lng, decision, reasons: decision === "publish" ? [] : reasons, species: d.distinct, badge: d.badge,
+    needs_audit: d.needs_audit, licence: lic ? { how, number: lic.licence_number, type: lic.licence_type, status: lic.licence_status, expires: lic.licence_expires_on, pin_m: pin } : null,
+    evidence: claims.map((c) => ({ species: c.species_slug, line: c.line_text, kind: c.source_kind, url: c.source_url, dated: c.observed_at.slice(0, 10) })),
+    checked: NOW.toISOString().slice(0, 10),
+  });
+}
+
+// Verified stores from the directory shops route.
+const storesFile = path.join(C, "verified_stores.json");
+if (fs.existsSync(storesFile)) for (const s of JSON.parse(fs.readFileSync(storesFile, "utf8"))) {
+  if (!s.evidence?.species?.length || cand.has(root(s.website))) continue;
+  staged.push({
+    name: s.name, city: s.city, state: s.licence_state, venue_type: "store", chain_status: s.chain_status, website: s.website,
+    lat: s.lat, lng: s.lng, decision: s.decision.decision, reasons: s.decision.reasons, species: s.evidence.species,
+    badge: s.decision.badge ?? null, needs_audit: s.decision.needs_audit, licence: { how: "licence_list", number: s.licence_number, type: s.licence_type, status: s.licence_status, expires: s.licence_expires_on, pin_m: s.website_match?.distance_m ?? null },
+    evidence: s.evidence.claims.map((c) => ({ species: c.species, line: c.line, kind: s.evidence.via, url: s.website, dated: "2026-11-15" })),
+    checked: "2026-11-15", listed_on: "2026-11-15",
+  });
+}
+
+fs.writeFileSync(path.join(OUT, "staged_venues.json"), JSON.stringify(staged, null, 1));
+const pub = staged.filter((s) => s.decision === "publish" && s.lat && s.lng);
+fs.writeFileSync(path.join(OUT, "venues_public.geojson"), JSON.stringify({
+  type: "FeatureCollection",
+  features: pub.map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] },
+    properties: { name: s.name, type: s.venue_type, chain: s.chain_status, city: s.city, state: s.state, species: s.species, badge: s.badge, website: s.website, checked: s.checked } })),
+}));
+fs.writeFileSync(path.join(OUT, "review.csv"), Papa.unparse(staged.map((s) => ({
+  decision: s.decision, reasons: s.reasons.join(";"), name: s.name, city: s.city, state: s.state, type: s.venue_type, chain: s.chain_status,
+  species_count: s.species.length, species: s.species.join(", "), badge: s.badge ?? "", needs_audit: s.needs_audit ? "yes" : "", licence_link: s.licence?.how ?? "none",
+  licence_pin_m: s.licence?.pin_m ?? "", website: s.website, first_evidence: s.evidence[0]?.line ?? "", evidence_url: s.evidence[0]?.url ?? "",
+}))));
+const t = {};
+for (const s of staged) { const k = `${s.decision}`; t[k] = (t[k] ?? 0) + 1; }
+const r = {};
+for (const s of staged.filter((x) => x.decision !== "publish")) for (const x of s.reasons) r[x] = (r[x] ?? 0) + 1;
+console.log("staged", staged.length, JSON.stringify(t), "| hold and hide reasons", JSON.stringify(r));
+const by = {};
+for (const s of pub) by[`${s.state} ${s.venue_type}`] = (by[`${s.state} ${s.venue_type}`] ?? 0) + 1;
+console.log("publish by state and type", JSON.stringify(by));
+console.log("stale PDFs:", [...pdfDate.values()].filter((d) => (NOW - new Date(d)) / 86400000 > 365).length, "of", pdfDate.size);
