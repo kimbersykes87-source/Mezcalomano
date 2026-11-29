@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// Agave in the City export: one row per city and non-espadín species from the 29 Nov city sweeps, re-analysed
+// offline from saved menu text with the current matcher. No venue names or URLs in the output.
+//   venues_counted    distinct venues with a line that counted on its own
+//   venues_listed     venues whose only counted line was a bare name inside a counted list
+//   venues_mentioned  venues that only named the species without a countable line
+// Each venue is placed once per species, in its strongest column. Dropped: tequila lines and sections, wine and
+// sherry regions, venue names and page titles, and the other false-match rules. Ensembles count once per species.
+// Usage: node scripts/venues/export_species_by_city.mjs out.csv   (NODE_USE_ENV_PROXY=1 to date PDFs)
+
+import fs from "node:fs";
+import path from "node:path";
+import Papa from "papaparse";
+import { buildAliasTable } from "./lib/aliases.mjs";
+import { analyzeMenu } from "./lib/extract.mjs";
+import { politeGet } from "./lib/http.mjs";
+
+const out = process.argv[2] || ".cache/venues/species_by_city.csv";
+const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
+const D = path.resolve(".cache/venues/city");
+const TEXT = path.resolve(".cache/venues/menu_text");
+const NOW = new Date();
+const DROP = new Set(["tequila_line", "tequila_section", "venue_name_or_title", "weber_azul_without_mezcal_listing",
+  "strict_word_needs_mezcal_on_line", "verde_is_salmiana_here"]);
+const WINE = /(la\s*mancha|castilla\s*y\s*le[oó]n|\bspain\b|\besp\b|tempranillo|\bcava\b|manzanilla|sherry|\bvino\b|\bwine\b|rioja|ribera|bodega)/i;
+const LIFTABLE = new Set(["ambiguous_word_no_context", "no_listing_signal"]);
+const NYC = new Set(["New York", "Brooklyn", "Bronx", "Astoria", "Long Island City", "Queens"]);
+const BAY = new Set(["San Francisco", "Berkeley", "Oakland", "San Jose"]);
+
+// One record per venue (pass 1 and pass 2 runs; a site seen twice is one venue).
+const venues = new Map();
+for (const f of fs.readdirSync(D).filter((x) => /^run_.*_reanalysed\.json$/.test(x))) {
+  for (const v of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) {
+    if (!v.text_id || venues.has(v.text_id)) continue;
+    venues.set(v.text_id, { id: v.text_id, city: v.city, state: v.state, name: v.name ?? "", verified: Boolean(v.qualifies) });
+  }
+}
+
+const pdfFresh = new Map();
+async function fresh(url, kind) {
+  if (kind !== "pdf_text") return true;
+  if (pdfFresh.has(url)) return pdfFresh.get(url);
+  let ok = true;
+  const r = await politeGet(url);
+  if (r.ok && r.lastModified) ok = (NOW - new Date(r.lastModified)) / 86400000 <= 365;
+  pdfFresh.set(url, ok);
+  return ok;
+}
+
+// rank: counted 3, listed 2, mentioned 1
+const hits = []; // { venue, label, rank, line, url, kind }
+for (const v of venues.values()) {
+  const file = path.join(TEXT, `${v.id}.json`);
+  if (!fs.existsSync(file)) continue;
+  const nameRe = v.name ? new RegExp(v.name.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).filter((w) => w.length > 3).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") || "^$", "i") : /^$/;
+  for (const s of JSON.parse(fs.readFileSync(file, "utf8"))) {
+    if (!s.text) continue;
+    const r = analyzeMenu({ text: s.text, format: s.kind === "pdf_text" ? "pdf" : "html" }, table);
+    for (const c of r.claims) {
+      if (c.angustifolia_variant && !c.counts && c.species_slug !== "castilla") continue;
+      if (c.reasons.some((x) => DROP.has(x)) || WINE.test(c.line_text)) continue;
+      let rank;
+      if (c.counts && c.lifted_by) rank = 2;
+      else if (c.counts) rank = 3;
+      else if (c.reasons.length && c.reasons.every((x) => LIFTABLE.has(x) || x === "multi_species_line" || x === "marketing_or_prose" || x === "cocktail_mention")) rank = 1;
+      else continue;
+      // Castilla is an angustifolia variant: it never verifies a venue, but a real pour is still a counted line here.
+      if (c.species_slug === "castilla" && rank === 1 && c.features?.price) rank = 3;
+      hits.push({ v, label: c.species_name, key: c.species_slug || c.species_group, rank, line: c.line_text, url: s.url, kind: s.kind, nameInLine: nameRe.test(c.line_text) });
+    }
+  }
+}
+
+const groups = new Map();
+function addTo(city, state, h) {
+  const k = `${city}|${state}|${h.key}`;
+  if (!groups.has(k)) groups.set(k, { city, state, species: h.label, key: h.key, best: new Map(), lines: [] });
+  const g = groups.get(k);
+  g.best.set(h.v.id, Math.max(g.best.get(h.v.id) ?? 0, h.rank));
+  if (h.rank >= 2) g.lines.push(h);
+}
+for (const h of hits) {
+  addTo(h.v.city, h.v.state, h);
+  if (NYC.has(h.v.city)) addTo("New York City (all boroughs)", "NY", h);
+  if (BAY.has(h.v.city)) addTo("San Francisco Bay Area", "CA", h);
+}
+
+const rows = [];
+for (const g of groups.values()) {
+  const ranks = [...g.best.entries()];
+  const counted = ranks.filter(([, r]) => r === 3).length;
+  const listed = ranks.filter(([, r]) => r === 2).length;
+  if (counted + listed === 0) continue; // only species the matcher counted in that city
+  const mentioned = ranks.filter(([, r]) => r === 1).length;
+  const verified = ranks.filter(([id, r]) => r >= 2 && venues.get(id).verified).length;
+  const sample = g.lines.filter((l) => !l.nameInLine && !/https?:|www\./i.test(l.line)).sort((a, b) => b.rank - a.rank || a.line.length - b.line.length)[0];
+  let menuFresh = false;
+  for (const l of g.lines) if (await fresh(l.url, l.kind)) { menuFresh = true; break; }
+  rows.push({ city: g.city, state: g.state, species: g.species, venues_counted: counted, venues_listed: listed, venues_mentioned: mentioned,
+    verified_venues: verified, example_evidence_line: sample ? sample.line.replace(/\s+/g, " ").slice(0, 140) : "", menu_fresh: menuFresh ? "yes" : "no" });
+}
+rows.sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city) || (b.venues_counted + b.venues_listed) - (a.venues_counted + a.venues_listed) || a.species.localeCompare(b.species));
+fs.writeFileSync(out, Papa.unparse(rows));
+console.log(`rows ${rows.length}; no example line for ${rows.filter((r) => !r.example_evidence_line).length}; PDFs dated ${pdfFresh.size}`);
+console.log("cities:", [...new Set(rows.map((r) => `${r.city}, ${r.state}`))].join(" | "));
