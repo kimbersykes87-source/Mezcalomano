@@ -5,7 +5,8 @@
 //   discovery: licence or Overture venues whose name says mezcal, agave or maguey (discovery only).
 // Records readable share, kinds of menu sources, platforms, species named, and evidence lines for the
 // four species cleared for social content. Writes .cache/venues/bar_rerun_<date>.json.
-// Usage: node scripts/venues/bar_rerun.mjs [baseline.json] [concurrency=10]   (NODE_USE_ENV_PROXY=1)
+// Usage: node scripts/venues/bar_rerun.mjs [baseline.json] [concurrency=10] [overture_places.csv]   (NODE_USE_ENV_PROXY=1)
+// Menu text is saved to .cache/venues/menu_text/<id>.json so later audits re-analyse without fetching again.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,8 @@ import { buildAliasTable } from "./lib/aliases.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { politeGet } from "./lib/http.mjs";
 import { readVenueMenus } from "./lib/menu_reader.mjs";
+import Papa from "papaparse";
+import crypto from "node:crypto";
 
 const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
 const baselineFile = process.argv[2] || ".cache/venues/pilot_2026-11-15.json";
@@ -36,6 +39,23 @@ for (const [st, rows] of Object.entries(licence)) {
     jobs.push({ group: "discovery_name", state: st, type: r.venue_type ?? "bar_or_restaurant", name: r.name, website: r.website, city: r.city });
   }
 }
+// Overture places whose name says mezcal, agave or maguey and that are not already in the sample (discovery only).
+const placesCsv = process.argv[4];
+if (placesCsv && fs.existsSync(placesCsv)) {
+  const rootOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const seenRoots = new Set([...seenSites].map(rootOf));
+  for (const p of Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data) {
+    if (!["NY", "TX", "CA", "CO"].includes(p.region) || !p.website || !NAME_RE.test(p.name ?? "")) continue;
+    if (/liquor|beverage_store|wine_store/.test(p.category ?? "")) continue;
+    let site;
+    try { site = new URL(/^https?:/.test(p.website) ? p.website : `https://${p.website}`).origin; } catch { continue; }
+    if (/(facebook|instagram|yelp|doordash|ubereats|grubhub|linktr)\./.test(site) || seenRoots.has(rootOf(site))) continue;
+    seenRoots.add(rootOf(site));
+    jobs.push({ group: "discovery_overture", state: p.region, type: /bar|pub|lounge|tavern/.test(p.category ?? "") ? "bar" : "restaurant", name: p.name, website: site, city: p.city });
+  }
+}
+const TEXT_DIR = path.resolve(".cache/venues/menu_text");
+fs.mkdirSync(TEXT_DIR, { recursive: true });
 console.log(`${jobs.length} venues: baseline ${jobs.filter((j) => j.group === "baseline").length}, discovery ${jobs.filter((j) => j.group !== "baseline").length}`);
 
 async function home(website) {
@@ -61,6 +81,8 @@ await Promise.all(Array.from({ length: conc }, async () => {
       const h = await home(j.website);
       if (!h.url) { out.readable = false; out.reason = h.reason; results.push(out); continue; }
       const m = await readVenueMenus(h.url);
+      out.text_id = crypto.createHash("sha1").update(j.website).digest("hex").slice(0, 12);
+      fs.writeFileSync(path.join(TEXT_DIR, `${out.text_id}.json`), JSON.stringify(m.sources.map((s) => ({ url: s.url, kind: s.kind, text: s.text }))));
       const species = new Set(), counted = new Set(), social = [];
       let mezcalSeen = false;
       for (const s of m.sources) {

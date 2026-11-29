@@ -170,3 +170,20 @@ test("edit distance helper", () => {
   assert.equal(editDistance("tobala", "tobalaa"), 1);
   assert.equal(editDistance("abc", "xyz", 1), 2);
 });
+
+import { stripNegatives } from "../lib/extract.mjs";
+test("bar audit false positives: tequila towns, wine regions, dishes", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table);
+  const r = t("## Agave spirits\nSiete Leguas Anejo Atotonilco El Alto, Jalisco 18\nLágrimas de Dolores Cenizo Mezquital, Durango 16\nCastilla-La Mancha, Spain 2025 12\nPatron El Alto 25\nAltos Plata 8");
+  assert.deepEqual(r.distinctNonEspadin, ["cenizo"]);
+  assert.equal(r.claims.some((c) => c.matched_alias === "alto" || c.species_slug === "castilla"), false);
+  const tq = t("## Agave\nWeber Azul Tequila Blanco, Jalisco 14\nTobalá Mezcal 750ml 20");
+  assert.deepEqual(tq.distinctNonEspadin, ["tobala"]);
+  assert.equal(stripNegatives("salsa verde").trim(), "");
+});
+
+test("alto and verde need mezcal on the same line; vinho verde never counts", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nAltos Plata, or Alto Reposado 8\nLucero Verde 40\nVINHO VERDE 14\nTobalá 750ml 20"), ["tobala"]);
+  assert.ok(t("## Mezcal\nMal Bien Verde Mezcal 750ml 18\nTobalá 750ml 20").includes("verde"));
+});

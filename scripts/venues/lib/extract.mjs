@@ -164,6 +164,23 @@ function unknownTermsIn(line, heading, table, ctxOk) {
  * @param {boolean} [input.imageOnly] caller knows the menu is a picture
  * @param {object} table result of buildAliasTable()
  */
+// Place names, wine regions, tequila brands and dishes that contain a species word. Removed from a line
+// before matching (found in the 29 Nov 2026 bar audit: "Atotonilco El Alto", "Alto Adige", "Castilla-La Mancha").
+export const NEGATIVE_PHRASES = [
+  /atotonilco\s+el\s+alto/gi, /\blos\s+altos\b/gi, /\baltos\b/gi, /patr[oó]n\s+el\s+alto/gi, /alto\s+adi[gq]e/gi, /puente\s+alto/gi,
+  /castilla[\s-]+la[\s-]+mancha/gi, /castilla\s+y\s+le[oó]n/gi,
+  /\b(chile|salsa|mole|molito|pozole|ceviche|enchiladas?|tomatillo)\s+verde\b/gi, /vinho\s+verde/gi,
+];
+// Words that are also brands or everyday words in Spanish and English. They count only when the same line
+// says mezcal, agave, maguey or destilado (29 Nov audit: "Alto Reposado" was tequila, "Lucero Verde" unclear).
+export const STRICT_LINE_ALIASES = new Set(["alto", "verde"]);
+export function stripNegatives(line) {
+  return NEGATIVE_PHRASES.reduce((t, re) => t.replace(re, (m) => " ".repeat(m.length)), String(line));
+}
+// A line about tequila (and not mezcal) never counts toward a mezcal species.
+const TEQUILA_LINE_RE = /\btequila\b|\bjalisco\b|\bhighlands?\b|\blowlands?\b/;
+const MEZCAL_LINE_RE = /mezcal|maguey|destilado|raicilla|bacanora|sotol|oaxaca|durango|guerrero|puebla|michoacan|san luis|zacatecas|tamaulipas/;
+
 export function analyzeMenu(input, table) {
   const format = input.format || "html";
   const result = {
@@ -192,7 +209,7 @@ export function analyzeMenu(input, table) {
     const folded = foldAccents(line);
     const matchText = toMatchText(line);
     if (HEADING_AGAVE_RE.test(folded)) sawMezcalWord = true;
-    const matches = findMatches(line, table, keys);
+    const matches = findMatches(stripNegatives(line), table, keys);
 
     const h = classifyHeading(line, matches.length > 0 && !/^#{1,6}\s+/.test(line));
     if (h) { heading = h; headingKind = headingKindOf(h); continue; }
@@ -231,6 +248,9 @@ export function analyzeMenu(input, table) {
       if (!listingBase && !isCocktail && !proseLike) reasons.push("no_listing_signal");
       if (m.needsContext && !ctxOk) reasons.push("ambiguous_word_no_context");
       if (listLike) reasons.push("multi_species_line");
+      if (TEQUILA_LINE_RE.test(folded) && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_line");
+      if (e.slug === "weber_azul" && !/mezcal|maguey|destilado/.test(folded)) reasons.push("weber_azul_without_mezcal");
+      if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
 
       if (reasons.length > 0) confidence = "weak";
       else confidence = feats.count >= 2 ? "strong" : "normal";
