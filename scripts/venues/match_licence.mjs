@@ -16,7 +16,7 @@ if (fs.existsSync(placesCsv)) for (const p of Papa.parse(fs.readFileSync(placesC
 
 const D = path.resolve(".cache/venues/city");
 const root = (u) => { try { return new URL(/^https?:/.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return null; } };
-const lic = Object.fromEntries(["NY", "TX", "CA", "CO"].map((s) => [s, JSON.parse(fs.readFileSync(path.resolve(`.cache/venues/licences/${s}.json`), "utf8"))]));
+const lic = Object.fromEntries(fs.readdirSync(".cache/venues/licences").filter((f) => /^[A-Z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).map((s) => [s, JSON.parse(fs.readFileSync(path.resolve(`.cache/venues/licences/${s}.json`), "utf8"))]));
 const verified = new Map();
 for (const f of fs.readdirSync(D).filter((x) => x.endsWith("_reanalysed.json"))) {
   for (const r of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) if (r.qualifies || r.counted?.length === 1) verified.set(r.text_id, r);

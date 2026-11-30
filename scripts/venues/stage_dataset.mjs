@@ -22,7 +22,7 @@ const OUT = path.join(C, "staging");
 fs.mkdirSync(OUT, { recursive: true });
 const NOW = new Date();
 const root = (u) => { try { return new URL(/^https?:/.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return null; } };
-const licByState = Object.fromEntries(["NY", "TX", "CA", "CO"].map((s) => [s, JSON.parse(fs.readFileSync(path.join(C, `licences/${s}.json`), "utf8"))]));
+const licByState = Object.fromEntries(fs.readdirSync(path.join(C, "licences")).filter((f) => /^[A-Z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).map((s) => [s, JSON.parse(fs.readFileSync(path.join(C, `licences/${s}.json`), "utf8"))]));
 const licByNumber = new Map();
 const licBySite = new Map();
 for (const rows of Object.values(licByState)) for (const r of rows) {
