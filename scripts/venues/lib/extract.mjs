@@ -266,7 +266,9 @@ export function analyzeMenu(input, table) {
     }
     if (matches.length === 0) continue;
 
-    const isCocktail = headingKind === "cocktail" || COCKTAIL_RE.test(folded);
+    // An ingredient list ("banhez, jabali, rum, lime, sugar") is a cocktail even without the word.
+    const mixers = (folded.match(/\b(lime|sugar|juice|soda|tonic|rum|gin|vodka|vermouth|liqueur|aperol|campari|chartreuse|amaro|cointreau|agave nectar|egg white)\b/g) || []).length;
+    const isCocktail = headingKind === "cocktail" || COCKTAIL_RE.test(folded) || mixers >= 2;
     const words = line.split(/\s+/).length;
     const fnWords = functionWordCount(line);
     const sentence = /[.!?]$/.test(line);
@@ -275,6 +277,8 @@ export function analyzeMenu(input, table) {
       // A sentence that only names a region is still prose: an origin alone is not a bottle signal.
       || (!feats.price && !feats.abv && !feats.volume && fnWords >= 5)
       || PLANT_PROSE_RE.test(folded);
+    // Botany or brand-story sentences stay prose even when they quote percentages.
+    const plantProse = PLANT_PROSE_RE.test(folded);
     const isBlend = hasAny(matchText, BLEND_WORDS);
     const listingBase = !isCocktail && (feats.count >= 1 || agaveHeading) && !(proseLike && feats.count < 2);
     const distinctOnLine = new Set(matches.map((m) => m.entry.id)).size;
@@ -287,7 +291,7 @@ export function analyzeMenu(input, table) {
       const reasons = [];
       let confidence;
       if (isCocktail) reasons.push("cocktail_mention");
-      if (proseLike && feats.count < 2) reasons.push("marketing_or_prose");
+      if ((proseLike && feats.count < 2) || plantProse) reasons.push("marketing_or_prose");
       if (!listingBase && !isCocktail && !proseLike) reasons.push("no_listing_signal");
       if (m.needsContext && !ctxOk) reasons.push("ambiguous_word_no_context");
       if (listLike) reasons.push("multi_species_line");
@@ -296,7 +300,7 @@ export function analyzeMenu(input, table) {
       if (e.slug === "weber_azul" && (!/mezcal|maguey|destilado/.test(folded) || line.length > 120)) reasons.push("weber_azul_without_mezcal_listing");
       if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
       // A page title or venue name ("Cuishe Cocina Mexicana | Mexican Restaurant") is not a pour.
-      if (/\b(restaurant|restaurante|cocina|kitchen|taquer[ia]a|cantina|grill)\b/.test(folded) && feats.count === 0) reasons.push("venue_name_or_title");
+      if (/\b(restaurant|restaurante|cocina|kitchen|taquer[ia]a|cantina|grill)\b/.test(folded) && !feats.price && !feats.abv) reasons.push("venue_name_or_title");
       // "Maguey verde (salmiana)" is one plant, not two.
       if (e.slug === "verde" && /salmiana/.test(folded)) reasons.push("verde_is_salmiana_here");
 

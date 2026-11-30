@@ -48,3 +48,21 @@ test("30 Nov audit false positives stay out: tequila brand, dish name, plant pro
   ].join("\n");
   assert.deepEqual(counted(text), ["mexicano"]);
 });
+
+test("a long brand story with percentages is prose, not a pour", () => {
+  const text = ["MEZCAL",
+    "Montelobos Ensamble is approximately 53% agave Cupreata and 35% maguey Espadin (agave Angustifolia) along with the tails from Montelobos Tobala. This mezcal is smoky and bright, 43% ABV, served at $14 a pour with orange and sal de gusano for the table."].join("\n");
+  assert.deepEqual(counted(text), []);
+});
+
+test("a venue name with its neighborhood is a page title, not a pour", () => {
+  assert.deepEqual(counted(["MEZCAL", "Cuishe Cocina Mexicana | Mexican Restaurant in Stone Oak, San Antonio"].join("\n")), []);
+});
+
+test("an ingredient list is a cocktail even without the word", () => {
+  assert.deepEqual(counted(["MEZCAL", "banhez, jabali mezcal 49 rum, lime, sugar 13", "Del Maguey Tobala, Oaxaca 47% 18"].join("\n")), ["tobala"]);
+});
+
+test("tasting notes with fruit and honey are still a pour", () => {
+  assert.deepEqual(counted(["MEZCAL", "Tobala: honey, orange blossom, pineapple, cucumber 18"].join("\n")), ["tobala"]);
+});

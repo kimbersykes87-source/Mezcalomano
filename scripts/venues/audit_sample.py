@@ -2,7 +2,7 @@
 """Full search accuracy audit: draw N random counted claims per source from the saved claims files, for a human or Claude to
 mark right or wrong. Sources: city (first pass), deep, wide, cand (replacement candidates), nat (national), editorial.
 Writes audit_<date>.csv with an empty 'verdict' column (ok, wrong, unsure) and a 'why' column.
-Usage: python3 -I scripts/venues/audit_sample.py out.csv [N]"""
+Usage: python3 -I scripts/venues/audit_sample.py out.csv [N] [seed]"""
 import csv, glob, random, re, sys, collections
 
 out = sys.argv[1]
@@ -17,7 +17,7 @@ for f in glob.glob(".cache/venues/city/run_*_claims.csv"):
         if r["counts"].lower() in ("true", "yes", "1"):
             by[s].append({"source": s, "state": r["state"], "city": r["city"], "species": r["species"], "line": r["evidence_line"].replace("\n", " ")[:220],
                           "url": r["source_url"], "venue_ref": r["venue_ref"]})
-random.seed(20261130)
+random.seed(int(sys.argv[3]) if len(sys.argv) > 3 else 20261130)
 rows = []
 for s, claims in sorted(by.items()):
     rows += random.sample(claims, min(N, len(claims)))
