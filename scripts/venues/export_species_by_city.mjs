@@ -29,11 +29,18 @@ const LIFTABLE = new Set(["ambiguous_word_no_context", "no_listing_signal"]);
 const NYC = new Set(["New York", "Brooklyn", "Bronx", "Astoria", "Long Island City", "Queens"]);
 const BAY = new Set(["San Francisco", "Berkeley", "Oakland", "San Jose"]);
 
+// Overture's region codes are not unique worldwide (WA is also Western Australia, NH Noord-Holland, SC Santa Catarina),
+// so the national extract pulled in foreign places. Those are dropped here by place id, or by a city name that only
+// occurs outside the US (Common Crawl records carry a city, not a place id).
+const NON_US_IDS = new Set(fs.existsSync(".cache/venues/non_us_place_ids.json") ? JSON.parse(fs.readFileSync(".cache/venues/non_us_place_ids.json", "utf8")) : []);
+const NON_US_CITY = new Set(fs.existsSync(".cache/venues/non_us_city_keys.json") ? JSON.parse(fs.readFileSync(".cache/venues/non_us_city_keys.json", "utf8")) : []);
+const foreign = (placeId, city, state) => NON_US_IDS.has(placeId) || NON_US_CITY.has(`${(city ?? "").trim().toLowerCase()}|${state}`);
+
 // One record per venue (pass 1 and pass 2 runs; a site seen twice is one venue).
 const venues = new Map();
 for (const f of fs.readdirSync(D).filter((x) => /^run_.*_reanalysed\.json$/.test(x))) {
   for (const v of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) {
-    if (!v.text_id || venues.has(v.text_id)) continue;
+    if (!v.text_id || venues.has(v.text_id) || foreign(v.place_id, v.city, v.state)) continue;
     venues.set(v.text_id, { id: v.text_id, city: v.city, state: v.state, name: v.name ?? "", verified: Boolean(v.qualifies) });
   }
 }
@@ -104,11 +111,12 @@ const LABEL = new Map([["cuishe_group", "Cuishe group"]]);
 for (const r of Papa.parse(fs.readFileSync("data/Species_Final - Website.csv", "utf8"), { header: true, skipEmptyLines: true }).data) LABEL.set(toSlug(r.common_name), r.common_name);
 for (const h of hits) LABEL.set(h.key, h.label);
 const storeRecs = [];
-for (const f of fs.readdirSync(D).filter((x) => /^stores_.*\.json$/.test(x))) for (const r of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) storeRecs.push({ id: `store:${r.host}`, city: r.locality, state: r.state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
+for (const f of fs.readdirSync(D).filter((x) => /^stores_.*\.json$/.test(x))) for (const r of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) if (!foreign(r.place_id, r.locality, r.state)) storeRecs.push({ id: `store:${r.host}`, city: r.locality, state: r.state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
 const ccFiles = fs.readdirSync(".cache/venues").filter((d) => /^cc(\d+|_\d{4}_\d{2})?$/.test(d)).map((d) => `.cache/venues/${d}/cc_verified.json`).filter((f) => fs.existsSync(f));
 for (const ccFile of ccFiles) for (const r of JSON.parse(fs.readFileSync(ccFile, "utf8"))) {
   if (r.type !== "store" || !r.where) continue;
   const [city, state] = r.where.split(";")[0].split(",").map((x) => x.trim());
+  if (foreign(null, city, state)) continue;
   storeRecs.push({ id: `store:${r.domain}`, city, state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
 }
 const seenStore = new Set();
