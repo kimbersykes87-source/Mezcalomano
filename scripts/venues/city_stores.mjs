@@ -16,7 +16,10 @@ import { analyzeMenu } from "./lib/extract.mjs";
 import { htmlToText } from "./lib/text.mjs";
 
 const [placesCsv, cityName] = process.argv.slice(2);
-const cfg = JSON.parse(fs.readFileSync(process.env.AITC_FILE || "data/aitc_40_cities.json", "utf8")).cities.find((c) => c.city === cityName);
+// NATIONAL=<ST>: a state-wide store list (national_jobs.py); each store keeps its own locality as its city.
+const NATIONAL = process.env.NATIONAL;
+const cfg = NATIONAL ? { city: `nat_${NATIONAL}`, state: NATIONAL, localities: [] }
+  : JSON.parse(fs.readFileSync(process.env.AITC_FILE || "data/aitc_40_cities.json", "utf8")).cities.find((c) => c.city === cityName);
 if (!cfg) throw new Error(`unknown city ${cityName}`);
 const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
 const STORE = /(liquor|wine_store|wine_shop|spirits|beverage_store|bottle_shop|alcohol)/i;
@@ -24,7 +27,7 @@ const SKIP = /(supplier|wholesale|distribut|manufactur|distillery|brewery|winery
 const BAD = /(facebook|instagram|yelp|doordash|ubereats|grubhub|linktr|drizly|instacart|minibar|totalwine|bevmo|specsonline|binnys)\./i;
 const locs = new Set(cfg.localities.map((l) => l.toLowerCase()));
 
-const rows = Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data;
+const rows = process.env.STORES_JSON ? [] : Papa.parse(fs.readFileSync(placesCsv, "utf8"), { header: true, skipEmptyLines: true }).data;
 const key = (n) => (n ?? "").toLowerCase().replace(/[^a-z ]/g, "").trim();
 const counts = new Map();
 for (const r of rows) counts.set(key(r.name), (counts.get(key(r.name)) ?? 0) + 1);
@@ -55,10 +58,10 @@ const SEARCH = ["/search?q=mezcal", "/?s=mezcal&post_type=product", "/search.php
 const list = [...jobs.values()];
 const out = [];
 let i = 0;
-await Promise.all(Array.from({ length: 8 }, async () => {
+await Promise.all(Array.from({ length: Number(process.env.STORE_CONC || 8) }, async () => {
   while (i < list.length) {
     const j = list[i++];
-    const rec = { city: cfg.city, state: cfg.state, locality: locs.has((j.locality ?? "").toLowerCase()) ? j.locality : cfg.city, suburb: j.locality, host: j.host, name: j.name, category: j.category, place_id: j.place_id, checked_on: new Date().toISOString().slice(0, 10), evidence: null };
+    const rec = { city: NATIONAL ? j.locality : cfg.city, state: cfg.state, locality: NATIONAL ? j.locality : locs.has((j.locality ?? "").toLowerCase()) ? j.locality : cfg.city, suburb: j.locality, host: j.host, name: j.name, category: j.category, place_id: j.place_id, checked_on: new Date().toISOString().slice(0, 10), evidence: null };
     try {
       const c = await fetchCatalog(j.site, politeGet);
       if (c.ok) rec.evidence = { via: `live_${c.platform}`, ...countFrom(analyzeCatalog(c.products, table)) };
