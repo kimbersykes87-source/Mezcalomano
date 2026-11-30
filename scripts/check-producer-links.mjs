@@ -95,7 +95,7 @@ const HAND_CHECKED = {
   mexicano: { "https://www.creadorspirits.com/buy-online": "2026-10-25", "https://casacortes.mx/ecommerce/producto/6": "2026-10-25" },
   coyote: { "https://www.creadorspirits.com/buy-online": "2026-10-25", "https://casacortes.mx/ecommerce/producto/13": "2026-10-25" },
   weber_azul: { "https://laleyenda.io/shop/": "2026-10-25" },
-  montana: { "https://eltinieblo.com.mx/donde-comprar/": "2026-10-25" },
+  montana: { "https://www.laxwineandspirits.com/Mezcales-Unicos-Montana-Leyenda-2016-50256-1050256/": "2026-11-30" },
   cenizo: { "https://claseazul.com/clase-azul-family/mezcal-clase-azul_durango": "2026-10-25" },
   papalote: { "https://claseazul.com/clase-azul-family/clase-azul-mezcal-guerrero": "2026-10-25" },
   espadin: { "https://shop.ilegalmezcal.com/products/joven-750": "2026-10-25", "https://casacortes.mx/ecommerce/producto/21": "2026-10-25" },
