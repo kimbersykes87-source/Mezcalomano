@@ -59,6 +59,46 @@ export const metadata: Metadata = {
   },
 };
 
+type Feature = { quote?: string; outlet: string; title?: string; href: string };
+
+// Lead card: title only for now. Add a `quote` and it shows above the title.
+const FEATURED_LEAD: Feature = {
+  outlet: "Mezcalistas",
+  title: "Featured in the Mezcalistas 2026 Annual Mezcal Holiday Gift Guide",
+  href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide",
+};
+
+const FEATURED: Feature[] = [
+  {
+    quote: "Equal parts educational resource, tasting companion, and conversation starter.",
+    outlet: "Gear Diary",
+    href: "https://geardiary.com/2026/11/27/holiday-gift-guide-wine-and-spirits/#The_Mezcalomano_Discovery_Deck_Mezcal_Playing_Cards",
+  },
+  {
+    quote: "If you or a friend loves mezcal this is a MUST HAVE!",
+    outlet: "Adventure of a Foodie",
+    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide",
+  },
+  {
+    quote: "Mezcal playing cards for the agave nerd.",
+    outlet: "Mezcal Culture",
+    href: "https://www.mezcalculture.com/blog/2025-christmas-gift-guide-for-mezcal-lovers",
+  },
+  {
+    quote: "Mezcal playing cards a cocktail lover would certainly delight in.",
+    outlet: "Liven Design Co",
+    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover",
+  },
+];
+
+function ReadLink({ href, outlet }: { href: string; outlet: string }) {
+  return (
+    <a className="h-read" href={href} target="_blank" rel="noopener" aria-label={`Read on ${outlet} (opens in a new tab)`}>
+      Read
+    </a>
+  );
+}
+
 const HOME_HERO_SRC = "/assets/photos/Hero_New.webp";
 const HOME_HERO_WIDTH = 713;
 const HOME_HERO_HEIGHT = 769;
@@ -91,6 +131,30 @@ export default function HomePage() {
               fetchPriority="high"
             />
           </div>
+        </div>
+      </section>
+
+      <section className="h-press" aria-labelledby="home-featured">
+        <div className="s-wrap">
+          <p className="s-eyebrow">As featured in</p>
+          <h2 id="home-featured">What people are saying</h2>
+          <div className="h-press-lead">
+            {FEATURED_LEAD.quote ? <blockquote>“{FEATURED_LEAD.quote}”</blockquote> : null}
+            <h3>{FEATURED_LEAD.title}</h3>
+            <ReadLink href={FEATURED_LEAD.href} outlet={FEATURED_LEAD.outlet} />
+          </div>
+          <ul className="h-press-grid">
+            {FEATURED.map((f) => (
+              <li key={f.outlet} className="h-press-card">
+                <blockquote>“{f.quote}”</blockquote>
+                <cite>{f.outlet}</cite>
+                <ReadLink href={f.href} outlet={f.outlet} />
+              </li>
+            ))}
+          </ul>
+          <Link href="/buy" className="s-cta h-press-cta">
+            Shop the Discovery Deck
+          </Link>
         </div>
       </section>
 

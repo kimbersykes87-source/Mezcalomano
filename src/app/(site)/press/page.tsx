@@ -47,6 +47,34 @@ const INSIDE = [
   { n: "2", text: "reference cards: the flavor guide and taxonomy notes" },
 ];
 
+const FEATURED = [
+  {
+    outlet: "Mezcalistas",
+    title: "2026 Annual Mezcal Holiday Gift Guide",
+    href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide",
+  },
+  {
+    outlet: "Gear Diary",
+    title: "Holiday Gift Guide: Wine and Spirits",
+    href: "https://geardiary.com/2026/11/27/holiday-gift-guide-wine-and-spirits/#The_Mezcalomano_Discovery_Deck_Mezcal_Playing_Cards",
+  },
+  {
+    outlet: "Mezcal Culture",
+    title: "Christmas Gift Guide for Mezcal Lovers",
+    href: "https://www.mezcalculture.com/blog/2025-christmas-gift-guide-for-mezcal-lovers",
+  },
+  {
+    outlet: "Adventure of a Foodie",
+    title: "The Foodie Gift Guide",
+    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide",
+  },
+  {
+    outlet: "Liven Design Co",
+    title: "Gifts for the Cocktail Lover",
+    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover",
+  },
+];
+
 const SPECS = [
   "Casino-quality 310gsm German black-core stock.",
   "Poker size, 2.5\" x 3.5\", rounded corners.",
@@ -154,6 +182,22 @@ export default function PressPage() {
               opens our agave directory, which shows where each one grows and who bottles it.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="p-sec" aria-labelledby="press-featured">
+        <div className="s-wrap">
+          <h2 id="press-featured">As featured in</h2>
+          <ul className="p-featured">
+            {FEATURED.map((f) => (
+              <li key={f.outlet}>
+                <a href={f.href} target="_blank" rel="noopener">
+                  {f.outlet}
+                </a>
+                <span>{f.title}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
