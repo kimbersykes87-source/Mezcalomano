@@ -123,7 +123,13 @@ function headingKindOf(heading) {
 
 function classifyHeading(raw, hasAlias) {
   const line = raw.trim();
-  if (/^#{1,6}\s+/.test(line)) return line.replace(/^#{1,6}\s+/, "").trim();
+  if (/^#{1,6}\s+/.test(line)) {
+    const text = line.replace(/^#{1,6}\s+/, "").trim();
+    // Many menu builders set each bottle as a heading ("# Del Maguey Wild Jabali - 47%"). A heading that names an agave
+    // and reads like a product (mezcal word, price or ABV, or a brand separator) is an item, not a section title.
+    if (hasAlias && (detectFeatures(text).count > 0 || /\b(mezcal|maguey|agave|destilado)\b/.test(foldAccents(text)) || /\s[-|\u2013\u2014:]{1,2}\s/.test(text))) return null;
+    return text;
+  }
   if (hasAlias || line.length > 60) return null;
   const f = foldAccents(line);
   const feats = detectFeatures(line);
@@ -243,7 +249,7 @@ export function analyzeMenu(input, table) {
     if (HEADING_AGAVE_RE.test(folded)) sawMezcalWord = true;
     const matches = findMatches(stripNegatives(line), table, keys);
 
-    const h = classifyHeading(line, matches.length > 0 && !/^#{1,6}\s+/.test(line));
+    const h = classifyHeading(line, matches.length > 0);
     if (h) { heading = h; headingKind = headingKindOf(h); continue; }
 
     const feats = detectFeatures(line);

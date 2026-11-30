@@ -24,3 +24,14 @@ test("real pours with an origin and an ABV or price still count", () => {
   ].join("\n");
   assert.deepEqual(counted(text).sort(), ["arroqueno", "cenizo", "tepextate"]);
 });
+
+test("bottles set as headings by menu builders count; plain section headings do not", () => {
+  const text = [
+    "# Mezcal",
+    "# Del Maguey Wild Jabali - 47%",
+    "# Banhez - Agave Tobala",
+    "# del maguey tepextate | $18 | $27 | $36",
+    "## Cocktails",
+  ].join("\n");
+  assert.deepEqual(counted(text).sort(), ["jabali", "tepextate", "tobala"]);
+});
