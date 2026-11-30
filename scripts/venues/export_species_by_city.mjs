@@ -107,7 +107,7 @@ for (const s of storeRecs) {
 }
 
 // The 40 campaign cities: each city row set also rolls up its localities.
-const AITC = JSON.parse(fs.readFileSync("data/aitc_40_cities.json", "utf8")).cities;
+const AITC = JSON.parse(fs.readFileSync(process.env.AITC_FILE || "data/aitc_40_cities.json", "utf8")).cities;
 const rollup = (city, state) => AITC.filter((c) => c.state === state && c.localities.some((l) => l.toLowerCase() === (city ?? "").toLowerCase()) && !(c.localities.length === 1 && c.city === city));
 for (const h of hits) {
   addTo(h.v.city, h.v.state, h);

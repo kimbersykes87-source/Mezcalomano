@@ -16,7 +16,7 @@ import { analyzeMenu } from "./lib/extract.mjs";
 import { htmlToText } from "./lib/text.mjs";
 
 const [placesCsv, cityName] = process.argv.slice(2);
-const cfg = JSON.parse(fs.readFileSync("data/aitc_40_cities.json", "utf8")).cities.find((c) => c.city === cityName);
+const cfg = JSON.parse(fs.readFileSync(process.env.AITC_FILE || "data/aitc_40_cities.json", "utf8")).cities.find((c) => c.city === cityName);
 if (!cfg) throw new Error(`unknown city ${cityName}`);
 const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
 const STORE = /(liquor|wine_store|wine_shop|spirits|beverage_store|bottle_shop|alcohol)/i;

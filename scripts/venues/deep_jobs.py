@@ -3,12 +3,12 @@
 included, whatever their locality name), across bars, Mexican and Latin restaurants, cocktail and hotel bars,
 that no earlier sweep has read. Writes bar jobs and a store list.
 Usage: python3 -I scripts/venues/deep_jobs.py places.csv "City" jobs_out.json stores_out.json [radius_km] [wide]"""
-import csv, glob, json, math, re, statistics, sys
+import csv, glob, json, math, os, re, statistics, sys
 from urllib.parse import urlparse
 
 places, city, out_jobs, out_stores = sys.argv[1:5]
 RADIUS = float(sys.argv[5]) if len(sys.argv) > 5 else 30.0
-cfg = next(c for c in json.load(open("data/aitc_40_cities.json"))["cities"] if c["city"] == city)
+cfg = next(c for c in json.load(open(os.environ.get("AITC_FILE", "data/aitc_40_cities.json")))["cities"] if c["city"] == city)
 locs = {l.lower() for l in cfg["localities"]}
 BAR = {"bar", "pub", "wine_bar", "dive_bar", "sports_bar", "tavern", "beer_bar", "gastropub", "hotel_bar", "rooftop_bar",
        "whiskey_bar", "tiki_bar", "cocktail_bar", "lounge", "speakeasy", "tapas_bar", "gay_bar", "bar_and_grill_restaurant"}
