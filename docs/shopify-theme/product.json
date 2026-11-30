@@ -40,6 +40,12 @@
             "custom_liquid": "<div class=\"mm-box\"><b>When it lands</b>Free US shipping. Pre-orders ship from November 30. Order by December 14 for US Christmas delivery. 30 days, full refund on unopened decks.</div>"
           }
         },
+        "mm_press": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"mm-box\"><b>As featured in</b>“Equal parts educational resource, tasting companion, and conversation starter.” <i>Gear Diary</i><br>“If you or a friend loves mezcal this is a MUST HAVE!” <i>Adventure of a Foodie</i><br>Also in the Mezcalistas and Mezcal Culture 2026 gift guides.</div>"
+          }
+        },
         "description": {
           "type": "description",
           "settings": {}
@@ -65,6 +71,7 @@
         "quantity_selector",
         "buy_buttons",
         "mm_box",
+        "mm_press",
         "mm_stats",
         "description",
         "share"
