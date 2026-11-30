@@ -35,3 +35,16 @@ test("bottles set as headings by menu builders count; plain section headings do 
   ].join("\n");
   assert.deepEqual(counted(text).sort(), ["jabali", "tepextate", "tobala"]);
 });
+
+test("30 Nov audit false positives stay out: tequila brand, dish name, plant prose", () => {
+  const text = [
+    "MEZCAL",
+    "El Mexicano Blanco 90 Proof, Fresh Lemon Juice, Licor 43, Cointreau, 16",
+    "BARRILES CHEESBURGER (7oz) 14",
+    "potatorum are called “tobalá” just about everywhere in oaxaca, and it grows in",
+    "karwinskii grow all over southern mexico, but most are found in oaxaca. karwinskii",
+    "Montelobos Ensamble is approximately 53% agave Cupreata and 35% maguey Espadin along with the tails from Montelobos Tobala.",
+    "El Jolgorio Mexicano mezcal 2017 31",
+  ].join("\n");
+  assert.deepEqual(counted(text), ["mexicano"]);
+});
