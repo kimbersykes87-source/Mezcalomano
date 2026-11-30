@@ -4,6 +4,8 @@
 //   venues_counted    distinct venues with a line that counted on its own
 //   venues_listed     venues whose only counted line was a bare name inside a counted list
 //   venues_mentioned  venues that only named the species without a countable line
+//   stores_listing    of the counted venues, stores whose website lists a product of that species (never "in stock")
+// Cities also roll up into the 40 Agave in the City cities (data/aitc_40_cities.json) as "<City> (metro)" rows.
 // Each venue is placed once per species, in its strongest column. Dropped: tequila lines and sections, wine and
 // sherry regions, venue names and page titles, and the other false-match rules. Ensembles count once per species.
 // Usage: node scripts/venues/export_species_by_city.mjs out.csv   (NODE_USE_ENV_PROXY=1 to date PDFs)
@@ -11,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
-import { buildAliasTable } from "./lib/aliases.mjs";
+import { buildAliasTable, toSlug } from "./lib/aliases.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { politeGet } from "./lib/http.mjs";
 
@@ -79,10 +81,39 @@ function addTo(city, state, h) {
   g.best.set(h.v.id, Math.max(g.best.get(h.v.id) ?? 0, h.rank));
   if (h.rank >= 2) g.lines.push(h);
 }
+// Stores: catalog and sitemap reads (city_stores.mjs, cc_verify.mjs). A store's counted listing is rank 3;
+// store wording is "Listed on their website", never stock. Venue ids are prefixed so they never clash with bars.
+const LABEL = new Map([["cuishe_group", "Cuishe group"]]);
+for (const r of Papa.parse(fs.readFileSync("data/Species_Final - Website.csv", "utf8"), { header: true, skipEmptyLines: true }).data) LABEL.set(toSlug(r.common_name), r.common_name);
+for (const h of hits) LABEL.set(h.key, h.label);
+const storeRecs = [];
+for (const f of fs.readdirSync(D).filter((x) => /^stores_.*\.json$/.test(x))) for (const r of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) storeRecs.push({ id: `store:${r.host}`, city: r.locality, state: r.state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
+const ccFile = ".cache/venues/cc/cc_verified.json";
+if (fs.existsSync(ccFile)) for (const r of JSON.parse(fs.readFileSync(ccFile, "utf8"))) {
+  if (r.type !== "store" || !r.where) continue;
+  const [city, state] = r.where.split(";")[0].split(",").map((x) => x.trim());
+  storeRecs.push({ id: `store:${r.domain}`, city, state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
+}
+const seenStore = new Set();
+for (const s of storeRecs) {
+  if (seenStore.has(s.id) || !s.species.length) continue;
+  seenStore.add(s.id);
+  venues.set(s.id, { id: s.id, city: s.city, state: s.state, name: "", verified: Boolean(s.verified), store: true });
+  for (const key of s.species) {
+    if (key === "espadin") continue;
+    const line = s.lines.find((l) => new RegExp(key.replace(/_group$/, "").replace(/_/g, ".?"), "i").test(l.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) ?? "";
+    hits.push({ v: venues.get(s.id), label: LABEL.get(key) ?? key, key, rank: 3, line: line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
+  }
+}
+
+// The 40 campaign cities: each city row set also rolls up its localities.
+const AITC = JSON.parse(fs.readFileSync("data/aitc_40_cities.json", "utf8")).cities;
+const rollup = (city, state) => AITC.filter((c) => c.state === state && c.localities.some((l) => l.toLowerCase() === (city ?? "").toLowerCase()) && !(c.localities.length === 1 && c.city === city));
 for (const h of hits) {
   addTo(h.v.city, h.v.state, h);
   if (NYC.has(h.v.city)) addTo("New York City (all boroughs)", "NY", h);
   if (BAY.has(h.v.city)) addTo("San Francisco Bay Area", "CA", h);
+  for (const c of rollup(h.v.city, h.v.state)) if (c.city !== "New York" && c.city !== "San Francisco Bay Area") addTo(`${c.city} (metro)`, c.state, h);
 }
 
 const rows = [];
@@ -93,11 +124,12 @@ for (const g of groups.values()) {
   if (counted + listed === 0) continue; // only species the matcher counted in that city
   const mentioned = ranks.filter(([, r]) => r === 1).length;
   const verified = ranks.filter(([id, r]) => r >= 2 && venues.get(id).verified).length;
-  const sample = g.lines.filter((l) => !l.nameInLine && !/https?:|www\./i.test(l.line)).sort((a, b) => b.rank - a.rank || a.line.length - b.line.length)[0];
+  const stores = ranks.filter(([id, r]) => r >= 2 && venues.get(id).store).length;
+  const sample = g.lines.filter((l) => !l.nameInLine && !/https?:|www\./i.test(l.line)).filter((l) => l.line).sort((a, b) => (a.kind === "store") - (b.kind === "store") || b.rank - a.rank || a.line.length - b.line.length)[0];
   let menuFresh = false;
-  for (const l of g.lines) if (await fresh(l.url, l.kind)) { menuFresh = true; break; }
+  for (const l of g.lines) if (l.kind === "store" || await fresh(l.url, l.kind)) { menuFresh = true; break; }
   rows.push({ city: g.city, state: g.state, species: g.species, venues_counted: counted, venues_listed: listed, venues_mentioned: mentioned,
-    verified_venues: verified, example_evidence_line: sample ? sample.line.replace(/\s+/g, " ").slice(0, 140) : "", menu_fresh: menuFresh ? "yes" : "no" });
+    verified_venues: verified, stores_listing: stores, example_evidence_line: sample ? sample.line.replace(/\s+/g, " ").slice(0, 140) : "", menu_fresh: menuFresh ? "yes" : "no" });
 }
 rows.sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city) || (b.venues_counted + b.venues_listed) - (a.venues_counted + a.venues_listed) || a.species.localeCompare(b.species));
 fs.writeFileSync(out, Papa.unparse(rows));

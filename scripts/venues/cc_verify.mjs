@@ -16,7 +16,7 @@ import { readVenueMenus } from "./lib/menu_reader.mjs";
 import { htmlToText } from "./lib/text.mjs";
 import { fetchWarcRecord } from "./lib/ccarchive.mjs";
 
-const DIR = path.resolve(".cache/venues/cc");
+const DIR = path.resolve(process.env.CC_DIR || ".cache/venues/cc");
 const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
 const leads = Papa.parse(fs.readFileSync(path.join(DIR, "cc_leads.csv"), "utf8"), { header: true, skipEmptyLines: true }).data
   .filter((l) => Number(l.pilot_licences) > 0 || Number(l.overture_places) > 0)
