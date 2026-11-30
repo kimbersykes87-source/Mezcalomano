@@ -38,7 +38,11 @@ for (const f of fs.readdirSync(D).filter((x) => /^run_.*_reanalysed\.json$/.test
   }
 }
 
+// PDF dates are cached between runs (a week) so re-exports do not re-ask every host.
+const PDF_CACHE = ".cache/venues/pdf_fresh.json";
 const pdfFresh = new Map();
+const pdfCached = fs.existsSync(PDF_CACHE) ? JSON.parse(fs.readFileSync(PDF_CACHE, "utf8")) : {};
+for (const [u, v] of Object.entries(pdfCached)) if ((NOW - new Date(v.at)) / 86400000 <= 7) pdfFresh.set(u, v.ok);
 async function fresh(url, kind) {
   if (kind !== "pdf_text") return true;
   if (pdfFresh.has(url)) return pdfFresh.get(url);
@@ -46,7 +50,19 @@ async function fresh(url, kind) {
   const r = await politeGet(url);
   if (r.ok && r.lastModified) ok = (NOW - new Date(r.lastModified)) / 86400000 <= 365;
   pdfFresh.set(url, ok);
+  pdfCached[url] = { ok, at: NOW.toISOString() };
   return ok;
+}
+
+// The Cuishe group (Agave karwinskii) splits into its deck forms by the name the line used; "karwinskii" alone stays the group.
+const KARWINSKII = [
+  [/madre\s*-?\s*cui(x|sh)e/i, "madrecuixe", "Madrecuixe"], [/bicui(x|sh)e/i, "bicuixe", "Bicuixe"],
+  [/toba(z|s)iche/i, "tobaziche", "Tobaziche"], [/\bbarril(es)?\b/i, "barril", "Barril"], [/\bcui(x|sh)es?\b/i, "cuishe", "Cuishe"],
+];
+function karwinskiiForm(text) {
+  const t = (text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  for (const [re, key, label] of KARWINSKII) if (re.test(t)) return { key, label };
+  return { key: "cuishe_group", label: "Cuishe group (form not named)" };
 }
 
 // rank: counted 3, listed 2, mentioned 1
@@ -68,7 +84,8 @@ for (const v of venues.values()) {
       else continue;
       // Castilla is an angustifolia variant: it never verifies a venue, but a real pour is still a counted line here.
       if (c.species_slug === "castilla" && rank === 1 && c.features?.price) rank = 3;
-      hits.push({ v, label: c.species_name, key: c.species_slug || c.species_group, rank, line: c.line_text, url: s.url, kind: s.kind, nameInLine: nameRe.test(c.line_text) });
+      const form = c.species_group === "cuishe_group" ? karwinskiiForm(c.matched_alias || c.line_text) : null;
+      hits.push({ v, label: form ? form.label : c.species_name, key: form ? form.key : c.species_slug || c.species_group, rank, line: c.line_text, url: s.url, kind: s.kind, nameInLine: nameRe.test(c.line_text) });
     }
   }
 }
@@ -101,6 +118,14 @@ for (const s of storeRecs) {
   venues.set(s.id, { id: s.id, city: s.city, state: s.state, name: "", verified: Boolean(s.verified), store: true });
   for (const key of s.species) {
     if (key === "espadin") continue;
+    if (key === "cuishe_group") {
+      // One store hit per karwinskii form its listed products name.
+      const forms = new Map();
+      for (const l of s.lines) { const f = karwinskiiForm(l); if (!forms.has(f.key)) forms.set(f.key, { ...f, line: l }); }
+      if (!forms.size) forms.set("cuishe_group", { ...karwinskiiForm(""), line: "" });
+      for (const f of forms.values()) hits.push({ v: venues.get(s.id), label: f.label, key: f.key, rank: 3, line: f.line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
+      continue;
+    }
     const line = s.lines.find((l) => new RegExp(key.replace(/_group$/, "").replace(/_/g, ".?"), "i").test(l.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) ?? "";
     hits.push({ v: venues.get(s.id), label: LABEL.get(key) ?? key, key, rank: 3, line: line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
   }
@@ -133,5 +158,6 @@ for (const g of groups.values()) {
 }
 rows.sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city) || (b.venues_counted + b.venues_listed) - (a.venues_counted + a.venues_listed) || a.species.localeCompare(b.species));
 fs.writeFileSync(out, Papa.unparse(rows));
+fs.writeFileSync(PDF_CACHE, JSON.stringify(pdfCached));
 console.log(`rows ${rows.length}; no example line for ${rows.filter((r) => !r.example_evidence_line).length}; PDFs dated ${pdfFresh.size}`);
 console.log("cities:", [...new Set(rows.map((r) => `${r.city}, ${r.state}`))].join(" | "));

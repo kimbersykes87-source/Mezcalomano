@@ -34,6 +34,9 @@ const ORIGIN_RE = /\b(san|santa|santo|santiago|villa|ejutla|matatlan|miahuatlan|
 const FUNCTION_WORDS = new Set(["the", "a", "an", "of", "and", "with", "is", "are", "our", "your", "to", "for", "in", "on", "that", "this",
   "de", "del", "la", "el", "los", "las", "un", "una", "con", "y", "que", "es", "en", "para", "por", "su", "sus", "se", "al", "lo", "todo", "esto"]);
 
+// Botany prose about a plant, not a pour ("common names include alto, bruto and lechuguilla").
+const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|names include|tend to|can take up to|takes? up to \d+ years)\b/;
+
 function functionWordCount(line) {
   return foldAccents(line).split(/[^a-z]+/).filter((w) => FUNCTION_WORDS.has(w)).length;
 }
@@ -260,7 +263,10 @@ export function analyzeMenu(input, table) {
     const fnWords = functionWordCount(line);
     const sentence = /[.!?]$/.test(line);
     const proseLike = line.length > 220 || words >= 28 || MARKETING_RE.test(folded)
-      || (feats.count === 0 && (fnWords >= 3 || (fnWords >= 2 && sentence)));
+      || (feats.count === 0 && (fnWords >= 3 || (fnWords >= 2 && sentence)))
+      // A sentence that only names a region is still prose: an origin alone is not a bottle signal.
+      || (!feats.price && !feats.abv && !feats.volume && fnWords >= 5)
+      || PLANT_PROSE_RE.test(folded);
     const isBlend = hasAny(matchText, BLEND_WORDS);
     const listingBase = !isCocktail && (feats.count >= 1 || agaveHeading) && !(proseLike && feats.count < 2);
     const distinctOnLine = new Set(matches.map((m) => m.entry.id)).size;
