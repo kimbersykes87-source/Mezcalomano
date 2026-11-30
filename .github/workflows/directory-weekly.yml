@@ -1,8 +1,10 @@
 name: Directory weekly update
 
-# Monday: check every producer link, scan US shop catalogs, fix links that have failed twice,
-#         and open a pull request with new US listings for approval.
-# Thursday: recheck, and fix links that failed on Monday and still fail.
+# Sunday: check every producer link, scan US shop catalogs, fix links that have failed twice,
+#         and open a pull request with new US listings for approval. This is the "monday" mode.
+#         It runs on Sunday so the Monday dashboard email (pg_cron, 07:00 and 08:00 UTC) has
+#         fresh link health. GitHub routinely delays scheduled runs here by 9 to 12 hours.
+# Thursday: recheck, and fix links that failed on Sunday and still fail.
 # Automatic fixes go straight to main and the live site (Supabase). The report and the
 # link-health memory are kept on the bot-reports branch, where the Species_Final Apps Script
 # picks them up to email hola@mezcalomano.com.
@@ -12,8 +14,8 @@ name: Directory weekly update
 
 on:
   schedule:
-    - cron: "17 8 * * 1" # Monday 08:17 UTC
-    - cron: "17 8 * * 4" # Thursday 08:17 UTC
+    - cron: "17 8 * * 0" # Sunday 08:17 UTC, full scan (mode "monday")
+    - cron: "17 8 * * 4" # Thursday 08:17 UTC, recheck
   workflow_dispatch:
     inputs:
       mode:
@@ -60,7 +62,13 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "$(date -u +%u)" = "4" ]; then MODE=thursday; else MODE=monday; fi
+            # Take the mode from the cron that fired, not from today's date: scheduled runs
+            # are often delayed past midnight, which used to flip Thursday into a full scan.
+            case "${{ github.event.schedule }}" in
+              "17 8 * * 4") MODE=thursday ;;
+              "17 8 * * 0") MODE=monday ;;
+              *) if [ "$(date -u +%u)" = "4" ]; then MODE=thursday; else MODE=monday; fi ;;
+            esac
           fi
           DRY=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
