@@ -5,6 +5,8 @@
 const DATA_TO_GEO: Record<string, string> = {
   "Estado de México": "México",
   "Estado de Mexico": "México",
+  "Ciudad de México": "Distrito Federal",
+  "Ciudad de Mexico": "Distrito Federal",
   Michoacán: "Michoacán de Ocampo",
   Veracruz: "Veracruz de Ignacio de la Llave",
   Coahuila: "Coahuila de Zaragoza",
