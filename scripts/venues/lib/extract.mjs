@@ -35,7 +35,7 @@ const FUNCTION_WORDS = new Set(["the", "a", "an", "of", "and", "with", "is", "ar
   "de", "del", "la", "el", "los", "las", "un", "una", "con", "y", "que", "es", "en", "para", "por", "su", "sus", "se", "al", "lo", "todo", "esto"]);
 
 // Botany prose about a plant, not a pour ("common names include alto, bruto and lechuguilla").
-const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|are called|names include|tend to|can take up to|takes? up to \d+ years|is perhaps|grows? all over|are found|just about everywhere|nomenclature|is approximately|along with the tails|distillates and|sometimes nutty|most (are|popular))\b/;
+const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|are called|names include|tend to|can take up to|takes? up to \d+ years|is perhaps|grows? all over|are found|just about everywhere|nomenclature|is approximately|along with the tails|distillates and|sometimes nutty|most (are|popular)|primarily grown|is grown in|are grown in)\b/;
 
 function functionWordCount(line) {
   return foldAccents(line).split(/[^a-z]+/).filter((w) => FUNCTION_WORDS.has(w)).length;

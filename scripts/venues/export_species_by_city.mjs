@@ -129,7 +129,10 @@ for (const s of storeRecs) {
     if (key === "cuishe_group") {
       // One store hit per karwinskii form its listed products name.
       const forms = new Map();
-      for (const l of s.lines) { const f = karwinskiiForm(l); if (!forms.has(f.key)) forms.set(f.key, { ...f, line: l }); }
+      for (const l of s.lines) {
+        if (!/karwinsk|cui(x|sh)|barril|toba(z|s)iche/i.test(l.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) continue;
+        const f = karwinskiiForm(l); if (!forms.has(f.key)) forms.set(f.key, { ...f, line: l });
+      }
       if (!forms.size) forms.set("cuishe_group", { ...karwinskiiForm(""), line: "" });
       for (const f of forms.values()) hits.push({ v: venues.get(s.id), label: f.label, key: f.key, rank: 3, line: f.line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
       continue;
