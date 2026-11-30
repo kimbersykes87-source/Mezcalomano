@@ -12,6 +12,8 @@ import { buildAliasTable } from "./lib/aliases.mjs";
 import { politeGet } from "./lib/http.mjs";
 import { analyzeCatalog, fetchCatalog } from "./lib/catalog.mjs";
 import { analyzeSlugs, fetchSitemapUrls } from "./lib/sitemap.mjs";
+import { analyzeMenu } from "./lib/extract.mjs";
+import { htmlToText } from "./lib/text.mjs";
 
 const [placesCsv, cityName] = process.argv.slice(2);
 const cfg = JSON.parse(fs.readFileSync("data/aitc_40_cities.json", "utf8")).cities.find((c) => c.city === cityName);
@@ -45,13 +47,18 @@ function countFrom(result) {
   return { species: [...species], products: lines.size, lines: [...lines].slice(0, 8) };
 }
 
+// Deep mode: a ready store list from deep_jobs.py (radius sweep), written to stores_<City>_deep.json.
+const DEEP = process.env.STORES_JSON;
+if (DEEP) { jobs.clear(); for (const j of JSON.parse(fs.readFileSync(DEEP, "utf8"))) jobs.set(j.host, j); }
+// Search pages most store platforms answer (WooCommerce, BigCommerce, Shopify, City Hive, generic).
+const SEARCH = ["/search?q=mezcal", "/?s=mezcal&post_type=product", "/search.php?search_query=mezcal", "/shop?search=mezcal", "/search?type=product&q=mezcal"];
 const list = [...jobs.values()];
 const out = [];
 let i = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (i < list.length) {
     const j = list[i++];
-    const rec = { city: cfg.city, state: cfg.state, locality: j.locality, host: j.host, name: j.name, category: j.category, place_id: j.place_id, checked_on: new Date().toISOString().slice(0, 10), evidence: null };
+    const rec = { city: cfg.city, state: cfg.state, locality: locs.has((j.locality ?? "").toLowerCase()) ? j.locality : cfg.city, suburb: j.locality, host: j.host, name: j.name, category: j.category, place_id: j.place_id, checked_on: new Date().toISOString().slice(0, 10), evidence: null };
     try {
       const c = await fetchCatalog(j.site, politeGet);
       if (c.ok) rec.evidence = { via: `live_${c.platform}`, ...countFrom(analyzeCatalog(c.products, table)) };
@@ -59,12 +66,23 @@ await Promise.all(Array.from({ length: 8 }, async () => {
         const s = await fetchSitemapUrls(j.site, politeGet);
         if (s.ok) { const e = { via: "live_sitemap", ...countFrom(analyzeSlugs(s.urls, table).result) }; if (!rec.evidence || e.species.length > rec.evidence.species.length) rec.evidence = e; }
       }
+      if (!rec.evidence || rec.evidence.species.length < 2) {
+        const texts = [];
+        for (const pth of SEARCH) {
+          const r = await politeGet(j.site + pth);
+          if (r.ok && r.text && /mezcal/i.test(r.text)) { texts.push(htmlToText(r.text)); if (texts.length >= 2) break; }
+        }
+        if (texts.length) {
+          const e = { via: "live_search_page", ...countFrom(analyzeMenu({ text: texts.join("\n"), format: "html" }, table)) };
+          if (!rec.evidence || e.species.length > rec.evidence.species.length) rec.evidence = e;
+        }
+      }
     } catch (err) { rec.error = String(err?.message ?? err).slice(0, 80); }
     rec.verified = Boolean(rec.evidence && rec.evidence.species.length >= 2 && rec.evidence.products >= 2);
     out.push(rec);
   }
 }));
-const file = path.resolve(".cache/venues/city", `stores_${cfg.city.replace(/[^A-Za-z]+/g, "_")}.json`);
+const file = path.resolve(".cache/venues/city", `stores_${cfg.city.replace(/[^A-Za-z]+/g, "_")}${DEEP ? "_deep" : ""}.json`);
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
 const withSp = out.filter((r) => r.evidence?.species.length);
 console.log(`${cfg.city}: stores ${out.length}, read ${out.filter((r) => r.evidence).length}, 1+ species ${withSp.length}, verified ${out.filter((r) => r.verified).length}`);
