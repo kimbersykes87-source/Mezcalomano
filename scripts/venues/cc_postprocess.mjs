@@ -27,6 +27,7 @@ const US_TLD = /\.(com|net|org|us|co|shop|store|wine|bar|biz|info|nyc|la|liquor|
 const root = (w) => {
   try {
     const p = new URL(/^https?:/.test(w) ? w : `https://${w}`).hostname.toLowerCase().replace(/^www\./, "").split(".");
+    if (/(myshopify|square|wixsite|business|godaddysites|weebly)$/.test(p.at(-2) ?? "")) return p.join(".");
     const twoLevel = p.length > 2 && p.at(-1).length === 2 && /^(co|com|gob|gov|org|net|edu|ac)$/.test(p.at(-2));
     return p.slice(twoLevel ? -3 : -2).join(".");
   } catch { return null; }

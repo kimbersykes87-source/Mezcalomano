@@ -24,7 +24,7 @@ const leads = Papa.parse(fs.readFileSync(path.join(DIR, "cc_leads.csv"), "utf8")
   .filter((l) => !/(supplier|wholesale|distribut|manufactur|distillery|brewery|winery)/i.test(l.overture_category) && !/our-brands|\/brands?\//i.test(l.examples));
 const hits = [];
 for (const f of fs.readdirSync(DIR).filter((x) => /^hits_\d+\.csv$/.test(x))) hits.push(...Papa.parse(fs.readFileSync(path.join(DIR, f), "utf8"), { header: true, skipEmptyLines: true }).data.filter((r) => r.url && r.url !== "url"));
-const root = (w) => { try { const p = new URL(/^https?:/.test(w) ? w : `https://${w}`).hostname.toLowerCase().replace(/^www\./, "").split("."); const two = p.length > 2 && p.at(-1).length === 2 && /^(co|com|gob|gov|org|net|edu|ac)$/.test(p.at(-2)); return p.slice(two ? -3 : -2).join("."); } catch { return null; } };
+const root = (w) => { try { const p = new URL(/^https?:/.test(w) ? w : `https://${w}`).hostname.toLowerCase().replace(/^www\./, "").split("."); if (/(myshopify|square|wixsite|business|godaddysites|weebly)$/.test(p.at(-2) ?? "")) return p.join("."); const two = p.length > 2 && p.at(-1).length === 2 && /^(co|com|gob|gov|org|net|edu|ac)$/.test(p.at(-2)); return p.slice(two ? -3 : -2).join("."); } catch { return null; } };
 const STORE_HINT = /(store|liquor|beverage|wine|spirits|bottle|cellar)/i;
 
 function countFrom(result) {
