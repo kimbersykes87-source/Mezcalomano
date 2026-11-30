@@ -87,4 +87,42 @@ export function coAdapter(row, today) {
     row.street_address, row.city, row.zip, c ? Number(c[1]) : NaN, c ? Number(c[0]) : NaN, venue);
 }
 
-export const ADAPTERS = { NY: nyAdapter, TX: txAdapter, CA: caAdapter, CO: coAdapter };
+// Oregon. OLCC dataset srxe-qkm2. Spirits retail in Oregon is the state's own agency stores (not licensees), so only
+// full on-premises licences are kept; they cannot tell a bar from a restaurant.
+export function orAdapter(row, today) {
+  const t = clean(row.license_type).toUpperCase();
+  if (clean(row.license_expired) !== "No" || !/^FULL ON-PREMISES SALES - (COMMERCIAL|OTHER PUBLIC LOCATIONS)/.test(t)) return null;
+  const expires = dateOnly(row.license_expires);
+  if (!activeByDate(expires, today)) return null;
+  const a = clean(row.physical_address);
+  const zip = (a.match(/\b(\d{5})(-\d{4})?\s*$/) || [])[1] || "";
+  const street = a.replace(new RegExp(`\\s+${clean(row.city)}\\s+OR\\s+.*$`, "i"), "");
+  return base("OR", row.license_number, t, "active", expires, row.licensee_name, row.trade_name, street, row.city, zip, NaN, NaN, "restaurant");
+}
+
+// Missouri. Dataset yyhn-562y (active alcohol licences). Original package liquor = store (includes grocery and fuel);
+// retail by the drink = bar or restaurant.
+export function moAdapter(row, today) {
+  if (clean(row.state) !== "Missouri") return null;
+  const t = clean(row.primary_type);
+  let venue = null;
+  if (t === "Original Package Liquor") venue = "store";
+  else if (/^Retail by Drink( - Resort)?$/.test(t)) venue = "restaurant";
+  if (!venue) return null;
+  return base("MO", row.primary_license, t, "active", null, row.licensee, row.dbaname,
+    `${clean(row.street_number)} ${clean(row.street)}`, row.city, row.zipcode, NaN, NaN, venue);
+}
+
+// Connecticut. Dataset gwv2-eswx (liquor permits). Prefix: LIP package store, LIR restaurant, LCA cafe, LTR tavern,
+// LIH hotel, LIC club.
+const CT_KEEP = new Map([["LIP", "store"], ["LIR", "restaurant"], ["LCA", "bar"], ["LTR", "bar"], ["LIH", "restaurant"], ["LIC", "bar"]]);
+export function ctAdapter(row, today) {
+  const pre = clean(row.credential).slice(0, 3);
+  if (clean(row.status) !== "ACTIVE" || !CT_KEEP.has(pre)) return null;
+  const expires = dateOnly(row.expire_date);
+  if (!activeByDate(expires, today)) return null;
+  return base("CT", row.credential, pre, "active", expires, row.backer, row.dba, row.permit_address || row.backer_address,
+    row.permit_city || row.backer_city, row.permit_zip || row.backer_zip, NaN, NaN, CT_KEEP.get(pre));
+}
+
+export const ADAPTERS = { NY: nyAdapter, TX: txAdapter, CA: caAdapter, CO: coAdapter, OR: orAdapter, MO: moAdapter, CT: ctAdapter };

@@ -16,6 +16,9 @@ const OUT = path.resolve(".cache/venues/licences");
 const SOURCES = {
   NY: { json: "https://data.ny.gov/resource/9s3h-dpkz.json?$limit=100000" },
   CO: { json: "https://data.colorado.gov/resource/ier5-5ms2.json?$limit=50000" },
+  OR: { json: "https://data.oregon.gov/resource/srxe-qkm2.json?$limit=50000&$where=" + encodeURIComponent("license_expired='No'") },
+  MO: { json: "https://data.mo.gov/resource/yyhn-562y.json?$limit=100000&$where=" + encodeURIComponent("state='Missouri'") },
+  CT: { json: "https://data.ct.gov/resource/gwv2-eswx.json?$limit=100000&$where=" + encodeURIComponent("status='ACTIVE' AND credential not like 'LBD%'") },
   TX: { json: "https://data.texas.gov/resource/7hf9-qc9f.json?$limit=100000&$where=" + encodeURIComponent("license_type in('P','MB')") },
   CA: { zip: "https://www.abc.ca.gov/wp-content/uploads/DailyExport-CSV.zip" },
 };
@@ -43,7 +46,8 @@ const all = [];
 for (const st of run) {
   if (!SOURCES[st]) { console.error(`unknown state ${st}`); continue; }
   const rows = await load(st);
-  const adapted = rows.map((r) => ADAPTERS[st](r, today)).filter(Boolean);
+  // Some lists carry one row per owner or manager (Missouri): one record per licence number.
+  const adapted = [...new Map(rows.map((r) => ADAPTERS[st](r, today)).filter(Boolean).map((r) => [r.licence_number, r])).values()];
   const { kept, dropped } = prefilter(adapted);
   all.push(...kept);
   console.log(`${st}: raw ${rows.length}, adapted ${adapted.length}, prefilter dropped ${dropped.length}, kept ${kept.length}`);

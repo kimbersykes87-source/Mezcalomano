@@ -105,7 +105,7 @@ for (const r of Papa.parse(fs.readFileSync("data/Species_Final - Website.csv", "
 for (const h of hits) LABEL.set(h.key, h.label);
 const storeRecs = [];
 for (const f of fs.readdirSync(D).filter((x) => /^stores_.*\.json$/.test(x))) for (const r of JSON.parse(fs.readFileSync(path.join(D, f), "utf8"))) storeRecs.push({ id: `store:${r.host}`, city: r.locality, state: r.state, lines: r.evidence?.lines ?? [], species: r.evidence?.species ?? [], verified: r.verified });
-const ccFiles = fs.readdirSync(".cache/venues").filter((d) => /^cc\d*$/.test(d)).map((d) => `.cache/venues/${d}/cc_verified.json`).filter((f) => fs.existsSync(f));
+const ccFiles = fs.readdirSync(".cache/venues").filter((d) => /^cc(\d+|_\d{4}_\d{2})?$/.test(d)).map((d) => `.cache/venues/${d}/cc_verified.json`).filter((f) => fs.existsSync(f));
 for (const ccFile of ccFiles) for (const r of JSON.parse(fs.readFileSync(ccFile, "utf8"))) {
   if (r.type !== "store" || !r.where) continue;
   const [city, state] = r.where.split(";")[0].split(",").map((x) => x.trim());
