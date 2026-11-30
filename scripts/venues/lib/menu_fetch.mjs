@@ -25,7 +25,21 @@ export function ocrImage(buffer) {
   const file = path.join(tmp, "menu.img");
   fs.writeFileSync(file, buffer);
   try {
-    return execFileSync("tesseract", [file, "-", "-l", "eng+spa"], { encoding: "utf8", timeout: 120000 });
+    return execFileSync("tesseract", [file, "-", "-l", "eng+spa"], { encoding: "utf8", timeout: 120000, stdio: ["ignore", "pipe", "ignore"] });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** Scanned PDF menus: render up to maxPages pages at 200 dpi and OCR each one. */
+export function ocrPdf(buffer, maxPages = 4) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mm-ocrpdf-"));
+  const file = path.join(tmp, "menu.pdf");
+  fs.writeFileSync(file, buffer);
+  try {
+    execFileSync("pdftoppm", ["-r", "200", "-l", String(maxPages), "-png", file, path.join(tmp, "p")], { timeout: 120000 });
+    return fs.readdirSync(tmp).filter((f) => f.endsWith(".png")).sort()
+      .map((f) => execFileSync("tesseract", [path.join(tmp, f), "-", "-l", "eng+spa"], { encoding: "utf8", timeout: 120000, stdio: ["ignore", "pipe", "ignore"] })).join("\n");
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
