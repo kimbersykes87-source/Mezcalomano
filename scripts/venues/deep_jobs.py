@@ -2,7 +2,7 @@
 """Deeper sweep for a thin Agave in the City city: every place within RADIUS km of the city's centre (suburbs
 included, whatever their locality name), across bars, Mexican and Latin restaurants, cocktail and hotel bars,
 that no earlier sweep has read. Writes bar jobs and a store list.
-Usage: python3 -I scripts/venues/deep_jobs.py places.csv "City" jobs_out.json stores_out.json [radius_km]"""
+Usage: python3 -I scripts/venues/deep_jobs.py places.csv "City" jobs_out.json stores_out.json [radius_km] [wide]"""
 import csv, glob, json, math, re, statistics, sys
 from urllib.parse import urlparse
 
@@ -15,6 +15,14 @@ BAR = {"bar", "pub", "wine_bar", "dive_bar", "sports_bar", "tavern", "beer_bar",
 FOOD = {"mexican_restaurant", "latin_american_restaurant", "oaxacan_restaurant", "taco_restaurant", "texmex_restaurant",
         "spanish_restaurant", "peruvian_restaurant", "salvadoran_restaurant", "southwestern_restaurant", "new_mexican_restaurant",
         "guatemalan_restaurant", "colombian_restaurant", "hotel", "resort"}
+# "wide" (third pass): sit-down restaurants with a bar program, which sometimes carry a short mezcal list.
+if len(sys.argv) > 6 and sys.argv[6] == "wide":
+    BAR = {"bar_and_grill_restaurant", "steakhouse", "gastropub", "brasserie", "bistro"}
+    FOOD = {"restaurant", "american_restaurant", "new_american_restaurant", "seafood_restaurant", "southern_american_restaurant",
+            "mediterranean_restaurant", "french_restaurant", "italian_restaurant", "comfort_food_restaurant", "fusion_restaurant",
+            "asian_fusion_restaurant", "cajun_and_creole_restaurant", "hawaiian_restaurant", "barbecue_restaurant",
+            "caribbean_restaurant", "cuban_restaurant", "brazilian_restaurant", "argentine_restaurant", "event_venue", "music_venue",
+            "boutique_hotel", "inn"}
 NAME = re.compile(r"\b(mezcal|mezcaler[ií]a|agave|maguey|oaxac|cantina|taquer[ií]a|tequila)", re.I)
 STORE = re.compile(r"(liquor|wine_store|wine_shop|spirits|beverage_store|bottle_shop|alcohol)", re.I)
 SKIPCAT = re.compile(r"(supplier|wholesale|distribut|manufactur|distillery|brewery|winery)", re.I)
