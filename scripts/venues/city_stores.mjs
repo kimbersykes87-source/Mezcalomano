@@ -16,6 +16,9 @@ import { analyzeMenu } from "./lib/extract.mjs";
 import { htmlToText } from "./lib/text.mjs";
 
 const [placesCsv, cityName] = process.argv.slice(2);
+// undici can throw an internal assertion on a reset proxied stream under load; one bad socket must not end the run.
+let socketErrors = 0;
+process.on("uncaughtException", (err) => { socketErrors += 1; if (socketErrors > 200) { console.error(err); process.exit(1); } });
 // NATIONAL=<ST>: a state-wide store list (national_jobs.py); each store keeps its own locality as its city.
 const NATIONAL = process.env.NATIONAL;
 const cfg = NATIONAL ? { city: `nat_${NATIONAL}`, state: NATIONAL, localities: [] }
