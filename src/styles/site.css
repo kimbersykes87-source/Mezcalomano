@@ -102,18 +102,15 @@
 .h-tile img{display:block;width:100%;height:100%;object-fit:contain}
 .h-tile h3{margin:0;padding:0 8px 14px;font-size:19px;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
 .h-press{border-top:1px solid rgba(255,255,255,.10)}
-.h-press .s-wrap{padding-top:64px;padding-bottom:64px}
-.h-press h2{margin:16px 0 28px;font-size:34px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
-.h-press blockquote{margin:0;font-size:21px;line-height:1.5}
-.h-press-lead{padding:32px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(184,103,68,.6)}
-.h-press-lead blockquote{margin-bottom:14px;font-size:24px}
-.h-press-lead h3{margin:0;font-size:26px;line-height:1.2;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
-.h-press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0 0;padding:0;list-style:none}
-.h-press-card{display:flex;flex-direction:column;padding:28px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
-.h-press-card cite{display:block;margin-top:12px;font-size:17px;font-style:italic;color:#D4D3CB}
-.h-press-card blockquote{flex:1}
-.h-read{display:inline-flex;align-self:flex-start;align-items:center;height:44px;margin-top:16px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.36);font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
-.h-press-cta{margin-top:32px}
+.h-press .s-wrap{padding-top:28px;padding-bottom:28px}
+.h-press h2{margin:0 0 16px;font-size:34px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.h-press blockquote{margin:0;font-size:17px;line-height:1.45}
+.h-press-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.h-press-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.h-press-lead{border-color:rgba(184,103,68,.6)}
+.h-press-lead h3{margin:0;font-size:19px;line-height:1.2;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.h-press-card cite{display:block;font-size:15px;font-style:italic;color:#D4D3CB}
+.h-read{display:inline-flex;align-self:flex-start;align-items:center;height:36px;margin-top:auto;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.36);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:1200px){
 .h-hero h1{font-size:52px}
 }
@@ -130,14 +127,10 @@
 .h-head h2{font-size:26px}
 .h-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .h-tile h3{font-size:16px}
-.h-press .s-wrap{padding-top:40px;padding-bottom:40px}
-.h-press h2{font-size:26px;margin-bottom:20px}
-.h-press-lead{padding:24px}
-.h-press-lead h3{font-size:21px}
-.h-press blockquote{font-size:18px}
-.h-press-grid{grid-template-columns:1fr;gap:12px;margin-top:12px}
-.h-press-card{padding:22px}
-.h-press-cta{width:100%}
+.h-press h2{font-size:26px;margin-bottom:12px}
+.h-press blockquote{font-size:16px}
+.h-press-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}
+.h-press-card{scroll-snap-align:start}
 }
 
 /* ---------- About ---------- */

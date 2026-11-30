@@ -136,14 +136,13 @@ export default function HomePage() {
 
       <section className="h-press" aria-labelledby="home-featured">
         <div className="s-wrap">
-          <p className="s-eyebrow">As featured in</p>
           <h2 id="home-featured">What people are saying</h2>
-          <div className="h-press-lead">
-            {FEATURED_LEAD.quote ? <blockquote>“{FEATURED_LEAD.quote}”</blockquote> : null}
-            <h3>{FEATURED_LEAD.title}</h3>
-            <ReadLink href={FEATURED_LEAD.href} outlet={FEATURED_LEAD.outlet} />
-          </div>
           <ul className="h-press-grid">
+            <li className="h-press-card h-press-lead">
+              {FEATURED_LEAD.quote ? <blockquote>“{FEATURED_LEAD.quote}”</blockquote> : null}
+              <h3>{FEATURED_LEAD.title}</h3>
+              <ReadLink href={FEATURED_LEAD.href} outlet={FEATURED_LEAD.outlet} />
+            </li>
             {FEATURED.map((f) => (
               <li key={f.outlet} className="h-press-card">
                 <blockquote>“{f.quote}”</blockquote>
@@ -152,9 +151,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Link href="/buy" className="s-cta h-press-cta">
-            Shop the Discovery Deck
-          </Link>
         </div>
       </section>
 
