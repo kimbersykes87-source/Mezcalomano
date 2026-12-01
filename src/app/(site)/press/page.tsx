@@ -51,7 +51,7 @@ const FEATURED = [
   {
     outlet: "Mezcalistas",
     title: "2026 Annual Mezcal Holiday Gift Guide",
-    href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide",
+    href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide#:~:text=Half%20cheat%20sheet",
   },
   {
     outlet: "Gear Diary",
@@ -60,18 +60,18 @@ const FEATURED = [
   },
   {
     outlet: "Mezcal Culture",
-    title: "Christmas Gift Guide for Mezcal Lovers",
-    href: "https://www.mezcalculture.com/blog/2025-christmas-gift-guide-for-mezcal-lovers",
+    title: "2026 Mezcal Gift Guide for Mezcal Lovers",
+    href: "https://www.mezcalculture.com/learn/2026-christmas-gift-guide-for-mezcal-lovers#:~:text=playing%20cards%20for%20the%20agave%20nerd",
   },
   {
     outlet: "Adventure of a Foodie",
     title: "The Foodie Gift Guide",
-    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide",
+    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide#:~:text=Discovery%20card%20deck",
   },
   {
     outlet: "Liven Design Co",
     title: "Gifts for the Cocktail Lover",
-    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover",
+    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover#:~:text=mezcal%20playing%20cards",
   },
 ];
 

@@ -65,7 +65,7 @@ type Feature = { quote?: string; outlet: string; title?: string; href: string };
 const FEATURED_LEAD: Feature = {
   outlet: "Mezcalistas",
   title: "Featured in the Mezcalistas 2026 Annual Mezcal Holiday Gift Guide",
-  href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide",
+  href: "https://www.mezcalistas.com/2026-annual-mezcal-holiday-gift-guide#:~:text=Half%20cheat%20sheet",
 };
 
 const FEATURED: Feature[] = [
@@ -77,17 +77,17 @@ const FEATURED: Feature[] = [
   {
     quote: "If you or a friend loves mezcal this is a MUST HAVE!",
     outlet: "Adventure of a Foodie",
-    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide",
+    href: "https://adventureofafoodie.substack.com/p/the-foodie-gift-guide#:~:text=Discovery%20card%20deck",
   },
   {
     quote: "Mezcal playing cards for the agave nerd.",
     outlet: "Mezcal Culture",
-    href: "https://www.mezcalculture.com/blog/2025-christmas-gift-guide-for-mezcal-lovers",
+    href: "https://www.mezcalculture.com/learn/2026-christmas-gift-guide-for-mezcal-lovers#:~:text=playing%20cards%20for%20the%20agave%20nerd",
   },
   {
     quote: "Mezcal playing cards a cocktail lover would certainly delight in.",
     outlet: "Liven Design Co",
-    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover",
+    href: "https://livendesignco.com/blog-2/2026/11/8/gifting-season-2026-gifts-for-the-cocktail-lover#:~:text=mezcal%20playing%20cards",
   },
 ];
 
