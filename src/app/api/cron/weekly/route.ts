@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { alreadySent, lastWeek, sendWeekly } from "@/lib/admin/weekly";
+import { collectDay } from "@/lib/metrics/run";
 import { logRun, serviceClient } from "@/lib/metrics/store";
 
 /**
@@ -41,6 +42,14 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, skipped: "already sent this week" });
   }
   try {
+    // The daily job saves Sunday at 17:20 UTC and finalises it only on Monday evening,
+    // after this email. Collect Sunday again now so the last hours of the week count.
+    // A failure here must never stop the email, which then goes with the stored figures.
+    // It waits at most 25 seconds, so a slow source can never push the send past the 60 second limit.
+    await Promise.race([
+      collectDay(week.to, ["web_main", "web_shop", "shop", "email", "contact", "clicks"]),
+      new Promise((resolve) => setTimeout(resolve, 25_000)),
+    ]).catch((err) => console.error("[weekly] Sunday re-collect failed:", err instanceof Error ? err.message : err));
     const sent = await sendWeekly(week);
     await logRun(week.from, "weekly_email", true, `sent to ${sent.to}: ${sent.subject}`);
     return NextResponse.json({ ok: true, ...sent });
