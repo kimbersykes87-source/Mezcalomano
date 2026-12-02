@@ -66,3 +66,8 @@ test("an ingredient list is a cocktail even without the word", () => {
 test("tasting notes with fruit and honey are still a pour", () => {
   assert.deepEqual(counted(["MEZCAL", "Tobala: honey, orange blossom, pineapple, cucumber 18"].join("\n")), ["tobala"]);
 });
+
+test("2 Dec audit: a hotel named Montana and a flight description do not count", () => {
+  assert.deepEqual(counted(["MEZCAL", "Hotel Montana $15",
+    "the measure. 3 different agave species by the same producer highlighting the vast difference in flavor, tobala, cuishe and tepextate"].join("\n")), []);
+});

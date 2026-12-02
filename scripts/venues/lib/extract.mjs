@@ -35,7 +35,7 @@ const FUNCTION_WORDS = new Set(["the", "a", "an", "of", "and", "with", "is", "ar
   "de", "del", "la", "el", "los", "las", "un", "una", "con", "y", "que", "es", "en", "para", "por", "su", "sus", "se", "al", "lo", "todo", "esto"]);
 
 // Botany prose about a plant, not a pour ("common names include alto, bruto and lechuguilla").
-const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|are called|names include|tend to|can take up to|takes? up to \d+ years|is perhaps|grows? all over|are found|just about everywhere|nomenclature|is approximately|along with the tails|distillates and|sometimes nutty|most (are|popular)|primarily grown|is grown in|are grown in)\b/;
+const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|are called|names include|tend to|can take up to|takes? up to \d+ years|is perhaps|grows? all over|are found|just about everywhere|nomenclature|is approximately|along with the tails|distillates and|sometimes nutty|most (are|popular)|primarily grown|is grown in|are grown in|different agave species|agave species by)\b/;
 
 function functionWordCount(line) {
   return foldAccents(line).split(/[^a-z]+/).filter((w) => FUNCTION_WORDS.has(w)).length;
@@ -187,7 +187,7 @@ export const NEGATIVE_PHRASES = [
   /\bnob(le|ole|el)\s+coyote\b/gi, /\brayo\s+seco\b/gi,
   /\b(chocolate|caf[eé]|arroz|pan|estilo|plato|sabor|torta|desayuno|queso|caldo|frijoles?|combo|platillo)\s+mexicano\b/gi,
   // 30 Nov audit: El Mexicano is a tequila brand; "barriles" is also a dish name (Barriles Cheeseburger).
-  /\bel\s+mexicano\b/gi, /\bbarril(es)?\b(?=[^|]{0,40}\b(\w*burger|cheese|fries|chips|nachos|wings|tacos?)\b)/gi,
+  /\bel\s+mexicano\b/gi, /\b(hotel|motel|inn|resort)\s+montana\b/gi, /\bbarril(es)?\b(?=[^|]{0,40}\b(\w*burger|cheese|fries|chips|nachos|wings|tacos?)\b)/gi,
 ];
 // Words that are also brands or everyday words in Spanish and English. They count only when the same line
 // says mezcal, agave, maguey or destilado (29 Nov audit: "Alto Reposado" was tequila, "Lucero Verde" unclear).
