@@ -41,10 +41,14 @@ for d in glob.glob(".cache/venues/cc*/cc_verified.json"):
 key = lambda n: re.sub(r"[^a-z ]", "", (n or "").lower()).strip()
 counts = collections.Counter()
 rows = []
+def wanted(r):
+    cat = r["category"] or ""
+    return (bool(STORE.search(cat)) and not SKIPCAT.search(cat)) or cat in BAR or cat in FOOD or bool(NAME.search(r["name"] or ""))
+# Keep only candidate rows in memory (the full US extract is millions of places); every name still counts toward chains.
 for f in files:
     for r in csv.DictReader(open(f, encoding="utf-8")):
         counts[key(r["name"])] += 1
-        if r["website"]:
+        if r["website"] and wanted(r):
             rows.append(r)
 
 jobs, stores, taken = collections.defaultdict(list), collections.defaultdict(list), set()

@@ -43,10 +43,14 @@ for f in glob.glob(".cache/venues/city/stores_*.json"):
     for s in json.load(open(f)):
         seen.add(s["host"])
 
-rows = [r for r in csv.DictReader(open(places, encoding="utf-8")) if r["lat"] and r["lng"]]
-core = [r for r in rows if r["region"] == cfg["state"] and r["city"].strip().lower() in locs]
-lat0 = statistics.median(float(r["lat"]) for r in core)
-lng0 = statistics.median(float(r["lng"]) for r in core)
+# Two passes so the full US extract never sits in memory: find the centre, then keep only places near it.
+core = [(float(r["lat"]), float(r["lng"])) for r in csv.DictReader(open(places, encoding="utf-8"))
+        if r["lat"] and r["lng"] and r["region"] == cfg["state"] and r["city"].strip().lower() in locs]
+lat0 = statistics.median(p[0] for p in core)
+lng0 = statistics.median(p[1] for p in core)
+box = RADIUS / 80.0 + 0.1
+rows = [r for r in csv.DictReader(open(places, encoding="utf-8"))
+        if r["lat"] and r["lng"] and abs(float(r["lat"]) - lat0) < box and abs(float(r["lng"]) - lng0) < box * 1.6]
 def km(r):
     a, b = math.radians(float(r["lat"]) - lat0), math.radians(float(r["lng"]) - lng0)
     return 6371 * 2 * math.asin(math.sqrt(math.sin(a / 2) ** 2 + math.cos(math.radians(lat0)) * math.cos(math.radians(float(r["lat"]))) * math.sin(b / 2) ** 2))
