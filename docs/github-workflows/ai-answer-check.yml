@@ -6,14 +6,17 @@
 #   optional: ANTHROPIC_WORKSPACE_ID (only if the Anthropic key is not scoped to a workspace)
 #   optional: WEEKLY_EMAIL_URL, WEEKLY_EMAIL_TOKEN (same values as Vercel; sends the five line email to hola@)
 #
-# Runs on the first Monday of the month. If a source mostly fails, the job fails and
-# GitHub emails the failure to the repo owner. Results go to the bot-reports branch, never to main.
+# Runs on the first Monday of the month. The cron line fires every Monday and the gate job
+# skips every Monday after day 7. (In cron, setting both day-of-month and day-of-week means
+# "either", so "days 1 to 7 plus Monday" would have fired far too often.)
+# If a source mostly fails, the job fails and GitHub emails the failure to the repo owner.
+# Results go to the bot-reports branch, never to main.
 # First run: Actions > AI answer check > Run workflow with dry_run ticked, then once unticked.
 name: AI answer check
 
 on:
   schedule:
-    - cron: "23 9 1-7 * 1" # Mondays that fall on day 1 to 7, 09:23 UTC (first Monday)
+    - cron: "23 9 * * 1" # every Monday 09:23 UTC; the gate job lets only the first Monday through
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,7 +35,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%-d)" -gt 7 ]; then
+            echo "Not the first Monday of the month, skipping"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
   check:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
