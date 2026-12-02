@@ -26,3 +26,10 @@ test("Connecticut keeps active package stores, restaurants, cafes and taverns", 
   assert.equal(r.zip, "06098");
   assert.equal(ctAdapter({ dba: "X", credential: "LBD.1", status: "ACTIVE" }, today), null);
 });
+
+import { sameAddressOk } from "../lib/address.mjs";
+test("same address needs a shared distinctive word, not just 'liquor'", () => {
+  assert.equal(sameAddressOk("The Liquor Bros", { name: "LENAS LIQUOR" }), false);
+  assert.equal(sameAddressOk("Barmy Wines & Liquors", { name: "Barmy Wine and Liquors" }), true);
+  assert.equal(sameAddressOk("Rooftop Bar", { name: "GRAND HOTEL" }), true);
+});
