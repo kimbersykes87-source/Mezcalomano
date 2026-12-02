@@ -5,6 +5,7 @@ import { liveCached, section } from "@/lib/sources/cache";
 import { liveLaunch, livePress, type PressRow } from "@/lib/sources/press";
 import { livePressSites } from "@/lib/sources/press-sites";
 import { PRESS_LINK_BASE } from "@/lib/press-links";
+import PressWatchSection from "./PressWatchSection";
 import RefreshButton from "./RefreshButton";
 
 export const dynamic = "force-dynamic";
@@ -146,6 +147,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
                 </>
               )}
             </section>
+
+            <PressWatchSection fresh={Boolean(sp.fresh)} />
 
             {!orders.ok && (
               <div className="adm-fail">
