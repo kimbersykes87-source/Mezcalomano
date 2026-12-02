@@ -237,14 +237,18 @@ export function producerDataProblems(rows, projectRoot) {
       }
     }
 
-    // 2. the same producer name twice on one species
-    const nameSeen = new Map();
-    producers.forEach((p) => {
+    // 2. the same producer name twice on one species. Fine when the links are on different hosts
+    //    (a second stockist for one brand, so one delisting does not leave the species with no US shop).
+    //    Same name and same host is a copy paste.
+    const nameHosts = new Map();
+    producers.forEach((p, i) => {
       const k = norm(p).replace(/\s+/g, " ").trim();
-      nameSeen.set(k, (nameSeen.get(k) || 0) + 1);
+      const h = hostOf(links[i] ?? "") || `link ${i + 1}`;
+      if (!nameHosts.has(k)) nameHosts.set(k, []);
+      nameHosts.get(k).push(h);
     });
-    for (const [p, n] of nameSeen) {
-      if (n > 1) push("duplicate_producer", `"${p}" is listed ${n} times.`, true);
+    for (const [p, hs] of nameHosts) {
+      if (hs.length > new Set(hs).size) push("duplicate_producer", `"${p}" is listed twice on the same shop.`, true);
     }
 
     // 3. producer name against the host it points at

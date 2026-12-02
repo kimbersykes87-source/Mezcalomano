@@ -113,6 +113,7 @@ export default function SpeciesDetailClient({
     species.nickname || species.size_category || management || species.elevation_range || species.conservation_status
   );
   const us = producers.filter((p) => p.us && p.url);
+  const usProducerCount = uniqueProducerNames(us.map((p) => p.name)).length;
   const others = producers.filter((p) => !(p.us && p.url));
   const states = parseStates(species.states);
   const statesText =
@@ -276,7 +277,7 @@ export default function SpeciesDetailClient({
           {us.length > 0 ? (
             <>
               <p className="sub">
-                {us.length} {us.length === 1 ? "producer sells" : "producers sell"} it in the US. Your next pour just got way more epic.
+                {usProducerCount} {usProducerCount === 1 ? "producer sells" : "producers sell"} it in the US. Your next pour just got way more epic.
               </p>
               <ul className="d-buy">
                 {us.map((p, i) => (
