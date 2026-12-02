@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/auth";
 import { fmtMoney, fmtNumber } from "@/lib/admin/summary";
 import { liveCached, section } from "@/lib/sources/cache";
-import { livePress, type PressRow } from "@/lib/sources/press";
+import { liveLaunch, livePress, type PressRow } from "@/lib/sources/press";
 import { PRESS_LINK_BASE } from "@/lib/press-links";
 import RefreshButton from "./RefreshButton";
 
@@ -44,6 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
   const sp = await searchParams;
   const live = await liveCached("press-links", Boolean(sp.fresh), () => section(livePress));
   const res = live.data;
+  const launch = (await liveCached("launch-links", Boolean(sp.fresh), () => section(liveLaunch))).data;
 
   return (
     <div className="adm-wrap">
@@ -52,7 +53,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
           <h1 className="adm-live-title">Acquisition / Press</h1>
           <p className="adm-sub">
             Tracked links for press and creators (mezcalomano.com/r/…). Links are made from the launch tracker sheet:
-            Promo list, menu Tracked links. Clicks are counted here; orders are matched in Shopify from the link&apos;s UTMs.
+            Promo list, menu Tracked links. Clicks are counted here, without crawlers, link previews and our own browsers; orders are matched in Shopify from the link&apos;s UTMs,
+            so an outlet can have orders without a logged click when buyers reuse the long shop address.
           </p>
         </div>
         <RefreshButton />
@@ -77,6 +79,19 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
               <Tile label="Orders from press links" value={sum((r) => r.orders)} />
               <Tile label="Net sales from press links" value={sum((r) => r.netSales)} money />
             </section>
+
+            {launch.ok && (
+              <section className="adm-section">
+                <h2>Launch links</h2>
+                <p className="adm-sub">Personal links (mezcalomano.com/g/…) sent by WhatsApp. Crawlers and link previews are left out.</p>
+                <div className="adm-grid" aria-label="Launch links">
+                  <Tile label="People who clicked" value={launch.data.codes} />
+                  <Tile label="Clicks" value={launch.data.humans} />
+                  <Tile label="Previews and scanners" value={launch.data.bots} />
+                </div>
+                <p className="adm-sub">Last click: {when(launch.data.last)}</p>
+              </section>
+            )}
 
             {!orders.ok && (
               <div className="adm-fail">

@@ -1,5 +1,4 @@
 import type { MetricRow } from "./store";
-import { EXCLUDE_UNTIL, EXCLUDED_COUNTRY_NAME } from "./exclude";
 
 /**
  * Visits and page views from Cloudflare Web Analytics (GraphQL Analytics API,
@@ -68,8 +67,6 @@ export async function collectCloudflare(siteTag: string, start: Date, end: Date)
       { datetime_geq: start.toISOString(), datetime_lt: end.toISOString() },
       { siteTag },
       { bot: 0 },
-      // Kimber's own visits from Morocco are left out until 14 Nov 2026 (see exclude.ts).
-      ...(end.getTime() <= EXCLUDE_UNTIL.getTime() ? [{ countryName_neq: EXCLUDED_COUNTRY_NAME }] : []),
     ],
   };
 
@@ -101,6 +98,17 @@ export async function collectCloudflare(siteTag: string, start: Date, end: Date)
   }
   for (const g of acct.devices) {
     rows.push({ metric: "visits_by_device", dimension: g.dimensions?.deviceType || "(unknown)", value: g.sum?.visits ?? 0 });
+  }
+
+  // Cloudflare answers each breakdown as its own sampled query, so a breakdown can
+  // disagree with the headline (seen 2026-11-10: 100 against 10; 2026-11-30: 27 against 40).
+  // Keep the gap as a number so the dashboard can say so instead of showing two answers.
+  const headline = total?.sum?.visits ?? 0;
+  const byPath = acct.paths.reduce((a, g) => a + (g.sum?.visits ?? 0), 0);
+  const gap = Math.abs(headline - byPath);
+  if (gap >= 5 && gap > headline * 0.25) {
+    rows.push({ metric: "visits_breakdown_gap", value: gap });
+    console.warn(`[cloudflare] ${siteTag}: headline visits ${headline}, by path ${byPath}`);
   }
   return rows;
 }

@@ -1,10 +1,9 @@
 import { createSign } from "node:crypto";
 import type { MetricRow } from "./store";
-import { EXCLUDE_UNTIL, EXCLUDED_COUNTRY_CODE } from "./exclude";
 
 /**
  * NOT in the nightly run (removed Nov 2026: no service account key could be created, and the dashboard
- * does not read GA4 yet). To switch it back on, add `web_ga4: (d, _s, e) => collectGa4(d, e)` to COLLECTORS and
+ * does not read GA4 yet). To switch it back on, add `web_ga4: (d, _s, e) => collectGa4(d)` to COLLECTORS and
  * "web_ga4" to TODAY_SOURCES in run.ts.
  *
  * Page views, sessions and visitors from Google Analytics 4 (Data API).
@@ -56,19 +55,10 @@ async function accessToken(key: Key): Promise<string> {
 type Report = { rows?: { dimensionValues?: { value: string }[]; metricValues: { value: string }[] }[] };
 
 /** One London day. GA4 takes calendar dates, so the day string is used directly. */
-export async function collectGa4(day: string, end: Date): Promise<MetricRow[]> {
+export async function collectGa4(day: string): Promise<MetricRow[]> {
   const property = process.env.GA4_PROPERTY_ID?.trim();
   if (!property) throw new Error("GA4_PROPERTY_ID is not set");
   const token = await accessToken(readKey());
-
-  const excludeMorocco = end.getTime() <= EXCLUDE_UNTIL.getTime();
-  const dimensionFilter = excludeMorocco
-    ? {
-        notExpression: {
-          filter: { fieldName: "countryId", stringFilter: { matchType: "EXACT", value: EXCLUDED_COUNTRY_CODE } },
-        },
-      }
-    : undefined;
 
   async function run(dimension: string | null, limit: number): Promise<Report> {
     const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(property!)}:runReport`, {
@@ -78,7 +68,6 @@ export async function collectGa4(day: string, end: Date): Promise<MetricRow[]> {
         dateRanges: [{ startDate: day, endDate: day }],
         metrics: [{ name: "screenPageViews" }, { name: "sessions" }, { name: "activeUsers" }],
         ...(dimension ? { dimensions: [{ name: dimension }] } : {}),
-        ...(dimensionFilter ? { dimensionFilter } : {}),
         orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
         limit,
       }),

@@ -1,6 +1,6 @@
 import { shopifyAdminQuery } from "@/lib/shopify-subscribe";
 import { TEST_DISCOUNT_CODES } from "@/lib/metrics/exclude";
-import { pressDb } from "@/lib/press-links";
+import { isBotClick, pressDb } from "@/lib/press-links";
 import { section, type Section } from "./cache";
 
 /**
@@ -102,7 +102,7 @@ export async function livePress(): Promise<PressData> {
 
   const [{ data: links, error: le }, { data: clicks, error: ce }] = await Promise.all([
     db.from("press_links").select("slug, promo_id, name, outlet, created_at").order("created_at", { ascending: true }),
-    db.from("press_clicks").select("slug, is_bot, created_at").order("created_at", { ascending: true }).limit(50000),
+    db.from("press_clicks").select("slug, is_bot, created_at, user_agent, referrer_host").order("created_at", { ascending: true }).limit(50000),
   ]);
   if (le) throw new Error(`Links: ${le.message}`);
   if (ce) throw new Error(`Clicks: ${ce.message}`);
@@ -127,7 +127,7 @@ export async function livePress(): Promise<PressData> {
   for (const c of clicks ?? []) {
     const r = rows.get(c.slug);
     if (!r) continue;
-    if (c.is_bot) {
+    if (c.is_bot || isBotClick(c.user_agent, c.referrer_host)) {
       r.bots++;
       continue;
     }
@@ -155,4 +155,28 @@ export async function livePress(): Promise<PressData> {
 
   const list = [...rows.values()].sort((a, b) => b.clicks - a.clicks || b.orders - a.orders || a.createdAt.localeCompare(b.createdAt));
   return { rows: list, orders };
+}
+
+export type LaunchData = { humans: number; bots: number; codes: number; last: string | null };
+
+/** Personal launch links (mezcalomano.com/g/pNNN): clicks logged to Supabase launch_clicks. */
+export async function liveLaunch(): Promise<LaunchData> {
+  const db = pressDb();
+  if (!db) throw new Error("Supabase service role is not configured");
+  const { data, error } = await db.from("launch_clicks").select("code, is_bot, created_at, user_agent").limit(50000);
+  if (error) throw new Error(`Launch clicks: ${error.message}`);
+  let humans = 0;
+  let bots = 0;
+  let last: string | null = null;
+  const codes = new Set<string>();
+  for (const c of data ?? []) {
+    if (c.is_bot || isBotClick(c.user_agent)) {
+      bots++;
+      continue;
+    }
+    humans++;
+    codes.add(c.code);
+    if (!last || c.created_at > last) last = c.created_at;
+  }
+  return { humans, bots, codes: codes.size, last };
 }

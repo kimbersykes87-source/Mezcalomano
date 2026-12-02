@@ -1,5 +1,5 @@
 import { after, NextResponse } from "next/server";
-import { BOT_UA, pressDb, pressDestination, SLUG_RE } from "@/lib/press-links";
+import { isBotClick, pressDb, pressDestination, SLUG_RE } from "@/lib/press-links";
 
 /**
  * Press and creator links: mezcalomano.com/r/mezcal-culture
@@ -9,7 +9,8 @@ import { BOT_UA, pressDb, pressDestination, SLUG_RE } from "@/lib/press-links";
  * which outlet sent the buyer. No IP address or cookies are stored. Crawlers
  * and mail link scanners are logged with is_bot = true. The redirect never
  * waits for the log; a slug that was never made just redirects (the log
- * insert fails on the foreign key and is ignored).
+ * insert fails on the foreign key and is ignored). A browser carrying the
+ * mm_ignore=1 cookie (Kimber's and Siona's own, set on the site) is not logged.
  */
 
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ async function logClick(slug: string, ua: string, country: string | null, refere
     }
     const { error } = await db.from("press_clicks").insert({
       slug,
-      is_bot: !ua || BOT_UA.test(ua),
+      is_bot: isBotClick(ua, referrerHost),
       country: country ? country.slice(0, 2) : null,
       device: /mobile|iphone|android/i.test(ua) ? "mobile" : "desktop",
       referrer_host: referrerHost,
@@ -46,7 +47,9 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
   const slug = raw.toLowerCase();
   const valid = SLUG_RE.test(slug);
 
-  if (valid) {
+  const own = (request.headers.get("cookie") ?? "").split(/;\s*/).includes("mm_ignore=1");
+
+  if (valid && !own) {
     const ua = request.headers.get("user-agent") ?? "";
     after(() => logClick(slug, ua, request.headers.get("x-vercel-ip-country"), request.headers.get("referer")));
   }
