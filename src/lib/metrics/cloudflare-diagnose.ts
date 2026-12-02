@@ -29,9 +29,16 @@ function filterFor(siteTag: string, start: Date, end: Date, bots: "human" | "all
   return { AND: and };
 }
 
+/**
+ * selection is "<arguments> { <fields> }", for example "limit: 1, filter: $filter { count }".
+ * The arguments go inside the brackets and the fields after them.
+ */
 async function gql(token: string, selection: string, filter: Filter): Promise<unknown[]> {
+  const cut = selection.indexOf(" {");
+  const args = cut > -1 ? selection.slice(0, cut) : selection;
+  const fields = cut > -1 ? selection.slice(cut) : " { count }";
   const query = `query Q($account: String!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
-    viewer { accounts(filter: { accountTag: $account }) { rows: rumPageloadEventsAdaptiveGroups(${selection}) } }
+    viewer { accounts(filter: { accountTag: $account }) { rows: rumPageloadEventsAdaptiveGroups(${args})${fields} } }
   }`;
   const res = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
