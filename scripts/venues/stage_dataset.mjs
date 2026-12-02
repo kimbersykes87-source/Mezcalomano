@@ -48,7 +48,8 @@ for (const f of claimFiles) for (const c of Papa.parse(fs.readFileSync(f, "utf8"
 
 // Candidate venues: anything that counted at least one species.
 const cand = new Map();
-const add = (v) => { const k = root(v.website); if (k && !cand.has(k)) cand.set(k, { ...v, address: placeAddr.get(v.place_id) ?? null, zip: placeZip.get(v.place_id) ?? null }); };
+// One venue per website host and place: a store group with several shops is several venues.
+const add = (v) => { const h = root(v.website); const k = h && `${h}|${v.place_id ?? v.city ?? ""}`; if (k && !cand.has(k)) cand.set(k, { ...v, address: placeAddr.get(v.place_id) ?? null, zip: placeZip.get(v.place_id) ?? null }); };
 for (const v of JSON.parse(fs.readFileSync(path.join(C, "city/verified_with_licence.json"), "utf8"))) add(v);
 const rerun = path.join(C, "bar_rerun_2026-11-29_reanalysed.json");
 if (fs.existsSync(rerun)) for (const v of JSON.parse(fs.readFileSync(rerun, "utf8")).filter((x) => x.counted?.length >= 1)) add(v);
@@ -81,7 +82,8 @@ for (const v of cand.values()) {
     lic = near[0] ?? siteLics[0]; how = "website";
   }
   if (vlat && (!lic || (lic.lat != null && haversineM(vlat, vlng, lic.lat, lic.lng) > 100))) {
-    const here = licByState[v.state].filter((r) => r.lat != null && r.venue_type !== "store" && haversineM(vlat, vlng, r.lat, r.lng) <= 100);
+    const fits = (r) => (v.type === "store" ? r.venue_type === "store" : r.venue_type !== "store");
+    const here = (licByState[v.state] ?? []).filter((r) => r.lat != null && fits(r) && haversineM(vlat, vlng, r.lat, r.lng) <= 100);
     const byName = here.filter((r) => nameScore(v.name, r.name) >= 0.67)[0];
     const ak = addressKey(v.address);
     // Shopping centres share one street address: a different trading name at the same address only counts when
@@ -92,7 +94,7 @@ for (const v of cand.values()) {
     else if (byAddr) { lic = byAddr; how = "same_address"; }
     else if (v.zip) {
       // Licences that could not be geocoded: same zip and same street address, or same zip and a strong name match.
-      const zipped = licByState[v.state].filter((r) => r.lat == null && r.zip === v.zip && r.venue_type !== "store");
+      const zipped = (licByState[v.state] ?? []).filter((r) => r.lat == null && r.zip === v.zip && fits(r));
       const z = (ak && zipped.find((r) => addressKey(r.address) === ak && sameBiz(r))) || zipped.find((r) => nameScore(v.name, r.name) >= 0.8);
       if (z) { lic = z; how = "zip_and_address_or_name"; }
     }
@@ -103,6 +105,17 @@ for (const v of cand.values()) {
   for (const c of claimsByRef.get(v.text_id) ?? []) {
     claims.push({ species_slug: c.species, counts: true, line_text: c.evidence_line, source_kind: c.source_kind, source_url: c.source_url, observed_at: await sourceDate(c.source_url, c.source_kind) });
   }
+  // Store catalogs and Common Crawl checks carry their product or menu lines, not a claims CSV row.
+  const ev = v.store_evidence ?? v.cc_evidence;
+  if (!claims.length && ev) {
+    const when = `${ev.checked_on ?? NOW.toISOString().slice(0, 10)}T00:00:00Z`;
+    const fold = (t) => (t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    for (const sp of v.counted ?? []) {
+      const word = sp.replace(/^x_/, "").replace(/_group$/, "").replace(/_/g, " ");
+      const line = (ev.lines ?? []).find((l) => fold(l).includes(word.split(" ")[0].slice(0, 5))) ?? `${sp} (${ev.via})`;
+      claims.push({ species_slug: sp, counts: true, line_text: line, source_kind: v.type === "store" ? "catalog_product" : "menu_line", source_url: v.website, observed_at: when });
+    }
+  }
   const venue = {
     venue_type: v.type === "bar" ? "bar" : v.type === "store" ? "store" : "restaurant",
     chain_status: lic?.chain_status ?? "independent", licence_status: lic?.licence_status ?? null,
@@ -112,7 +125,7 @@ for (const v of cand.values()) {
   };
   const d = decideVenue({ venue, claims }, NOW);
   const reasons = [...d.reasons];
-  if (!lic) reasons.push("no_licence_match");
+  if (!lic) reasons.push(licByState[v.state] ? "no_licence_match" : "no_licence_source");
   if (how === "candidate") reasons.push("licence_match_needs_person");
   if (lic && pin != null && pin > 100 && how === "website") reasons.push("licence_is_another_location");
   let decision = d.decision === "publish" && (!lic || how === "candidate") ? "hold" : d.decision;
@@ -125,7 +138,7 @@ for (const v of cand.values()) {
     website: v.website, lat, lng, decision, reasons: decision === "publish" ? [] : reasons, species: d.distinct, badge: d.badge,
     needs_audit: d.needs_audit, licence: lic ? { how, number: lic.licence_number, type: lic.licence_type, status: lic.licence_status, expires: lic.licence_expires_on, pin_m: pin } : null,
     evidence: claims.map((c) => ({ species: c.species_slug, line: c.line_text, kind: c.source_kind, url: c.source_url, dated: c.observed_at.slice(0, 10) })),
-    checked: NOW.toISOString().slice(0, 10),
+    checked: NOW.toISOString().slice(0, 10), sources: v.sources ?? [], listed_on: d.listed_on ?? null,
   });
 }
 
