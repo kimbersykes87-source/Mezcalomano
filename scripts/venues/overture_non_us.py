@@ -17,22 +17,19 @@ base = "https://overturemaps-us-west-2.s3.amazonaws.com"
 listing = urllib.request.urlopen(f"{base}/?list-type=2&prefix=release/{release}/theme=places/type=place/").read().decode()
 files = [f"{base}/{k}" for k in re.findall(r"<Key>([^<]+\.parquet)</Key>", listing)]
 con = duckdb.connect()
-con.execute("INSTALL httpfs; LOAD httpfs; SET enable_progress_bar=false; SET memory_limit='1500MB'; SET threads=2;")
+con.execute("INSTALL httpfs; LOAD httpfs; SET enable_progress_bar=false; SET memory_limit='3GB'; SET threads=2; SET temp_directory='/tmp/duck';")
 codes = ",".join(f"'{s}'" for s in STATES)
 src = f"read_parquet([{','.join(repr(f) for f in files)}])"
-rows = con.execute(f"""
-  SELECT id, lower(trim(coalesce(addresses[1].locality, ''))) AS city, addresses[1].region AS region,
+# Aggregate in SQL: the US side has tens of millions of rows and must never be fetched into Python.
+base_sql = f"""
+  SELECT id, lower(trim(coalesce(addresses[1].locality, ''))) || '|' || replace(addresses[1].region, 'US-', '') AS key,
          (addresses[1].country = 'US' AND bbox.xmin BETWEEN -180 AND -60 AND bbox.ymin BETWEEN 15 AND 72) AS us
   FROM {src}
-  WHERE addresses[1].region IN ({codes}) OR (addresses[1].country = 'US' AND addresses[1].region IN ({",".join(f"'US-{s}'" for s in STATES)}))
-""").fetchall()
-foreign_ids, foreign_keys, us_keys = [], set(), set()
-for pid, city, region, us in rows:
-    key = f"{city}|{region.replace('US-', '')}"
-    if us: us_keys.add(key)
-    else: foreign_ids.append(pid); foreign_keys.add(key)
+  WHERE addresses[1].region IN ({codes}) OR addresses[1].region IN ({",".join(f"'US-{s}'" for s in STATES)})"""
+con.execute(f"CREATE TEMP TABLE t AS {base_sql}")
+foreign_ids = [r[0] for r in con.execute("SELECT id FROM t WHERE NOT us ORDER BY id").fetchall()]
+only = [r[0] for r in con.execute("SELECT key FROM t GROUP BY key HAVING NOT bool_or(us) ORDER BY key").fetchall()]
 os.makedirs(out_dir, exist_ok=True)
-json.dump(sorted(foreign_ids), open(os.path.join(out_dir, "non_us_place_ids.json"), "w"))
-only = sorted(foreign_keys - us_keys)
+json.dump(foreign_ids, open(os.path.join(out_dir, "non_us_place_ids.json"), "w"))
 json.dump(only, open(os.path.join(out_dir, "non_us_city_keys.json"), "w"))
 print(f"foreign places with a US-like region code: {len(foreign_ids)}; city keys found only abroad: {len(only)}")
