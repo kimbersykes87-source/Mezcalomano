@@ -108,11 +108,29 @@ export async function gemini(question, cfg) {
     method: "POST", headers,
     body: JSON.stringify({ model: cfg.gemini.model, input: question, tools: [{ type: "google_search" }] }),
   }, "gemini");
+  const { text, links } = parseInteraction(data);
+  return { text, links, model: data.model ?? cfg.gemini.model, raw: data };
+}
+
+// Gemini interactions: current responses carry `steps` (thought, google_search_call, google_search_result,
+// model_output with content blocks and url_citation annotations). Older ones used `outputs`. Handle both.
+// Citation URLs are Google grounding redirects, with the real site name in the title, so when the URL is a
+// redirect and the title looks like a hostname, report https://<title>/ so the domain check works.
+const REDIRECT = /^https?:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//i;
+const HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+export function parseInteraction(data) {
   const parts = [];
-  for (const o of data.outputs ?? []) if (o.type === "text" && o.text) parts.push(o.text);
   const links = [];
-  collectUrls(data.outputs, links);
-  return { text: parts.join("\n"), links: dedupe(links), model: data.model ?? cfg.gemini.model, raw: data };
+  for (const step of data?.steps ?? data?.outputs ?? []) {
+    if (step.type === "thought") continue;
+    if (step.type === "text" && step.text) parts.push(step.text);
+    for (const c of step.type === "model_output" ? step.content ?? [] : []) {
+      if (c.type === "text" && c.text) parts.push(c.text);
+    }
+    collectUrls(step, links);
+  }
+  const fixed = links.map((l) => (REDIRECT.test(l.url) && HOSTNAME.test(l.title ?? "") ? { url: `https://${l.title}/`, title: l.title } : l));
+  return { text: parts.join("\n"), links: dedupe(fixed) };
 }
 
 function flattenBlocks(blocks, out = []) {

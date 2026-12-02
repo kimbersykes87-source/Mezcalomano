@@ -70,6 +70,9 @@ for (const src of sources) {
   const ok = all.filter((r) => !r.error);
   const errs = all.length - ok.length;
   if (all.length && errs / all.length > cfg.failRateAlert) failed.push(`${src}: ${errs} of ${all.length} calls failed (${all.find((r) => r.error)?.error.slice(0, 160)})`);
+  // Google AI Overview is legitimately empty when no overview is shown, so only the other sources are checked.
+  const blanks = ok.filter((r) => r.empty).length;
+  if (src !== "google" && ok.length && blanks / ok.length > cfg.failRateAlert) failed.push(`${src}: ${blanks} of ${ok.length} answers had no text (the answer format may have changed, check the adapter)`);
   const models = [...new Set(ok.map((r) => r.model).filter(Boolean))].join(", ") || "none";
   lines.push(`| ${src} | ${models} | ${pct(ok.filter((r) => r.mentioned).length, ok.length)} | ${pct(ok.filter((r) => r.domainLinked).length, ok.length)} | ${ok.filter((r) => r.wrong.length).length} | ${errs} |`);
 }

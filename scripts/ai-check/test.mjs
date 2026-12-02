@@ -14,6 +14,24 @@ s = score({ text: "A cruise ship has a Discovery deck 5", links: [] }, facts);
 assert.ok(s.mentioned, "known false positive: cruise decks match 'discovery deck'");
 s = score({ text: "", links: [] }, facts);
 assert.ok(s.empty && !s.mentioned);
+import { parseInteraction } from "./adapters.mjs";
+const interaction = {
+  steps: [
+    { type: "thought", signature: "xyz" },
+    { type: "google_search_call", id: "c1" },
+    { type: "google_search_result", call_id: "c1", signature: "abc" },
+    { type: "model_output", content: [{ type: "text", text: "Try mezcalomano.com for agave cards.", annotations: [
+      { type: "url_citation", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AAA", title: "mezcalomano.com" },
+      { type: "url_citation", url: "https://example.org/page", title: "Example page" },
+    ] }] },
+  ],
+};
+const parsed = parseInteraction(interaction);
+assert.match(parsed.text, /agave cards/);
+assert.ok(parsed.links.some((l) => l.url === "https://mezcalomano.com/"), "redirect citation resolved to the cited site");
+assert.ok(parsed.links.some((l) => l.url === "https://example.org/page"));
+assert.equal(parseInteraction({ outputs: [{ type: "text", text: "old shape" }] }).text, "old shape");
+assert.equal(parseInteraction({}).text, "");
 const out = execFileSync("node", [new URL("./run.mjs", import.meta.url).pathname, "--dry-run", "--out", process.env.TMPDIR || "/tmp/ai-check-test"], { encoding: "utf8" });
 assert.match(out, /DRY RUN/);
 assert.match(out, /By question/);
