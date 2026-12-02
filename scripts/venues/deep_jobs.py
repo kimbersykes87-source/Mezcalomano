@@ -35,7 +35,7 @@ def host_of(w):
     except ValueError:
         return None, None
 
-seen = set(json.load(open(".cache/venues/city/done_hosts.json")))
+seen = set(json.load(open(".cache/venues/city/done_hosts.json"))) if os.path.exists(".cache/venues/city/done_hosts.json") else set()
 for f in glob.glob(".cache/venues/city/jobs_*.json"):
     for j in json.load(open(f)):
         seen.add(host_of(j["website"])[0])
