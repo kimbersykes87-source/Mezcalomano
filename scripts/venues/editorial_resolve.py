@@ -45,7 +45,7 @@ for f in glob.glob(".cache/venues/city/run_*_reanalysed.json") + glob.glob(".cac
 
 out, jobs, unresolved = [], [], []
 for line in open(names_file, encoding="utf-8"):
-    if "|" not in line: continue
+    if "|" not in line or line.startswith("#"): continue
     name, city, st = [x.strip() for x in line.split("|")]
     c = centre.get((st, fold(city).strip())) or (centre.get((st, "new york")) if fold(city).strip() in NYC else None)
     best = None
