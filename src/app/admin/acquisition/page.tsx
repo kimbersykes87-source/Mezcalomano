@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { fmtMoney, fmtNumber } from "@/lib/admin/summary";
 import { liveCached, section } from "@/lib/sources/cache";
 import { liveLaunch, livePress, type PressRow } from "@/lib/sources/press";
+import { livePressSites } from "@/lib/sources/press-sites";
 import { PRESS_LINK_BASE } from "@/lib/press-links";
 import RefreshButton from "./RefreshButton";
 
@@ -45,6 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
   const live = await liveCached("press-links", Boolean(sp.fresh), () => section(livePress));
   const res = live.data;
   const launch = (await liveCached("launch-links", Boolean(sp.fresh), () => section(liveLaunch))).data;
+  const sites = (await liveCached("press-sites", Boolean(sp.fresh), () => section(() => livePressSites(30)))).data;
 
   return (
     <div className="adm-wrap">
@@ -92,6 +94,58 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
                 <p className="adm-sub">Last click: {when(launch.data.last)}</p>
               </section>
             )}
+
+            <section className="adm-section">
+              <h2>Sites that sent visitors</h2>
+              <p className="adm-sub">
+                Last 30 days, with or without a tracked link. Search engines, social apps, AI assistants, webmail, direct visits and our own site are left out,
+                so what is left is press, blogs, newsletters and other people&apos;s pages.
+              </p>
+              {!sites.ok ? (
+                <div className="adm-fail">
+                  <strong>Referring sites could not load.</strong> {sites.error}
+                </div>
+              ) : !sites.data.rows.length ? (
+                <p className="adm-empty">No other sites have sent visitors in the last 30 days.</p>
+              ) : (
+                <>
+                  <table className="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Site</th>
+                        <th className="num">Visits, 30 days</th>
+                        <th className="num">Last 7 days</th>
+                        <th className="num">Orders</th>
+                        <th className="num">Net sales</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sites.data.rows.map((r) => (
+                        <tr key={r.host}>
+                          <td className="name">
+                            <strong>{r.outlet ?? r.host}</strong>
+                            <div className="adm-sub">{r.outlet ? r.host : "not in the press list"}</div>
+                          </td>
+                          <td className="num">{fmtNumber(r.visits)}</td>
+                          <td className="num">{fmtNumber(r.visits7)}</td>
+                          <td className="num">{fmtNumber(r.orders)}</td>
+                          <td className="num">{fmtMoney(r.netSales)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {!sites.data.orders.ok && (
+                    <p className="adm-sub" style={{ marginTop: 10 }}>
+                      Orders could not be matched right now ({sites.data.orders.error}); visits above are still correct.
+                    </p>
+                  )}
+                  <p className="adm-sub" style={{ marginTop: 10 }}>
+                    Visits come from Cloudflare&apos;s referrer counts, so a site that hides where its readers came from is not listed. Orders count
+                    when the buyer&apos;s last, then first, visit came from that site{sites.data.orders.ok ? ` (${fmtNumber(sites.data.orders.data.checked)} orders checked)` : ""}.
+                  </p>
+                </>
+              )}
+            </section>
 
             {!orders.ok && (
               <div className="adm-fail">
