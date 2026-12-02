@@ -36,14 +36,21 @@ for f in files:
          or (regexp_matches(lower(url_path), '{AMBIG}') and regexp_matches(lower(url_path), '{MEZ}'))
          or (regexp_matches(lower(url_path), 'mezcal') and regexp_matches(lower(url_path), '{MENU}')))
     """
-    for attempt in range(3):
+    ok = False
+    for attempt in range(5):
         try:
             con.execute(f"COPY ({q}) TO '{out}.part' (HEADER, DELIMITER ',')")
             with open(out, "a") as o, open(out + ".part") as p:
                 lines = p.read().splitlines()
-                o.write("\n".join(lines[1:] if os.path.getsize(out) > 0 else lines) + ("\n" if len(lines) > 1 or os.path.getsize(out) == 0 else ""))
+                o.write("\n".join(lines[1:] if os.path.exists(out) and os.path.getsize(out) > 0 else lines) + ("\n" if lines else ""))
+            ok = True
             break
         except Exception as e:
-            time.sleep(5 * (attempt + 1))
-    with open(out + ".done", "a") as d:
-        d.write(f + "\n")
+            print(f"retry {attempt + 1} {f}: {str(e)[:120]}", flush=True)
+            time.sleep(15 * (attempt + 1))
+    # Only a file that was actually read counts as done; a failure is logged and retried on the next run.
+    if ok:
+        with open(out + ".done", "a") as d:
+            d.write(f + "\n")
+    else:
+        print(f"FAILED {f}", flush=True)
