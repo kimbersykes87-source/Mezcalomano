@@ -3,7 +3,7 @@
 (data.commoncrawl.org, no requests to any venue) and keeps page addresses that name an agave species or a
 mezcal menu. Results are leads only: every hit still goes through the live reader and the v3 checks.
 Usage: python3 -I scripts/venues/cc_url_search.py files.txt worker_index worker_count out_dir"""
-import sys, time, duckdb, os
+import sys, time, duckdb, os, subprocess
 
 files_txt, wi, wn, out_dir = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 files = [l.strip() for l in open(files_txt) if l.strip()][wi::wn]
@@ -24,6 +24,24 @@ for f in files:
     if f in done:
         continue
     url = "https://data.commoncrawl.org/" + f
+    # Whole-file download first (2 Dec: remote range reads kept failing with partial transfers under throttling;
+    # a resumable curl of the ~600 MB file is fast and reliable), then the query runs on the local copy.
+    local = os.path.join(os.environ.get("CC_TMP", "/tmp/cc_dl"), f"w{wi}.parquet")
+    os.makedirs(os.path.dirname(local), exist_ok=True)
+    if os.path.exists(local):
+        os.remove(local)
+    got = False
+    for attempt in range(8):
+        r = subprocess.run(["curl", "-s", "-f", "-C", "-", "-m", "900", "-o", local, url])
+        if r.returncode == 0:
+            got = True
+            break
+        print(f"download retry {attempt + 1} {f}: curl {r.returncode}", flush=True)
+        time.sleep(10 * (attempt + 1))
+    if not got:
+        print(f"FAILED {f}", flush=True)
+        continue
+    url = local
     q = f"""
       select url, url_host_name, url_host_registered_domain, content_mime_type, fetch_status,
              warc_filename, warc_record_offset, warc_record_length,
@@ -49,6 +67,8 @@ for f in files:
             print(f"retry {attempt + 1} {f}: {str(e)[:120]}", flush=True)
             time.sleep(15 * (attempt + 1))
     # Only a file that was actually read counts as done; a failure is logged and retried on the next run.
+    if os.path.exists(local):
+        os.remove(local)
     if ok:
         with open(out + ".done", "a") as d:
             d.write(f + "\n")
