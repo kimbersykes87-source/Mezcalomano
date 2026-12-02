@@ -1,6 +1,7 @@
 import { addDays, buildSummary, fmtMoney, fmtNumber, headlineChange, type Summary } from "./summary";
 import { londonYesterday } from "@/lib/metrics/time";
 import { serviceClient } from "@/lib/metrics/store";
+import { siteVisits } from "@/lib/press-referrers";
 
 /**
  * The Monday email: last week (Monday to Sunday, London time) against the week
@@ -32,6 +33,11 @@ const AI_HOSTS = /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com|gemini\.goog
 
 function aiReferrals(s: Summary): { name: string; value: number }[] {
   return s.current.top("web_main", "visits_by_referrer", 500).filter((r) => AI_HOSTS.test(r.name.trim()));
+}
+
+/** Press, blogs and newsletters that sent visitors: no search, social, AI, webmail, direct or our own site. */
+function siteReferrals(s: Summary): { name: string; value: number }[] {
+  return siteVisits(s.current.top("web_main", "visits_by_referrer", 500)).slice(0, 8).map((r) => ({ name: r.host, value: r.visits }));
 }
 
 function topList(title: string, rows: { name: string; value: number }[], unit: string): { html: string; text: string } {
@@ -74,6 +80,7 @@ export function renderWeekly(s: Summary): { subject: string; html: string; text:
   const lists = [
     topList("Top pages on mezcalomano.com", s.current.top("web_main", "page_views_by_path", 5), "views"),
     topList("Where site visitors came from", s.current.top("web_main", "visits_by_referrer", 5), "visits"),
+    topList("Press and other sites that sent visitors", siteReferrals(s), "visits"),
     topList("Visits from AI assistants (ChatGPT, Gemini, Claude)", aiReferrals(s), "visits"),
     topList("Where shop sessions came from", s.current.top("shop", "sessions_by_referrer", 5), "sessions"),
     topList("Sales by product", s.current.top("shop", "units_by_sku", 5), "decks"),
