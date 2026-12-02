@@ -25,15 +25,17 @@ const SOURCES = {
   // Added 2026-12-01. Detail and terms: Project doc VENUES_LICENCE_SOURCES_2026-12-01.
   FL: { csv: "https://www2.myfloridalicense.com/sto/file_download/extracts/bd4006lic.csv", encoding: "latin1" },
   DC: { csv: "https://opendata.dc.gov/api/download/v1/items/cabe9dcef0b344518c7fae1a3def7de1/csv?layers=5" },
-  WA: { page: "https://lcb.wa.gov/records/frequently-requested-lists", xlsx: [/On%20Premise\d+\.xlsx/, /Off%20Premise\d+\.xlsx/] },
+  WA: { page: "https://lcb.wa.gov/records/frequently-requested-lists", xlsx: [/On%20Premise\d+(_\d+)?\.xlsx/, /Off%20Premise\d+(_\d+)?\.xlsx/] },
   OK: { page: "https://oklahoma.gov/able-commission/brand-registration/brand-registration-reports/listing-of-licensees-by-license-type.html",
-        htmlxls: { mixed_beverage: /\/Mixed_Beverage_Licensee_List\.xls/, hotel_beverage: /\/Hotel_Beverage_Licensee_List\.xls/,
-                   retail_spirits: /\/Retail_Spirits_Store_Licensee_List\.xls/ } },
+        // File names change month to month (underscores, then "%20" with a version number), so both forms match.
+        htmlxls: { mixed_beverage: /\/Mixed(_|%20)Beverage(_|%20)Licensee(_|%20)List((_|%20)\d+)?\.xls/,
+                   hotel_beverage: /\/Hotel(_|%20)Beverage(_|%20)Licensee(_|%20)List((_|%20)\d+)?\.xls/,
+                   retail_spirits: /\/Retail(_|%20)Spirits(_|%20)Store(_|%20)Licensee(_|%20)List((_|%20)\d+)?\.xls/ } },
   MD: { parts: [
     { _source: "montgomery", json: "https://data.montgomerycountymd.gov/resource/c6rw-fazn.json?$limit=50000" },
     { _source: "baltimore", arcgis: "https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/Licenses/FeatureServer/0" },
   ] },
-  IL: { json: "https://data.cityofchicago.org/resource/r5kz-chrr.json?$limit=50000&$where=" + encodeURIComponent(
+  IL: { json: "https://data.cityofchicago.org/resource/r5kz-chrr.json?$limit=500000&$where=" + encodeURIComponent(
     "license_status='AAI' AND license_description in('Tavern','Package Goods','Consumption on Premises - Incidental Activity')") },
   WI: { csv: "https://data.milwaukee.gov/dataset/1aba8821-f5f6-4031-b469-5c39c90e99c7/resource/45c027b5-fa66-4de2-aa7e-d9314292093d/download/liquorlicenses.csv" },
 };
@@ -115,7 +117,9 @@ const today = new Date().toISOString().slice(0, 10);
 const all = [];
 for (const st of run) {
   if (!SOURCES[st]) { console.error(`unknown state ${st}`); continue; }
-  const rows = await load(st);
+  // One state's broken source link must not lose the states already downloaded.
+  let rows;
+  try { rows = await load(st); } catch (err) { console.error(`${st}: FAILED ${err.message}`); continue; }
   // Some lists carry one row per owner or manager (Missouri): one record per licence number.
   const adapted = [...new Map(rows.map((r) => ADAPTERS[st](r, today)).filter(Boolean).map((r) => [r.licence_number, r])).values()];
   const { kept, dropped } = prefilter(adapted);
@@ -124,7 +128,7 @@ for (const st of run) {
 }
 // Chain labels need every state together so national chains are counted across the pilot.
 const labelled = labelChains(all);
-for (const st of run) {
+for (const st of run.filter((s) => all.some((r) => r.licence_state === s))) {
   const file = path.join(OUT, `${st}.json`);
   // Keep coordinates from an earlier geocode run so a re-ingest never throws them away.
   const prior = fs.existsSync(file) ? new Map(JSON.parse(fs.readFileSync(file, "utf8")).filter((r) => r.lat != null).map((r) => [r.licence_number, r])) : new Map();
