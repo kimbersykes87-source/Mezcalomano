@@ -90,8 +90,13 @@ for (const v of cand.values()) {
     // the licence is held under a company name (LLC, Inc, Corp) or the names overlap.
     const sameBiz = (r) => sameAddressOk(v.name, r);
     const byAddr = ak ? here.find((r) => addressKey(r.address) === ak && sameBiz(r)) : null;
+    // Census geocodes can land a few hundred meters off: the same strong name in the same zip, or within 1 km, is the
+    // same business (2 Dec hand check: Keg N Bottle, Richard's Liquors).
+    const wide = !byName && !byAddr ? (licByState[v.state] ?? []).filter((r) => fits(r) && nameScore(v.name, r.name) >= 0.8
+      && ((v.zip && r.zip === v.zip) || (r.lat != null && haversineM(vlat, vlng, r.lat, r.lng) <= 1000)))[0] : null;
     if (byName) { lic = byName; how = "name_and_distance"; }
     else if (byAddr) { lic = byAddr; how = "same_address"; }
+    else if (wide) { lic = wide; how = "name_and_zip"; }
     else if (v.zip) {
       // Licences that could not be geocoded: same zip and same street address, or same zip and a strong name match.
       const zipped = (licByState[v.state] ?? []).filter((r) => r.lat == null && r.zip === v.zip && fits(r));
@@ -121,14 +126,27 @@ for (const v of cand.values()) {
     chain_status: lic?.chain_status ?? "independent", licence_status: lic?.licence_status ?? null,
     licence_expires_on: lic?.licence_expires_on ?? null, website: v.website,
     // Overture-found venues: the pin is the Overture point; it must sit within 100 m of the licence address.
-    pin_distance_m: lic ? (how === "zip_and_address_or_name" ? 0 : pin ?? 0) : null, closed_signals: [],
+    pin_distance_m: lic ? (how === "zip_and_address_or_name" || how === "name_and_zip" ? 0 : pin ?? 0) : null, closed_signals: [],
   };
   const d = decideVenue({ venue, claims }, NOW);
   const reasons = [...d.reasons];
-  if (!lic) reasons.push(licByState[v.state] ? "no_licence_match" : "no_licence_source");
+  // Overture sometimes gives a place another business's website (2 Dec hand check: a Spec's store on fatdogbeverages.com).
+  // When no 4-letter piece of the name appears in the host, a person checks before it publishes.
+  const host = (root(v.website) ?? "").replace(/\.[a-z]+$/, "").replace(/[^a-z0-9]/g, "");
+  const all = String(v.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+  const words = all.filter((w) => w.length >= 3 && !["the", "and", "bar", "inc", "llc"].includes(w));
+  const initials = all.filter((w) => !["the", "and", "of"].includes(w)).map((w) => w[0]).join("");
+  // Short names and abbreviations count (Everson Royce Bar on erbla.com, H Street Beverage Warehouse on hstliquors.com).
+  const siteMatchesName = !words.length || words.some((w) => host.includes(w.slice(0, Math.min(4, w.length))))
+    || (initials.length >= 2 && host.includes(initials.slice(0, Math.min(3, initials.length))));
+  if (!siteMatchesName) reasons.push("website_may_belong_to_another_business");
+  // Partial lists (Chicago only, Milwaukee only, two Maryland counties): a venue with no licence of any kind within 15 km
+  // lies outside the list's area, which is a missing source, not a failed match.
+  const covered = licByState[v.state] && (!vlat || licByState[v.state].some((r) => r.lat != null && haversineM(vlat, vlng, r.lat, r.lng) <= 15000));
+  if (!lic) reasons.push(!licByState[v.state] ? "no_licence_source" : covered ? "no_licence_match" : "outside_licence_coverage");
   if (how === "candidate") reasons.push("licence_match_needs_person");
   if (lic && pin != null && pin > 100 && how === "website") reasons.push("licence_is_another_location");
-  let decision = d.decision === "publish" && (!lic || how === "candidate") ? "hold" : d.decision;
+  let decision = d.decision === "publish" && (!lic || how === "candidate" || !siteMatchesName) ? "hold" : d.decision;
   // A PDF dated only by the years printed in it is a weaker signal than a Last-Modified header: hold, do not hide.
   if (decision === "hide" && reasons.includes("evidence_expired") && claims.every((c) => c.source_kind !== "pdf_text" || pdfByYear.has(c.source_url))) {
     decision = "hold"; reasons.push("pdf_may_be_old");

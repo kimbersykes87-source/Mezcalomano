@@ -34,8 +34,10 @@ await new Promise((resolve) => Papa.parse(fs.createReadStream(placesCsv), {
 
 const out = new Map(); // key: host|place_id
 const tally = {};
+// A US place can carry a foreign website (2 Dec hand check: a Tulsa restaurant linked to a .ca site): its menu is not this venue's.
+const FOREIGN_TLD = /\.(ca|mx|uk|au|nz|de|fr|es|it|nl|ie|br|ar|jp|cn|in|za)$/;
 const put = (rec) => {
-  if (!rec.host || !nonEsp(rec.counted).length || foreign(rec.place_id, rec.city, rec.state)) return;
+  if (!rec.host || FOREIGN_TLD.test(rec.host) || !nonEsp(rec.counted).length || foreign(rec.place_id, rec.city, rec.state)) return;
   const key = `${rec.host}|${rec.place_id ?? rec.city}`;
   const prev = out.get(key);
   if (!prev) { out.set(key, rec); tally[rec.source] = (tally[rec.source] ?? 0) + 1; return; }
