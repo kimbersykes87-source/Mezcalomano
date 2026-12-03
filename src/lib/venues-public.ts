@@ -29,6 +29,8 @@ export interface PublicVenue {
   menuUrl: string | null;
   /** Date (YYYY-MM-DD) the menu or catalog was last read. */
   checked: string | null;
+  /** A shop whose agave list we read from its own online shop. Says nothing about delivery. */
+  onlineShop?: boolean;
   /** Species keys: deck slugs (tobala, tepextate) or groups (cuishe_group). Espadín is never listed. */
   species: string[];
 }
@@ -80,7 +82,7 @@ type VenueRow = {
   lat: number | null; lng: number | null; website: string | null; venue_type: string | null; chain_status: string | null;
   verification_tier: string | null; last_checked_at: string | null;
 };
-type ClaimRow = { venue_id: string; species_slug: string | null; species_group: string | null; snapshot_id: string | null; line_text: string | null };
+type ClaimRow = { venue_id: string; species_slug: string | null; species_group: string | null; snapshot_id: string | null; line_text: string | null; source_kind: string | null };
 type SnapshotRow = { id: string; venue_id: string; url: string; fetched_at: string };
 
 async function load(): Promise<PublicVenueData> {
@@ -99,7 +101,7 @@ async function load(): Promise<PublicVenueData> {
     .select("id, slug, name, address, city, region, lat, lng, website, venue_type, chain_status, verification_tier, last_checked_at")
     .eq("status", "published").eq("country_code", "US").order("id").range(a, b));
   const claims = await readAll<ClaimRow>((a, b) => db.from("venue_claims")
-    .select("venue_id, species_slug, species_group, snapshot_id, line_text")
+    .select("venue_id, species_slug, species_group, snapshot_id, line_text, source_kind")
     .eq("state", "approved").or(`expires_at.is.null,expires_at.gt.${now}`).order("id").range(a, b));
   const snapshots = await readAll<SnapshotRow>((a, b) => db.from("venue_menu_snapshots")
     .select("id, venue_id, url, fetched_at").eq("status", "ok").order("id").range(a, b));
@@ -136,6 +138,7 @@ async function load(): Promise<PublicVenueData> {
       lat: v.lat, lng: v.lng, website: v.website?.startsWith("http") ? v.website : null,
       menuUrl: menu?.url?.startsWith("http") ? menu.url : null,
       checked: (snaps[0]?.fetched_at ?? v.last_checked_at)?.slice(0, 10) ?? null,
+      onlineShop: type === "store" && mine.some((c) => c.source_kind === "catalog_product"),
       species,
     });
   }

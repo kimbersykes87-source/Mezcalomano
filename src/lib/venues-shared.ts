@@ -57,6 +57,9 @@ export function checkedLine(v: Pick<PublicVenue, "checked" | "type">): string | 
     : `Menu checked ${dt.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`;
 }
 
+/** A shop whose agave list came from its own online shop (every shop so far). Older data without the flag: shops. */
+export const hasOnlineShop = (v: Pick<PublicVenue, "type" | "onlineShop">) => v.type === "store" && v.onlineShop !== false;
+
 /** An agave as Find it near you shows it: its deck name, card image and one line about it. */
 export type AgaveInfo = { name: string; img: string | null; line: string | null; page: boolean };
 

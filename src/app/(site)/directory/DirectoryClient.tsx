@@ -10,6 +10,7 @@ import { toAgaveCard, type AgaveCard } from "@/lib/agave-cards";
 import { cardImageAlt } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
 import { allVenues, venuesLayerOnClient } from "@/lib/venues-client";
+import { ParcelIcon, PinIcon } from "@/components/VisitOrderIcons";
 
 /** Cards shown before "Show all": three rows of four on desktop. */
 const FIRST_PAGE = 12;
@@ -183,7 +184,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
               {findOn ? (
                 <p className="l-findlink">
                   {/* DRAFT copy, pending Siona's sign-off. */}
-                  Want to taste one? <Link href="/find">Find a bar or shop near you</Link>
+                  <PinIcon size={14} /> Want to taste one? <Link href="/find">Visit a bar or shop near you</Link>
                 </p>
               ) : null}
             </div>
@@ -237,8 +238,8 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                   <Link className="l-card" href={`/directory/${c.slug}`}>
                     <div className="im">
                       {c.usCount > 0 ? (
-                        <span className="l-badge">
-                          {c.usCount} US {c.usCount === 1 ? "shop" : "shops"}
+                        <span className="l-badge" title="Makers whose bottles you can order in the US">
+                          <ParcelIcon size={13} /> {c.usCount} US {c.usCount === 1 ? "maker" : "makers"}
                         </span>
                       ) : null}
                       <AgaveImage src={c.img} alt={cardImageAlt(c.name, c.sci)} />
@@ -248,7 +249,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                         {c.name}
                       </h3>
                       <p>{c.sci}</p>
-                      {places[c.slug] ? <p className="l-places">Find it at {places[c.slug]} {places[c.slug] === 1 ? "place" : "places"}</p> : null}
+                      {places[c.slug] ? <p className="l-places"><PinIcon size={13} /> Visit at {places[c.slug]} {places[c.slug] === 1 ? "place" : "places"}</p> : null}
                     </div>
                   </Link>
                 </li>

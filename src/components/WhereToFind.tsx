@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { PublicVenue } from "@/lib/venues-public";
 import { allVenues, roughPoint, venuesLayerOnClient } from "@/lib/venues-client";
 import { miles, placeLine, typeLabel, type Point } from "@/lib/venues-shared";
+import { PinIcon } from "@/components/VisitOrderIcons";
 
 /**
  * "Where to find it" on a species page: the three nearest places whose own menu or shelf lists this agave,
@@ -42,6 +43,7 @@ export default function WhereToFind({ slug, name }: { slug: string; name: string
 
   return (
     <section className="d-sec d-find" id="where-to-find" aria-labelledby="where-to-find-title">
+      <p className="d-eyebrow"><PinIcon size={14} /> Visit</p>
       <h2 id="where-to-find-title">
         Where to find <span className="notranslate" translate="no">{name}</span>
       </h2>

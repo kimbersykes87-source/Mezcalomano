@@ -6,8 +6,9 @@ import { speciesDirectorySlug } from "@/lib/slug";
 import { SITE_URL } from "@/lib/site-seo";
 import { SPECIES_GROUPS, getPublicVenues, venuesLayerOn, type PublicVenue } from "@/lib/venues-public";
 import {
-  chainKey, checkedLine, cityKey, fmtMiles, hostOf, miles, placeLine, typeLabel,
+  chainKey, checkedLine, cityKey, fmtMiles, hasOnlineShop, hostOf, miles, placeLine, typeLabel,
 } from "@/lib/venues-shared";
+import { ParcelIcon } from "@/components/VisitOrderIcons";
 import DirectionsLink from "@/components/DirectionsLink";
 
 /*
@@ -99,9 +100,10 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
           <ul className="f-species">{v.species.map(chip)}</ul>
           <p className="f-checked">{checkedLine(v)}</p>
           {v.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
+          {hasOnlineShop(v) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Has an online shop. Ask them about delivery to your state.</p> : null}
           <div className="f-actions">
             {v.website ? <a href={v.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(v.website)}</a> : null}
-            {v.menuUrl ? <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{v.type === "store" ? "Their agave list" : "Their menu"}</a> : null}
+            {v.menuUrl ? <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{v.type === "store" ? "Their online shop" : "Their menu"}</a> : null}
           </div>
           {others.length ? (
             <section className="fp-sec">

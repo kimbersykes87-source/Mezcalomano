@@ -10,6 +10,7 @@ import type { Species } from "@/types/species";
 import { cardImageAlt, compassWords, managementLabel, sizeClassLabel, uniqueProducerNames } from "@/lib/species-meta";
 import WhereToFind from "@/components/WhereToFind";
 import FindCta from "@/components/FindCta";
+import { ParcelIcon } from "@/components/VisitOrderIcons";
 
 /** The compass cell holds three words in this order. */
 const COMPASS_SLOTS = ["Smoke", "Agave", "Fermentation"];
@@ -181,7 +182,8 @@ export default function SpeciesDetailClient({
             <div className="d-ctas">
               {producers.length > 0 ? (
                 <a className="d-cta" href="#grab-a-bottle">
-                  Grab a bottle
+                  <ParcelIcon size={18} />
+                  Order online
                   <Chevron dir="down" />
                 </a>
               ) : null}
@@ -270,6 +272,7 @@ export default function SpeciesDetailClient({
 
       {showBottleSection ? (
         <section className="d-sec" id="grab-a-bottle" aria-labelledby="grab-a-bottle-title">
+          <p className="d-eyebrow"><ParcelIcon size={14} /> Order online</p>
           <h2 id="grab-a-bottle-title">
             Grab a bottle of <span className="notranslate" translate="no">{species.common_name}</span>
           </h2>

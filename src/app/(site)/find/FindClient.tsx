@@ -7,8 +7,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicVenue } from "@/lib/venues-public";
 import {
   STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, isAppleDevice, miles,
-  placeLine, typeLabel, type AgaveInfo, type Point,
+  placeLine, typeLabel, hasOnlineShop, type AgaveInfo, type Point,
 } from "@/lib/venues-shared";
+import { ParcelIcon } from "@/components/VisitOrderIcons";
 
 /*
  * "Find it near you", map first.
@@ -474,7 +475,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       .map((v) => ({ v, d: miles(origin ?? sel, v) })).sort((a, b) => a.d - b.d).slice(0, 6)
     : [];
   const buyLink = species && info[species]?.page ? (
-    <Link href={`/directory/${species}#grab-a-bottle`}>Buy a bottle of {nameOf(species)} online</Link>
+    <Link className="f-orderlink" href={`/directory/${species}#grab-a-bottle`}><ParcelIcon size={14} /> order a bottle of {nameOf(species)} online</Link>
   ) : null;
   const isSaved = (slug: string) => saved.includes(slug);
   const star = (slug: string, name: string) => (
@@ -514,9 +515,10 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       </ul>
       <p className="f-checked">{checkedLine(sel)}</p>
       {sel.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
+      {hasOnlineShop(sel) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Has an online shop. Ask them about delivery to your state.</p> : null}
       <div className="f-actions">
         {sel.website ? <a href={sel.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(sel.website)} <Arrow /></a> : null}
-        {sel.menuUrl ? <a href={sel.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{sel.type === "store" ? "Their agave list" : "Their menu"} <Arrow /></a> : null}
+        {sel.menuUrl ? <a href={sel.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{sel.type === "store" ? "Their online shop" : "Their menu"} <Arrow /></a> : null}
         <button type="button" onClick={() => share(sel)}>{copied ? "Link copied" : "Share"}</button>
       </div>
       {otherLocations.length ? (
