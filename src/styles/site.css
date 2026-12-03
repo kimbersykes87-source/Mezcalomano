@@ -878,8 +878,10 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-dot.ring{background:transparent;border:3px solid #DFB725}
 .f-meta{margin-top:6px;font-size:14px;color:#D4D3CB}
 .f-species{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.f-sp{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:700;font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.f-sp{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:700;font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
 a.f-sp:hover{border-color:#FFFFFF}
+/* The Mezcalómano logomark in brand yellow beside each agave name (decided 3 Dec 2026; decoration, not a link color). */
+.f-sp::before{content:"";flex:none;width:16px;height:13px;background:#DFB725;-webkit-mask:url(/assets/brand/logos/mezcalomano_icon_white.svg) center/contain no-repeat;mask:url(/assets/brand/logos/mezcalomano_icon_white.svg) center/contain no-repeat}
 .f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
 .f-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font-size:14px}
 .f-links a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:#DFB725;text-underline-offset:3px}

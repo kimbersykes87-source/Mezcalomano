@@ -40,11 +40,28 @@ export interface PublicVenueData {
 
 /** Species groups that cannot be pinned to one deck species, with the deck pages they belong to. */
 export const SPECIES_GROUPS: Record<string, { name: string; pages: string[] }> = {
-  cuishe_group: { name: "Cuishe group", pages: ["cuishe", "madrecuixe", "bicuixe", "barril", "tobaziche"] },
+  // Agave karwinskii goes by five names in the deck. Each line shows the name its menu used (karwinskiiNames);
+  // this key is left only for lines that say "karwinskii" and nothing else.
+  cuishe_group: { name: "Karwinskii", pages: [] },
   americana_group: { name: "Americana group", pages: [] },
   rhodacantha_group: { name: "Rhodacantha group", pages: [] },
   x_lechuguilla: { name: "Lechuguilla", pages: [] },
 };
+
+/**
+ * The deck card(s) a karwinskii line names, as the menu wrote it (decided 3 Dec 2026): Madrecuixe, Bicuixe,
+ * Tobaziche, Barril or Cuishe. Counting rules are unchanged: the pipeline still counts all five as one species.
+ */
+export function karwinskiiNames(line: string): string[] {
+  const t = line.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const out = new Set<string>();
+  if (/\bmadre\s?cuis?[hx]es?\b/.test(t)) out.add("madrecuixe");
+  if (/\bbicuis?[hx]es?\b/.test(t)) out.add("bicuixe");
+  if (/\btoba[sz]iches?\b/.test(t)) out.add("tobaziche");
+  if (/\bbarril(es)?\b/.test(t)) out.add("barril");
+  if (/(^|[^a-z])cuis?[hx]es?\b/.test(t.replace(/\bmadre\s+cuis?[hx]es?\b/g, ""))) out.add("cuishe");
+  return [...out];
+}
 
 const PAGE = 1000;
 
@@ -63,7 +80,7 @@ type VenueRow = {
   lat: number | null; lng: number | null; website: string | null; venue_type: string | null; chain_status: string | null;
   verification_tier: string | null; last_checked_at: string | null;
 };
-type ClaimRow = { venue_id: string; species_slug: string | null; species_group: string | null; snapshot_id: string | null };
+type ClaimRow = { venue_id: string; species_slug: string | null; species_group: string | null; snapshot_id: string | null; line_text: string | null };
 type SnapshotRow = { id: string; venue_id: string; url: string; fetched_at: string };
 
 async function load(): Promise<PublicVenueData> {
@@ -82,7 +99,7 @@ async function load(): Promise<PublicVenueData> {
     .select("id, slug, name, address, city, region, lat, lng, website, venue_type, chain_status, verification_tier, last_checked_at")
     .eq("status", "published").eq("country_code", "US").order("id").range(a, b));
   const claims = await readAll<ClaimRow>((a, b) => db.from("venue_claims")
-    .select("venue_id, species_slug, species_group, snapshot_id")
+    .select("venue_id, species_slug, species_group, snapshot_id, line_text")
     .eq("state", "approved").or(`expires_at.is.null,expires_at.gt.${now}`).order("id").range(a, b));
   const snapshots = await readAll<SnapshotRow>((a, b) => db.from("venue_menu_snapshots")
     .select("id, venue_id, url, fetched_at").eq("status", "ok").order("id").range(a, b));
@@ -98,9 +115,16 @@ async function load(): Promise<PublicVenueData> {
   for (const v of venues) {
     if (v.lat == null || v.lng == null) continue;
     const mine = byVenue.get(v.id) ?? [];
-    const species = [...new Set(mine.map((c) => c.species_slug ?? c.species_group).filter((s): s is string => !!s && s !== "espadin"))];
-    // Same rule as staging: a venue shows only while at least two non-espadín species are live.
-    if (species.length < 2) continue;
+    const keys = mine.flatMap((c) => {
+      if (c.species_group === "cuishe_group") { const named = karwinskiiNames(c.line_text ?? ""); return named.length ? named : ["cuishe_group"]; }
+      return [c.species_slug ?? c.species_group];
+    });
+    let species = [...new Set(keys.filter((s): s is string => !!s && s !== "espadin"))];
+    // A bare "karwinskii" chip adds nothing once a line has named the card (Madrecuixe, Barril...).
+    if (species.some((s) => ["madrecuixe", "bicuixe", "tobaziche", "barril", "cuishe"].includes(s))) species = species.filter((s) => s !== "cuishe_group");
+    // Same rule as staging: at least two non-espadín species, the five karwinskii names counting as one.
+    const distinct = new Set(species.map((s) => (["madrecuixe", "bicuixe", "tobaziche", "barril", "cuishe", "cuishe_group"].includes(s) ? "karwinskii" : s)));
+    if (distinct.size < 2) continue;
     const snaps = mine.map((c) => (c.snapshot_id ? snapById.get(c.snapshot_id) : undefined)).filter((s): s is SnapshotRow => !!s);
     snaps.sort((a, b) => b.fetched_at.localeCompare(a.fetched_at));
     const menu = snaps.find((s) => { try { return new URL(s.url).pathname.replace(/\/$/, "") !== ""; } catch { return false; } });
