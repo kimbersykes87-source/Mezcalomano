@@ -89,6 +89,16 @@ export default function ContactForm() {
     };
   }, [turnstileSiteKey]);
 
+  // "Report a problem" and "Tell us" links on Find it near you open this form with ?venue=<slug>; start the message for them.
+  const messageRef = useRef<HTMLTextAreaElement | null>(null);
+  useEffect(() => {
+    const venue = new URLSearchParams(window.location.search).get("venue");
+    if (!venue || !messageRef.current || messageRef.current.value) return;
+    messageRef.current.value = venue === "suggest"
+      ? "A place with a real agave list I'd like to suggest (name, city and website):\n"
+      : `Problem with a listing on Find it near you (${venue.slice(0, 120)}):\n`;
+  }, []);
+
   const [successVisible, setSuccessVisible] = useState(false);
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
@@ -251,6 +261,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          ref={messageRef}
           className="form-textarea"
           placeholder="Tell us what’s on your mind"
           required

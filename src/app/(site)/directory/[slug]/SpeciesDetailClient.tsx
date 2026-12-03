@@ -8,6 +8,7 @@ import { producerLinks } from "@/lib/producers";
 import { speciesDirectorySlug } from "@/lib/slug";
 import type { Species } from "@/types/species";
 import { cardImageAlt, compassWords, managementLabel, sizeClassLabel, uniqueProducerNames } from "@/lib/species-meta";
+import WhereToFind from "@/components/WhereToFind";
 
 /** The compass cell holds three words in this order. */
 const COMPASS_SLOTS = ["Smoke", "Agave", "Fermentation"];
@@ -325,6 +326,8 @@ export default function SpeciesDetailClient({
           ) : null}
         </section>
       ) : null}
+
+      <WhereToFind slug={slug} name={species.common_name} />
 
       {faq.length > 0 ? (
         <section className="d-sec d-faq" aria-labelledby="faq-title">

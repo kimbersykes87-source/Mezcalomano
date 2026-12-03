@@ -30,6 +30,12 @@ export default function MapLayout({
             COMERCAM, the council that certifies mezcal. Others grow wild in a few places only, so the word mezcal can
             mean very different agaves depending on the region.
           </p>
+          {process.env.NEXT_PUBLIC_VENUES_LAYER === "1" ? (
+            <p>
+              Want to taste them? <Link href="/find">Find it near you</Link> lists US bars, restaurants and shops whose
+              own menus or shelves name agaves beyond espadín.
+            </p>
+          ) : null}
           <p>
             Every species has its own page in the <Link href="/directory">agave directory</Link> with its size, flavor
             notes and producers, and our <Link href="/sources">Sources page</Link> lists where each fact comes from.

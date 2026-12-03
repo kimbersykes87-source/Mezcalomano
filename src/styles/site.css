@@ -844,3 +844,75 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .m-about p{margin:0 0 14px;font-size:18px;line-height:1.6}
 .m-about a{text-decoration:underline}
 @media (max-width:600px){.a-body h2{font-size:28px}.m-about .s-wrap{padding-top:28px;padding-bottom:40px}.m-about p{font-size:16px}}
+
+/* ---------- Find it near you (/find) ---------- */
+.f-head h1{white-space:normal}
+.f-root .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f-controls .s-wrap{padding-bottom:20px}
+.f-row{display:flex;flex-wrap:wrap;gap:12px}
+.f-search{flex:1 1 320px;min-width:0}
+.f-search input,.f-select select{width:100%;height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;font-weight:300;letter-spacing:.03em;outline:0}
+.f-search input::placeholder{color:#D4D3CB}
+.f-search input:focus,.f-select select:focus{border-color:#FFFFFF}
+.f-select{flex:0 1 260px;min-width:0}
+.f-select select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#D4D3CB 50%),linear-gradient(135deg,#D4D3CB 50%,transparent 50%);background-position:calc(100% - 24px) 23px,calc(100% - 18px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.f-select option{background:#2F322F;color:#FFFFFF}
+.f-locate{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-locate:disabled{opacity:.7;cursor:default}
+.f-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.f-chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-chip[aria-pressed="true"]{background:#84866D;border-color:#84866D}
+.f-mapbtn{display:none;margin-left:auto}
+.f-note{margin-top:10px;font-size:14px;color:#D4D3CB}
+.f-body .s-wrap{padding-bottom:72px}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.f-list-wrap{min-width:0}
+.f-count{margin:0 0 12px;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.f-list{display:flex;flex-direction:column;gap:12px}
+.f-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.f-card.on{border-color:#DFB725}
+.f-card-head{display:flex;align-items:baseline;gap:10px;width:100%;padding:0;border:0;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
+.f-name{flex:1 1 auto;min-width:0;font-size:24px;line-height:1.1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.f-dist{flex:none;font-size:14px;font-weight:400;color:#84866D;white-space:nowrap}
+.f-dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:#DFB725;transform:translateY(-2px)}
+.f-dot.ring{background:transparent;border:3px solid #DFB725}
+.f-meta{margin-top:6px;font-size:14px;color:#D4D3CB}
+.f-species{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.f-sp{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:700;font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+a.f-sp:hover{border-color:#FFFFFF}
+.f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
+.f-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font-size:14px}
+.f-links a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:#DFB725;text-underline-offset:3px}
+.f-links a.f-report{margin-left:auto;text-decoration-color:#84866D;color:#D4D3CB}
+.f-more{margin-top:16px;width:100%;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-empty{padding:28px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:17px;color:#E6E4DA}
+.f-empty p+p{margin-top:10px}
+.f-empty a{text-decoration:underline;text-underline-offset:3px}
+.f-map-wrap{position:sticky;top:16px;min-width:0}
+.f-map{height:calc(100vh - 120px);min-height:480px;max-height:820px;border-radius:16px;border:1px solid rgba(255,255,255,.14);overflow:hidden;background:#2B2D2A}
+.f-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:#D4D3CB}
+.f-legend span{display:inline-flex;align-items:center;gap:8px}
+.f-legend .f-dot{transform:none}
+.f-map .maplibregl-ctrl-attrib{background:rgba(39,41,38,.85);color:#D4D3CB}
+.f-map .maplibregl-ctrl-attrib a{color:#D4D3CB}
+@media (max-width:900px){
+.f-select{flex:1 1 100%}
+.f-locate{flex:1 1 100%;justify-content:center}
+.f-mapbtn{display:inline-block}
+.f-grid{grid-template-columns:1fr}
+.f-map-wrap{display:none;position:static}
+.f-grid.map-open .f-map-wrap{display:block}
+.f-grid.map-open .f-list-wrap{display:none}
+.f-map{height:70vh;min-height:380px}
+.f-name{font-size:22px}
+.f-links a.f-report{margin-left:0}
+}
+
+/* Species pages: Where to find it */
+.d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.d-find li a.d-find-v{display:block;height:100%;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.d-find li a.d-find-v:hover{border-color:#FFFFFF}
+.d-find b{display:block;font-size:21px;line-height:1.1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.d-find li span{display:block;margin-top:6px;font-size:14px;color:#D4D3CB}
+.d-find .d-maplink{margin-top:20px}
+@media (max-width:900px){.d-find ol{grid-template-columns:1fr}}
