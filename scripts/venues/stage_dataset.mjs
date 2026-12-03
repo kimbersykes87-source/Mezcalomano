@@ -173,6 +173,24 @@ if (fs.existsSync(storesFile)) for (const s of JSON.parse(fs.readFileSync(stores
   });
 }
 
+// One website carried by differently named places, or by places in several states, is usually Overture giving
+// a site to the wrong business (3 Dec check: grandliquors.com on a Grover Beach store and an Astoria, NY store).
+// A branch chain keeps one name in one state; anything else waits for a person.
+{
+  const G = /\b(the|liquors?|wines?|spirits?|beverages?|bottle|shop|store|market|deli|bar|grill|restaurant|cantina|kitchen|cocina|taqueria|tavern|pub|lounge|cafe|co|inc|llc|corp|and)\b/gi;
+  const key = (n) => (String(n ?? "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(G, " ").trim().split(/\s+/)[0] || "").replace(/s$/, "");
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const byHost = new Map();
+  for (const s of staged) { const h = host(s.website); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(s); }
+  for (const group of byHost.values()) {
+    if (new Set(group.map((s) => s.state)).size < 2 && new Set(group.map((s) => key(s.name))).size < 2) continue;
+    // Keep the places whose name is in the website address, when they are all in one state; hold the rest.
+    const h = host(group[0].website).replace(/[^a-z0-9]/g, "");
+    const own = group.filter((s) => key(s.name).length >= 3 && h.includes(key(s.name)));
+    const ownOk = new Set(own.map((s) => s.state)).size === 1;
+    for (const s of group) if (s.decision === "publish" && !(ownOk && own.includes(s))) { s.decision = "hold"; s.reasons = ["website_shared_by_different_businesses"]; }
+  }
+}
 fs.writeFileSync(path.join(OUT, "staged_venues.json"), JSON.stringify(staged, null, 1));
 const pub = staged.filter((s) => s.decision === "publish" && s.lat && s.lng);
 fs.writeFileSync(path.join(OUT, "venues_public.geojson"), JSON.stringify({
