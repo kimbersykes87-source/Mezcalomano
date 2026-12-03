@@ -244,13 +244,17 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                   <Link className="l-card" href={`/directory/${c.slug}`}>
                     <div className="im">
                       {c.usCount > 0 ? (
-                        <span className="l-badge" title={`${c.usCount} ${c.usCount === 1 ? "maker sells" : "makers sell"} it in the US`}>
-                          <ParcelIcon size={13} /> <span className="l-badge-w">Order</span> <b className="l-badge-n">{c.usCount}</b>
+                        <span className="l-stat" title={`${c.usCount} ${c.usCount === 1 ? "maker sells" : "makers sell"} it in the US`}>
+                          <ParcelIcon size={14} />
+                          <span className="l-stat-w">Order</span>
+                          <b>{c.usCount}</b>
                         </span>
                       ) : null}
                       {places[c.slug] ? (
-                        <span className="l-badge l-badge-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} in ${stateName} to visit`}>
-                          <PinIcon size={13} /> <span className="l-badge-w">Visit</span> <b className="l-badge-n">{places[c.slug]}</b>
+                        <span className="l-stat l-stat-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} to visit in ${stateName}`}>
+                          <PinIcon size={14} />
+                          <span className="l-stat-w">Visit</span>
+                          <b>{places[c.slug]}</b>
                         </span>
                       ) : null}
                       <AgaveImage src={c.img} alt={cardImageAlt(c.name, c.sci)} />

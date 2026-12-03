@@ -413,7 +413,6 @@
 .l-card{display:block;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);overflow:hidden}
 .l-card .im{aspect-ratio:1/1;padding:16px;position:relative;background:radial-gradient(circle at 50% 45%,rgba(132,134,109,.22),rgba(132,134,109,0) 70%)}
 .l-card img{display:block;width:100%;height:100%;object-fit:contain}
-.l-badge{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:#84866D;color:#14150F;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;justify-content:center;text-align:center}
 .l-card .tx{padding:6px 18px 18px}
 .l-card h3{margin:0;font-size:26px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
 .l-card p{margin:6px 0 0;font-size:15px;font-style:italic;font-weight:300;color:#D4D3CB}
@@ -456,7 +455,6 @@
 .l-card .tx{padding:4px 12px 14px}
 .l-card h3{font-size:19px}
 .l-card p{font-size:13px}
-.l-badge{font-size:10px;left:8px;top:8px;padding:4px 8px}
 .l-how{margin-top:48px}
 .l-how .s-wrap{padding-top:40px;padding-bottom:40px}
 .l-steps{grid-template-columns:1fr}
@@ -1019,15 +1017,18 @@ button.f-sp:hover{border-color:#FFFFFF}
 .d-cta-alt{background:transparent;border:1px solid #84866D;color:#FFFFFF!important}
 .d-cta-n{color:#DFB725;text-transform:none;letter-spacing:.02em}
 .d-eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#DFB725}
-.l-badge svg,.l-findlink svg{display:inline-block;flex:none}
+.l-findlink svg{display:inline-block;flex:none}
 .l-findlink{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.l-card .l-badge{display:inline-flex;align-items:center;gap:5px}
-.l-card .l-badge-visit{left:auto;right:12px;background:#DFB725}
-/* The number in a badge changes (by agave, and by the visitor's state for Visit): terracotta, white text for contrast. */
-.l-badge-n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#B86744;color:#FFFFFF;font-weight:400;text-align:center}
-@media (max-width:900px){.l-card .l-badge-visit{right:8px}}
-/* Narrow cards: the icon stands for the word, which stays for screen readers. */
-@media (max-width:600px){.l-badge-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* Directory card stats: Order (makers selling in the US) top left, Visit (places in the visitor's state) top right.
+   One quiet dark capsule each over the plant; the number is the thing that changes, so it carries the color
+   (terracotta, set large and bold so it reads on the dark capsule). */
+.l-stat{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#D4D3CB;line-height:1}
+.l-stat-visit{left:auto;right:12px}
+.l-stat svg{display:block;flex:none}
+.l-stat-w{font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.l-stat b{font-size:18px;font-weight:700;font-stretch:75%;letter-spacing:.02em;color:#B86744;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.l-stat{top:8px;left:8px;height:28px;padding:0 9px 0 8px;gap:5px}.l-stat-visit{left:auto;right:8px}.l-stat b{font-size:17px}}
+@media (max-width:600px){.l-stat-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .l-findlink{margin-top:6px}
 .l-findlink a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
 .d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
