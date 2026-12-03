@@ -1,0 +1,225 @@
+# Mezcal bars named in guides (Mezcalistas, Punch, Wine Enthusiast, InsideHook, The Daily Meal), collected 2026-11-30.
+# Name|City|State. Discovery only: a venue counts only after its own site is verified.
+Las Almas Rotas|Dallas|TX
+Clavel Mezcalería|Baltimore|MD
+The Cabinet|New York|NY
+Odin Mezcalería|Oakland|CA
+Pretty Decent|Louisville|KY
+Crisol|Tucson|AZ
+Monstera Mezcalería|St. Louis|MO
+Colonia Verde|Brooklyn|NY
+La Josie|Chicago|IL
+Mírate|Los Angeles|CA
+Barcoa|Phoenix|AZ
+Cosme|New York|NY
+Madre|Los Angeles|CA
+Bar Sótano|Chicago|IL
+Fern Bar|Kansas City|MO
+Exo Roast|Tucson|AZ
+Santo Mezcal|Santa Barbara|CA
+Cultura|Carmel-by-the-Sea|CA
+Sazón|Santa Fe|NM
+The Oaxaca Club|Jacksonville Beach|FL
+Bakan|Miami|FL
+Oxomoco|Brooklyn|NY
+Claro|Brooklyn|NY
+La Lonchería|Brooklyn|NY
+Espíritu|New Orleans|LA
+La Doña Mezcalería|Denver|CO
+Adelita's Cocina y Cantina|Denver|CO
+Mama Rabbit|Las Vegas|NV
+La Viuda Negra|Dallas|TX
+El Come Taco|Dallas|TX
+Las Perlas|Austin|TX
+Seven Grand|Austin|TX
+Madre|West Hollywood|CA
+Mezcalería Oaxaca|Seattle|WA
+Mezcalería Las Chupacabras|St. Louis|MO
+Mezcalito|San Francisco|CA
+Casa Mezcal|New York|NY
+Casi Cielo|Atlanta|GA
+La Piña|Milwaukee|WI
+Fandi Mata|Brooklyn|NY
+Little Oaxaca|Brooklyn|NY
+Guelaguetza|Los Angeles|CA
+La Cava del Tequila|Orlando|FL
+Whisler's|Austin|TX
+Mezcalería Tobalá|Austin|TX
+Techo Mezcaleria|Austin|TX
+Drink|Boston|MA
+Minero|Charleston|SC
+Casa Borrega|New Orleans|LA
+Mayahuel|New York|NY
+Teote|Portland|OR
+Espita Mezcaleria|Washington|DC
+Agave Uptown|Oakland|CA
+Bar Mosto|San Francisco|CA
+Cantina Los Mayas|San Francisco|CA
+Flores|San Francisco|CA
+Holy Mountain|San Francisco|CA
+Lolo|San Francisco|CA
+Nopalito|San Francisco|CA
+Comal|Berkeley|CA
+Bar César|Oakland|CA
+Mesa Maguey|Oakland|CA
+Nido's Backyard|Oakland|CA
+Prizefighter|Emeryville|CA
+Cantina Alley|Sacramento|CA
+La Cosecha|Sacramento|CA
+Mayahuel|Sacramento|CA
+Golden Era|Nevada City|CA
+Copita|Sausalito|CA
+Chispa|Napa|CA
+Copal|Santa Cruz|CA
+Campo del Sol|Solvang|CA
+Daisy|Sherman Oaks|CA
+Caló|Los Angeles|CA
+ATLA|Venice|CA
+El Nopal|Los Angeles|CA
+La Cuevita|Los Angeles|CA
+Nativo|Los Angeles|CA
+Sagrado Mezcaleria|Los Angeles|CA
+Salazar|Los Angeles|CA
+Chulita|Venice|CA
+Chestnut Club|Santa Monica|CA
+Vacation Bar|Santa Ana|CA
+Maizano|Costa Mesa|CA
+Cantina Mayahuel|San Diego|CA
+La Puerta|San Diego|CA
+Kettner Exchange|San Diego|CA
+Camino Riviera|San Diego|CA
+Quixote|San Diego|CA
+Oculto 477|San Diego|CA
+Tahona|San Diego|CA
+Century Room|Tucson|AZ
+Westbound|Tucson|AZ
+Bacanora|Phoenix|AZ
+El Charro Hipster|Phoenix|AZ
+Ladera Taverna y Cocina|Phoenix|AZ
+Chico Malo|Phoenix|AZ
+Centrico|Phoenix|AZ
+Ghost Donkey|Phoenix|AZ
+Tequila 61|Anchorage|AK
+Mezcaleria Alma|Denver|CO
+Palenque|Denver|CO
+Bruto|Denver|CO
+Malinche Audio Bar|Denver|CO
+Ghost Donkey|Denver|CO
+Palenque Cocina y Agaveria|Littleton|CO
+Jimmy's|Aspen|CO
+Coyote Mezcaleria|Buena Vista|CO
+Mezcal|New Haven|CT
+Tequila Mockingbird|New Canaan|CT
+Amparo|Washington|DC
+barmini|Washington|DC
+dLeña|Washington|DC
+El Chucho|Washington|DC
+Grand Cata|Washington|DC
+Maiz64|Washington|DC
+Mezcalero|Washington|DC
+Mi Vida|Washington|DC
+Oyamel|Washington|DC
+Paraiso Taqueria|Washington|DC
+Agave 308|Key West|FL
+La Yolanda Mezcaleria|Miami|FL
+Mezcalista|Miami|FL
+Taco Lu|Jacksonville Beach|FL
+Bone Garden Cantina|Atlanta|GA
+Tortuga y Chango|Atlanta|GA
+El Tesoro|Atlanta|GA
+Pata Negra Mezcaleria|Atlanta|GA
+Patria Cocina|Atlanta|GA
+Encore Saloon|Honolulu|HI
+Diablo & Sons|Boise|ID
+Bar Bakoa|Downers Grove|IL
+Big Star|Chicago|IL
+Estereo|Chicago|IL
+Frontera Grill|Chicago|IL
+La Mez Agave Lounge|Chicago|IL
+Osito's Tap|Chicago|IL
+Takito|Chicago|IL
+Bien Trucha|Geneva|IL
+A Toda Madre|Glen Ellyn|IL
+Quiubo|Naperville|IL
+Mercado|Fort Wayne|IN
+Port Fonda|Lawrence|KS
+Frida 602|Covington|KY
+Cure|New Orleans|LA
+Cielo Rojo|Silver Spring|MD
+Amuleto|Waltham|MA
+Ole|Cambridge|MA
+Lone Star Taco Bar|Boston|MA
+Tres Gatos|Boston|MA
+Mezcal|Worcester|MA
+Painted Burro|Somerville|MA
+Mezcal Mexican Kitchen|Ferndale|MI
+M Cantina|Dearborn|MI
+Vecino|Detroit|MI
+Masa & Agave|Minneapolis|MN
+Irene's|Columbia|MO
+Port Fonda|Kansas City|MO
+The Camino|Missoula|MT
+Casa Playa|Las Vegas|NV
+Misterio Mezcal Bar|Las Vegas|NV
+La Reina|Santa Fe|NM
+Joe's Tequila Bar|Santa Fe|NM
+Barrio Costero|Asbury Park|NJ
+Mezcal Kitchen|Jersey City|NJ
+Alma Negra|Brooklyn|NY
+Black Ant|New York|NY
+Cafe Mez|Brooklyn|NY
+Cocina Chente|Bronx|NY
+Covacha|New York|NY
+Gran Electrica|Brooklyn|NY
+IXTA|New York|NY
+La Contenta|New York|NY
+Leyenda|Brooklyn|NY
+La Loba Cantina|New York|NY
+Sembrado|New York|NY
+Superbueno|New York|NY
+Under the Volcano|New York|NY
+Vida Verde|New York|NY
+El Primo|White Plains|NY
+Gallo Pelón|Raleigh|NC
+Mountain Madre|Asheville|NC
+La Ofrenda|Cincinnati|OH
+Noche|Tulsa|OK
+Güero|Portland|OR
+Mextiza|Portland|OR
+Mi Mero Mole|Portland|OR
+Xico|Portland|OR
+Täko|Pittsburgh|PA
+Mezcal Mexican Cantina|Pittsburgh|PA
+Tequilas|Philadelphia|PA
+El Rancho Grande|Providence|RI
+Pancho and Lefty's|Charleston|SC
+Coa Agaveria|Columbia|SC
+Chivo Taqueria|Knoxville|TN
+Butchertown Hall|Nashville|TN
+Calle Onze|Houston|TX
+Mesa Mayo|Dallas|TX
+Vidorra|Dallas|TX
+Cantina El Pitayo|Jarrell|TX
+400 Rabbits|Austin|TX
+Bar Illegal|Austin|TX
+Chapulin Cantina|Austin|TX
+Comedor|Austin|TX
+Licha's Cantina|Austin|TX
+Suerte|Austin|TX
+Este|Austin|TX
+Esquire Tavern|San Antonio|TX
+Elemi|El Paso|TX
+Black Orchid Lounge|El Paso|TX
+La Carta de Oaxaca|Seattle|WA
+Little Water Cantina|Seattle|WA
+The Matador|Seattle|WA
+Mission Cantina|Seattle|WA
+Pablo y Pablo|Seattle|WA
+Super Bueno|Seattle|WA
+Gracia|Seattle|WA
+Little Conejo|Vancouver|WA
+La Jefa|Philadelphia|PA
+El Mezcal Cantina|Philadelphia|PA
+Mixteca|Philadelphia|PA
+Mezcla|Las Vegas|NV
+Comala|Portland|OR

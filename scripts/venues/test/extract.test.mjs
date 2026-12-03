@@ -170,3 +170,68 @@ test("edit distance helper", () => {
   assert.equal(editDistance("tobala", "tobalaa"), 1);
   assert.equal(editDistance("abc", "xyz", 1), 2);
 });
+
+import { stripNegatives } from "../lib/extract.mjs";
+test("bar audit false positives: tequila towns, wine regions, dishes", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table);
+  const r = t("## Agave spirits\nSiete Leguas Anejo Atotonilco El Alto, Jalisco 18\nLágrimas de Dolores Cenizo Mezquital, Durango 16\nCastilla-La Mancha, Spain 2025 12\nPatron El Alto 25\nAltos Plata 8");
+  assert.deepEqual(r.distinctNonEspadin, ["cenizo"]);
+  assert.equal(r.claims.some((c) => c.matched_alias === "alto" || c.species_slug === "castilla"), false);
+  const tq = t("## Agave\nWeber Azul Tequila Blanco, Jalisco 14\nTobalá Mezcal 750ml 20");
+  assert.deepEqual(tq.distinctNonEspadin, ["tobala"]);
+  assert.equal(stripNegatives("salsa verde").trim(), "");
+});
+
+test("alto and verde need mezcal on the same line; vinho verde never counts", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nAltos Plata, or Alto Reposado 8\nLucero Verde 40\nVINHO VERDE 14\nTobalá 750ml 20"), ["tobala"]);
+  assert.ok(t("## Mezcal\nMal Bien Maguey Verde Mezcal 750ml 18\nTobalá 750ml 20").includes("verde"));
+});
+
+test("tequila sections and bare Cimarron do not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Tequila\nCimarron | 7.00\nTobala Reposado | 12\n## Mezcal\nCómplice Tobalá | 24"), ["tobala"]);
+  assert.deepEqual(t("## Mezcal\nCimarron | 7.00\nCómplice Tobalá | 24"), ["tobala"]);
+});
+
+test("verde counts only as maguey verde or agave verde", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nAmaras Verde Espadin Mezcal $18\nTobalá 750ml 20"), ["tobala"]);
+  assert.ok(t("## Mezcal\nMaguey Verde mezcal, San Luis Potosí 14\nTobalá 750ml 20").includes("verde"));
+});
+
+test("Noble Coyote brand and chocolate mexicano do not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "pdf" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nVolando Mezcal Joven Noble Coyote Jabali 14\nCHOCOLATE MEXICANO ........ 6"), ["jabali"]);
+});
+
+test("maguey verde salmiana is one species; Nobel Coyote is a brand", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t('## Mezcal\nMaguey verde "salmiana" / 42.1% - $21'), ["salmiana"]);
+  assert.deepEqual(t("## Mezcal\nNobel Coyote Jabalí - 34"), ["jabali"]);
+});
+
+test("weber azul in a long description does not count", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  const prose = "Mezcal je slovo používané pro široké spektrum destilátů vyráběného z agáve, například Agave tequilana Weber azul, 40% a dalších druhů.";
+  assert.deepEqual(t(`## Mezcal\n${prose}\nBRUXO 3 (Barril, OAXACA) 14`), ["cuishe_group"]);
+});
+
+test("a venue name or page title is not a pour", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.deepEqual(t("## Mezcal\nCuishe Cocina Mexicana | Mexican Restaurant in Stone Oak\nTOBALA 1 oz 12"), ["tobala"]);
+});
+
+test("a bare name inside a counted mezcal list is lifted; a lone one is not", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  const list = "## Mezcal\nRey Campero Tepeztate $19\nDixeebe Pulquero\nDel Maguey Tobala $27\nBozal Jabali $24";
+  assert.ok(t(list).includes("pulquero"));
+  assert.equal(t("## Drinks\nDixeebe Pulquero\nHouse margarita 12").includes("pulquero"), false);
+  // tequila rule is never lifted
+  assert.equal(t("## Tequila\nCimarron | 7.00\n## Mezcal\nTepeztate $19\nTobala $20\nJabali $24").includes("cimarron"), false);
+});
+
+test("Rayo Seco is a brand on menus too", () => {
+  const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
+  assert.equal(t("## Mezcal\nRayo Seco, Sacatoro $12/ $19\nTepeztate $19\nTobala $20").includes("rayo"), false);
+});

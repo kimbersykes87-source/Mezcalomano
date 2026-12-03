@@ -1,0 +1,370 @@
+{
+ "_note": "Agave in the City: 40 cities, one per deck agave. Ranks 1 to 20 from the Cities sheet (2026-11-29); 21 to 40 proposed by Claude 2026-11-30. 2026-11-30 full search: seven cities with fewer than 4 non-espadin species swapped for the strongest unused cities (field 'replaces'). localities = Overture locality names rolled into that city.",
+ "cities": [
+  {
+   "rank": 1,
+   "city": "New York",
+   "state": "NY",
+   "localities": [
+    "New York",
+    "Brooklyn",
+    "Bronx",
+    "Astoria",
+    "Long Island City",
+    "Queens"
+   ]
+  },
+  {
+   "rank": 2,
+   "city": "Los Angeles",
+   "state": "CA",
+   "localities": [
+    "Los Angeles",
+    "Santa Monica",
+    "Pasadena",
+    "Long Beach",
+    "Venice"
+   ]
+  },
+  {
+   "rank": 3,
+   "city": "Austin",
+   "state": "TX",
+   "localities": [
+    "Austin"
+   ]
+  },
+  {
+   "rank": 4,
+   "city": "San Francisco Bay Area",
+   "state": "CA",
+   "localities": [
+    "San Francisco",
+    "Oakland",
+    "Berkeley",
+    "San Jose"
+   ]
+  },
+  {
+   "rank": 5,
+   "city": "Chicago",
+   "state": "IL",
+   "localities": [
+    "Chicago",
+    "Evanston",
+    "Oak Park"
+   ]
+  },
+  {
+   "rank": 6,
+   "city": "Seattle",
+   "state": "WA",
+   "localities": [
+    "Seattle"
+   ]
+  },
+  {
+   "rank": 7,
+   "city": "Denver",
+   "state": "CO",
+   "localities": [
+    "Denver",
+    "Lakewood",
+    "Aurora"
+   ]
+  },
+  {
+   "rank": 8,
+   "city": "Washington",
+   "state": "DC",
+   "localities": [
+    "Washington"
+   ]
+  },
+  {
+   "rank": 9,
+   "city": "Phoenix",
+   "state": "AZ",
+   "localities": [
+    "Phoenix",
+    "Scottsdale",
+    "Tempe"
+   ]
+  },
+  {
+   "rank": 10,
+   "city": "Las Vegas",
+   "state": "NV",
+   "localities": [
+    "Las Vegas",
+    "Henderson"
+   ]
+  },
+  {
+   "rank": 11,
+   "city": "Tucson",
+   "state": "AZ",
+   "localities": [
+    "Tucson"
+   ]
+  },
+  {
+   "rank": 12,
+   "city": "Dallas",
+   "state": "TX",
+   "localities": [
+    "Dallas",
+    "Plano",
+    "Fort Worth",
+    "Arlington"
+   ]
+  },
+  {
+   "rank": 13,
+   "city": "Portland",
+   "state": "OR",
+   "localities": [
+    "Portland"
+   ]
+  },
+  {
+   "rank": 14,
+   "city": "Miami",
+   "state": "FL",
+   "localities": [
+    "Miami",
+    "Miami Beach"
+   ]
+  },
+  {
+   "rank": 15,
+   "city": "San Diego",
+   "state": "CA",
+   "localities": [
+    "San Diego"
+   ]
+  },
+  {
+   "rank": 16,
+   "city": "Atlanta",
+   "state": "GA",
+   "localities": [
+    "Atlanta",
+    "Decatur"
+   ]
+  },
+  {
+   "rank": 17,
+   "city": "Houston",
+   "state": "TX",
+   "localities": [
+    "Houston"
+   ]
+  },
+  {
+   "rank": 18,
+   "city": "San Antonio",
+   "state": "TX",
+   "localities": [
+    "San Antonio"
+   ]
+  },
+  {
+   "rank": 19,
+   "city": "New Orleans",
+   "state": "LA",
+   "localities": [
+    "New Orleans"
+   ]
+  },
+  {
+   "rank": 20,
+   "city": "Santa Fe",
+   "state": "NM",
+   "localities": [
+    "Santa Fe"
+   ]
+  },
+  {
+   "rank": 21,
+   "city": "Philadelphia",
+   "state": "PA",
+   "localities": [
+    "Philadelphia"
+   ]
+  },
+  {
+   "rank": 22,
+   "city": "Boston",
+   "state": "MA",
+   "localities": [
+    "Boston",
+    "Cambridge",
+    "Somerville"
+   ]
+  },
+  {
+   "rank": 23,
+   "city": "Minneapolis",
+   "state": "MN",
+   "localities": [
+    "Minneapolis",
+    "Saint Paul",
+    "St. Paul"
+   ]
+  },
+  {
+   "rank": 24,
+   "city": "Nashville",
+   "state": "TN",
+   "localities": [
+    "Nashville"
+   ]
+  },
+  {
+   "rank": 25,
+   "city": "Salt Lake City",
+   "state": "UT",
+   "localities": [
+    "Salt Lake City"
+   ]
+  },
+  {
+   "rank": 26,
+   "city": "Boulder",
+   "state": "CO",
+   "localities": [
+    "Boulder"
+   ],
+   "replaces": "Albuquerque"
+  },
+  {
+   "rank": 27,
+   "city": "Sacramento",
+   "state": "CA",
+   "localities": [
+    "Sacramento"
+   ]
+  },
+  {
+   "rank": 28,
+   "city": "Kansas City",
+   "state": "MO",
+   "localities": [
+    "Kansas City"
+   ]
+  },
+  {
+   "rank": 29,
+   "city": "St. Louis",
+   "state": "MO",
+   "localities": [
+    "St. Louis",
+    "Saint Louis"
+   ]
+  },
+  {
+   "city": "Tulsa",
+   "state": "OK",
+   "localities": [
+    "Tulsa",
+    "Broken Arrow"
+   ],
+   "rank": 30,
+   "replaces": "Charlotte"
+  },
+  {
+   "rank": 31,
+   "city": "Orange County",
+   "state": "CA",
+   "localities": [
+    "Anaheim",
+    "Santa Ana",
+    "Costa Mesa",
+    "Irvine",
+    "Fullerton",
+    "Newport Beach",
+    "Huntington Beach"
+   ],
+   "replaces": "Raleigh Durham"
+  },
+  {
+   "rank": 32,
+   "city": "Detroit",
+   "state": "MI",
+   "localities": [
+    "Detroit",
+    "Ferndale"
+   ]
+  },
+  {
+   "rank": 33,
+   "city": "Pittsburgh",
+   "state": "PA",
+   "localities": [
+    "Pittsburgh"
+   ]
+  },
+  {
+   "rank": 34,
+   "city": "Baltimore",
+   "state": "MD",
+   "localities": [
+    "Baltimore"
+   ]
+  },
+  {
+   "rank": 35,
+   "city": "Jersey City",
+   "state": "NJ",
+   "localities": [
+    "Jersey City",
+    "Hoboken"
+   ],
+   "replaces": "Columbus"
+  },
+  {
+   "rank": 36,
+   "city": "Orlando",
+   "state": "FL",
+   "localities": [
+    "Orlando"
+   ]
+  },
+  {
+   "city": "Knoxville",
+   "state": "TN",
+   "localities": [
+    "Knoxville"
+   ],
+   "rank": 37,
+   "replaces": "Charleston"
+  },
+  {
+   "rank": 38,
+   "city": "Oklahoma City",
+   "state": "OK",
+   "localities": [
+    "Oklahoma City"
+   ]
+  },
+  {
+   "city": "Flagstaff",
+   "state": "AZ",
+   "localities": [
+    "Flagstaff"
+   ],
+   "rank": 39,
+   "replaces": "Honolulu"
+  },
+  {
+   "rank": 40,
+   "city": "Louisville",
+   "state": "KY",
+   "localities": [
+    "Louisville"
+   ],
+   "replaces": "El Paso"
+  }
+ ]
+}

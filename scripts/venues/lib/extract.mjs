@@ -34,6 +34,9 @@ const ORIGIN_RE = /\b(san|santa|santo|santiago|villa|ejutla|matatlan|miahuatlan|
 const FUNCTION_WORDS = new Set(["the", "a", "an", "of", "and", "with", "is", "are", "our", "your", "to", "for", "in", "on", "that", "this",
   "de", "del", "la", "el", "los", "las", "un", "una", "con", "y", "que", "es", "en", "para", "por", "su", "sus", "se", "al", "lo", "todo", "esto"]);
 
+// Botany prose about a plant, not a pour ("common names include alto, bruto and lechuguilla").
+const PLANT_PROSE_RE = /\b(common names?|also (known|called)|known as|is called|are called|names include|tend to|can take up to|takes? up to \d+ years|is perhaps|grows? all over|are found|just about everywhere|nomenclature|is approximately|along with the tails|distillates and|sometimes nutty|most (are|popular)|primarily grown|is grown in|are grown in|different agave species|agave species by)\b/;
+
 function functionWordCount(line) {
   return foldAccents(line).split(/[^a-z]+/).filter((w) => FUNCTION_WORDS.has(w)).length;
 }
@@ -112,13 +115,21 @@ function detectFeatures(line) {
 function headingKindOf(heading) {
   const f = foldAccents(heading);
   if (HEADING_COCKTAIL_RE.test(f) && !HEADING_AGAVE_RE.test(f)) return "cocktail";
+  // A tequila section is not mezcal evidence (Denver sweep: "Cimarron | 7.00" was a tequila).
+  if (/\btequilas?\b/.test(f) && !/\bmezcal(es)?\b|\bmescal\b|\bmaguey\b|\bdestilados?\b/.test(f)) return "tequila";
   if (HEADING_AGAVE_RE.test(f)) return "agave";
   return "other";
 }
 
 function classifyHeading(raw, hasAlias) {
   const line = raw.trim();
-  if (/^#{1,6}\s+/.test(line)) return line.replace(/^#{1,6}\s+/, "").trim();
+  if (/^#{1,6}\s+/.test(line)) {
+    const text = line.replace(/^#{1,6}\s+/, "").trim();
+    // Many menu builders set each bottle as a heading ("# Del Maguey Wild Jabali - 47%"). A heading that names an agave
+    // and reads like a product (mezcal word, price or ABV, or a brand separator) is an item, not a section title.
+    if (hasAlias && (detectFeatures(text).count > 0 || /\b(mezcal|maguey|agave|destilado)\b/.test(foldAccents(text)) || /\s[-|\u2013\u2014:]{1,2}\s/.test(text))) return null;
+    return text;
+  }
   if (hasAlias || line.length > 60) return null;
   const f = foldAccents(line);
   const feats = detectFeatures(line);
@@ -164,6 +175,50 @@ function unknownTermsIn(line, heading, table, ctxOk) {
  * @param {boolean} [input.imageOnly] caller knows the menu is a picture
  * @param {object} table result of buildAliasTable()
  */
+// Place names, wine regions, tequila brands and dishes that contain a species word. Removed from a line
+// before matching (found in the 29 Nov 2026 bar audit: "Atotonilco El Alto", "Alto Adige", "Castilla-La Mancha").
+export const NEGATIVE_PHRASES = [
+  /atotonilco\s+el\s+alto/gi, /\blos\s+altos\b/gi, /\baltos\b/gi, /patr[oó]n\s+el\s+alto/gi, /alto\s+adi[gq]e/gi, /puente\s+alto/gi,
+  /castilla[\s,-]+la[\s-]+mancha/gi, /castilla\s+y\s+le[oó]n/gi, /castilla,?\s+(spain|esp)\b/gi, /fernando\s+de\s+castilla/gi, /cava\s+castilla/gi,
+  /\b(chile|salsa|mole|molito|pozole|ceviche|enchiladas?|tomatillo)\s+verde\b/gi, /vinho\s+verde/gi,
+  // "Verde" is a brand word far more often than a species (Amarás Verde and Mezcal Verde are espadín). Keep it only as "maguey verde" or "agave verde".
+  /(?<!maguey\s|agave\s)\bverde\b/gi,
+  // Brand names and food words seen in the Dallas sweep: Noble Coyote is a brand; chocolate mexicano is a dessert.
+  /\bnob(le|ole|el)\s+coyote\b/gi, /\brayo\s+seco\b/gi,
+  /\b(chocolate|caf[eé]|arroz|pan|estilo|plato|sabor|torta|desayuno|queso|caldo|frijoles?|combo|platillo)\s+mexicano\b/gi,
+  // 30 Nov audit: El Mexicano is a tequila brand; "barriles" is also a dish name (Barriles Cheeseburger).
+  /\bel\s+mexicano\b/gi, /\b(hotel|motel|inn|resort)\s+montana\b/gi, /\bbarril(es)?\b(?=[^|]{0,40}\b(\w*burger|cheese|fries|chips|nachos|wings|tacos?)\b)/gi,
+];
+// Words that are also brands or everyday words in Spanish and English. They count only when the same line
+// says mezcal, agave, maguey or destilado (29 Nov audit: "Alto Reposado" was tequila, "Lucero Verde" unclear).
+export const STRICT_LINE_ALIASES = new Set(["alto", "verde", "cimarron"]);
+export function stripNegatives(line) {
+  return NEGATIVE_PHRASES.reduce((t, re) => t.replace(re, (m) => " ".repeat(m.length)), String(line));
+}
+// A line about tequila (and not mezcal) never counts toward a mezcal species.
+const TEQUILA_LINE_RE = /\btequila\b|\bjalisco\b|\bhighlands?\b|\blowlands?\b/;
+const MEZCAL_LINE_RE = /mezcal|maguey|destilado|raicilla|bacanora|sotol|oaxaca|durango|guerrero|puebla|michoacan|san luis|zacatecas|tamaulipas/;
+
+// A name that lacks its own price or agave word ("Dixeebe Pulquero", "Bozal Madrecuishe") still counts when it
+// sits inside a list of counted mezcal lines: at least NEIGHBOUR_MIN counted claims from other lines within
+// NEIGHBOUR_SPAN lines. Only these two reasons can be lifted; tequila, cocktail, prose and brand rules still hold.
+export const NEIGHBOUR_SPAN = 4;
+export const NEIGHBOUR_MIN = 2;
+const LIFTABLE = new Set(["ambiguous_word_no_context", "no_listing_signal"]);
+function promoteByNeighbours(claims, format) {
+  if (format === "ocr") return;
+  const counted = claims.filter((c) => c.counts);
+  for (const c of claims) {
+    if (c.counts || c.reasons.length === 0 || !c.reasons.every((r) => LIFTABLE.has(r))) continue;
+    const near = new Set(counted.filter((o) => o.line_no !== c.line_no && Math.abs(o.line_no - c.line_no) <= NEIGHBOUR_SPAN).map((o) => o.line_no));
+    if (near.size >= NEIGHBOUR_MIN) {
+      c.counts = true;
+      c.confidence = "normal";
+      c.lifted_by = "neighbour_lines";
+    }
+  }
+}
+
 export function analyzeMenu(input, table) {
   const format = input.format || "html";
   const result = {
@@ -188,13 +243,15 @@ export function analyzeMenu(input, table) {
   const seen = new Set();
   const unknown = new Map();
 
+  let lineNo = -1;
   for (const line of lines) {
+    lineNo += 1;
     const folded = foldAccents(line);
     const matchText = toMatchText(line);
     if (HEADING_AGAVE_RE.test(folded)) sawMezcalWord = true;
-    const matches = findMatches(line, table, keys);
+    const matches = findMatches(stripNegatives(line), table, keys);
 
-    const h = classifyHeading(line, matches.length > 0 && !/^#{1,6}\s+/.test(line));
+    const h = classifyHeading(line, matches.length > 0);
     if (h) { heading = h; headingKind = headingKindOf(h); continue; }
 
     const feats = detectFeatures(line);
@@ -209,12 +266,19 @@ export function analyzeMenu(input, table) {
     }
     if (matches.length === 0) continue;
 
-    const isCocktail = headingKind === "cocktail" || COCKTAIL_RE.test(folded);
+    // An ingredient list ("banhez, jabali, rum, lime, sugar") is a cocktail even without the word.
+    const mixers = (folded.match(/\b(lime|sugar|juice|soda|tonic|rum|gin|vodka|vermouth|liqueur|aperol|campari|chartreuse|amaro|cointreau|agave nectar|egg white)\b/g) || []).length;
+    const isCocktail = headingKind === "cocktail" || COCKTAIL_RE.test(folded) || mixers >= 2;
     const words = line.split(/\s+/).length;
     const fnWords = functionWordCount(line);
     const sentence = /[.!?]$/.test(line);
     const proseLike = line.length > 220 || words >= 28 || MARKETING_RE.test(folded)
-      || (feats.count === 0 && (fnWords >= 3 || (fnWords >= 2 && sentence)));
+      || (feats.count === 0 && (fnWords >= 3 || (fnWords >= 2 && sentence)))
+      // A sentence that only names a region is still prose: an origin alone is not a bottle signal.
+      || (!feats.price && !feats.abv && !feats.volume && fnWords >= 5)
+      || PLANT_PROSE_RE.test(folded);
+    // Botany or brand-story sentences stay prose even when they quote percentages.
+    const plantProse = PLANT_PROSE_RE.test(folded);
     const isBlend = hasAny(matchText, BLEND_WORDS);
     const listingBase = !isCocktail && (feats.count >= 1 || agaveHeading) && !(proseLike && feats.count < 2);
     const distinctOnLine = new Set(matches.map((m) => m.entry.id)).size;
@@ -227,10 +291,18 @@ export function analyzeMenu(input, table) {
       const reasons = [];
       let confidence;
       if (isCocktail) reasons.push("cocktail_mention");
-      if (proseLike && feats.count < 2) reasons.push("marketing_or_prose");
+      if ((proseLike && feats.count < 2) || plantProse) reasons.push("marketing_or_prose");
       if (!listingBase && !isCocktail && !proseLike) reasons.push("no_listing_signal");
       if (m.needsContext && !ctxOk) reasons.push("ambiguous_word_no_context");
       if (listLike) reasons.push("multi_species_line");
+      if (TEQUILA_LINE_RE.test(folded) && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_line");
+      if (headingKind === "tequila" && !MEZCAL_LINE_RE.test(folded)) reasons.push("tequila_section");
+      if (e.slug === "weber_azul" && (!/mezcal|maguey|destilado/.test(folded) || line.length > 120)) reasons.push("weber_azul_without_mezcal_listing");
+      if (STRICT_LINE_ALIASES.has(m.alias) && !/mezcal|agave|maguey|destilado/.test(folded)) reasons.push("strict_word_needs_mezcal_on_line");
+      // A page title or venue name ("Cuishe Cocina Mexicana | Mexican Restaurant") is not a pour.
+      if (/\b(restaurant|restaurante|cocina|kitchen|taquer[ia]a|cantina|grill)\b/.test(folded) && !feats.price && !feats.abv) reasons.push("venue_name_or_title");
+      // "Maguey verde (salmiana)" is one plant, not two.
+      if (e.slug === "verde" && /salmiana/.test(folded)) reasons.push("verde_is_salmiana_here");
 
       if (reasons.length > 0) confidence = "weak";
       else confidence = feats.count >= 2 ? "strong" : "normal";
@@ -243,6 +315,7 @@ export function analyzeMenu(input, table) {
         features: { price: feats.price, volume: feats.volume, abv: feats.abv, origin: feats.origin },
         blend: isBlend,
         reasons,
+        line_no: lineNo,
       };
       const isEspadin = e.type === "species" && e.slug === ESPADIN_SLUG;
       if (isEspadin) {
@@ -267,6 +340,7 @@ export function analyzeMenu(input, table) {
     }
   }
 
+  promoteByNeighbours(result.claims, format);
   result.distinctNonEspadin = countDistinct(result.claims);
   result.unknownTerms = [...unknown.values()];
   result.mezcalLines = result.mezcalLines.slice(0, 60);

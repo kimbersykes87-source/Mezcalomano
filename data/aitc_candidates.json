@@ -1,0 +1,24 @@
+{
+ "_note": "Replacement candidates for thin Agave in the City cities (2026-11-30). Same shape as aitc_40_cities.json.",
+ "cities": [
+  {"rank":101,"city":"Boulder","state":"CO","localities":["Boulder"]},
+  {"rank":102,"city":"Orange County","state":"CA","localities":["Anaheim","Santa Ana","Costa Mesa","Irvine","Fullerton","Newport Beach","Huntington Beach"]},
+  {"rank":103,"city":"Palm Springs","state":"CA","localities":["Palm Springs","Palm Desert","Cathedral City"]},
+  {"rank":104,"city":"Santa Barbara","state":"CA","localities":["Santa Barbara"]},
+  {"rank":105,"city":"Tampa","state":"FL","localities":["Tampa","St. Petersburg","Saint Petersburg"]},
+  {"rank":106,"city":"Fort Lauderdale","state":"FL","localities":["Fort Lauderdale"]},
+  {"rank":107,"city":"Asheville","state":"NC","localities":["Asheville"]},
+  {"rank":108,"city":"Savannah","state":"GA","localities":["Savannah"]},
+  {"rank":109,"city":"Richmond","state":"VA","localities":["Richmond"]},
+  {"rank":110,"city":"Milwaukee","state":"WI","localities":["Milwaukee"]},
+  {"rank":111,"city":"Madison","state":"WI","localities":["Madison"]},
+  {"rank":112,"city":"Cincinnati","state":"OH","localities":["Cincinnati"]},
+  {"rank":113,"city":"Louisville","state":"KY","localities":["Louisville"]},
+  {"rank":114,"city":"Providence","state":"RI","localities":["Providence"]},
+  {"rank":115,"city":"Jersey City","state":"NJ","localities":["Jersey City","Hoboken"]},
+  {"rank":116,"city":"Indianapolis","state":"IN","localities":["Indianapolis"]},
+  {"rank":117,"city":"Boise","state":"ID","localities":["Boise"]},
+  {"rank":118,"city":"Portland Maine","state":"ME","localities":["Portland"]},
+  {"rank":119,"city":"Burlington","state":"VT","localities":["Burlington"]}
+ ]
+}

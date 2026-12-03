@@ -1,0 +1,258 @@
+// Licence list adapters for the pilot states (plan v3, Phase 1).
+// Each adapter turns one raw row into a common record, or null when the row is not a retail venue
+// we want (grocery, convenience, wholesale, delivery, temporary, inactive). Pure functions, no network.
+// Output: { licence_state, licence_number, licence_type, licence_status, licence_expires_on,
+//           name, dba, address, city, zip, lat, lng, venue_type }
+// venue_type is 'store', 'bar', 'restaurant' or null when the licence alone cannot say.
+
+const clean = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
+const title = (v) => clean(v).toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+const dateOnly = (v) => {
+  const s = clean(v);
+  if (!s) return null;
+  const m = s.match(/^(\d{4})[-/](\d{2})[-/](\d{2})/) || s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return null;
+  return m[1].length === 4 ? `${m[1]}-${m[2]}-${m[3]}` : `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+};
+const activeByDate = (iso, today) => (iso ? iso >= today : true);
+
+function base(state, number, type, status, expires, name, dba, address, city, zip, lat, lng, venueType) {
+  const nm = clean(dba) || clean(name);
+  if (!nm || !number) return null;
+  return {
+    licence_state: state, licence_number: clean(number), licence_type: type, licence_status: status,
+    licence_expires_on: expires, name: nm, legal_name: clean(name) || null,
+    address: clean(address) || null, city: title(city) || null, zip: clean(zip).slice(0, 5) || null,
+    lat: Number.isFinite(lat) ? lat : null, lng: Number.isFinite(lng) ? lng : null, venue_type: venueType,
+  };
+}
+
+// New York. Dataset 9s3h-dpkz (active list). Keep stores, restaurants, bars, clubs, hotels.
+const NY_KEEP = new Map([
+  ["liquor store", "store"], ["restaurant", "restaurant"], ["food & beverage business", "restaurant"],
+  ["additional bar", "bar"], ["club", "bar"], ["hotel", "restaurant"],
+  ["tavern", "bar"], ["bar", "bar"],
+]);
+export function nyAdapter(row, today) {
+  const desc = clean(row.description).toLowerCase();
+  if (!NY_KEEP.has(desc)) return null;
+  const expires = dateOnly(row.expirationdate);
+  if (!activeByDate(expires, today)) return null;
+  const coords = row.georeference?.coordinates;
+  return base("NY", row.licensepermitid, clean(row.description), "active", expires, row.legalname, row.dba,
+    row.actualaddressofpremises, row.city, row.zipcode,
+    coords ? Number(coords[1]) : NaN, coords ? Number(coords[0]) : NaN, NY_KEEP.get(desc));
+}
+
+// Texas. Dataset 7hf9-qc9f on data.texas.gov. P = package store, MB = mixed beverage (bars and restaurants).
+// Codes beyond these two are beer and wine or non retail and are dropped. Confirm against the TABC code list.
+const TX_KEEP = new Map([["P", "store"], ["MB", null]]);
+export function txAdapter(row, today) {
+  const code = clean(row.license_type).toUpperCase();
+  if (!TX_KEEP.has(code)) return null;
+  const status = clean(row.license_status).toLowerCase();
+  if (status && !/^(active|a|in effect)/.test(status) && !/active/.test(clean(row.primary_status).toLowerCase())) return null;
+  const expires = dateOnly(row.expiration_date);
+  if (!activeByDate(expires, today)) return null;
+  return base("TX", row.license_id, code, "active", expires, row.owner, row.trade_name,
+    row.address, row.city, row.zip, NaN, NaN, TX_KEEP.get(code));
+}
+
+// California. ABC Daily Data Export. 21 off sale general, 47 on sale general eating place, 48 on sale general public premises.
+const CA_KEEP = new Map([["21", "store"], ["47", "restaurant"], ["48", "bar"]]);
+export function caAdapter(row, today) {
+  const code = clean(row["License Type"]);
+  if (!CA_KEEP.has(code)) return null;
+  if (clean(row["Lic or App"]).toUpperCase() !== "LIC" || clean(row["Type Status"]).toUpperCase() !== "ACTIVE") return null;
+  const expires = dateOnly(row["Expir Date"]) || (/^\d{8}$/.test(clean(row["Expir Date"]))
+    ? `${clean(row["Expir Date"]).slice(0, 4)}-${clean(row["Expir Date"]).slice(4, 6)}-${clean(row["Expir Date"]).slice(6, 8)}` : null);
+  if (!activeByDate(expires, today)) return null;
+  return base("CA", `${code}-${clean(row["File Number"])}`, code, "active", expires, row["Primary Name"], row["DBA Name"],
+    clean(row[" Prem Addr 1"] ?? row["Prem Addr 1"]), row[" Prem City"] ?? row["Prem City"],
+    row[" Prem Zip"] ?? row["Prem Zip"], NaN, NaN, CA_KEEP.get(code));
+}
+
+// Colorado. Dataset ier5-5ms2 (active list, public domain). Drop delivery, manufacturing, wholesale and event permits.
+export function coAdapter(row, today) {
+  const t = clean(row.license_type).toLowerCase();
+  let venue = null;
+  if (/^retail liquor store/.test(t)) venue = "store";
+  else if (/^tavern/.test(t)) venue = "bar";
+  else if (/^(hotel and restaurant|hotel & restaurant|restaurant|club|arts|racetrack|optional premises|beer and wine)/.test(t)) venue = "restaurant";
+  if (!venue || /delivery|permit|wholesale|manufactur/.test(t)) return null;
+  const expires = dateOnly(row.expiration);
+  if (!activeByDate(expires, today)) return null;
+  const c = row.location?.coordinates;
+  return base("CO", row.license_number, clean(row.license_type), "active", expires, row.licensee_name, row.doing_business_as,
+    row.street_address, row.city, row.zip, c ? Number(c[1]) : NaN, c ? Number(c[0]) : NaN, venue);
+}
+
+// Oregon. OLCC dataset srxe-qkm2. Spirits retail in Oregon is the state's own agency stores (not licensees), so only
+// full on-premises licences are kept; they cannot tell a bar from a restaurant.
+export function orAdapter(row, today) {
+  const t = clean(row.license_type).toUpperCase();
+  if (clean(row.license_expired) !== "No" || !/^FULL ON-PREMISES SALES - (COMMERCIAL|OTHER PUBLIC LOCATIONS)/.test(t)) return null;
+  const expires = dateOnly(row.license_expires);
+  if (!activeByDate(expires, today)) return null;
+  const a = clean(row.physical_address);
+  const zip = (a.match(/\b(\d{5})(-\d{4})?\s*$/) || [])[1] || "";
+  const street = a.replace(new RegExp(`\\s+${clean(row.city)}\\s+OR\\s+.*$`, "i"), "");
+  return base("OR", row.license_number, t, "active", expires, row.licensee_name, row.trade_name, street, row.city, zip, NaN, NaN, "restaurant");
+}
+
+// Missouri. Dataset yyhn-562y (active alcohol licences). Original package liquor = store (includes grocery and fuel);
+// retail by the drink = bar or restaurant.
+export function moAdapter(row, today) {
+  if (clean(row.state) !== "Missouri") return null;
+  const t = clean(row.primary_type);
+  let venue = null;
+  if (t === "Original Package Liquor") venue = "store";
+  else if (/^Retail by Drink( - Resort)?$/.test(t)) venue = "restaurant";
+  if (!venue) return null;
+  return base("MO", row.primary_license, t, "active", null, row.licensee, row.dbaname,
+    `${clean(row.street_number)} ${clean(row.street)}`, row.city, row.zipcode, NaN, NaN, venue);
+}
+
+// Connecticut. Dataset gwv2-eswx (liquor permits). Prefix: LIP package store, LIR restaurant, LCA cafe, LTR tavern,
+// LIH hotel, LIC club.
+const CT_KEEP = new Map([["LIP", "store"], ["LIR", "restaurant"], ["LCA", "bar"], ["LTR", "bar"], ["LIH", "restaurant"], ["LIC", "bar"]]);
+export function ctAdapter(row, today) {
+  const pre = clean(row.credential).slice(0, 3);
+  if (clean(row.status) !== "ACTIVE" || !CT_KEEP.has(pre)) return null;
+  const expires = dateOnly(row.expire_date);
+  if (!activeByDate(expires, today)) return null;
+  return base("CT", row.credential, pre, "active", expires, row.backer, row.dba, row.permit_address || row.backer_address,
+    row.permit_city || row.backer_city, row.permit_zip || row.backer_zip, NaN, NaN, CT_KEEP.get(pre));
+}
+
+export const ADAPTERS = { NY: nyAdapter, TX: txAdapter, CA: caAdapter, CO: coAdapter, OR: orAdapter, MO: moAdapter, CT: ctAdapter };
+
+// ---- Licence states added 2026-12-01 (doc VENUES_LICENCE_SOURCES_2026-12-01). Only licences that allow spirits are kept:
+// beer and wine only, grocery, caterer, club, wholesale, manufacturer, delivery and temporary licences are dropped.
+
+// Excel serial day (1900 system) to ISO date.
+const excelDate = (v) => {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n < 20000 || n > 80000) return dateOnly(v);
+  return new Date(Date.UTC(1899, 11, 30) + n * 86400000).toISOString().slice(0, 10);
+};
+const ymd = (v) => { const s = clean(v); return /^\d{8}$/.test(s) ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : dateOnly(s); };
+
+// Florida. DBPR "Retail Alcoholic Beverage Licenses" extract bd4006lic.csv (daily). Status 20 current, 21 temporary certificate.
+// Series 3*PS package store with liquor; 4COP to 8COP quota and special liquor licences for on-premises consumption.
+// A modifier starting with S marks a special licence (SFS food service, SH hotel and others), so a restaurant.
+export function flAdapter(row, today) {
+  const series = clean(row.Series).toUpperCase();
+  const mod = clean(row.Modifier).toUpperCase();
+  if (!["20", "21"].includes(clean(row["Primary Status"]))) return null;
+  let venue;
+  if (/^3[A-D]?PS$/.test(series)) venue = "store";
+  else if (/^[4-8]COP$/.test(series)) venue = mod.startsWith("S") ? "restaurant" : "bar";
+  else return null;
+  const expires = dateOnly(row["Expiration Date"]);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [row["Location Address 1"], row["Location Address 2"]].map(clean).filter(Boolean).join(" ");
+  return base("FL", row["License Number"], `${series}${mod ? " " + mod : ""}`, "active", expires, row["Owner Name"], row.DBA,
+    addr, row["Location City"], row["Location ZIP"], NaN, NaN, venue);
+}
+
+// District of Columbia. ABCA "Alcohol License Business Locations" (opendata.dc.gov, CC BY 4.0). Class A liquor store,
+// Class C on-premises with liquor. Class B (grocery beer and wine) and D (beer and wine on premises) are dropped.
+const DC_ON = new Map([["restaurant", "restaurant"], ["hotel", "restaurant"], ["tavern", "bar"], ["nightclub", "bar"], ["multipurpose", "bar"]]);
+export function dcAdapter(row, today) {
+  if (clean(row.STATUS).toUpperCase() !== "ACTIVE") return null;
+  const cls = clean(row.CLASS).toUpperCase(), type = clean(row.TYPE).toLowerCase();
+  let venue = null;
+  if (cls === "A" && type === "retail - liquor store") venue = "store";
+  else if (cls === "C" && DC_ON.has(type)) venue = DC_ON.get(type);
+  if (!venue) return null;
+  const expires = dateOnly(row.EXPIRATION_DATE);
+  if (!activeByDate(expires, today)) return null;
+  return base("DC", row.LICENSE, clean(row.TYPE), "active", expires, row.APPLICANT, row.TRADE_NAME, row.ADDRESS, "Washington",
+    row.ZIPCODE, Number(row.LATITUDE), Number(row.LONGITUDE), venue);
+}
+
+// Washington. LCB "Frequently Requested Lists": On Premise and Off Premise licensee workbooks (weekly). Spirits restaurant
+// lounges and service bars, hotels and nightclubs are kept on premises; spirits retailers (including former state and contract
+// stores) off premises. Private clubs, beer and wine privileges and grocery beer and wine are dropped.
+export function waAdapter(row, today) {
+  const priv = clean(row.Privilege).toUpperCase();
+  if (clean(row.Status).toUpperCase() !== "ACTIVE (ISSUED)") return null;
+  let venue = null;
+  if (/^SPIRITS\/BR\/WN REST (LOUNGE|SERVICE BAR)/.test(priv) || priv === "HOTEL") venue = "restaurant";
+  else if (priv === "NIGHTCLUB") venue = "bar";
+  else if (/^(CLS |SLS )?SPIRITS RETAILER$/.test(priv) || /^COMBO SPECIALTY OFF PREM S\/B\/W/.test(priv)) venue = "store";
+  if (!venue) return null;
+  const expires = ymd(row["Expire Date"]);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [row["Loc Address"], row["Loc Room"]].map(clean).filter(Boolean).join(" ");
+  return base("WA", row["License Number"] ?? row["License Numner"], priv, "active", expires, row.Licensee, row.Tradename,
+    addr, row["Loc City"], row["Loc Zip"], NaN, NaN, venue);
+}
+
+// Oklahoma. ABLE "Listing of Licensees by License Type" (monthly workbooks). The list file decides the type, passed in as
+// row._list: mixed_beverage (bars and restaurants, cannot tell which), hotel_beverage, retail_spirits.
+const OK_LIST = new Map([["mixed_beverage", null], ["hotel_beverage", "restaurant"], ["retail_spirits", "store"]]);
+export function okAdapter(row, today) {
+  if (!OK_LIST.has(row._list)) return null;
+  const expires = excelDate(row["DATE EXPIRATION"]);
+  if (!activeByDate(expires, today)) return null;
+  return base("OK", row["License #"], row._list, "active", expires, null, row["DBA NAME"],
+    row["FULL ADDRESS"] ?? row["STREET NBR"], row.CITY, row.ZIP, NaN, NaN, OK_LIST.get(row._list));
+}
+
+// Maryland has no state list: licences are issued by county boards. Two county sources are used.
+// Montgomery County ABS licensee data (Socrata c6rw-fazn, public domain, monthly). Spirits retail there is the county's own
+// stores, so only on-premises beer, wine and liquor (BWL) licences are kept: class B restaurant, class D tavern.
+export function mdMontgomeryAdapter(row) {
+  const cls = clean(row.licenseclass).toUpperCase();
+  if (clean(row.licensetype).toUpperCase() !== "BWL") return null;
+  const venue = cls === "B" ? "restaurant" : cls === "D" ? "bar" : null;
+  if (!venue) return null;
+  return base("MD", `MC-${clean(row.licensee_number)}`, `${cls} BWL`, "active", null, row.account_name, row.licensee_name,
+    row.street, row.city, row.zip, Number(row.location?.latitude), Number(row.location?.longitude), venue);
+}
+// Baltimore City Board of Liquor License Commissioners (Open Baltimore, CC BY 3.0). One row per licensee person, so the
+// ingest keeps one record per licence. Beer, wine and liquor only; non-profits, adult venues, arenas, breweries dropped.
+const BALT = new Map([["tavern", "bar"], ["tavern license", "bar"], ["restaurant", "restaurant"], ["restaurant license", "restaurant"],
+  ["hotel/motel", "restaurant"], ["package goods only", "store"]]);
+export function mdBaltimoreAdapter(row, today) {
+  if (clean(row.SubClass).toUpperCase() !== "BWL" || ["closed"].includes(clean(row.LicenseStatus).toLowerCase())) return null;
+  const venue = BALT.get(clean(row.EstablishmentDesc).toLowerCase());
+  if (!venue) return null;
+  const expires = row.LicenseEndDate ? new Date(Number(row.LicenseEndDate)).toISOString().slice(0, 10) : null;
+  if (!activeByDate(expires, today)) return null;
+  return base("MD", `BC-${clean(row.LicenseClass)}-${clean(row.LicenseNumber)}`, clean(row.LicenseClass), "active", expires,
+    row.CorpName, row.TradeName, row.AddrStreet, "Baltimore", row.AddrZip, NaN, NaN, venue);
+}
+export function mdAdapter(row, today) {
+  return row._source === "baltimore" ? mdBaltimoreAdapter(row, today) : mdMontgomeryAdapter(row, today);
+}
+
+// Illinois has no free state list (ILCC: lookup or FOIA). Chicago business licences (Socrata r5kz-chrr) cover the city:
+// Tavern = bar, Package Goods = store (includes groceries, so the name prefilter applies), Consumption on Premises -
+// Incidental Activity = restaurants and other venues that serve alcohol (bar or restaurant cannot be told apart).
+const CHI = new Map([["tavern", "bar"], ["package goods", "store"], ["consumption on premises - incidental activity", null]]);
+export function ilAdapter(row, today) {
+  const d = clean(row.license_description).toLowerCase();
+  if (!CHI.has(d) || clean(row.license_status).toUpperCase() !== "AAI") return null;
+  const expires = dateOnly(row.expiration_date);
+  if (!activeByDate(expires, today)) return null;
+  return base("IL", `CHI-${clean(row.license_number)}`, clean(row.license_description), "active", expires, row.legal_name,
+    row.doing_business_as_name, row.address, row.city, row.zip_code, Number(row.latitude), Number(row.longitude), CHI.get(d));
+}
+
+// Wisconsin licences are municipal. Milwaukee city clerk "Liquor Licenses" (data.milwaukee.gov, CC BY, nightly, active only).
+// Class B Tavern (beer and liquor, bars and restaurants alike) and Class A liquor (stores). Beer-only classes dropped.
+export function wiAdapter(row, today) {
+  const t = clean(row.LIC_TYPE).toUpperCase();
+  const venue = t === "BTAVN" ? null : /^ALQ/.test(t) ? "store" : undefined;
+  if (venue === undefined) return null;
+  const expires = dateOnly(row.EXP_DATE);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [row.HOUSE_NR, row.SDIR, row.STREET, row.STTYPE].map(clean).filter(Boolean).join(" ");
+  return base("WI", `MKE-${t}-${clean(row.TAXKEY_NUMBER || row.TAXKEY)}-${clean(row.HOUSE_NR)}`, clean(row["License Type Full Name"]),
+    "active", expires, row.CORP_NAME, row.TRADE_NAME, addr, "Milwaukee", "", NaN, NaN, venue);
+}
+
+Object.assign(ADAPTERS, { FL: flAdapter, DC: dcAdapter, WA: waAdapter, OK: okAdapter, MD: mdAdapter, IL: ilAdapter, WI: wiAdapter });
