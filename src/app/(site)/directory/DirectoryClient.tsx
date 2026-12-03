@@ -20,7 +20,7 @@ const FIRST_PAGE = 12;
 const FAN_NAMES = ["Arroqueño", "Madrecuixe", "Tobalá", "Tepextate"];
 const QUICK_NAMES = ["Tobalá", "Espadín", "Madrecuixe"];
 
-type FilterId = "all" | "us" | "oaxaca" | "wild";
+type FilterId = "all" | "us" | "oaxaca" | "wild" | "visit";
 const FILTERS: { id: FilterId; label: string; test: (c: AgaveCard) => boolean }[] = [
   { id: "all", label: "All", test: () => true },
   { id: "us", label: "Sold in the US", test: (c) => c.usCount > 0 },
@@ -105,7 +105,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
   const fan = FAN_NAMES.map((n) => byName.get(n)).filter((c): c is AgaveCard => Boolean(c));
   const quick = QUICK_NAMES.map((n) => byName.get(n)).filter((c): c is AgaveCard => Boolean(c));
 
-  const activeTest = FILTERS.find((f) => f.id === filter)?.test ?? (() => true);
+  const activeTest = filter === "visit" ? (c: AgaveCard) => (places[c.slug] ?? 0) > 0 : FILTERS.find((f) => f.id === filter)?.test ?? (() => true);
   const filtered = cards.filter((c) => activeTest(c) && matchesSearch(c, query));
   const searching = query.trim() !== "" || filter !== "all";
   const showAll = expanded || searching;
@@ -187,10 +187,14 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
             <div>
               <h2 id="directory-all">All 40 agaves</h2>
               <p>Tap a plant to read its card, then find a bottle.</p>
+              {/* DRAFT copy, pending Siona's sign-off. Key to the two card badges. */}
+              <p className="l-key">
+                <span><ParcelIcon size={14} /> Makers you can order from</span>
+                {findOn && region ? <span><StoreIcon size={14} /> Places to visit in {stateName}</span> : null}
+              </p>
               {findOn ? (
                 <p className="l-findlink">
-                  {/* DRAFT copy, pending Siona's sign-off. */}
-                  <StoreIcon size={14} /> Want to taste one? <Link href="/find">Visit a bar or shop near you</Link>
+                  Want to taste one? <Link href="/find">Find a bar or shop near you</Link>
                 </p>
               ) : null}
             </div>
@@ -212,6 +216,16 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                 {f.label}
               </button>
             ))}
+            {findOn && region && Object.keys(places).length ? (
+              <button
+                type="button"
+                className={`l-pill${filter === "visit" ? " on" : ""}`}
+                aria-pressed={filter === "visit"}
+                onClick={() => setFilter("visit")}
+              >
+                Visit in {stateName}
+              </button>
+            ) : null}
           </div>
 
           {loading ? (

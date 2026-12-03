@@ -10,6 +10,7 @@ import {
 } from "@/lib/venues-shared";
 import { ParcelIcon } from "@/components/VisitOrderIcons";
 import DirectionsLink from "@/components/DirectionsLink";
+import PlaceActions from "@/components/PlaceActions";
 
 /*
  * A page for each place (/find/<place-slug>) and each city (/find/<city>-<state>, e.g. /find/chicago-il), so a
@@ -104,6 +105,7 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
           <div className="f-actions">
             {v.website ? <a href={v.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(v.website)}</a> : null}
             {v.menuUrl ? <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{v.type === "store" ? "Their shop" : "Their menu"}</a> : null}
+            <PlaceActions slug={v.slug} name={v.name} line={placeLine(v)} />
           </div>
           {others.length ? (
             <section className="fp-sec">
@@ -140,7 +142,7 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
         <div className="fp-actions"><Link className="f-directions" href={withQ("/find", `in=${encodeURIComponent(f.key)}`)}>Open the map</Link></div>
         <h2 className="f-dh">Most listed here</h2>
         <ul className="f-species">{top.map(([s, n]) => (
-          <li key={s}>{names[s]?.page ? <Link className="f-sp" href={`/directory/${s}`}>{names[s].name} · {n}</Link> : <span className="f-sp">{names[s]?.name ?? s} · {n}</span>}</li>
+          <li key={s}>{names[s]?.page ? <Link className="f-sp" href={`/directory/${s}`}>{names[s].name} <b className="f-spn">{n}</b></Link> : <span className="f-sp">{names[s]?.name ?? s} <b className="f-spn">{n}</b></span>}</li>
         ))}</ul>
         <h2 className="f-dh">Places</h2>
         <ul className="fp-list fp-cards">

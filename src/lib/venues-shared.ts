@@ -63,5 +63,14 @@ export const hasOnlineShop = (v: Pick<PublicVenue, "type" | "onlineShop">) => v.
 /** An agave as Find it near you shows it: its deck name, card image and one line about it. */
 export type AgaveInfo = { name: string; img: string | null; line: string | null; page: boolean };
 
+/** Saved places: kept in this browser only (localStorage), shared by the map and the place pages. */
+export const SAVED_KEY = "mz-find-saved";
+export function readSaved(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
+}
+export function writeSaved(list: string[]) {
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { /* storage off */ }
+}
+
 /** Few enough places that we call it out ("Only 6 places in the US"). */
 export const RARE_MAX = 10;

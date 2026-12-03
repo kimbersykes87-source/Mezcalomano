@@ -181,10 +181,10 @@ export default function SpeciesDetailClient({
             ) : null}
             <div className="d-ctas">
               {producers.length > 0 ? (
-                <a className="d-cta" href="#grab-a-bottle">
+                <a className="d-cta d-cta-alt" href="#grab-a-bottle">
                   <ParcelIcon size={18} />
                   Order
-                  <Chevron dir="down" />
+                  {usProducerCount > 0 ? <><b className="d-cta-n">{usProducerCount}</b> <span className="d-cta-w">{usProducerCount === 1 ? "maker" : "makers"}</span></> : null}
                 </a>
               ) : null}
               <FindCta slug={slug} />
@@ -268,8 +268,6 @@ export default function SpeciesDetailClient({
         </p>
       </section>
 
-      <WhereToFind slug={slug} name={species.common_name} />
-
       {showBottleSection ? (
         <section className="d-sec" id="grab-a-bottle" aria-labelledby="grab-a-bottle-title">
           <p className="d-eyebrow"><ParcelIcon size={14} /> Order</p>
@@ -335,6 +333,8 @@ export default function SpeciesDetailClient({
           ) : null}
         </section>
       ) : null}
+
+      <WhereToFind slug={slug} name={species.common_name} />
 
       {faq.length > 0 ? (
         <section className="d-sec d-faq" aria-labelledby="faq-title">

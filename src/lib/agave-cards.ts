@@ -1,5 +1,6 @@
 import { producerLinks } from "@/lib/producers";
 import { speciesDirectorySlug } from "@/lib/slug";
+import { uniqueProducerNames } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
 
 /** What the directory grid, fan and species rail need for one agave. */
@@ -29,7 +30,8 @@ export function toAgaveCard(s: Species, img: string | null): AgaveCard {
     name: s.common_name,
     sci: s.scientific_name,
     img: img ?? s.image_url ?? null,
-    usCount: producerLinks(s).filter((p) => p.us).length,
+    // Same count as the agave page's Order button: distinct makers with a US link.
+    usCount: uniqueProducerNames(producerLinks(s).filter((p) => p.us && p.url).map((p) => p.name)).length,
     wild: /wild/i.test(s.mezcal_use ?? ""),
     states: parseStates(s.states),
   };

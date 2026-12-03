@@ -876,7 +876,7 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-agave-head button{width:44px;height:44px;border:0;background:none;color:#FFFFFF;font-size:26px;cursor:pointer}
 .f-agave ul{overflow:auto;padding:0 8px 16px}
 .f-agave li button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#FFFFFF;font:inherit;font-size:16px;text-align:left;cursor:pointer}
-.f-agave li button span{font-size:13px;color:#D4D3CB}
+
 .f-agave li button[aria-pressed="true"]{background:rgba(132,134,109,.35)}
 .f-agave li button:hover{background:rgba(255,255,255,.06)}
 .f-app{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - 72px);min-height:560px;max-width:1440px;margin:0 auto;padding:16px 24px 24px;gap:16px}
@@ -895,8 +895,10 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-rows li+li{border-top:1px solid rgba(255,255,255,.08)}
 .f-row{display:block;width:100%;padding:12px 18px;border:0;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
 .f-row:hover,.f-row.hover{background:rgba(255,255,255,.06)}
-.f-rtop{display:flex;align-items:center;gap:10px}
-.f-rname{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-rtop{display:flex;align-items:flex-start;gap:10px}
+.f-rtop .f-dot{margin-top:5px}
+.f-rtop .f-rdist{margin-top:3px}
+.f-rname{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .f-rdist{flex:none;font-size:13px;font-weight:400;color:#84866D}
 .f-rmeta{display:block;margin:2px 0 0 22px;font-size:13px;color:#D4D3CB}
 .f-rchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0 22px}
@@ -923,6 +925,7 @@ a.f-sp:hover{border-color:#FFFFFF}
 .f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
 .f-tier{margin-top:4px;font-size:13px;color:#B9B8B0}
 .f-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.f-actions button.on{color:#DFB725;border-color:#DFB725}
 .f-actions a,.f-actions button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:transparent;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer}
 .f-small{margin-top:18px;font-size:13px;color:#B9B8B0}
 .f-small a{text-decoration:underline;text-underline-offset:3px;color:#D4D3CB}
@@ -932,6 +935,12 @@ a.f-sp:hover{border-color:#FFFFFF}
 button.f-sp{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 button.f-sp:hover{border-color:#FFFFFF}
 .f-rowli{position:relative}
+.f-rowli:hover,.f-rowli.hover{background:rgba(255,255,255,.06)}
+.f-rowli .f-row:hover{background:none}
+.f-rowli .f-rchips{margin:0;padding:0 60px 12px 40px}
+.f-rowli .f-row{padding-bottom:8px}
+button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
+.f-rchips button.f-more-n{border:0;background:none;padding:0 4px;min-height:26px;font:inherit;font-size:13px;color:#D4D3CB;cursor:pointer}
 .f-rowli .f-row{padding-right:60px}
 .f-rowli .f-star{position:absolute;top:4px;right:6px}
 .f-star{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#D4D3CB;cursor:pointer}
@@ -955,15 +964,18 @@ button.f-sp:hover{border-color:#FFFFFF}
 .f-sort button{height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:none;color:#FFFFFF;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .f-sort button[aria-pressed="true"]{background:#84866D;border-color:#84866D}
 .f-agave li button{justify-content:flex-start;gap:12px}
-.f-agave li button span{margin-left:auto}
-.f-agave li button em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#DFB725}
+.f-agname{flex:1 1 auto;min-width:0}
+.f-agn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 9px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:700;font-stretch:75%;color:#B86744;font-variant-numeric:tabular-nums}
+.f-agave li button em{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#D4D3CB}
 .f-thumb{flex:none;width:30px;height:42px;border-radius:4px;object-fit:cover;background:rgba(255,255,255,.08)}
 .f-agave-none{padding:12px;font-size:14px;color:#D4D3CB}
 .f-acard .f-agave-in{max-height:none}
 .f-acard-body{display:flex;gap:16px;padding:4px 20px 8px}
 .f-acard-body img{flex:none;width:96px;height:auto;border-radius:8px}
 .f-acard-body p{font-size:15px;color:#E6E4DA}
-.f-acount{margin-top:10px;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#DFB725!important}
+.f-acount{margin-top:10px;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB!important}
+.f-acount b,.f-spn{font-size:17px;font-weight:700;font-stretch:75%;color:#B86744}
+.f-spn{font-size:15px;margin-left:2px}
 .f-acard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 20px 20px}
 .f-acard-actions .f-directions{flex:1 1 180px;margin:0;border:0;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .f-acard-read{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);font-size:14px}
@@ -1015,10 +1027,15 @@ button.f-sp:hover{border-color:#FFFFFF}
 .d-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .d-ctas .d-cta{margin-top:0}
 .d-cta-alt{background:transparent;border:1px solid #84866D;color:#FFFFFF!important}
-.d-cta-n{color:#DFB725;text-transform:none;letter-spacing:.02em}
+.d-cta-n{font-size:20px;font-weight:700;font-stretch:75%;letter-spacing:.02em;color:#B86744}
+.d-cta-w{color:#D4D3CB}
+.d-cta-alt:hover{border-color:#FFFFFF}
 .d-eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#DFB725}
 .l-findlink svg{display:inline-block;flex:none}
 .l-findlink{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.l-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;letter-spacing:.04em;color:#D4D3CB}
+.l-key span{display:inline-flex;align-items:center;gap:6px}
+.l-key svg{flex:none}
 /* Directory card stats: Order (makers selling in the US) top left, Visit (places in the visitor's state) top right.
    One quiet dark capsule each over the plant; the number is the thing that changes, so it carries the color
    (terracotta, set large and bold so it reads on the dark capsule). */

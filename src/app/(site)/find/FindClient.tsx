@@ -7,7 +7,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicVenue } from "@/lib/venues-public";
 import {
   STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, isAppleDevice, miles,
-  placeLine, typeLabel, hasOnlineShop, type AgaveInfo, type Point,
+  placeLine, typeLabel, hasOnlineShop, readSaved, writeSaved, type AgaveInfo, type Point,
 } from "@/lib/venues-shared";
 import { ParcelIcon } from "@/components/VisitOrderIcons";
 
@@ -45,11 +45,6 @@ function Arrow() {
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   );
-}
-
-const SAVED_KEY = "mz-find-saved";
-function readSaved(): string[] {
-  try { const v = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
 }
 
 export default function FindClient({ info, preview, initialSpecies }: { info: Record<string, AgaveInfo>; preview: boolean; initialSpecies: string }) {
@@ -140,7 +135,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   function toggleSaved(slug: string) {
     setSaved((cur) => {
       const next = cur.includes(slug) ? cur.filter((x) => x !== slug) : [...cur, slug];
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch { /* storage off */ }
+      writeSaved(next);
       if (next.length === 0) setSavedOnly(false);
       return next;
     });
@@ -563,20 +558,23 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               {visible.map(({ v, d, others }) => {
                 const more = v.species.length - 3;
                 return (
-                  <li key={v.slug} className="f-rowli">
-                    <button type="button" className={`f-row ${hovered === v.slug ? "hover" : ""}`} onClick={() => openVenue(v.slug)}
-                      onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
+                  <li key={v.slug} className={`f-rowli ${hovered === v.slug ? "hover" : ""}`}
+                    onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)}>
+                    <button type="button" className="f-row" onClick={() => openVenue(v.slug)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
                       <span className="f-rtop">
                         <i className={`f-dot ${v.type === "store" ? "ring" : ""}`} aria-hidden="true" />
                         <span className="f-rname">{v.name}</span>
                         {d != null ? <span className="f-rdist">{fmtMiles(d)}</span> : null}
                       </span>
                       <span className="f-rmeta">{typeLabel(v)} · {placeLine(v)}{others ? ` · ${others + 1} locations` : ""}</span>
-                      <span className="f-rchips">
-                        {v.species.slice(0, 3).map((s) => <span key={s} className="f-sp sm">{nameOf(s)}</span>)}
-                        {more > 0 ? <span className="f-more-n">+{more}</span> : null}
-                      </span>
                     </button>
+                    {/* Agave chips sit outside the row button so each can open its agave card. */}
+                    <span className="f-rchips">
+                      {v.species.slice(0, 3).map((s) => (
+                        <button key={s} type="button" className="f-sp sm" aria-haspopup="dialog" onClick={() => setAgaveCard(s)}>{nameOf(s)}</button>
+                      ))}
+                      {more > 0 ? <button type="button" className="f-more-n" onClick={() => openVenue(v.slug)} aria-label={`${more} more agaves at ${v.name}`}>+{more}</button> : null}
+                    </span>
                     {star(v.slug, v.name)}
                   </li>
                 );
@@ -662,13 +660,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               </div>
             </div>
             <ul>
-              {!agaveQuery ? <li><button type="button" aria-pressed={!species} onClick={() => { setSpecies(""); setAgaveOpen(false); }}><i className="f-thumb none" aria-hidden="true" />Any agave <span>{total}</span></button></li> : null}
+              {!agaveQuery ? <li><button type="button" aria-pressed={!species} onClick={() => { setSpecies(""); setAgaveOpen(false); }}><i className="f-thumb none" aria-hidden="true" /><span className="f-agname">Any agave</span><b className="f-agn">{total}</b></button></li> : null}
               {pickerOptions.map((o) => (
                 <li key={o.key}>
                   <button type="button" aria-pressed={species === o.key} onClick={() => { setSpecies(o.key); setAgaveOpen(false); setAgaveQuery(""); }}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- small deck card thumbnails */}
                     {o.img ? <img className="f-thumb" src={o.img} alt="" loading="lazy" /> : <i className="f-thumb none" aria-hidden="true" />}
-                    {o.name}{o.n <= RARE_MAX ? <em>Rare</em> : null} <span>{o.n}</span>
+                    <span className="f-agname">{o.name}</span>{o.n <= RARE_MAX ? <em>Rare</em> : null}<b className="f-agn">{o.n}</b>
                   </button>
                 </li>
               ))}
@@ -690,7 +688,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               {info[agaveCard]?.img ? <img src={info[agaveCard]!.img!} alt="" /> : null}
               <div>
                 {info[agaveCard]?.line ? <p>{info[agaveCard]!.line}</p> : null}
-                <p className="f-acount">{(speciesCount[agaveCard] ?? 0) <= RARE_MAX ? "Only " : "At "}{speciesCount[agaveCard] ?? 0} {speciesCount[agaveCard] === 1 ? "place" : "places"} in the US</p>
+                <p className="f-acount">{(speciesCount[agaveCard] ?? 0) <= RARE_MAX ? "Only " : "At "}<b>{speciesCount[agaveCard] ?? 0}</b> {speciesCount[agaveCard] === 1 ? "place" : "places"} in the US</p>
               </div>
             </div>
             <div className="f-acard-actions">
