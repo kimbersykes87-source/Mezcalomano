@@ -29,7 +29,8 @@ export default async function FindPage({ searchParams }: PageProps) {
   const names: Record<string, string> = {};
   for (const s of species) names[speciesDirectorySlug(s)] = s.common_name;
   for (const [key, g] of Object.entries(SPECIES_GROUPS)) names[key] = g.name;
-  const initialSpecies = typeof params.species === "string" ? params.species : "";
+  const raw = params.agave ?? params.species;
+  const initialSpecies = typeof raw === "string" ? raw : "";
 
   return (
     <>
