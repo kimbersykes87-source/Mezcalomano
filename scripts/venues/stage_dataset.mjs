@@ -205,18 +205,19 @@ if (fs.existsSync(storesFile)) for (const s of JSON.parse(fs.readFileSync(stores
 {
   const files = fs.readdirSync("data").filter((f) => /^venues_review_.*\.json$/.test(f)).sort();
   const review = new Map();
-  for (const f of files) for (const o of JSON.parse(fs.readFileSync(path.join("data", f), "utf8"))) review.set(o.key, o);
+  // Two places can share a rounded point (a store and its licence name): an answer names its place, so match the name too.
+  for (const f of files) for (const o of JSON.parse(fs.readFileSync(path.join("data", f), "utf8"))) { review.set(`${o.key}|${o.name}`, o); if (!review.has(o.key) || f === files.at(-1)) review.set(o.key, o); }
   const keyOf = (s) => { let h = s.website; try { h = new URL(s.website).hostname.replace(/^www\./, ""); } catch {}
     return `${h}:${Number(s.lat).toFixed(4)}:${Number(s.lng).toFixed(4)}`.replace(/[^A-Za-z0-9_-]/g, "_"); };
   let applied = 0;
   for (const s of staged) {
-    const o = review.get(keyOf(s));
+    const o = review.get(`${keyOf(s)}|${s.name}`) ?? review.get(keyOf(s));
     if (!o) continue;
     applied++;
     if (o.rename) s.name = o.rename;
     if (o.state_fix) s.state = o.state_fix;
     s.reviewed = { answer: o.answer, action: o.action, on: files.at(-1).match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null };
-    if (o.action === "no") { s.decision = "hold"; s.reasons = ["reviewed_do_not_publish"]; }
+    if (o.action === "no") { s.decision = "hold"; s.reasons = [o.reason ?? "reviewed_do_not_publish"]; }
     else if (o.action === "hold") { s.decision = "hold"; s.reasons = [o.reason ?? "reviewed_hold"]; }
     else if (o.action === "publish" && s.decision !== "hide") {
       if (o.licence === "drop") s.licence = null;

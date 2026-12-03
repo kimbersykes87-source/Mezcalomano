@@ -1,0 +1,20 @@
+[
+ {
+  "key": "caskcartel_com_41_1341_-104_8143",
+  "name": "Cask Cartel",
+  "state": "WY",
+  "answer": "n",
+  "action": "no",
+  "reason": "online_marketplace_not_a_venue",
+  "note": "Kimber 2026-12-03: online marketplace, not a walk-in store"
+ },
+ {
+  "key": "67wine_com_26_2974_-80_0936",
+  "name": "67 Liquor Shop",
+  "state": "FL",
+  "answer": "n",
+  "action": "no",
+  "reason": "website_belongs_to_another_business",
+  "note": "Kimber 2026-12-03: 67wine.com is the New York shop; the Florida shop is 67liquor.com"
+ }
+]

@@ -1,0 +1,241 @@
+[
+ {
+  "key": "collingtonwineandspirits_com_38_9375_-76_7187",
+  "name": "Collington Wine & Spirits Bowie MD",
+  "state": "MD",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "wineandcheeseplace_com_38_6181_-90_5372",
+  "name": "The Wine & Cheese Place",
+  "state": "MO",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "pogoswine_com_32_8501_-96_8208",
+  "name": "Pogo's Wine & Spirits",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "alamedaliquor_com_39_7152_-105_0537",
+  "name": "Alameda Liquor",
+  "state": "CO",
+  "group": "website",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "badgerliquor_com_43_0749_-89_3917",
+  "name": "Badger Liquor",
+  "state": "WI",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "badgerliquor_com_44_4687_-88_1043",
+  "name": "Badger Liquor Co",
+  "state": "WI",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "haciendagrill_net_33_9327_-118_2540",
+  "name": "Hacienda Grill",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_32_8724_-96_9304",
+  "name": "Fat Dog Beverages",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "qualityliquorstore_com_32_7608_-117_1394",
+  "name": "Quality Liquor Store",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "garfieldsbeverage_com_42_2314_-88_3321",
+  "name": "Garfields Beverage Warehouse",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_42_1618_-88_1427",
+  "name": "Garfield's Beverage Warehouse",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "cocktailcourier_com_41_9092_-87_6609",
+  "name": "Cocktail Courier",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "sudsandspirits_com_32_7116_-117_0496",
+  "name": "Howell's Liquor",
+  "state": "CA",
+  "group": "website",
+  "answer": "approved_bulk",
+  "note": "same store and licence as Suds and Spirits, 6 m apart",
+  "action": "hold",
+  "reason": "duplicate_place"
+ },
+ {
+  "key": "youbooze_com_32_7489_-117_1518",
+  "name": "YouBooze",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "wallywine_com_34_0068_-118_3924",
+  "name": "Wally's Wine & Spirits",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "richardsliquors_com_40_6699_-74_2231",
+  "name": "Mega Liquors",
+  "state": "NJ",
+  "group": "website",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "sunset_com_29_7962_-95_0552",
+  "name": "The Sunset Bar",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "elcaminowestpalmbeach_com_26_7065_-80_0571",
+  "name": "El Camino Mexican Soul Food - Mezcal & Tequila Bar",
+  "state": "FL",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "srqliquorlocker_com_27_3393_-82_4619",
+  "name": "Sarasota Liquor Locker",
+  "state": "FL",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "drinkplg_com_40_6621_-73_9619",
+  "name": "Drink PLG Wine and Spirits",
+  "state": "NY",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "unclefossil_com_33_6876_-117_8341",
+  "name": "Uncle Fossil Wine & Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "missionliquor_com_34_1387_-118_2507#2",
+  "name": "Mission Wine and Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "missionliquor_com_34_1693_-118_1137",
+  "name": "Mission Wine & Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "nuvole22_com_35_2254_-80_8413",
+  "name": "Nuvole Rooftop TwentyTwo",
+  "state": "NC",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "lakeeffectslc_com_40_7649_-111_8958",
+  "name": "Lake Effect",
+  "state": "UT",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ },
+ {
+  "key": "canonseattle_com_47_6113_-122_3167",
+  "name": "canon",
+  "state": "WA",
+  "group": "spot",
+  "answer": "approved_bulk",
+  "note": "skipped, approved by Kimber 2026-12-03",
+  "action": "publish"
+ }
+]
