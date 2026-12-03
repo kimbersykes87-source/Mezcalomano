@@ -845,69 +845,115 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .m-about a{text-decoration:underline}
 @media (max-width:600px){.a-body h2{font-size:28px}.m-about .s-wrap{padding-top:28px;padding-bottom:40px}.m-about p{font-size:16px}}
 
-/* ---------- Find it near you (/find) ---------- */
-.f-head h1{white-space:normal}
-.f-root .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.f-controls .s-wrap{padding-bottom:20px}
-.f-row{display:flex;flex-wrap:wrap;gap:12px}
-.f-search{flex:1 1 320px;min-width:0}
-.f-search input,.f-select select{width:100%;height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;font-weight:300;letter-spacing:.03em;outline:0}
-.f-search input::placeholder{color:#D4D3CB}
-.f-search input:focus,.f-select select:focus{border-color:#FFFFFF}
-.f-select{flex:0 1 260px;min-width:0}
-.f-select select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#D4D3CB 50%),linear-gradient(135deg,#D4D3CB 50%,transparent 50%);background-position:calc(100% - 24px) 23px,calc(100% - 18px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
-.f-select option{background:#2F322F;color:#FFFFFF}
-.f-locate{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.f-locate:disabled{opacity:.7;cursor:default}
-.f-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.f-chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+/* ---------- Find it near you (/find): map first ---------- */
+.f-root{--f-bar:0px}
+.f-intro{border-top:1px solid rgba(255,255,255,.10)}
+.f-intro .s-wrap{padding-top:28px;padding-bottom:12px}
+.f-intro h1{margin:0;font-size:52px;line-height:1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.f-intro p{margin:8px 0 0;font-size:17px;color:#D4D3CB}
+.f-bar{position:sticky;top:0;z-index:20;background:#272926;border-bottom:1px solid rgba(255,255,255,.10)}
+.f-bar .s-wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.f-searchbox{position:relative;flex:1 1 360px;min-width:0;max-width:560px}
+.f-searchbox input{width:100%;height:48px;padding:0 52px 0 46px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;font-weight:300;letter-spacing:.03em;outline:0}
+.f-searchbox input::placeholder{color:#D4D3CB}
+.f-searchbox input:focus{border-color:#FFFFFF}
+.f-searchbox input::-webkit-search-cancel-button{filter:invert(1)}
+.f-sicon{position:absolute;left:18px;top:15px;color:#D4D3CB;pointer-events:none}
+.f-locbtn{position:absolute;right:2px;top:2px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.f-locbtn:disabled{opacity:.6}
+.f-suggest{position:absolute;left:0;right:0;top:54px;z-index:30;padding:6px;border-radius:16px;background:#2F322F;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.f-suggest button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
+.f-suggest button:hover,.f-suggest button:focus-visible{background:rgba(255,255,255,.08)}
+.f-suggest b{font-weight:400;font-size:16px}
+.f-suggest span{font-size:13px;color:#D4D3CB}
+.f-chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
+.f-chiprow::-webkit-scrollbar{display:none}
+.f-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
 .f-chip[aria-pressed="true"]{background:#84866D;border-color:#84866D}
-.f-mapbtn{display:none;margin-left:auto}
-.f-note{margin-top:10px;font-size:14px;color:#D4D3CB}
-.f-body .s-wrap{padding-bottom:72px}
-.f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
-.f-list-wrap{min-width:0}
-.f-count{margin:0 0 12px;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
-.f-list{display:flex;flex-direction:column;gap:12px}
-.f-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
-.f-card.on{border-color:#DFB725}
-.f-card-head{display:flex;align-items:baseline;gap:10px;width:100%;padding:0;border:0;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
-.f-name{flex:1 1 auto;min-width:0;font-size:24px;line-height:1.1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
-.f-dist{flex:none;font-size:14px;font-weight:400;color:#84866D;white-space:nowrap}
-.f-dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:#DFB725;transform:translateY(-2px)}
+.f-note{flex:1 1 100%;font-size:14px;color:#F2B8A0}
+.f-agave{position:fixed;inset:0;z-index:60;background:rgba(20,21,15,.6);display:flex;align-items:flex-end;justify-content:center}
+.f-agave-in{width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:#2F322F;border:1px solid rgba(255,255,255,.14)}
+.f-agave-head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.f-agave-head b{font-weight:400}
+.f-agave-head button{width:44px;height:44px;border:0;background:none;color:#FFFFFF;font-size:26px;cursor:pointer}
+.f-agave ul{overflow:auto;padding:0 8px 16px}
+.f-agave li button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#FFFFFF;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.f-agave li button span{font-size:13px;color:#D4D3CB}
+.f-agave li button[aria-pressed="true"]{background:rgba(132,134,109,.35)}
+.f-agave li button:hover{background:rgba(255,255,255,.06)}
+.f-app{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - 72px);min-height:560px;max-width:1440px;margin:0 auto;padding:16px 24px 24px;gap:16px}
+.f-mapbox{position:relative;order:2;min-width:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#2B2D2A}
+.f-map{width:100%;height:100%}
+.f-areabtn{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;height:44px;padding:0 20px;border-radius:999px;border:0;background:#FFFFFF;color:#14150F;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.f-legend{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;gap:6px 14px;padding:6px 12px;border-radius:999px;background:rgba(39,41,38,.85);font-size:12px;color:#D4D3CB}
+.f-legend span{display:inline-flex;align-items:center;gap:6px}
+.f-dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:#DFB725}
 .f-dot.ring{background:transparent;border:3px solid #DFB725}
-.f-meta{margin-top:6px;font-size:14px;color:#D4D3CB}
-.f-species{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.f-sp{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:700;font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.f-panel{order:1;display:flex;flex-direction:column;min-height:0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.f-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid rgba(255,255,255,.10)}
+.f-summary{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.f-linkbtn{border:0;background:none;color:#FFFFFF;font:inherit;font-size:14px;text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px;cursor:pointer;padding:0;min-height:32px}
+.f-listwrap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.f-rows li+li{border-top:1px solid rgba(255,255,255,.08)}
+.f-row{display:block;width:100%;padding:12px 18px;border:0;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
+.f-row:hover,.f-row.hover{background:rgba(255,255,255,.06)}
+.f-rtop{display:flex;align-items:center;gap:10px}
+.f-rname{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-rdist{flex:none;font-size:13px;font-weight:400;color:#84866D}
+.f-rmeta{display:block;margin:2px 0 0 22px;font-size:13px;color:#D4D3CB}
+.f-rchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0 22px}
+.f-more-n{font-size:13px;color:#D4D3CB}
+.f-species{display:flex;flex-wrap:wrap;gap:6px}
+.f-sp{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:700;font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.f-sp.sm{height:26px;font-size:12px;gap:5px;padding:0 10px 0 7px}
+.f-sp.sm::before{width:13px;height:11px}
 a.f-sp:hover{border-color:#FFFFFF}
 /* The Mezcalómano logomark in brand yellow beside each agave name (decided 3 Dec 2026; decoration, not a link color). */
 .f-sp::before{content:"";flex:none;width:16px;height:13px;background:#DFB725;-webkit-mask:url(/assets/brand/logos/mezcalomano_icon_white.svg) center/contain no-repeat;mask:url(/assets/brand/logos/mezcalomano_icon_white.svg) center/contain no-repeat}
-.f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
-.f-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font-size:14px}
-.f-links a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:#DFB725;text-underline-offset:3px}
-.f-links a.f-report{margin-left:auto;text-decoration-color:#84866D;color:#D4D3CB}
-.f-more{margin-top:16px;width:100%;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.f-empty{padding:28px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font-size:17px;color:#E6E4DA}
+.f-showmore{display:block;width:calc(100% - 36px);margin:12px 18px 18px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.36);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-empty,.f-far{margin:16px 18px;font-size:16px;color:#E6E4DA}
+.f-far{font-size:14px;color:#D4D3CB}
 .f-empty p+p{margin-top:10px}
 .f-empty a{text-decoration:underline;text-underline-offset:3px}
-.f-map-wrap{position:sticky;top:16px;min-width:0}
-.f-map{height:calc(100vh - 120px);min-height:480px;max-height:820px;border-radius:16px;border:1px solid rgba(255,255,255,.14);overflow:hidden;background:#2B2D2A}
-.f-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:#D4D3CB}
-.f-legend span{display:inline-flex;align-items:center;gap:8px}
-.f-legend .f-dot{transform:none}
+.f-detail{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 24px}
+.f-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:#D4D3CB;font:inherit;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-detail h2{margin:4px 0 0;font-size:34px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.f-dmeta{margin-top:6px;font-size:15px;color:#D4D3CB}
+.f-addr{margin-top:4px;font-size:15px}
+.f-directions{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;margin-top:16px;border-radius:999px;background:#DFB725;color:#14150F!important;font-size:14px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.f-dh{margin:22px 0 10px;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
+.f-tier{margin-top:4px;font-size:13px;color:#B9B8B0}
+.f-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.f-actions a,.f-actions button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:transparent;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer}
+.f-small{margin-top:18px;font-size:13px;color:#B9B8B0}
+.f-small a{text-decoration:underline;text-underline-offset:3px;color:#D4D3CB}
+.f-handle{flex:none;display:flex;justify-content:center;align-items:center;height:28px;touch-action:none;cursor:grab}
+.f-handle i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.36)}
 .f-map .maplibregl-ctrl-attrib{background:rgba(39,41,38,.85);color:#D4D3CB}
 .f-map .maplibregl-ctrl-attrib a{color:#D4D3CB}
 @media (max-width:900px){
-.f-select{flex:1 1 100%}
-.f-locate{flex:1 1 100%;justify-content:center}
-.f-mapbtn{display:inline-block}
-.f-grid{grid-template-columns:1fr}
-.f-map-wrap{display:none;position:static}
-.f-grid.map-open .f-map-wrap{display:block}
-.f-grid.map-open .f-list-wrap{display:none}
-.f-map{height:70vh;min-height:380px}
-.f-name{font-size:22px}
-.f-links a.f-report{margin-left:0}
+.f-intro .s-wrap{padding-top:10px;padding-bottom:0}
+.f-intro h1{font-size:24px}
+.f-intro p{display:none}
+.f-bar{border-bottom:0}
+.f-bar .s-wrap{padding-top:8px;padding-bottom:8px;gap:8px}
+.f-searchbox input{height:44px}
+.f-sicon{top:13px}
+.f-locbtn{width:40px;height:40px}
+.f-chip{height:36px;padding:0 14px;font-size:12px}
+.f-searchbox{flex:1 1 100%;max-width:none}
+.f-chiprow{flex:1 1 100%;margin:0 -16px;padding:0 16px}
+.f-app{display:block;height:calc(100svh - 180px);min-height:420px;padding:0;max-width:none}
+.f-mapbox{position:absolute;inset:0;border-radius:0;border:0}
+.f-legend{top:12px;bottom:auto;left:52px}
+.f-areabtn{top:52px}
+.f-panel{position:absolute;left:0;right:0;bottom:0;z-index:10;border-radius:16px 16px 0 0;background:#272926;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transition:height .25s ease}
+.f-panel.dragging{transition:none}
+.f-panel-head{padding:0 16px 10px}
+.f-row{padding:12px 16px}
+.f-detail{padding:0 16px 24px}
+.f-detail h2{font-size:28px}
 }
 
 /* Species pages: Where to find it */

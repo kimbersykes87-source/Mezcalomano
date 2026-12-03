@@ -7,21 +7,27 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicVenue } from "@/lib/venues-public";
 
 /*
- * "Find it near you": a distance-sorted list of venues with a map beside it (behind a Map button on phones).
- * Data: /api/venues/public. Approximate location: /api/geo (city level, from the visitor's IP, never stored);
- * "Use my location" asks the browser for a precise point, which stays in the browser.
- * DRAFT copy throughout, pending Siona's sign-off.
+ * "Find it near you", map first.
+ * Phone: the map fills the screen under a slim, sticky search bar; places sit in a sheet dragged up from the
+ * bottom (peek, half, full). Desktop: a fixed list panel beside a large map. Tapping a row or a pin opens the
+ * place's detail in the same panel. The list shows the places in the searched area, nearest first.
+ * Data: /api/venues/public. Rough location: /api/geo (city level, from the IP, never stored). "Use my location"
+ * asks the browser; that point stays in the browser. DRAFT copy throughout, pending Siona's sign-off.
  */
 
 type Point = { lat: number; lng: number };
+type Box = { w: number; s: number; e: number; n: number };
 type Kind = "all" | "drink" | "buy";
+type Snap = "peek" | "half" | "full";
+type Suggestion = { kind: "city" | "state" | "place"; label: string; sub: string; key: string; box?: Box; center?: Point; slug?: string };
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
-const US_BOUNDS: [[number, number], [number, number]] = [[-125, 24], [-66.5, 49.5]];
+const US_BOX: Box = { w: -125, s: 24, e: -66.5, n: 49.5 };
 const YELLOW = "#DFB725";
 const OLIVE = "#84866D";
 const DARK = "#272926";
-const PAGE = 24;
+const PAGE = 40;
+const NEAR_MI = 10;
 
 const STATE_NAMES: Record<string, string> = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
@@ -39,29 +45,28 @@ function miles(a: Point, b: Point): number {
   const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
   return 3958.8 * 2 * Math.asin(Math.sqrt(h));
 }
+const fmtMiles = (m: number) => (m < 10 ? `${m.toFixed(1)} mi` : `${Math.round(m).toLocaleString("en-US")} mi`);
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const inBox = (b: Box, p: Point) => p.lat >= b.s && p.lat <= b.n && p.lng >= b.w && p.lng <= b.e;
+const boxOf = (pts: Point[], padMi = 1): Box => {
+  const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng);
+  const d = padMi / 69;
+  return { w: Math.min(...lngs) - d, s: Math.min(...lats) - d, e: Math.max(...lngs) + d, n: Math.max(...lats) + d };
+};
+const typeLabel = (v: PublicVenue) => (v.type === "store" ? "Shop" : v.type === "bar" ? "Bar" : "Restaurant");
+const placeLine = (v: PublicVenue) => [v.city, v.region].filter(Boolean).join(", ");
+const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 
-function fmtMiles(m: number): string {
-  return m < 10 ? `${m.toFixed(1)} mi` : `${Math.round(m).toLocaleString("en-US")} mi`;
-}
-
-function fmtChecked(d: string | null, store: boolean): string | null {
-  if (!d) return null;
-  const dt = new Date(`${d}T12:00:00Z`);
+function checkedLine(v: PublicVenue): string | null {
+  if (!v.checked) return null;
+  const dt = new Date(`${v.checked}T12:00:00Z`);
   if (Number.isNaN(dt.getTime())) return null;
-  return store
+  return v.type === "store"
     ? `Listed on their website on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`
     : `Menu checked ${dt.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`;
 }
 
-function typeLabel(v: PublicVenue): string {
-  return v.type === "store" ? "Shop" : v.type === "bar" ? "Bar" : "Restaurant";
-}
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; }
-}
-
-function ArrowUpRight() {
+function Arrow() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M7 17 17 7M8 7h9v9" />
@@ -72,343 +77,559 @@ function ArrowUpRight() {
 export default function FindClient({ names, preview, initialSpecies }: { names: Record<string, string>; preview: boolean; initialSpecies: string }) {
   const [venues, setVenues] = useState<PublicVenue[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [point, setPoint] = useState<Point | null>(null);
-  const [pointSource, setPointSource] = useState<"ip" | "device" | null>(null);
+  const [device, setDevice] = useState<Point | null>(null);
+  const [ipPoint, setIpPoint] = useState<Point | null>(null);
+  const [origin, setOrigin] = useState<Point | null>(null);
+  const [area, setArea] = useState<Box | null>(null);
+  const [areaLabel, setAreaLabel] = useState("");
+  const [moved, setMoved] = useState(false);
   const [locating, setLocating] = useState(false);
-  const [locateNote, setLocateNote] = useState("");
+  const [note, setNote] = useState("");
   const [kind, setKind] = useState<Kind>("all");
   const [species, setSpecies] = useState(initialSpecies);
+  const [agaveOpen, setAgaveOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [shown, setShown] = useState(PAGE);
   const [selected, setSelected] = useState<string | null>(null);
-  const [mapOpen, setMapOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [snap, setSnap] = useState<Snap>("peek");
+  const [dragH, setDragH] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [appH, setAppH] = useState(600);
+  const [copied, setCopied] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
 
+  const appRef = useRef<HTMLDivElement | null>(null);
   const mapEl = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const libRef = useRef<typeof maplibregl | null>(null);
-  const listRef = useRef<HTMLOListElement | null>(null);
-  const geoRef = useRef<GeoJSON.FeatureCollection>({ type: "FeatureCollection", features: [] });
   const readyRef = useRef(false);
-  const fitRef = useRef<(() => void) | null>(null);
+  const geoRef = useRef<GeoJSON.FeatureCollection>({ type: "FeatureCollection", features: [] });
+  const initialFitDone = useRef(false);
+  const dragRef = useRef<{ y: number; h: number } | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
+  // ---- data ----
   useEffect(() => {
-    const q = preview ? "?preview=venues" : "";
-    fetch(`/api/venues/public${q}`)
+    fetch(`/api/venues/public${preview ? "?preview=venues" : ""}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: { venues: PublicVenue[] }) => setVenues(d.venues ?? []))
       .catch(() => setLoadError(true));
     fetch("/api/geo", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((g: { country?: string | null; point?: Point | null } | null) => {
-        if (g?.country === "US" && g.point) {
-          setPoint((p) => p ?? g.point!);
-          setPointSource((s) => s ?? "ip");
-        }
-      })
+      .then((g: { country?: string | null; point?: Point | null } | null) => { if (g?.country === "US" && g.point) setIpPoint(g.point); })
       .catch(() => {});
   }, [preview]);
+
+  // ---- URL state: ?agave=&type=&venue= (old links used ?species=) ----
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const a = p.get("agave") ?? p.get("species");
+    if (a) setSpecies(a);
+    const t = p.get("type");
+    if (t === "drink" || t === "buy") setKind(t);
+    const v = p.get("venue");
+    if (v) setSelected(v);
+    const onPop = () => setSelected(new URLSearchParams(window.location.search).get("venue"));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const urlFor = useCallback((venue: string | null) => {
+    const p = new URLSearchParams();
+    if (preview) p.set("preview", "venues");
+    if (species) p.set("agave", species);
+    if (kind !== "all") p.set("type", kind);
+    if (venue) p.set("venue", venue);
+    const q = p.toString();
+    return `${window.location.pathname}${q ? `?${q}` : ""}`;
+  }, [preview, species, kind]);
+  useEffect(() => { window.history.replaceState(window.history.state, "", urlFor(selected)); }, [species, kind]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function openVenue(slug: string, fly = true) {
+    if (slug !== selected) window.history.pushState({ venue: slug }, "", urlFor(slug));
+    setSelected(slug);
+    if (isMobile && snap === "peek") setSnap("half");
+    const v = venues?.find((x) => x.slug === slug);
+    const map = mapRef.current;
+    // An offset, not padding: easeTo keeps padding on the camera, and it would add to the next fitBounds.
+    const pad = mapPadding();
+    const dy = typeof pad === "number" ? 0 : (pad.top - pad.bottom) / 2;
+    if (fly && v && map) map.easeTo({ center: [v.lng, v.lat], zoom: Math.max(map.getZoom(), 14), duration: 600, offset: [0, dy] });
+  }
+  function closeVenue() {
+    if (window.history.state?.venue) window.history.back();
+    else { window.history.replaceState(null, "", urlFor(null)); setSelected(null); }
+  }
+
+  // ---- layout: phone or desktop, app height ----
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const set = () => setIsMobile(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    // On phones the map and sheet fill exactly what is left of the first screen under the intro and search bar.
+    const fit = () => {
+      const el = appRef.current;
+      if (!el) return;
+      if (mq.matches) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        el.style.height = `${Math.max(420, window.innerHeight - top)}px`;
+      } else el.style.height = "";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    const ro = new ResizeObserver(() => { if (appRef.current) setAppH(appRef.current.clientHeight); mapRef.current?.resize(); });
+    if (appRef.current) ro.observe(appRef.current);
+    mq.addEventListener("change", fit);
+    return () => { mq.removeEventListener("change", set); mq.removeEventListener("change", fit); window.removeEventListener("resize", fit); ro.disconnect(); };
+  }, []);
+  const snapH = useMemo(() => ({ peek: 132, half: Math.round(appH * 0.5), full: appH - 48 }), [appH]);
+  const sheetH = dragH ?? snapH[snap];
+  const mapPadding = useCallback(() => (isMobile ? { top: 24, left: 24, right: 24, bottom: Math.min(sheetH, snapH.half) + 16 } : 48), [isMobile, sheetH, snapH]);
+
+  function onDragStart(e: React.PointerEvent) {
+    dragRef.current = { y: e.clientY, h: sheetH };
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  }
+  function onDragMove(e: React.PointerEvent) {
+    if (!dragRef.current) return;
+    setDragH(Math.max(snapH.peek, Math.min(snapH.full, dragRef.current.h + (dragRef.current.y - e.clientY))));
+  }
+  function onDragEnd(e: React.PointerEvent) {
+    const start = dragRef.current;
+    dragRef.current = null;
+    if (!start) return;
+    const h = dragH ?? start.h;
+    setDragH(null);
+    if (Math.abs(e.clientY - start.y) < 6) { setSnap((s) => (s === "peek" ? "half" : s === "half" ? "full" : "peek")); return; }
+    const order: Snap[] = ["peek", "half", "full"];
+    setSnap(order.reduce((best, s) => (Math.abs(snapH[s] - h) < Math.abs(snapH[best] - h) ? s : best), "peek" as Snap));
+  }
+
+  // ---- origin: device > searched place > rough city ----
+  useEffect(() => { if (!origin && ipPoint) setOrigin(ipPoint); }, [ipPoint, origin]);
+
+  // ---- filtering ----
+  const base = useMemo(() => (venues ?? []).filter((v) => {
+    if (kind === "drink" && v.type === "store") return false;
+    if (kind === "buy" && v.type !== "store") return false;
+    if (species && !v.species.includes(species)) return false;
+    return true;
+  }), [venues, kind, species]);
+
+  const listed = useMemo(() => {
+    const inArea = area ? base.filter((v) => inBox(area, v)) : base;
+    const rows = inArea.map((v) => ({ v, d: origin ? miles(origin, v) : null }));
+    if (origin) rows.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
+    else rows.sort((a, b) => a.v.name.localeCompare(b.v.name));
+    return rows;
+  }, [base, area, origin]);
+
+  const nearestOverall = useMemo(() => {
+    if (!origin || !base.length) return null;
+    let best: { v: PublicVenue; d: number } | null = null;
+    for (const v of base) { const d = miles(origin, v); if (!best || d < best.d) best = { v, d }; }
+    return best;
+  }, [base, origin]);
+  const nearCount = useMemo(() => (origin ? base.filter((v) => miles(origin, v) <= NEAR_MI).length : 0), [base, origin]);
+
+  useEffect(() => setShown(PAGE), [kind, species, area, origin]);
 
   const speciesOptions = useMemo(() => {
     const count = new Map<string, number>();
     for (const v of venues ?? []) for (const s of v.species) count.set(s, (count.get(s) ?? 0) + 1);
-    return [...count.entries()]
-      .map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " ") }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    return [...count.entries()].map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " ") })).sort((a, b) => a.name.localeCompare(b.name));
   }, [venues, names]);
+  const nameOf = (s: string) => names[s] ?? s.replace(/_/g, " ");
+  const linkable = (s: string) => !!names[s] && !s.endsWith("_group") && !s.startsWith("x_");
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = (venues ?? []).filter((v) => {
-      if (kind === "drink" && v.type === "store") return false;
-      if (kind === "buy" && v.type !== "store") return false;
-      if (species && !v.species.includes(species)) return false;
-      if (q) {
-        const hay = `${v.name} ${v.city ?? ""} ${v.region ?? ""} ${STATE_NAMES[v.region ?? ""] ?? ""} ${v.address ?? ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-    const withDist = list.map((v) => ({ v, d: point ? miles(point, v) : null }));
-    if (point) withDist.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
-    return withDist;
-  }, [venues, kind, species, query, point]);
+  // ---- search suggestions from our own list: cities, states, places ----
+  const suggestions = useMemo<Suggestion[]>(() => {
+    const q = fold(query.trim());
+    if (q.length < 2 || !venues) return [];
+    const cities = new Map<string, PublicVenue[]>();
+    const states = new Map<string, PublicVenue[]>();
+    for (const v of venues) {
+      const ck = `${v.city ?? ""}|${v.region ?? ""}`;
+      if (!cities.has(ck)) cities.set(ck, []);
+      cities.get(ck)!.push(v);
+      if (v.region) { if (!states.has(v.region)) states.set(v.region, []); states.get(v.region)!.push(v); }
+    }
+    const starts = (s: string) => fold(s).split(/[\s,.-]+/).some((w) => w.startsWith(q)) || fold(s).startsWith(q);
+    const out: Suggestion[] = [];
+    for (const [ck, vs] of cities) {
+      const [city, region] = ck.split("|");
+      // The count is what the list will show: everything inside the city's box, so nearby suburbs count too.
+      const cbox = city && starts(city) ? boxOf(vs, 2) : null;
+      const n = cbox ? venues.filter((v) => inBox(cbox, v)).length : 0;
+      if (cbox) out.push({ kind: "city", label: `${city}, ${region}`, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `c:${ck}`, box: cbox, center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
+    }
+    for (const [st, vs] of states) {
+      const name = STATE_NAMES[st] ?? st;
+      if (starts(name) || fold(st) === q) out.push({ kind: "state", label: name, sub: `${vs.length} places`, key: `s:${st}`, box: boxOf(vs, 5) });
+    }
+    for (const v of venues) if (starts(v.name)) out.push({ kind: "place", label: v.name, sub: `${typeLabel(v)} · ${placeLine(v)}`, key: `p:${v.slug}`, slug: v.slug });
+    const rank = { city: 0, state: 1, place: 2 };
+    return out.sort((a, b) => rank[a.kind] - rank[b.kind] || a.label.localeCompare(b.label)).slice(0, 8);
+  }, [query, venues]);
 
-  useEffect(() => setShown(PAGE), [kind, species, query, point]);
-
-  const geojson = useMemo(() => ({
-    type: "FeatureCollection" as const,
-    features: filtered.map(({ v }) => ({
-      type: "Feature" as const,
-      geometry: { type: "Point" as const, coordinates: [v.lng, v.lat] },
-      properties: { slug: v.slug, store: v.type === "store" ? 1 : 0 },
-    })),
-  }), [filtered]);
-
-  // Map setup, once the container is on screen.
-  const initMap = useCallback(async () => {
-    if (mapRef.current || !mapEl.current) return;
-    const mod = await import("maplibre-gl");
-    const lib = (mod.default ?? mod) as typeof maplibregl;
-    libRef.current = lib;
-    const map = new lib.Map({
-      container: mapEl.current,
-      style: STYLE_URL,
-      bounds: US_BOUNDS,
-      fitBoundsOptions: { padding: 24 },
-      attributionControl: false,
-      cooperativeGestures: false,
-    });
-    map.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
-    map.addControl(new lib.AttributionControl({ compact: true, customAttribution: "Places: Overture Maps" }), "bottom-left");
-    mapRef.current = map;
-    map.on("load", () => {
-      // Pull the base map toward the site's own dark palette.
-      const set = (id: string, prop: string, val: unknown) => { if (map.getLayer(id)) map.setPaintProperty(id, prop as never, val as never); };
-      set("background", "background-color", DARK);
-      set("water", "fill-color", "#1F211E");
-      for (const id of ["place_city", "place_city_large", "place_town", "place_state", "place_suburb", "place_village", "place_other"]) set(id, "text-color", "#B9B8B0");
-      map.addSource("venues", { type: "geojson", data: geoRef.current, cluster: true, clusterRadius: 44, clusterMaxZoom: 11 });
-      map.addLayer({ id: "clusters", type: "circle", source: "venues", filter: ["has", "point_count"],
-        paint: { "circle-color": OLIVE, "circle-opacity": 0.9, "circle-stroke-color": DARK, "circle-stroke-width": 2,
-          "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 50, 24] } });
-      map.addLayer({ id: "cluster-count", type: "symbol", source: "venues", filter: ["has", "point_count"],
-        layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12 },
-        paint: { "text-color": "#FFFFFF" } });
-      // Bars and restaurants: solid yellow dots. Shops: yellow rings. Shape, not only color, tells them apart.
-      map.addLayer({ id: "venue-points", type: "circle", source: "venues", filter: ["!", ["has", "point_count"]],
-        paint: { "circle-radius": 7, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW],
-          "circle-stroke-color": ["case", ["==", ["get", "store"], 1], YELLOW, DARK], "circle-stroke-width": ["case", ["==", ["get", "store"], 1], 3, 2] } });
-      map.addLayer({ id: "venue-selected", type: "circle", source: "venues", filter: ["==", ["get", "slug"], ""],
-        paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2 } });
-      map.on("click", "clusters", async (e) => {
-        const f = e.features?.[0];
-        const src = map.getSource("venues") as maplibregl.GeoJSONSource;
-        if (!f) return;
-        const zoom = await src.getClusterExpansionZoom(f.properties?.cluster_id);
-        map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
-      });
-      map.on("click", "venue-points", (e) => {
-        const slug = e.features?.[0]?.properties?.slug as string | undefined;
-        if (slug) setSelected(slug);
-      });
-      for (const id of ["clusters", "venue-points"]) {
-        map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
-        map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
-      }
-      readyRef.current = true;
-      fitRef.current?.();
-    });
-  }, []);
-
-  useEffect(() => { void initMap(); }, [initMap]);
-  useEffect(() => { if (mapOpen) setTimeout(() => mapRef.current?.resize(), 0); }, [mapOpen]);
-
-  // Keep the map's points in step with the filters.
-  useEffect(() => {
-    geoRef.current = geojson;
-    (mapRef.current?.getSource("venues") as maplibregl.GeoJSONSource | undefined)?.setData(geojson);
-  }, [geojson]);
-
-  // Frame the map: the nearest places when we know roughly where the visitor is, else the matches.
-  useEffect(() => {
-    fitRef.current = () => {
-      const map = mapRef.current;
-      const lib = libRef.current;
-      if (!map || !lib || !filtered.length) return;
-      // No location and no search: the lower 48 (fitting every point would zoom out to take in Hawaii).
-      if (!point && !query.trim() && filtered.length === (venues?.length ?? 0)) {
-        map.fitBounds(US_BOUNDS, { padding: 24, duration: 600 });
-        return;
-      }
-      const pts = (point ? filtered.slice(0, 8) : filtered).map(({ v }) => [v.lng, v.lat] as [number, number]);
-      if (point) pts.push([point.lng, point.lat]);
-      const b = pts.reduce((acc, p) => acc.extend(p), new lib.LngLatBounds(pts[0], pts[0]));
-      map.fitBounds(b, { padding: 48, maxZoom: 13, duration: 600 });
-    };
-    if (readyRef.current) fitRef.current();
-  }, [filtered, point, query, venues]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (map?.getLayer("venue-selected")) map.setFilter("venue-selected", ["==", ["get", "slug"], selected ?? ""]);
-    if (!selected) return;
-    const idx = filtered.findIndex(({ v }) => v.slug === selected);
-    if (idx >= shown) setShown(idx + 1);
-    requestAnimationFrame(() => {
-      const el = listRef.current?.querySelector<HTMLElement>(`[data-slug="${CSS.escape(selected)}"]`);
-      el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  }, [selected, filtered, shown]);
-
-  function focusVenue(v: PublicVenue) {
-    setSelected(v.slug);
-    mapRef.current?.easeTo({ center: [v.lng, v.lat], zoom: Math.max(mapRef.current.getZoom(), 13), duration: 600 });
+  function pick(s: Suggestion) {
+    setSuggestOpen(false);
+    setNote("");
+    if (s.kind === "place" && s.slug) { setQuery(s.label); openVenue(s.slug); return; }
+    if (!s.box) return;
+    setQuery(s.label);
+    setArea(s.box);
+    setAreaLabel(s.label);
+    setMoved(false);
+    if (s.center && !device) setOrigin(s.center);
+    if (s.kind === "state") setOrigin(device ?? null);
+    fitBox(s.box);
+    if (isMobile) setSnap("half");
+  }
+  function clearSearch() {
+    setQuery(""); setArea(null); setAreaLabel(""); setMoved(false); setNote("");
+    setOrigin(device ?? ipPoint ?? null);
   }
 
+  // ---- location ----
   function locate() {
-    if (!navigator.geolocation) { setLocateNote("Your browser cannot share a location. Try a city or ZIP instead."); return; }
-    setLocating(true);
-    setLocateNote("");
+    if (!navigator.geolocation) { setNote("Your browser cannot share a location. Search for a city instead."); return; }
+    setLocating(true); setNote("");
     navigator.geolocation.getCurrentPosition(
-      (pos) => { setPoint({ lat: pos.coords.latitude, lng: pos.coords.longitude }); setPointSource("device"); setLocating(false); },
-      () => { setLocating(false); setLocateNote("We could not get your location. Try a city or state instead."); },
+      (pos) => {
+        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setMoved(false); setLocating(false);
+        fitNear(p);
+      },
+      () => { setLocating(false); setNote("We could not get your location. Search for a city instead."); },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
     );
   }
 
+  // ---- map ----
+  const fitBox = useCallback((b: Box) => {
+    mapRef.current?.fitBounds([[b.w, b.s], [b.e, b.n]], { padding: mapPadding(), maxZoom: 14, duration: 700 });
+  }, [mapPadding]);
+  const fitNear = useCallback((p: Point) => {
+    const near = base.map((v) => ({ v, d: miles(p, v) })).sort((a, b) => a.d - b.d);
+    const within = near.filter((x) => x.d <= NEAR_MI).slice(0, 12);
+    const pick = within.length >= 3 ? within : near.slice(0, 3);
+    if (!pick.length) return;
+    fitBox(boxOf([p, ...pick.map((x) => x.v)], 0.5));
+  }, [base, fitBox]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (mapRef.current || !mapEl.current) return;
+      const mod = await import("maplibre-gl");
+      if (cancelled || !mapEl.current) return;
+      const lib = (mod.default ?? mod) as typeof maplibregl;
+      libRef.current = lib;
+      const map = new lib.Map({ container: mapEl.current, style: STYLE_URL, bounds: [[US_BOX.w, US_BOX.s], [US_BOX.e, US_BOX.n]], fitBoundsOptions: { padding: 24 }, attributionControl: false });
+      mapRef.current = map;
+      map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
+      map.addControl(new lib.AttributionControl({ compact: true, customAttribution: "Places: Overture Maps" }), "top-left");
+      map.on("load", () => {
+        const set = (id: string, prop: string, val: unknown) => { if (map.getLayer(id)) map.setPaintProperty(id, prop as never, val as never); };
+        set("background", "background-color", DARK);
+        set("water", "fill-color", "#1F211E");
+        for (const id of ["place_city", "place_city_large", "place_town", "place_state", "place_suburb", "place_village", "place_other"]) set(id, "text-color", "#B9B8B0");
+        map.addSource("venues", { type: "geojson", data: geoRef.current, cluster: true, clusterRadius: 44, clusterMaxZoom: 11 });
+        map.addSource("me", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+        map.addLayer({ id: "clusters", type: "circle", source: "venues", filter: ["has", "point_count"],
+          paint: { "circle-color": OLIVE, "circle-opacity": 0.92, "circle-stroke-color": DARK, "circle-stroke-width": 2, "circle-radius": ["step", ["get", "point_count"], 15, 10, 19, 50, 25] } });
+        map.addLayer({ id: "cluster-count", type: "symbol", source: "venues", filter: ["has", "point_count"],
+          layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": "#FFFFFF" } });
+        map.addLayer({ id: "venue-hover", type: "circle", source: "venues", filter: ["==", ["get", "slug"], ""],
+          paint: { "circle-radius": 12, "circle-color": "rgba(223,183,37,0.25)" } });
+        map.addLayer({ id: "venue-points", type: "circle", source: "venues", filter: ["!", ["has", "point_count"]],
+          paint: { "circle-radius": 7, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW],
+            "circle-stroke-color": ["case", ["==", ["get", "store"], 1], YELLOW, DARK], "circle-stroke-width": ["case", ["==", ["get", "store"], 1], 3, 2] } });
+        map.addLayer({ id: "venue-selected", type: "circle", source: "venues", filter: ["==", ["get", "slug"], ""],
+          paint: { "circle-radius": 11, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
+        map.addLayer({ id: "venue-labels", type: "symbol", source: "venues", minzoom: 13.5, filter: ["!", ["has", "point_count"]],
+          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9, "text-optional": true },
+          paint: { "text-color": "#E6E4DA", "text-halo-color": DARK, "text-halo-width": 1.5 } });
+        map.addLayer({ id: "venue-selected-label", type: "symbol", source: "venues", filter: ["==", ["get", "slug"], ""],
+          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.3], "text-anchor": "top", "text-allow-overlap": true },
+          paint: { "text-color": "#FFFFFF", "text-halo-color": DARK, "text-halo-width": 2 } });
+        map.addLayer({ id: "me-halo", type: "circle", source: "me", paint: { "circle-radius": 16, "circle-color": "rgba(255,255,255,0.18)" } });
+        map.addLayer({ id: "me-dot", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#FFFFFF", "circle-stroke-color": DARK, "circle-stroke-width": 2 } });
+        map.on("click", "clusters", async (e) => {
+          const f = e.features?.[0];
+          if (!f) return;
+          const zoom = await (map.getSource("venues") as maplibregl.GeoJSONSource).getClusterExpansionZoom(f.properties?.cluster_id);
+          map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
+        });
+        map.on("click", "venue-points", (e) => { const s = e.features?.[0]?.properties?.slug as string | undefined; if (s) openVenueRef.current(s, false); });
+        for (const id of ["clusters", "venue-points"]) {
+          map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
+          map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
+        }
+        // A move by the visitor (drag, pinch, zoom buttons) offers "Search this area".
+        map.on("moveend", (e) => { if ((e as unknown as { originalEvent?: unknown }).originalEvent) setMoved(true); });
+        map.on("zoomend", (e) => { if ((e as unknown as { originalEvent?: unknown }).originalEvent) setMoved(true); });
+        // Start with the credits folded into the (i) button; they open on tap.
+        mapEl.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+        readyRef.current = true;
+        setMapReady(true);
+      });
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  const openVenueRef = useRef(openVenue);
+  openVenueRef.current = openVenue;
+
+  // Points on the map follow the filters (not the area: the map shows everything around).
+  const geojson = useMemo<GeoJSON.FeatureCollection>(() => ({
+    type: "FeatureCollection",
+    features: base.map((v) => ({ type: "Feature", geometry: { type: "Point", coordinates: [v.lng, v.lat] }, properties: { slug: v.slug, name: v.name, store: v.type === "store" ? 1 : 0 } })),
+  }), [base]);
+  useEffect(() => {
+    geoRef.current = geojson;
+    if (mapReady) (mapRef.current?.getSource("venues") as maplibregl.GeoJSONSource | undefined)?.setData(geojson);
+  }, [geojson, mapReady]);
+  useEffect(() => {
+    if (!mapReady) return;
+    (mapRef.current?.getSource("me") as maplibregl.GeoJSONSource | undefined)?.setData({ type: "FeatureCollection",
+      features: device ? [{ type: "Feature", geometry: { type: "Point", coordinates: [device.lng, device.lat] }, properties: {} }] : [] });
+  }, [device, mapReady]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+    map.setFilter("venue-selected", ["==", ["get", "slug"], selected ?? ""]);
+    map.setFilter("venue-selected-label", ["==", ["get", "slug"], selected ?? ""]);
+    map.setFilter("venue-hover", ["==", ["get", "slug"], hovered ?? ""]);
+  }, [selected, hovered, mapReady]);
+
+  // First view: near the visitor's rough city when we know it, else the lower 48.
+  useEffect(() => {
+    if (!mapReady || !venues || initialFitDone.current) return;
+    initialFitDone.current = true;
+    const sel = selected ? venues.find((v) => v.slug === selected) : null;
+    if (sel) { mapRef.current?.jumpTo({ center: [sel.lng, sel.lat], zoom: 14 }); return; }
+    if (origin) fitNear(origin);
+  }, [mapReady, venues, origin, selected, fitNear]);
+  useEffect(() => { if (mapReady && ipPoint && !initialFitDone.current && venues) { initialFitDone.current = true; fitNear(ipPoint); } }, [ipPoint, mapReady, venues, fitNear]);
+
+  function searchThisArea() {
+    const map = mapRef.current;
+    if (!map) return;
+    const b = map.getBounds();
+    setArea({ w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() });
+    setAreaLabel("this area");
+    const c = map.getCenter();
+    if (!device) setOrigin({ lat: c.lat, lng: c.lng });
+    setMoved(false);
+    if (isMobile && snap === "peek") setSnap("half");
+    listRef.current?.scrollTo({ top: 0 });
+  }
+
+  async function share(v: PublicVenue) {
+    const url = `${window.location.origin}/find?venue=${encodeURIComponent(v.slug)}${preview ? "&preview=venues" : ""}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: v.name, text: `${v.name}, ${placeLine(v)}`, url }); return; }
+      await navigator.clipboard.writeText(url);
+      setCopied(true); setTimeout(() => setCopied(false), 2000);
+    } catch { /* closed or refused */ }
+  }
+
+  // ---- render ----
   const total = venues?.length ?? 0;
   const states = new Set((venues ?? []).map((v) => v.region)).size;
-  const visible = filtered.slice(0, shown);
+  const sel = selected ? venues?.find((v) => v.slug === selected) ?? null : null;
+  const selDist = sel && origin ? miles(origin, sel) : null;
+  const visible = listed.slice(0, shown);
+
+  const summary = !venues ? "Loading places…"
+    : area ? `${listed.length.toLocaleString("en-US")} ${listed.length === 1 ? "place" : "places"} in ${areaLabel || "this area"}`
+    : origin ? `${nearCount} within ${NEAR_MI} mi${device ? " of you" : ""} · nearest first`
+    : `${listed.length.toLocaleString("en-US")} places`;
+
+  const detail = sel ? (
+    <div className="f-detail">
+      <button type="button" className="f-back" onClick={closeVenue}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        All places
+      </button>
+      <h2>{sel.name}</h2>
+      <p className="f-dmeta">
+        {typeLabel(sel)}{sel.chain === "chain" ? " · Chain" : sel.chain === "independent" ? " · Independent" : ""}
+        {selDist != null ? ` · ${fmtMiles(selDist)}` : ""}
+      </p>
+      {sel.address ? <p className="f-addr">{sel.address}</p> : <p className="f-addr">{placeLine(sel)}</p>}
+      <a className="f-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${sel.name} ${sel.address ?? placeLine(sel)}`)}`} target="_blank" rel="noopener noreferrer" data-track-group="venue-directions">
+        Directions <Arrow />
+      </a>
+      <h3 className="f-dh">Agaves on their {sel.type === "store" ? "shelf" : "menu"}</h3>
+      <ul className="f-species">
+        {sel.species.map((s) => (
+          <li key={s}>{linkable(s) ? <Link className="f-sp" href={`/directory/${s}`}>{nameOf(s)}</Link> : <span className="f-sp">{nameOf(s)}</span>}</li>
+        ))}
+      </ul>
+      <p className="f-checked">{checkedLine(sel)}</p>
+      {sel.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
+      <div className="f-actions">
+        {sel.website ? <a href={sel.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(sel.website)} <Arrow /></a> : null}
+        {sel.menuUrl ? <a href={sel.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{sel.type === "store" ? "Their agave list" : "Their menu"} <Arrow /></a> : null}
+        <button type="button" onClick={() => share(sel)}>{copied ? "Link copied" : "Share"}</button>
+      </div>
+      <p className="f-small">Menus and shelves change, so call ahead. <Link href={`/contact?venue=${encodeURIComponent(sel.slug)}`}>Report a problem</Link></p>
+    </div>
+  ) : null;
+
+  const list = (
+    <div className="f-listwrap" ref={listRef}>
+      {loadError ? <p className="f-empty">The list could not load. Please try again in a moment.</p>
+        : !venues ? <p className="f-empty">Loading places…</p>
+        : listed.length === 0 ? (
+          <div className="f-empty">
+            <p>Nothing here yet{species ? ` that lists ${nameOf(species)}` : ""}.</p>
+            {nearestOverall ? (
+              <p>
+                The nearest is {fmtMiles(nearestOverall.d)} away in {placeLine(nearestOverall.v)}.{" "}
+                <button type="button" className="f-linkbtn" onClick={() => { clearSearch(); openVenue(nearestOverall.v.slug); }}>Show it</button>
+              </p>
+            ) : null}
+            <p>Know a bar or shop with a real agave list? <Link href="/contact?venue=suggest">Tell us about it</Link>.</p>
+          </div>
+        ) : (
+          <>
+            {!area && origin && nearestOverall && nearestOverall.d > 25 ? (
+              <p className="f-far">The nearest place is {fmtMiles(nearestOverall.d)} away. We add more as we read more menus.</p>
+            ) : null}
+            <ol className="f-rows">
+              {visible.map(({ v, d }) => {
+                const more = v.species.length - 3;
+                return (
+                  <li key={v.slug}>
+                    <button type="button" className={`f-row ${hovered === v.slug ? "hover" : ""}`} onClick={() => openVenue(v.slug)}
+                      onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
+                      <span className="f-rtop">
+                        <i className={`f-dot ${v.type === "store" ? "ring" : ""}`} aria-hidden="true" />
+                        <span className="f-rname">{v.name}</span>
+                        {d != null ? <span className="f-rdist">{fmtMiles(d)}</span> : null}
+                      </span>
+                      <span className="f-rmeta">{typeLabel(v)} · {placeLine(v)}</span>
+                      <span className="f-rchips">
+                        {v.species.slice(0, 3).map((s) => <span key={s} className="f-sp sm">{nameOf(s)}</span>)}
+                        {more > 0 ? <span className="f-more-n">+{more}</span> : null}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            {listed.length > shown ? <button type="button" className="f-showmore" onClick={() => setShown((n) => n + PAGE)}>Show more places</button> : null}
+          </>
+        )}
+    </div>
+  );
 
   return (
     <div className="f-root">
-      <section className="m-head f-head">
+      <section className="f-intro">
         <div className="s-wrap">
-          <div>
-            <span className="s-eyebrow">Beyond espadín</span>
-            <h1>Find it near you</h1>
-            <p>
-              {venues
-                ? `${total.toLocaleString("en-US")} bars, restaurants and shops in ${states} states whose own menus or shelves list agaves other than espadín.`
-                : "Bars, restaurants and shops whose own menus or shelves list agaves other than espadín."}
-            </p>
-          </div>
+          <h1>Find it near you</h1>
+          <p>{venues ? `${total.toLocaleString("en-US")} bars, restaurants and shops in ${states} states pouring agaves beyond espadín.` : "Bars, restaurants and shops pouring agaves beyond espadín."}</p>
         </div>
       </section>
 
-      <section className="f-controls" aria-label="Filters">
+      <div className="f-bar" role="search">
         <div className="s-wrap">
-          <div className="f-row">
-            <label className="f-search">
-              <span className="sr">City, state or name</span>
-              <input
-                type="search"
-                inputMode="search"
-                placeholder="City, state or name"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                autoComplete="off"
-              />
-            </label>
-            <label className="f-select">
-              <span className="sr">Agave</span>
-              <select value={species} onChange={(e) => setSpecies(e.target.value)}>
-                <option value="">Any agave</option>
-                {speciesOptions.map((o) => (
-                  <option key={o.key} value={o.key}>{o.name} ({o.n})</option>
-                ))}
-              </select>
-            </label>
-            <button type="button" className="f-locate" onClick={locate} disabled={locating}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="8" />
-              </svg>
-              {locating ? "Finding you…" : pointSource === "device" ? "Using your location" : "Use my location"}
+          <div className="f-searchbox">
+            <svg className="f-sicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input
+              type="search"
+              placeholder="City, state or place"
+              aria-label="Search a city, state or place"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); if (!e.target.value) clearSearch(); }}
+              onFocus={() => setSuggestOpen(true)}
+              onBlur={() => setTimeout(() => setSuggestOpen(false), 150)}
+              onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) { e.preventDefault(); pick(suggestions[0]); (e.target as HTMLInputElement).blur(); } }}
+              autoComplete="off"
+              role="combobox"
+              aria-expanded={suggestOpen && suggestions.length > 0}
+              aria-controls="f-suggest"
+            />
+            <button type="button" className="f-locbtn" onClick={locate} disabled={locating} aria-label={device ? "Using your location" : "Use my location"} title="Use my location">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill={device ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8z" /></svg>
             </button>
+            {suggestOpen && suggestions.length > 0 ? (
+              <ul className="f-suggest" id="f-suggest" role="listbox">
+                {suggestions.map((s) => (
+                  <li key={s.key} role="option" aria-selected="false">
+                    <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}>
+                      <b>{s.label}</b><span>{s.kind === "place" ? s.sub : `${s.kind === "city" ? "City" : "State"} · ${s.sub}`}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
-          <div className="f-chips" role="group" aria-label="Show">
+          <div className="f-chiprow" role="group" aria-label="Filters">
+            <button type="button" className="f-chip f-agavechip" aria-pressed={!!species} aria-expanded={agaveOpen} onClick={() => setAgaveOpen((o) => !o)}>
+              {species ? nameOf(species) : "Any agave"}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
             {([["all", "All"], ["drink", "Bars and restaurants"], ["buy", "Shops"]] as [Kind, string][]).map(([k, label]) => (
               <button key={k} type="button" className="f-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>
             ))}
-            <button type="button" className="f-chip f-mapbtn" aria-pressed={mapOpen} onClick={() => setMapOpen((o) => !o)}>
-              {mapOpen ? "Show list" : "Show map"}
-            </button>
           </div>
-          {locateNote ? <p className="f-note">{locateNote}</p> : null}
-          {pointSource === "ip" && !locateNote ? <p className="f-note">Sorted by distance from your approximate area. Use my location for a closer match.</p> : null}
+          {note ? <p className="f-note">{note}</p> : null}
         </div>
-      </section>
+      </div>
 
-      <section className="f-body" aria-label="Results">
-        <div className={`s-wrap f-grid ${mapOpen ? "map-open" : ""}`}>
-          <div className="f-list-wrap">
-            {loadError ? (
-              <p className="f-empty">The list could not load. Please try again in a moment.</p>
-            ) : !venues ? (
-              <p className="f-empty">Loading places…</p>
-            ) : filtered.length === 0 ? (
-              <div className="f-empty">
-                <p>
-                  Nothing matches yet. We have checked {total.toLocaleString("en-US")} places in {states} states and add more as we read
-                  more menus.
-                </p>
-                <p>Know a bar or shop with a real agave list? <Link href="/contact?venue=suggest">Tell us about it</Link>.</p>
-              </div>
-            ) : (
-              <>
-                <p className="f-count">
-                  {filtered.length.toLocaleString("en-US")} {filtered.length === 1 ? "place" : "places"}
-                  {point ? ", nearest first" : ""}
-                </p>
-                <ol className="f-list" ref={listRef}>
-                  {visible.map(({ v, d }) => (
-                    <li key={v.slug} data-slug={v.slug} className={`f-card ${selected === v.slug ? "on" : ""}`}>
-                      <button type="button" className="f-card-head" onClick={() => focusVenue(v)} aria-label={`Show ${v.name} on the map`}>
-                        <span className={`f-dot ${v.type === "store" ? "ring" : ""}`} aria-hidden="true" />
-                        <span className="f-name">{v.name}</span>
-                        {d != null ? <span className="f-dist">{fmtMiles(d)}</span> : null}
-                      </button>
-                      <p className="f-meta">
-                        {typeLabel(v)}
-                        {v.chain === "chain" ? " · Chain" : v.chain === "independent" ? " · Independent" : ""}
-                        {" · "}
-                        {[v.city, v.region].filter(Boolean).join(", ")}
-                      </p>
-                      <ul className="f-species" aria-label="Agaves listed">
-                        {v.species.map((s) => (
-                          <li key={s}>
-                            {names[s] && !s.endsWith("_group") && s !== "x_lechuguilla" ? (
-                              <Link href={`/directory/${s}`} className="f-sp">{names[s]}</Link>
-                            ) : (
-                              <span className="f-sp">{names[s] ?? s.replace(/_/g, " ")}</span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="f-checked">
-                        {fmtChecked(v.checked, v.type === "store")}
-                        {v.tier === "website" ? <span className="f-tier"> · Confirmed from their website</span> : null}
-                      </p>
-                      <div className="f-links">
-                        {v.website ? (
-                          <a href={v.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">
-                            {hostOf(v.website)} <ArrowUpRight />
-                          </a>
-                        ) : null}
-                        {v.menuUrl ? (
-                          <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">
-                            {v.type === "store" ? "Their agave list" : "Their menu"} <ArrowUpRight />
-                          </a>
-                        ) : null}
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.name} ${v.address ?? [v.city, v.region].filter(Boolean).join(", ")}`)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-track-group="venue-directions"
-                        >
-                          Directions <ArrowUpRight />
-                        </a>
-                        <Link href={`/contact?venue=${encodeURIComponent(v.slug)}`} className="f-report">Report a problem</Link>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                {filtered.length > shown ? (
-                  <button type="button" className="f-more" onClick={() => setShown((n) => n + PAGE)}>
-                    Show more places
-                  </button>
-                ) : null}
-              </>
-            )}
-          </div>
-          <div className="f-map-wrap">
-            <div className="f-map" ref={mapEl} role="region" aria-label="Map of the places in the list" />
-            <p className="f-legend">
-              <span><i className="f-dot" aria-hidden="true" /> Bar or restaurant</span>
-              <span><i className="f-dot ring" aria-hidden="true" /> Shop</span>
-            </p>
+      {agaveOpen ? (
+        <div className="f-agave" role="dialog" aria-label="Choose an agave" onClick={(e) => e.target === e.currentTarget && setAgaveOpen(false)}>
+          <div className="f-agave-in">
+            <div className="f-agave-head">
+              <b>Choose an agave</b>
+              <button type="button" onClick={() => setAgaveOpen(false)} aria-label="Close">×</button>
+            </div>
+            <ul>
+              <li><button type="button" aria-pressed={!species} onClick={() => { setSpecies(""); setAgaveOpen(false); }}>Any agave <span>{total}</span></button></li>
+              {speciesOptions.map((o) => (
+                <li key={o.key}><button type="button" aria-pressed={species === o.key} onClick={() => { setSpecies(o.key); setAgaveOpen(false); }}>{o.name} <span>{o.n}</span></button></li>
+              ))}
+            </ul>
           </div>
         </div>
+      ) : null}
+
+      <section className="f-app" ref={appRef} aria-label="Places">
+        <div className="f-mapbox">
+          <div className="f-map" ref={mapEl} aria-hidden="true" />
+          {moved ? <button type="button" className="f-areabtn" onClick={searchThisArea}>Search this area</button> : null}
+          <p className="f-legend" aria-hidden="true">
+            <span><i className="f-dot" /> Bar or restaurant</span>
+            <span><i className="f-dot ring" /> Shop</span>
+          </p>
+        </div>
+        <aside
+          className={`f-panel ${dragH != null ? "dragging" : ""}`}
+          style={isMobile ? { height: sheetH } : undefined}
+          aria-label={sel ? sel.name : "Places list"}
+        >
+          {isMobile ? (
+            <div className="f-handle" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
+              role="button" tabIndex={0} aria-label={snap === "full" ? "Collapse list" : "Expand list"}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSnap((s) => (s === "peek" ? "half" : s === "half" ? "full" : "peek")); } }}>
+              <i aria-hidden="true" />
+            </div>
+          ) : null}
+          {!sel ? (
+            <div className="f-panel-head">
+              <p className="f-summary">{summary}</p>
+              {area ? <button type="button" className="f-linkbtn" onClick={clearSearch}>Clear</button> : null}
+            </div>
+          ) : null}
+          {sel ? detail : list}
+        </aside>
       </section>
     </div>
   );
