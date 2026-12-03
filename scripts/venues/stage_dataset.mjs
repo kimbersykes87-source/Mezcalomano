@@ -14,7 +14,7 @@ import Papa from "papaparse";
 import { decideVenue } from "./lib/autopublish.mjs";
 import { politeGet } from "./lib/http.mjs";
 import { haversineM, nameScore } from "./lib/website_finder.mjs";
-import { addressKey, sameAddressOk } from "./lib/address.mjs";
+import { addressKey, distinctive, sameAddressOk } from "./lib/address.mjs";
 import { newestYearInText } from "./lib/freshness.mjs";
 
 const C = path.resolve(".cache/venues");
@@ -94,9 +94,15 @@ for (const v of cand.values()) {
     // same business (2 Dec hand check: Keg N Bottle, Richard's Liquors).
     const wide = !byName && !byAddr ? (licByState[v.state] ?? []).filter((r) => fits(r) && nameScore(v.name, r.name) >= 0.8
       && ((v.zip && r.zip === v.zip) || (r.lat != null && haversineM(vlat, vlng, r.lat, r.lng) <= 1000)))[0] : null;
+    // 3 Dec: names compared without trade words ("Albatross Wines" and "Albatross Wine Company") within 300 m.
+    const dn = distinctive(v.name);
+    const near300 = !byName && !byAddr && !wide && dn ? (licByState[v.state] ?? []).filter((r) => r.lat != null && fits(r)
+      && haversineM(vlat, vlng, r.lat, r.lng) <= 300
+      && Math.max(nameScore(dn, distinctive(r.name)), nameScore(dn, distinctive(r.legal_name ?? ""))) >= 0.8)[0] : null;
     if (byName) { lic = byName; how = "name_and_distance"; }
     else if (byAddr) { lic = byAddr; how = "same_address"; }
     else if (wide) { lic = wide; how = "name_and_zip"; }
+    else if (near300) { lic = near300; how = "name_within_300m"; }
     else if (v.zip) {
       // Licences that could not be geocoded: same zip and same street address, or same zip and a strong name match.
       const zipped = (licByState[v.state] ?? []).filter((r) => r.lat == null && r.zip === v.zip && fits(r));
@@ -126,7 +132,9 @@ for (const v of cand.values()) {
     chain_status: lic?.chain_status ?? "independent", licence_status: lic?.licence_status ?? null,
     licence_expires_on: lic?.licence_expires_on ?? null, website: v.website,
     // Overture-found venues: the pin is the Overture point; it must sit within 100 m of the licence address.
-    pin_distance_m: lic ? (how === "zip_and_address_or_name" || how === "name_and_zip" ? 0 : pin ?? 0) : null, closed_signals: [],
+    pin_distance_m: lic ? (["zip_and_address_or_name", "name_and_zip", "name_within_300m"].includes(how) ? 0 : pin ?? 0)
+      // Fallback tier (decided 3 Dec): states with no licence list publish on their own website's evidence.
+      : !licByState[v.state] ? 0 : null, closed_signals: [],
   };
   const d = decideVenue({ venue, claims }, NOW);
   const reasons = [...d.reasons];
@@ -146,13 +154,14 @@ for (const v of cand.values()) {
   if (!lic) reasons.push(!licByState[v.state] ? "no_licence_source" : covered ? "no_licence_match" : "outside_licence_coverage");
   if (how === "candidate") reasons.push("licence_match_needs_person");
   if (lic && pin != null && pin > 100 && how === "website") reasons.push("licence_is_another_location");
-  let decision = d.decision === "publish" && (!lic || how === "candidate" || !siteMatchesName) ? "hold" : d.decision;
+  let decision = d.decision === "publish" && ((!lic && licByState[v.state]) || how === "candidate" || !siteMatchesName) ? "hold" : d.decision;
   // A PDF dated only by the years printed in it is a weaker signal than a Last-Modified header: hold, do not hide.
   if (decision === "hide" && reasons.includes("evidence_expired") && claims.every((c) => c.source_kind !== "pdf_text" || pdfByYear.has(c.source_url))) {
     decision = "hold"; reasons.push("pdf_may_be_old");
   }
   staged.push({
     name: v.name, city: v.city ?? lic?.city ?? "", state: v.state, venue_type: venue.venue_type, chain_status: venue.chain_status,
+    tier: lic ? "licence" : !licByState[v.state] ? "website_only" : null,
     website: v.website, lat, lng, decision, reasons: decision === "publish" ? [] : reasons, species: d.distinct, badge: d.badge,
     needs_audit: d.needs_audit, licence: lic ? { how, number: lic.licence_number, type: lic.licence_type, status: lic.licence_status, expires: lic.licence_expires_on, pin_m: pin } : null,
     evidence: claims.map((c) => ({ species: c.species_slug, line: c.line_text, kind: c.source_kind, url: c.source_url, dated: c.observed_at.slice(0, 10) })),
@@ -196,7 +205,7 @@ const pub = staged.filter((s) => s.decision === "publish" && s.lat && s.lng);
 fs.writeFileSync(path.join(OUT, "venues_public.geojson"), JSON.stringify({
   type: "FeatureCollection",
   features: pub.map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] },
-    properties: { name: s.name, type: s.venue_type, chain: s.chain_status, city: s.city, state: s.state, species: s.species, badge: s.badge, website: s.website, checked: s.checked } })),
+    properties: { name: s.name, type: s.venue_type, chain: s.chain_status, city: s.city, state: s.state, species: s.species, badge: s.badge, tier: s.tier, website: s.website, checked: s.checked } })),
 }));
 fs.writeFileSync(path.join(OUT, "review.csv"), Papa.unparse(staged.map((s) => ({
   decision: s.decision, reasons: s.reasons.join(";"), name: s.name, city: s.city, state: s.state, type: s.venue_type, chain: s.chain_status,

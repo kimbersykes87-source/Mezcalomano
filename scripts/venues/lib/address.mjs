@@ -15,7 +15,7 @@ import { nameScore } from "./website_finder.mjs";
  */
 // Trade words that say what a place is, not which place it is ("The Liquor Bros" and "Lenas Liquor" share only "liquor").
 const GENERIC = /\b(the|liquors?|wines?|spirits?|beverages?|bottle|shop|store|market|warehouse|express|outlet|depot|world|discount|mart|cellars?|deli|bar|grill|restaurant|cantina|kitchen|cocina|taqueria|tavern|pub|lounge|cafe|co|inc|llc|corp|and)\b/gi;
-const distinctive = (n) => String(n ?? "").replace(GENERIC, " ").replace(/\s+/g, " ").trim();
+export const distinctive = (n) => String(n ?? "").replace(GENERIC, " ").replace(/\s+/g, " ").trim();
 export function sameAddressOk(venueName, licence) {
   const v = distinctive(venueName);
   if (v && (nameScore(v, distinctive(licence.name)) >= 0.34 || nameScore(v, distinctive(licence.legal_name ?? "")) >= 0.34)) return true;
