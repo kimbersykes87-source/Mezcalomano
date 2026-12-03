@@ -11,7 +11,7 @@ import { cardImageAlt } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
 import { allVenues, roughGeo, venuesLayerOnClient } from "@/lib/venues-client";
 import { STATE_NAMES } from "@/lib/venues-shared";
-import { ParcelIcon, PinIcon } from "@/components/VisitOrderIcons";
+import { ParcelIcon, StoreIcon } from "@/components/VisitOrderIcons";
 
 /** Cards shown before "Show all": three rows of four on desktop. */
 const FIRST_PAGE = 12;
@@ -190,7 +190,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
               {findOn ? (
                 <p className="l-findlink">
                   {/* DRAFT copy, pending Siona's sign-off. */}
-                  <PinIcon size={14} /> Want to taste one? <Link href="/find">Visit a bar or shop near you</Link>
+                  <StoreIcon size={14} /> Want to taste one? <Link href="/find">Visit a bar or shop near you</Link>
                 </p>
               ) : null}
             </div>
@@ -252,7 +252,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                       ) : null}
                       {places[c.slug] ? (
                         <span className="l-stat l-stat-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} to visit in ${stateName}`}>
-                          <PinIcon size={14} />
+                          <StoreIcon size={14} />
                           <span className="l-stat-w">Visit</span>
                           <b>{places[c.slug]}</b>
                         </span>

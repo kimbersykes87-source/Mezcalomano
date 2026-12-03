@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { roughPoint, venuesFor, venuesLayerOnClient } from "@/lib/venues-client";
 import { miles } from "@/lib/venues-shared";
-import { PinIcon } from "@/components/VisitOrderIcons";
+import { StoreIcon } from "@/components/VisitOrderIcons";
 
 /**
  * The species page's second top button: jumps to "Where to find it" with a live count, near the visitor when we
@@ -30,7 +30,7 @@ export default function FindCta({ slug }: { slug: string }) {
   if (!label) return null;
   return (
     <a className="d-cta d-cta-alt" href="#where-to-find" data-track-group="species-find">
-      <PinIcon size={18} /> Visit <span className="d-cta-n">{label}</span>
+      <StoreIcon size={18} /> Visit <span className="d-cta-n">{label}</span>
     </a>
   );
 }
