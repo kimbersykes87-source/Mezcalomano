@@ -1023,7 +1023,11 @@ button.f-sp:hover{border-color:#FFFFFF}
 .l-findlink{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .l-card .l-badge{display:inline-flex;align-items:center;gap:5px}
 .l-card .l-badge-visit{left:auto;right:12px;background:#DFB725}
+/* The number in a badge changes (by agave, and by the visitor's state for Visit): terracotta, white text for contrast. */
+.l-badge-n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#B86744;color:#FFFFFF;font-weight:400;text-align:center}
 @media (max-width:900px){.l-card .l-badge-visit{right:8px}}
+/* Narrow cards: the icon stands for the word, which stays for screen readers. */
+@media (max-width:600px){.l-badge-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .l-findlink{margin-top:6px}
 .l-findlink a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
 .d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}

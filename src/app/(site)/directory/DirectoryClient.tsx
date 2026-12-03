@@ -245,12 +245,12 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                     <div className="im">
                       {c.usCount > 0 ? (
                         <span className="l-badge" title={`${c.usCount} ${c.usCount === 1 ? "maker sells" : "makers sell"} it in the US`}>
-                          <ParcelIcon size={13} /> Order {c.usCount}
+                          <ParcelIcon size={13} /> <span className="l-badge-w">Order</span> <b className="l-badge-n">{c.usCount}</b>
                         </span>
                       ) : null}
                       {places[c.slug] ? (
                         <span className="l-badge l-badge-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} in ${stateName} to visit`}>
-                          <PinIcon size={13} /> Visit {places[c.slug]}
+                          <PinIcon size={13} /> <span className="l-badge-w">Visit</span> <b className="l-badge-n">{places[c.slug]}</b>
                         </span>
                       ) : null}
                       <AgaveImage src={c.img} alt={cardImageAlt(c.name, c.sci)} />
