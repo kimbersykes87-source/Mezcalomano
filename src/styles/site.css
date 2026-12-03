@@ -1019,13 +1019,13 @@ button.f-sp:hover{border-color:#FFFFFF}
 .d-cta-alt{background:transparent;border:1px solid #84866D;color:#FFFFFF!important}
 .d-cta-n{color:#DFB725;text-transform:none;letter-spacing:.02em}
 .d-eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#DFB725}
-.l-badge svg,.l-places svg,.l-findlink svg{display:inline-block;flex:none}
+.l-badge svg,.l-findlink svg{display:inline-block;flex:none}
 .l-findlink{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.l-card .tx p.l-places{display:flex;align-items:center;gap:5px}
 .l-card .l-badge{display:inline-flex;align-items:center;gap:5px}
+.l-card .l-badge-visit{left:auto;right:12px;background:#DFB725}
+@media (max-width:900px){.l-card .l-badge-visit{right:8px}}
 .l-findlink{margin-top:6px}
 .l-findlink a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
-.l-card .tx p.l-places{margin-top:4px;font-size:13px;font-style:normal;letter-spacing:.04em;color:#DFB725}
 .d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
 .d-find li a.d-find-v{display:block;height:100%;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
 .d-find li a.d-find-v:hover{border-color:#FFFFFF}

@@ -8,7 +8,8 @@ import type { Point } from "@/lib/venues-shared";
  * needs them (the species page button and "Where to find it", the directory cards). Never throws.
  */
 let all: Promise<PublicVenue[]> | null = null;
-let geo: Promise<Point | null> | null = null;
+type Geo = { region: string | null; point: Point | null };
+let geo: Promise<Geo> | null = null;
 
 export function venuesLayerOnClient(): boolean {
   return process.env.NEXT_PUBLIC_VENUES_LAYER === "1";
@@ -28,12 +29,18 @@ export async function venuesFor(slug: string): Promise<PublicVenue[]> {
   return (await allVenues()).filter((v) => v.species.includes(slug));
 }
 
-export function roughPoint(): Promise<Point | null> {
+/** The visitor's US state and rough point from the IP lookup; nulls outside the US or when unknown. */
+export function roughGeo(): Promise<Geo> {
   if (!geo) {
     geo = fetch("/api/geo", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((g: { country?: string | null; point?: Point | null } | null) => (g?.country === "US" && g.point ? g.point : null))
-      .catch(() => null);
+      .then((g: { country?: string | null; region?: string | null; point?: Point | null } | null) =>
+        g?.country === "US" ? { region: g.region ?? null, point: g.point ?? null } : { region: null, point: null })
+      .catch(() => ({ region: null, point: null }));
   }
   return geo;
+}
+
+export async function roughPoint(): Promise<Point | null> {
+  return (await roughGeo()).point;
 }

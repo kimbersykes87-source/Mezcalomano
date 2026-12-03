@@ -100,10 +100,10 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
           <ul className="f-species">{v.species.map(chip)}</ul>
           <p className="f-checked">{checkedLine(v)}</p>
           {v.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
-          {hasOnlineShop(v) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Has an online shop. Ask them about delivery to your state.</p> : null}
+          {hasOnlineShop(v) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Takes orders on their website. Ask them about delivery to your state.</p> : null}
           <div className="f-actions">
             {v.website ? <a href={v.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(v.website)}</a> : null}
-            {v.menuUrl ? <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{v.type === "store" ? "Their online shop" : "Their menu"}</a> : null}
+            {v.menuUrl ? <a href={v.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{v.type === "store" ? "Their shop" : "Their menu"}</a> : null}
           </div>
           {others.length ? (
             <section className="fp-sec">

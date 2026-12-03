@@ -9,7 +9,8 @@ import { getMatrixCardUrlMap, resolveSpeciesImageUrl } from "@/lib/matrix-card-u
 import { toAgaveCard, type AgaveCard } from "@/lib/agave-cards";
 import { cardImageAlt } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
-import { allVenues, venuesLayerOnClient } from "@/lib/venues-client";
+import { allVenues, roughGeo, venuesLayerOnClient } from "@/lib/venues-client";
+import { STATE_NAMES } from "@/lib/venues-shared";
 import { ParcelIcon, PinIcon } from "@/components/VisitOrderIcons";
 
 /** Cards shown before "Show all": three rows of four on desktop. */
@@ -58,17 +59,22 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
   const [filter, setFilter] = useState<FilterId>("all");
   const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLElement>(null);
-  // How many places list each agave (Find it near you). Empty until loaded, or when the venue layer is off.
+  // Visit badge: how many places in the visitor's state list each agave. Empty when the state is unknown,
+  // outside the US, or the venue layer is off.
   const findOn = venuesLayerOnClient();
   const [places, setPlaces] = useState<Record<string, number>>({});
+  const [region, setRegion] = useState<string | null>(null);
   useEffect(() => {
     if (!findOn) return;
-    allVenues().then((vs) => {
+    Promise.all([allVenues(), roughGeo()]).then(([vs, g]) => {
+      if (!g.region) return;
       const n: Record<string, number> = {};
-      for (const v of vs) for (const s of v.species) n[s] = (n[s] ?? 0) + 1;
+      for (const v of vs) if (v.region === g.region) for (const s of v.species) n[s] = (n[s] ?? 0) + 1;
+      setRegion(g.region);
       setPlaces(n);
     });
   }, [findOn]);
+  const stateName = region ? STATE_NAMES[region] ?? region : "";
 
   // Species normally arrive from the server; only fetch in the browser if that failed.
   const loadSpecies = useCallback(async () => {
@@ -238,8 +244,13 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                   <Link className="l-card" href={`/directory/${c.slug}`}>
                     <div className="im">
                       {c.usCount > 0 ? (
-                        <span className="l-badge" title="Makers whose bottles you can order in the US">
-                          <ParcelIcon size={13} /> {c.usCount} US {c.usCount === 1 ? "maker" : "makers"}
+                        <span className="l-badge" title={`${c.usCount} ${c.usCount === 1 ? "maker sells" : "makers sell"} it in the US`}>
+                          <ParcelIcon size={13} /> Order {c.usCount}
+                        </span>
+                      ) : null}
+                      {places[c.slug] ? (
+                        <span className="l-badge l-badge-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} in ${stateName} to visit`}>
+                          <PinIcon size={13} /> Visit {places[c.slug]}
                         </span>
                       ) : null}
                       <AgaveImage src={c.img} alt={cardImageAlt(c.name, c.sci)} />
@@ -249,7 +260,6 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                         {c.name}
                       </h3>
                       <p>{c.sci}</p>
-                      {places[c.slug] ? <p className="l-places"><PinIcon size={13} /> Visit at {places[c.slug]} {places[c.slug] === 1 ? "place" : "places"}</p> : null}
                     </div>
                   </Link>
                 </li>
