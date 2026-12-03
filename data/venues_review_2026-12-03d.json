@@ -1,0 +1,74 @@
+[
+ {
+  "key": "woodencork_com_32_7359_-117_1044",
+  "name": "Poplar Liquor",
+  "state": "CA",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same store as Wooden Cork"
+ },
+ {
+  "key": "missionliquor_com_34_1387_-118_2507",
+  "name": "Mission Liquor & Tobacco",
+  "state": "CA",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as Mission Wine and Spirits, 7 m apart"
+ },
+ {
+  "key": "pearlwinecompany_com_39_6824_-104_9803",
+  "name": "Pearl Wine Company",
+  "state": "CO",
+  "answer": "n",
+  "action": "hold",
+  "note": "same store as Pearl Wine Company Platt Park (one shop, two map pins)",
+  "reason": "duplicate_place"
+ },
+ {
+  "key": "kegnbottle_com_32_7465_-116_9589",
+  "name": "Keg N Bottle - La Mesa",
+  "state": "CA",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as Keg N Bottle, 228 m apart"
+ },
+ {
+  "key": "immmchicago_com_41_9730_-87_6596",
+  "name": "Immm Rice and Beyond",
+  "state": "IL",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as Mao Bar, 15 m apart"
+ },
+ {
+  "key": "thatsitbooze_com_37_7540_-122_4182",
+  "name": "That's it booze",
+  "state": "CA",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as That's It Market, 36 m apart"
+ },
+ {
+  "key": "cocktailcourier_com_41_9150_-87_6647",
+  "name": "Cocktail Courier",
+  "state": "IL",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as Cocktail Courier, 225 m apart"
+ },
+ {
+  "key": "gordonswine_com_42_3506_-71_2087",
+  "name": "Newtonville Wine & Spirits",
+  "state": "MA",
+  "answer": "n",
+  "action": "hold",
+  "reason": "duplicate_place",
+  "note": "same place as Gordon's Fine Wine & Liquors, 33 m apart"
+ }
+]
