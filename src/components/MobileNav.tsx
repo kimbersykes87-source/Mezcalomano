@@ -49,6 +49,11 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           <li className="mobile-nav-item">
             <Link href="/map" className="mobile-nav-link" onClick={onClose}>MAP</Link>
           </li>
+          {process.env.NEXT_PUBLIC_VENUES_LAYER === "1" && (
+            <li className="mobile-nav-item">
+              <Link href="/find" className="mobile-nav-link" onClick={onClose}>FIND IT NEAR YOU</Link>
+            </li>
+          )}
           {hasPublishedPosts() && (
             <li className="mobile-nav-item">
               <Link href="/small-pours" className="mobile-nav-link" onClick={onClose}>{SMALL_POURS_NAME.toUpperCase()}</Link>
