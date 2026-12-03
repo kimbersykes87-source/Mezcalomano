@@ -1,0 +1,64 @@
+import type { PublicVenue } from "@/lib/venues-public";
+
+/** Helpers shared by Find it near you, the place and city pages, and the species pages. Safe on server and client. */
+
+export type Point = { lat: number; lng: number };
+
+export const STATE_NAMES: Record<string, string> = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
+  DE: "Delaware", DC: "Washington, DC", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
+  IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
+  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
+  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+  NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
+  RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
+  VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+
+export function miles(a: Point, b: Point): number {
+  const r = (d: number) => (d * Math.PI) / 180;
+  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+}
+export const fmtMiles = (m: number) => (m < 10 ? `${m.toFixed(1)} mi` : `${Math.round(m).toLocaleString("en-US")} mi`);
+export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export const typeLabel = (v: Pick<PublicVenue, "type">) => (v.type === "store" ? "Shop" : v.type === "bar" ? "Bar" : "Restaurant");
+export const placeLine = (v: Pick<PublicVenue, "city" | "region">) => [v.city, v.region].filter(Boolean).join(", ");
+export const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+
+/** URL key for a city page: "chicago-il". Null when the venue has no city or state. */
+export function cityKey(v: Pick<PublicVenue, "city" | "region">): string | null {
+  if (!v.city || !v.region) return null;
+  const c = fold(v.city).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return c ? `${c}-${v.region.toLowerCase()}` : null;
+}
+
+/** Same business in more than one place: same name, ignoring case, accents and punctuation. */
+export const chainKey = (v: Pick<PublicVenue, "name">) => fold(v.name).replace(/[^a-z0-9]+/g, "");
+
+/** Apple Maps on iPhones and iPads, Google Maps everywhere else. */
+export function isAppleDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+export function directionsUrl(v: Pick<PublicVenue, "name" | "address" | "city" | "region" | "lat" | "lng">, apple: boolean): string {
+  const q = `${v.name} ${v.address ?? placeLine(v)}`;
+  return apple
+    ? `https://maps.apple.com/?q=${encodeURIComponent(v.name)}&daddr=${v.lat},${v.lng}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+export function checkedLine(v: Pick<PublicVenue, "checked" | "type">): string | null {
+  if (!v.checked) return null;
+  const dt = new Date(`${v.checked}T12:00:00Z`);
+  if (Number.isNaN(dt.getTime())) return null;
+  return v.type === "store"
+    ? `Listed on their website on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`
+    : `Menu checked ${dt.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`;
+}
+
+/** An agave as Find it near you shows it: its deck name, card image and one line about it. */
+export type AgaveInfo = { name: string; img: string | null; line: string | null; page: boolean };
+
+/** Few enough places that we call it out ("Only 6 places in the US"). */
+export const RARE_MAX = 10;

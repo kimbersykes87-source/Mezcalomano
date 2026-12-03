@@ -9,6 +9,7 @@ import { getMatrixCardUrlMap, resolveSpeciesImageUrl } from "@/lib/matrix-card-u
 import { toAgaveCard, type AgaveCard } from "@/lib/agave-cards";
 import { cardImageAlt } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
+import { allVenues, venuesLayerOnClient } from "@/lib/venues-client";
 
 /** Cards shown before "Show all": three rows of four on desktop. */
 const FIRST_PAGE = 12;
@@ -56,6 +57,17 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
   const [filter, setFilter] = useState<FilterId>("all");
   const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLElement>(null);
+  // How many places list each agave (Find it near you). Empty until loaded, or when the venue layer is off.
+  const findOn = venuesLayerOnClient();
+  const [places, setPlaces] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (!findOn) return;
+    allVenues().then((vs) => {
+      const n: Record<string, number> = {};
+      for (const v of vs) for (const s of v.species) n[s] = (n[s] ?? 0) + 1;
+      setPlaces(n);
+    });
+  }, [findOn]);
 
   // Species normally arrive from the server; only fetch in the browser if that failed.
   const loadSpecies = useCallback(async () => {
@@ -168,6 +180,12 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
             <div>
               <h2 id="directory-all">All 40 agaves</h2>
               <p>Tap a plant to read its card, then find a bottle.</p>
+              {findOn ? (
+                <p className="l-findlink">
+                  {/* DRAFT copy, pending Siona's sign-off. */}
+                  Want to taste one? <Link href="/find">Find a bar or shop near you</Link>
+                </p>
+              ) : null}
             </div>
             {!loading && !fetchError ? (
               <span className="l-count" aria-live="polite">
@@ -230,6 +248,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                         {c.name}
                       </h3>
                       <p>{c.sci}</p>
+                      {places[c.slug] ? <p className="l-places">Find it at {places[c.slug]} {places[c.slug] === 1 ? "place" : "places"}</p> : null}
                     </div>
                   </Link>
                 </li>

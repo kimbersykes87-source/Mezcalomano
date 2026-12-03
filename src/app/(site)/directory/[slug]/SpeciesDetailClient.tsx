@@ -9,6 +9,7 @@ import { speciesDirectorySlug } from "@/lib/slug";
 import type { Species } from "@/types/species";
 import { cardImageAlt, compassWords, managementLabel, sizeClassLabel, uniqueProducerNames } from "@/lib/species-meta";
 import WhereToFind from "@/components/WhereToFind";
+import FindCta from "@/components/FindCta";
 
 /** The compass cell holds three words in this order. */
 const COMPASS_SLOTS = ["Smoke", "Agave", "Fermentation"];
@@ -177,12 +178,15 @@ export default function SpeciesDetailClient({
                 ) : null}
               </dl>
             ) : null}
-            {producers.length > 0 ? (
-              <a className="d-cta" href="#grab-a-bottle">
-                Grab a bottle
-                <Chevron dir="down" />
-              </a>
-            ) : null}
+            <div className="d-ctas">
+              {producers.length > 0 ? (
+                <a className="d-cta" href="#grab-a-bottle">
+                  Grab a bottle
+                  <Chevron dir="down" />
+                </a>
+              ) : null}
+              <FindCta slug={slug} />
+            </div>
           </div>
           <div className="d-img">
             <AgaveImage src={image} alt={cardImageAlt(species.common_name, species.scientific_name)} eager />
@@ -262,6 +266,8 @@ export default function SpeciesDetailClient({
         </p>
       </section>
 
+      <WhereToFind slug={slug} name={species.common_name} />
+
       {showBottleSection ? (
         <section className="d-sec" id="grab-a-bottle" aria-labelledby="grab-a-bottle-title">
           <h2 id="grab-a-bottle-title">
@@ -326,8 +332,6 @@ export default function SpeciesDetailClient({
           ) : null}
         </section>
       ) : null}
-
-      <WhereToFind slug={slug} name={species.common_name} />
 
       {faq.length > 0 ? (
         <section className="d-sec d-faq" aria-labelledby="faq-title">

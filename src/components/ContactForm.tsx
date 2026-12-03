@@ -92,11 +92,14 @@ export default function ContactForm() {
   // "Report a problem" and "Tell us" links on Find it near you open this form with ?venue=<slug>; start the message for them.
   const messageRef = useRef<HTMLTextAreaElement | null>(null);
   useEffect(() => {
-    const venue = new URLSearchParams(window.location.search).get("venue");
+    const q = new URLSearchParams(window.location.search);
+    const venue = q.get("venue");
     if (!venue || !messageRef.current || messageRef.current.value) return;
     messageRef.current.value = venue === "suggest"
       ? "A place with a real agave list I'd like to suggest (name, city and website):\n"
-      : `Problem with a listing on Find it near you (${venue.slice(0, 120)}):\n`;
+      : q.get("owner") === "1"
+        ? `I run this place and want to update our agave list on Find it near you (${venue.slice(0, 120)}). Our current agaves:\n`
+        : `Problem with a listing on Find it near you (${venue.slice(0, 120)}):\n`;
   }, []);
 
   const [successVisible, setSuccessVisible] = useState(false);

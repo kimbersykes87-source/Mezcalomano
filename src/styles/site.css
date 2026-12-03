@@ -931,11 +931,44 @@ a.f-sp:hover{border-color:#FFFFFF}
 .f-handle{flex:none;display:flex;justify-content:center;align-items:center;height:28px;touch-action:none;cursor:grab}
 .f-handle i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.36)}
 .f-map .maplibregl-ctrl-attrib{background:rgba(39,41,38,.85);color:#D4D3CB}
+button.f-sp{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
+button.f-sp:hover{border-color:#FFFFFF}
+.f-rowli{position:relative}
+.f-rowli .f-row{padding-right:60px}
+.f-rowli .f-star{position:absolute;top:4px;right:6px}
+.f-star{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#D4D3CB;cursor:pointer}
+.f-star:hover{color:#FFFFFF}
+.f-star.on{color:#DFB725}
+.f-dtitle{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.f-dtitle .f-star{margin-top:2px}
+.f-others ul{display:grid;gap:4px}
+.f-others li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#D4D3CB}
+.f-others .f-linkbtn{text-align:left;min-height:44px}
+.f-suggestline{margin:4px 18px 20px;font-size:14px;color:#D4D3CB}
+.f-suggestline a,.f-far a{text-decoration:underline;text-underline-offset:3px;color:#FFFFFF}
+.f-agave-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.f-agave-tools input{flex:1 1 180px;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;outline:0}
+.f-agave-tools input:focus{border-color:#FFFFFF}
+.f-sort{display:flex;gap:6px}
+.f-sort button{height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:none;color:#FFFFFF;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-sort button[aria-pressed="true"]{background:#84866D;border-color:#84866D}
+.f-agave li button{justify-content:flex-start;gap:12px}
+.f-agave li button span{margin-left:auto}
+.f-agave li button em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#DFB725}
+.f-thumb{flex:none;width:30px;height:42px;border-radius:4px;object-fit:cover;background:rgba(255,255,255,.08)}
+.f-agave-none{padding:12px;font-size:14px;color:#D4D3CB}
+.f-acard .f-agave-in{max-height:none}
+.f-acard-body{display:flex;gap:16px;padding:4px 20px 8px}
+.f-acard-body img{flex:none;width:96px;height:auto;border-radius:8px}
+.f-acard-body p{font-size:15px;color:#E6E4DA}
+.f-acount{margin-top:10px;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#DFB725!important}
+.f-acard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 20px 20px}
+.f-acard-actions .f-directions{flex:1 1 180px;margin:0;border:0;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-acard-read{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);font-size:14px}
+@media (min-width:901px){.f-agave{align-items:center}.f-agave-in{border-radius:16px}}
 .f-map .maplibregl-ctrl-attrib a{color:#D4D3CB}
 @media (max-width:900px){
-.f-intro .s-wrap{padding-top:10px;padding-bottom:0}
-.f-intro h1{font-size:24px}
-.f-intro p{display:none}
+.f-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .f-bar{border-bottom:0}
 .f-bar .s-wrap{padding-top:8px;padding-bottom:8px;gap:8px}
 .f-searchbox input{height:44px}
@@ -956,7 +989,34 @@ a.f-sp:hover{border-color:#FFFFFF}
 .f-detail h2{font-size:28px}
 }
 
+/* Find it near you: place and city pages (/find/<slug>) */
+.fp{border-top:1px solid rgba(255,255,255,.10)}
+.fp .s-wrap{max-width:760px;padding-top:24px;padding-bottom:64px}
+.fp-crumbs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.fp-crumbs a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
+.fp h1{margin:10px 0 0;font-size:48px;line-height:1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.fp-meta{margin-top:10px;font-size:17px;color:#D4D3CB}
+.fp-addr{margin-top:4px;font-size:17px}
+.fp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fp-actions .f-directions{flex:1 1 220px;margin:0;padding:0 24px}
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.36);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fp-sec{margin-top:8px}
+.fp-list{display:grid;gap:8px}
+.fp-list a{display:block;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.fp-list a:hover{border-color:#FFFFFF}
+.fp-list b{display:block;font-size:19px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.fp-list span{display:block;margin-top:4px;font-size:14px;color:#D4D3CB}
+.fp-list .fp-ag{color:#B9B8B0;font-size:13px}
+@media (max-width:900px){.fp h1{font-size:34px}}
+
 /* Species pages: Where to find it */
+.d-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.d-ctas .d-cta{margin-top:0}
+.d-cta-alt{background:transparent;border:1px solid #84866D;color:#FFFFFF!important}
+.d-cta-n{color:#DFB725;text-transform:none;letter-spacing:.02em}
+.l-findlink{margin-top:6px}
+.l-findlink a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
+.l-card .tx p.l-places{margin-top:4px;font-size:13px;font-style:normal;letter-spacing:.04em;color:#DFB725}
 .d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
 .d-find li a.d-find-v{display:block;height:100%;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
 .d-find li a.d-find-v:hover{border-color:#FFFFFF}

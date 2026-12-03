@@ -3,6 +3,8 @@ import { fetchSpeciesDirectorySegments } from "@/lib/species-list-server";
 import { SITE_URL } from "@/lib/site-seo";
 import { CONTENT_DATES, dateOnly, laterOf } from "@/lib/content-dates";
 import { hasPublishedPosts, publishedPosts } from "@/lib/small-pours";
+import { getPublicVenues, venuesLayerOn } from "@/lib/venues-public";
+import { cityKey } from "@/lib/venues-shared";
 
 /** lastmod comes from real content dates. changefreq and priority are left out: Google ignores them. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -41,5 +43,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return [...staticEntries, ...diaryEntries, ...speciesEntries];
+  // Find it near you, its place pages and city pages: listed only once the switch is on.
+  let findEntries: MetadataRoute.Sitemap = [];
+  if (venuesLayerOn()) {
+    try {
+      const { venues } = await getPublicVenues();
+      const latest = venues.reduce((d, v) => laterOf(d, v.checked ?? "1970-01-01"), "1970-01-01");
+      const cities = [...new Set(venues.map(cityKey).filter((k): k is string => !!k))];
+      findEntries = [
+        { url: `${SITE_URL}/find`, lastModified: dateOnly(latest) },
+        ...cities.map((k) => ({ url: `${SITE_URL}/find/${k}`, lastModified: dateOnly(latest) })),
+        ...venues.map((v) => ({ url: `${SITE_URL}/find/${v.slug}`, lastModified: dateOnly(v.checked ?? latest) })),
+      ];
+    } catch {
+      findEntries = [];
+    }
+  }
+
+  return [...staticEntries, ...diaryEntries, ...speciesEntries, ...findEntries];
 }

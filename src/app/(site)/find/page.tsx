@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { fetchAllSpecies } from "@/lib/species-list-server";
 import { speciesDirectorySlug } from "@/lib/slug";
 import { SPECIES_GROUPS, venuesLayerOn } from "@/lib/venues-public";
+import { resolveMatrixImagePathForCommonName } from "@/lib/matrix-card-urls-server";
+import type { AgaveInfo } from "@/lib/venues-shared";
 import FindClient from "./FindClient";
 
 // DRAFT title and description, pending Siona's sign-off.
@@ -26,15 +28,27 @@ export default async function FindPage({ searchParams }: PageProps) {
   if (!venuesLayerOn() && !preview) notFound();
 
   const species = await fetchAllSpecies();
-  const names: Record<string, string> = {};
-  for (const s of species) names[speciesDirectorySlug(s)] = s.common_name;
-  for (const [key, g] of Object.entries(SPECIES_GROUPS)) names[key] = g.name;
+  // Each agave's deck name, card image and one line, for the agave picker and the agave card on the map.
+  const info: Record<string, AgaveInfo> = {};
+  const firstSentence = (t: string | null | undefined) => {
+    const m = (t ?? "").trim().match(/^.{20,160}?[.!?](\s|$)/);
+    return m ? m[0].trim() : null;
+  };
+  for (const s of species) {
+    info[speciesDirectorySlug(s)] = {
+      name: s.common_name,
+      img: resolveMatrixImagePathForCommonName(s.common_name) ?? s.image_url ?? null,
+      line: firstSentence(s.description),
+      page: true,
+    };
+  }
+  for (const [key, g] of Object.entries(SPECIES_GROUPS)) info[key] = { name: g.name, img: null, line: null, page: false };
   const raw = params.agave ?? params.species;
   const initialSpecies = typeof raw === "string" ? raw : "";
 
   return (
     <>
-      <FindClient names={names} preview={preview} initialSpecies={initialSpecies} />
+      <FindClient info={info} preview={preview} initialSpecies={initialSpecies} />
       {/* DRAFT copy, pending Siona's sign-off. */}
       <section className="m-about" aria-label="About this list">
         <div className="s-wrap">
