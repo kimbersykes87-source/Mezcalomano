@@ -200,6 +200,32 @@ if (fs.existsSync(storesFile)) for (const s of JSON.parse(fs.readFileSync(stores
     for (const s of group) if (s.decision === "publish" && !(ownOk && own.includes(s))) { s.decision = "hold"; s.reasons = ["website_shared_by_different_businesses"]; }
   }
 }
+// A person's review answers (data/venues_review_*.json, from the review page) come last and win.
+// "publish" with licence "drop" publishes on the website tier without the licence the matcher proposed.
+{
+  const files = fs.readdirSync("data").filter((f) => /^venues_review_.*\.json$/.test(f)).sort();
+  const review = new Map();
+  for (const f of files) for (const o of JSON.parse(fs.readFileSync(path.join("data", f), "utf8"))) review.set(o.key, o);
+  const keyOf = (s) => { let h = s.website; try { h = new URL(s.website).hostname.replace(/^www\./, ""); } catch {}
+    return `${h}:${Number(s.lat).toFixed(4)}:${Number(s.lng).toFixed(4)}`.replace(/[^A-Za-z0-9_-]/g, "_"); };
+  let applied = 0;
+  for (const s of staged) {
+    const o = review.get(keyOf(s));
+    if (!o) continue;
+    applied++;
+    if (o.rename) s.name = o.rename;
+    if (o.state_fix) s.state = o.state_fix;
+    s.reviewed = { answer: o.answer, action: o.action, on: files.at(-1).match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null };
+    if (o.action === "no") { s.decision = "hold"; s.reasons = ["reviewed_do_not_publish"]; }
+    else if (o.action === "hold") { s.decision = "hold"; s.reasons = [o.reason ?? "reviewed_hold"]; }
+    else if (o.action === "publish" && s.decision !== "hide") {
+      if (o.licence === "drop") s.licence = null;
+      s.tier = s.licence ? "licence" : "website_only";
+      s.decision = "publish"; s.reasons = [];
+    }
+  }
+  console.log("review answers applied", applied, "of", review.size);
+}
 fs.writeFileSync(path.join(OUT, "staged_venues.json"), JSON.stringify(staged, null, 1));
 const pub = staged.filter((s) => s.decision === "publish" && s.lat && s.lng);
 fs.writeFileSync(path.join(OUT, "venues_public.geojson"), JSON.stringify({

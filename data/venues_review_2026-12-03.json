@@ -1,0 +1,2333 @@
+[
+ {
+  "key": "120west58wine_com_40_7652_-73_9777",
+  "name": "58 Wine and Liquor",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "5tacos_com_37_8905_-122_2970",
+  "name": "5 Tacos and Beers",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "acebevdc_com_40_7350_-73_8817",
+  "name": "Ace Wine & Liquor",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "amherstwine_com_42_9933_-78_6988",
+  "name": "Addy's Fine Wine and Spirits",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "banzarbar_com_40_7220_-73_9924",
+  "name": "Banzarbar",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "bar-iris_com_37_7981_-122_4221",
+  "name": "Bar Iris",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "bellesbeachhouse_com_33_9870_-118_4731",
+  "name": "Belles Beach House",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "bespokefresno_com_36_7311_-119_7874",
+  "name": "Bespoke",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "blackwellswines_com_37_7806_-122_4800",
+  "name": "Blackwell's Wines & Spirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "bloodandsandstl_com_38_6320_-90_2015",
+  "name": "Blood & Sand",
+  "state": "MO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "bungalowkitchen_com_33_7565_-118_1114",
+  "name": "The Bungalow Long Beach",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "cbarcocktails_com_40_0175_-105_2833",
+  "name": "C Bar",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "chambers_nyc_40_7146_-74_0075",
+  "name": "Chambers",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "chicarestaurant_com_39_1868_-106_8189",
+  "name": "CHICA Aspen",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "cocktailcourier_com_41_9150_-87_6647",
+  "name": "Cocktail Courier",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "daydreameraustin_com_30_2623_-97_7235",
+  "name": "daydreamer",
+  "state": "TX",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "delanceywine_com_40_7161_-73_9897",
+  "name": "Delancey Wine",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "drinkwellaustin_com_30_3172_-97_7207",
+  "name": "DrinkWell",
+  "state": "TX",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "encantochicago_com_41_8888_-87_6332",
+  "name": "Encanto Agave Bar",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "esquinanyc_com_40_7214_-73_9976",
+  "name": "La Esquina Brasserie",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "garfieldsbeverage_com_41_9088_-87_6345",
+  "name": "Garfield's Beverage",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "garfieldsbeverage_com_41_9442_-87_7664",
+  "name": "Garfields Beverage Warehouse",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "grandliquors_com_40_8456_-73_8837",
+  "name": "Jejl Wine & Liquior Store",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "immmchicago_com_41_9730_-87_6596",
+  "name": "Immm Rice and Beyond",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "kachinadenver_com_39_7538_-104_9964",
+  "name": "Kachina Cantina",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "lapalapa_com_40_7544_-73_9769",
+  "name": "La Palapa Taco Bar",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "lapalmapdx_com_45_4685_-122_7123",
+  "name": "La Palma PDX",
+  "state": "OR",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "lavidnyc_com_40_7310_-74_0019",
+  "name": "La vid Wine and Spirits",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "lawlersliquorsonline_com_38_3076_-122_2953",
+  "name": "Lawler's Liquors",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "mainstreetliquor_com_32_8891_-117_1487",
+  "name": "Main Street Liquor Group",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "maximo-htx_com_29_7161_-95_4336",
+  "name": "Maximo",
+  "state": "TX",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "mexi_nyc_40_7043_-74_0102",
+  "name": "Mexi",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "mezcaleriaalma_com_39_7580_-105_0115",
+  "name": "Mezcaleria Alma",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "mezcalreycosijopii_com_38_2401_-122_6336",
+  "name": "El mezcalero ",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "milagroscocinamx_com_38_9387_-104_7973",
+  "name": "Milagro's Cocina Mexicana",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "nituyo_com_39_7028_-104_9591",
+  "name": "Ni Tuyo",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "nortenyc_com_40_7401_-73_9934",
+  "name": "Norte New York",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "northcountydenver_com_39_7195_-104_8974",
+  "name": "North County",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "pabloypablo_com_47_6022_-122_2849",
+  "name": "Pablo Y Pablo",
+  "state": "WA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "palmillarestaurant_com_33_8623_-118_4010",
+  "name": "Palmilla Cocina Y Tequila",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "panzonbk_com_40_7298_-73_9599",
+  "name": "Panzón",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "peachcreaseclub_com_39_7757_-104_9699",
+  "name": "The Peach Crease Club",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "permanwine_com_41_8834_-87_6476",
+  "name": "Perman Wine Selections",
+  "state": "IL",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "primoliquors_com_32_7958_-97_3688",
+  "name": "Primo Liquor",
+  "state": "TX",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "ramirezliquor_com_34_0238_-118_2181",
+  "name": "Ramirez Beverage Center",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "raretequilas_com_37_3298_-121_9626",
+  "name": "Rare Tequilas",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "riograndemexican_com_40_4853_-106_8331",
+  "name": "The Rio Grande Mexican Restaurant",
+  "state": "CO",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "sf_flatiron-wines_com_37_7879_-122_4013",
+  "name": "Flatiron Wines & Spirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "sipnyc_com_40_7614_-73_9639",
+  "name": "Sipnyc Wine and Spirits",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "socalws_com_33_7447_-117_8140",
+  "name": "SoCal Wine & Spirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "sudsandspirits_com_32_7116_-117_0496",
+  "name": "Suds and Spirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "thebarreltap_com_32_7082_-116_9973",
+  "name": "The Barrel Tap",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "theliquorbros_com_33_1325_-117_0689",
+  "name": "The Liquor Bros",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "transpirits_com_32_7593_-117_1465",
+  "name": "Transpirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "txmztaco_com_36_1362_-95_9855",
+  "name": "Tacos x Mezcal",
+  "state": "OK",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "uptownspirits_com_32_7267_-117_1299",
+  "name": "Uptown Spirits",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "valkyrietulsa_com_36_1586_-95_9930",
+  "name": "Valkyrie",
+  "state": "OK",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "wallywine_com_34_0578_-118_4156",
+  "name": "Wally's Century Plaza",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "wespeakwine_com_42_7381_-73_6708",
+  "name": "We Speak Wine",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "wines4today_com_40_7304_-73_9544",
+  "name": "Save Rite Wine & Liquors Wines4Today.com",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "wjwine_org_40_6697_-73_9895",
+  "name": "W & J Wines & Spirits",
+  "state": "NY",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "keep"
+ },
+ {
+  "key": "xspeakeasy_com_33_8839_-118_4104",
+  "name": "X Speakeasy",
+  "state": "CA",
+  "group": "licence",
+  "answer": "y",
+  "note": "",
+  "action": "publish",
+  "licence": "drop"
+ },
+ {
+  "key": "agavecocina_com_47_5601_-122_3859",
+  "name": "Agave Cocina & Tequila | West Seattle",
+  "state": "WA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "alamedaliquor_com_34_1668_-118_3085",
+  "name": "Alameda Liquor",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "aliciasmexicangrille_com_30_3564_-103_6540",
+  "name": "Alicia's Mexican Restaurant",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "alisiosrestaurant_com_37_4549_-122_1842",
+  "name": "Alisios Mexican Cocina",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "amsterwine_com_40_7537_-73_9892",
+  "name": "Amster Wine",
+  "state": "NY",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "anejorose_com_39_1523_-76_7441",
+  "name": "Anejo Rose Cantina & Tequila Bar",
+  "state": "MD",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "angelsharemd_com_39_0287_-76_6845",
+  "name": "Angel's Share Wine and Spirits",
+  "state": "MD",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "badgerliquor_com_43_7551_-88_4583",
+  "name": "Badger North",
+  "state": "WI",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "badgerliquor_com_44_7654_-91_4288",
+  "name": "Badger Wine & Spirits",
+  "state": "WI",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "baileysboulder_com_39_9986_-105_2353",
+  "name": "Bailey's Wine and Spirits",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "barrigas_com_31_8193_-106_5414",
+  "name": "Barrigas Restaurant",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "bestbuyliquors_com_27_8917_-82_2853",
+  "name": "Best Buy Liquors",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "beverageshoppe_com_37_8934_-122_1116",
+  "name": "Beverage Shoppe",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "bighammerwines_com_34_6256_-120_1856",
+  "name": "Big Hammer Wines",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "boulevardbottleshop_com_39_7117_-105_0550",
+  "name": "Boulevard Bottle Shop",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cafemexico_com_39_8279_-105_0385",
+  "name": "Cafe Mexico",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "ceibaorlando_com_28_4057_-81_5268",
+  "name": "Ceiba",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "centralparkliquorsteamboat_com_40_4627_-106_8210",
+  "name": "Central Park Liquor",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "chilosbk_com_40_6597_-73_9956",
+  "name": "Chilo's",
+  "state": "NY",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "coaoakbrook_com_41_8451_-87_9277",
+  "name": "Coa",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cocktailcourier_com_41_9140_-87_6623",
+  "name": "Cocktail Courier",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "craftcity_com_32_7484_-117_1519",
+  "name": "Craft City",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "davidsonsliquors_com_38_8331_-104_7741",
+  "name": "Paul's Liquors",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "denverwinemerchant_com_39_7709_-104_9951",
+  "name": "Denver Wine Merchant",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "donsliquorsandwine_com_37_3015_-121_8227",
+  "name": "Don's Liquors & Wine",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "eatpuesto_com_32_7105_-117_1703",
+  "name": "Puesto at The Headquarters",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "emiliosbev_com_33_8751_-118_1430",
+  "name": "Emilio's Beverage Warehouse",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "enfuegotulsa_com_36_1597_-95_9920",
+  "name": "En Fuego",
+  "state": "OK",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "enotria_com_38_6060_-121_4602",
+  "name": "Enotria Events",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "esperanzamb_com_33_8853_-118_4094",
+  "name": "Esperanza Manhattan Beach",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_32_0513_-95_5117",
+  "name": "Fat Dogs",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fidelspalisade_com_39_1102_-108_3513",
+  "name": "Fidel's Cocina & Bar",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "finespirits_net_25_4401_-80_4759",
+  "name": "Sailfish Wine And Spirits",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_41_7542_-88_1409",
+  "name": "Garfield's Beverage",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_41_9639_-87_8069",
+  "name": "Garfield's Beverage Warehouse",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_42_0947_-87_9363",
+  "name": "Garfield's Beverage",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_42_1098_-88_0460",
+  "name": "Garfield's Beverage Warehouse",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "garfieldsbeverage_com_42_1546_-87_8356",
+  "name": "Garfield's Beverage",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "gomezs_com_37_6503_-118_9857",
+  "name": "Gomez's Mexican Restaurant",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "goodpour_com_26_2448_-81_7700",
+  "name": "The Good Pour Naples",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "grandliquors_com_46_1900_-123_8351",
+  "name": "Astoria Liquor Store",
+  "state": "OR",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "haciendagrill_net_37_9367_-122_3593",
+  "name": "Hacienda Grill",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "internetwines_com_38_5925_-89_9919",
+  "name": "InternetWines.com",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "jensensliquors_com_25_7571_-80_2387",
+  "name": "Jensen's Liquors",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "joannsaustin_com_30_2516_-97_7491",
+  "name": "Joann's Fine Foods",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "kegnbottle_com_32_7839_-117_0600",
+  "name": "Keg N Bottle",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "kingswineandspirits_com_32_8213_-116_9332",
+  "name": "Kings Wine And Spirits",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "liquorverse_com_33_6218_-117_8798",
+  "name": "LiquorVerse",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "maisonmura_wine_25_7728_-80_1884",
+  "name": "Maison Mura | Wine + Spirits",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "miltiemposmezcal_com_33_9892_-118_1848",
+  "name": "Mil Tiempos Mezcal",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "modernliquors_com_35_4990_-97_5476",
+  "name": "Modern Liquors",
+  "state": "OK",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "mrbswineandspirits_com_39_7556_-104_9914",
+  "name": "Mr B's Wine and Spirits",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "mrmezcal_com_30_1895_-81_3816",
+  "name": "Mezcal Corporation",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "nickandmoesliquor_com_34_0004_-117_8419",
+  "name": "Moe's Liquor",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "pearlwinecompany_com_39_7487_-104_8359",
+  "name": "Pearl Wine Company Fitzsimons",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "perlasaustin_com_30_3452_-95_0881",
+  "name": "Perlas Taqueria",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "pjliquors_com_29_8854_-81_2904",
+  "name": "Pj Liquor Anastasia",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "qualityliquorstore_com_40_1804_-105_1021",
+  "name": "Quality Liquor / drive thru",
+  "state": "CO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "richardsliquors_com_29_7503_-95_4087",
+  "name": "Richard's Liquors & Fine Wines",
+  "state": "TX",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "samliquor_com_32_8352_-116_9832",
+  "name": "Sam Liquor Store",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "sbspirit_com_42_0044_-88_1408",
+  "name": "SB Wine and Spirit",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "shopbuzzed_com_32_6211_-117_0595",
+  "name": "Shop Buzzed",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "shoresliquor_com_30_1752_-81_7444",
+  "name": "Shores Liquor & The Roadhouse",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "silverlakewine_com_34_0343_-118_2325",
+  "name": "Arts District Wine",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "spirithub_com_41_9980_-87_7232",
+  "name": "Spirit Hub",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "stanleys_la_34_0245_-118_3963",
+  "name": "Stanley's Wet Goods",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "sunset_com_37_7945_-122_2730",
+  "name": "Sunset",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "tasteselectrepeat_com_38_9257_-76_9950",
+  "name": "Taste Select Repeat",
+  "state": "DC",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "tedwardwines_com_40_7145_-74_0102",
+  "name": "T Edward Wines",
+  "state": "NY",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "thatsitbooze_com_37_7538_-122_4186",
+  "name": "That's It Market",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "thatsitbooze_com_37_7540_-122_4182",
+  "name": "That's it booze",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theepicureantrader_com_37_7392_-122_4177",
+  "name": "The Epicurean Trader",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "thevandell_com_34_1073_-118_2872",
+  "name": "Vandell",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "unclefossil_com_33_9975_-117_8540",
+  "name": "Uncle Fossil Wine & Spirit",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "uptownspirits_com_32_7160_-117_1175",
+  "name": "Uptown Spirits",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "vinowarehouse_com_40_5873_-73_8143",
+  "name": "Vino Warehouse",
+  "state": "NY",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wallywine_com_34_0262_-118_2585",
+  "name": "Wally's Market",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wallywine_com_34_0449_-118_4329",
+  "name": "Wally's Wine & Spirits",
+  "state": "CA",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "whiskeydiablo_us_42_3456_-88_2625",
+  "name": "Whiskey Diablo",
+  "state": "IL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineandcheeseplace_com_38_6016_-90_4008",
+  "name": "The Wine and Cheese Place",
+  "state": "MO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineandcheeseplace_com_38_6076_-90_3717",
+  "name": "The Wine & Cheese Place",
+  "state": "MO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineandcheeseplace_com_38_6497_-90_3291",
+  "name": "The Wine & Cheese Place",
+  "state": "MO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineandcheeseplace_com_38_6644_-90_4439",
+  "name": "The Wine and Cheese Place",
+  "state": "MO",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineonlinedelivery_com_28_1081_-81_9747",
+  "name": "Wine Online Delivery",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wineonlinedelivery_com_28_4633_-81_4529",
+  "name": "Wine Online Delivery",
+  "state": "FL",
+  "group": "nolicence",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "amuletorestaurant_com_42_3679_-71_2374",
+  "name": "Amuleto Mexican Table",
+  "state": "MA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "anejonyc_com_40_7627_-73_9930",
+  "name": "Anejo",
+  "state": "NY",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "artillerybar_com_32_0744_-81_0938",
+  "name": "Artillery",
+  "state": "GA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "bonitomichoacan_com_29_6548_-95_5096",
+  "name": "Bonito Michoacan",
+  "state": "TX",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cholitatacos_com_39_8696_-86_1415",
+  "name": "Cholita Modern Cantina",
+  "state": "IN",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "conalmapgh_com_40_4429_-80_0017",
+  "name": "Con Alma",
+  "state": "PA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "conejostx_com_30_5159_-97_8730",
+  "name": "Conejos Tex-Mex Cantina New Hope",
+  "state": "TX",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "espiritunola_com_29_9472_-90_0692",
+  "name": "Espiritu",
+  "state": "LA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fpwm_com_37_7954_-122_3934",
+  "name": "Ferry Plaza Wine Merchant",
+  "state": "CA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "mezcalforlife_com_42_0193_-88_2714",
+  "name": "Mezcal For Life",
+  "state": "IL",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "realdeoaxaca_com_33_9291_-118_2133",
+  "name": "Real de Oaxaca",
+  "state": "CA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "surferthebar_com_21_7050_-157_9980",
+  "name": "Surfer, The Bar",
+  "state": "HI",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "tacoazul_com_42_3581_-71_0625",
+  "name": "Taco Azul",
+  "state": "MA",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theparkwayliquor_com_27_2652_-80_4568",
+  "name": "Parkway Wine & Spirit",
+  "state": "FL",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "vinylwineshop_com_40_7860_-73_9507",
+  "name": "Vinyl Wine",
+  "state": "NY",
+  "group": "single",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "aninasf_com_37_7768_-122_4243",
+  "name": "Anina",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "aztecasouthbeach_com_25_7817_-80_1317",
+  "name": "Azteca South Beach",
+  "state": "FL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "besame-nola_com_29_9552_-90_0730",
+  "name": "Bésame",
+  "state": "LA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "bodhi-indy_com_39_7801_-86_1418",
+  "name": "Bodhi",
+  "state": "IN",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cantinarosa_com_41_8000_-87_5892",
+  "name": "Cantina Rosa",
+  "state": "IL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cjsliquor_com_33_8390_-118_0822",
+  "name": "Ok Liquor",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "copitarestaurant_com_37_3088_-121_9010",
+  "name": "Copita Tequileria y Comida",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cummingbeveragemart_com_34_1610_-84_1153",
+  "name": "Cumming Beverage Mart",
+  "state": "GA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "elcaminobocaraton_com_26_3640_-80_1283",
+  "name": "El Camino",
+  "state": "FL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "esteatx_com_30_2840_-97_7195",
+  "name": "Este",
+  "state": "TX",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "estereochicago_com_41_9257_-87_7021",
+  "name": "Estereo",
+  "state": "IL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "floressf_com_37_5393_-122_3008",
+  "name": "Flores San Mateo",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "grandekrewe_com_29_9628_-90_0549",
+  "name": "Grande Krewe",
+  "state": "LA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "lafondaonmain_com_29_4525_-98_4942",
+  "name": "La Fonda on Main",
+  "state": "TX",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "liquordepot_us_37_6016_-120_9932",
+  "name": "Liquor Depot",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "mayamezcal_com_40_7271_-73_9882",
+  "name": "Mayamezcal",
+  "state": "NY",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "missionliquor_com_34_1387_-118_2507",
+  "name": "Mission Liquor & Tobacco",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "missionliquor_com_34_1720_-118_4309",
+  "name": "Mission Wine and Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "missionliquor_com_34_1859_-118_6432",
+  "name": "Mission Wine and Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "oaksliquors_com_34_2290_-118_3658",
+  "name": "Oaks Liquor Store",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "ocean9liquor_com_25_7792_-80_1317",
+  "name": "Ocean 9 Liquor",
+  "state": "FL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "ostliquorstore_com_29_7022_-95_3565",
+  "name": "OST Liquor",
+  "state": "TX",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "palosantobar_com_35_4634_-97_5329",
+  "name": "Palo Santo",
+  "state": "OK",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "rancholiquoronline_com_33_4974_-117_1528",
+  "name": "Rancho Liquor & Fine Cigar House",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "reddogpioneertown_com_34_1569_-116_4963",
+  "name": "The Red Dog Saloon",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "scofflawchicago_com_41_9173_-87_7072",
+  "name": "Scofflaw",
+  "state": "IL",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "shawnfinewine_com_40_6728_-73_9765",
+  "name": "Shawn Fine Wine & Spirits",
+  "state": "NY",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "skipsliquor_com_29_6053_-98_4178",
+  "name": "Skip's Beer, Wine & Liquor",
+  "state": "TX",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "southseastiki_com_38_2562_-85_7280",
+  "name": "South Seas",
+  "state": "KY",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "thebourbonconcierge_com_38_9049_-77_0576",
+  "name": "Bourbon Concierge",
+  "state": "DC",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theepicureantrader_com_37_7652_-122_4321",
+  "name": "The Epicurean Trader",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theepicureantrader_com_37_7767_-122_4239",
+  "name": "The Epicurean Trader",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theepicureantrader_com_37_7976_-122_4309",
+  "name": "The Epicurean Trader",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "theliquorstore5_com_29_6848_-95_3994",
+  "name": "The Liquor Store No 5",
+  "state": "TX",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "themonarchbar_com_39_0406_-94_5976",
+  "name": "The Monarch Bar",
+  "state": "MO",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "toastwines_com_41_7614_-72_7448",
+  "name": "Toast Wines By Taste",
+  "state": "CT",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "torocantina_com_42_7168_-73_8086",
+  "name": "TORO Cantina",
+  "state": "NY",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "unclefossil_com_34_0799_-118_0941",
+  "name": "Uncle Fossil Wine & Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "unclefossil_com_34_1029_-118_0968",
+  "name": "Uncle Fossil Wine & Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "unclefossil_com_34_1273_-118_0544",
+  "name": "Uncle Fossil Wine & Spirits",
+  "state": "CA",
+  "group": "spot",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "67wine_com_26_2974_-80_0936",
+  "name": "67 Liquor Shop",
+  "state": "FL",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "67wine_com_40_7747_-73_9806",
+  "name": "67 Wine & Spirits",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "67wine_com_40_7748_-73_9805",
+  "name": "Sixty-Seven Liquor Shop",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "duplicate_place"
+ },
+ {
+  "key": "aikoimporters_com_34_1557_-83_6619",
+  "name": "Yamato Whisky",
+  "state": "GA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "alamedaliquor_com_44_8879_-97_0669",
+  "name": "Lt's Liquor",
+  "state": "SD",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "bassins_com_38_9178_-77_0964",
+  "name": "MacArthur Beverages",
+  "state": "DC",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "beermenus_com_33_7740_-117_9466",
+  "name": "Star Keg Liquor",
+  "state": "CA",
+  "group": "website",
+  "answer": "n",
+  "note": "",
+  "action": "no"
+ },
+ {
+  "key": "bestbuyliquors_com_40_5792_-73_9847",
+  "name": "Best Buy Liquors",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "bullvalleyroadhouse_com_38_0465_-122_1838",
+  "name": "The Dram Shop",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "bushwick_bar_40_7051_-73_9203",
+  "name": "Left Hand Path",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "cocinasycalaveras_com_34_0160_-118_4949",
+  "name": "Mercado - Santa Monica",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "dandm_com_37_7900_-122_4339",
+  "name": "D and M Wine and Liquor Co",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "dogwoodwineandspirits_com_38_6029_-90_4378",
+  "name": "St. Louis Cellar",
+  "state": "MO",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "facciabruttaboston_com_42_3491_-71_0837",
+  "name": "Bar Pallino",
+  "state": "MA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_29_7895_-95_1622",
+  "name": "Specs Liquor",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_30_0742_-95_6259",
+  "name": "Spec's",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_31_5261_-97_1439",
+  "name": "Specs Restaurant Bar Supply",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "fatdogbeverages_com_32_3762_-94_9856",
+  "name": "Spec's Wine, Spirits & Finer Foods",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "gordonswine_com_42_3506_-71_2087",
+  "name": "Newtonville Wine & Spirits",
+  "state": "MA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "gordonswine_com_42_5394_-71_0503",
+  "name": "T & L Liquors Wine Cellar",
+  "state": "MA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "grandliquors_com_35_1212_-120_6213",
+  "name": "Grand Liquors",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "grandliquors_com_40_7665_-73_9215",
+  "name": "Grand Wine & Liquor",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "housebar_com_38_8749_-77_0060",
+  "name": "Housebar Navy Yard",
+  "state": "DC",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "housebar_com_39_1744_-86_5339",
+  "name": "House Bar Llc",
+  "state": "IN",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "houstonliquorstore_com_29_6608_-95_2107",
+  "name": "Mas Pisto Botanero",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "hstliquors_com_38_9001_-76_9844",
+  "name": "H Street Beverage Warehouse",
+  "state": "DC",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "immmchicago_com_41_9730_-87_6598",
+  "name": "Mao Bar",
+  "state": "IL",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "liquorlineup_com_36_1729_-115_0619",
+  "name": "Las Palmas Liquors",
+  "state": "NV",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "oaksliquors_com_34_1698_-118_8372",
+  "name": "Old Oaks Liquor & Cigar Co",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "oldtowntequila_com_40_8070_-73_9538",
+  "name": "Riazul Imports",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "penny-hotel_com_40_7155_-73_9527",
+  "name": "elNico Rooftop",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "premierwines_com_40_2970_-73_9871",
+  "name": "Prime Liquors",
+  "state": "NJ",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "qualityliquorstore_com_33_3778_-104_5229",
+  "name": "Quality Liquor Store",
+  "state": "NM",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "qualityliquorstore_com_36_5222_-119_2865",
+  "name": "Cutler Liquor",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "qualityliquorstore_com_38_0457_-87_2628",
+  "name": "Quality Liquor Store",
+  "state": "IN",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "qualityliquorstore_com_38_0457_-87_2749",
+  "name": "Quality Liquor store 3rd St.",
+  "state": "IN",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "qualityliquorstore_com_42_0729_-104_9626",
+  "name": "Quality Discount Package Liquors",
+  "state": "WY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "sunset_com_40_7604_-73_9808",
+  "name": "People Magazine",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "hold",
+  "reason": "website_shared_needs_check"
+ },
+ {
+  "key": "templecourtnyc_com_40_7112_-74_0068",
+  "name": "Bar Room at the Beekman",
+  "state": "NY",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "thecraicbrooklyn_com_40_7186_-73_9550",
+  "name": "Isle of Skye",
+  "state": "NJ",
+  "group": "website",
+  "answer": "y",
+  "note": "The bar is called The Craic not the Isle of Skye",
+  "action": "publish",
+  "rename": "The Craic",
+  "state_fix": "NY"
+ },
+ {
+  "key": "thepostoakhotel_com_29_7515_-95_4569",
+  "name": "Stella's Wine Bar",
+  "state": "TX",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "vinninliquors_com_42_4631_-70_9633",
+  "name": "Discount Liquors",
+  "state": "MA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wallywine_com_34_0177_-118_4997",
+  "name": "Wally's",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "wallywine_com_36_1336_-115_1655",
+  "name": "Wally's Las Vegas",
+  "state": "NV",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "westvail_com_39_6304_-106_4187",
+  "name": "Gore Valley Enterprises",
+  "state": "CO",
+  "group": "website",
+  "answer": "n",
+  "note": "",
+  "action": "no"
+ },
+ {
+  "key": "winechateau_com_40_5510_-74_4348",
+  "name": "CheersRus Wine & Spirits",
+  "state": "NJ",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "woodencork_com_32_7359_-117_1044",
+  "name": "Poplar Liquor",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ },
+ {
+  "key": "youbooze_com_32_7459_-117_1465",
+  "name": "Cottage Drive-in Liquor",
+  "state": "CA",
+  "group": "website",
+  "answer": "y",
+  "note": "",
+  "action": "publish"
+ }
+]
