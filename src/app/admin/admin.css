@@ -170,3 +170,26 @@
   .adm-section { padding: 14px; }
   .adm-top { margin-bottom: 14px; }
 }
+
+/* Venues review (/admin/venues/review) */
+.vr-card { border-left: 3px solid var(--adm-yellow); }
+.vr-card.vr-done { opacity: 0.55; border-left-color: var(--adm-olive); }
+.vr-card h2 { margin-bottom: 2px; }
+.vr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; }
+.vr-score { font-size: 14px; font-weight: 700; color: var(--adm-yellow); text-align: right; }
+.vr-score span { display: block; font-weight: 400; color: var(--adm-muted); }
+.vr-score.vr-hide { color: var(--adm-bad); }
+.vr-reasons { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
+.vr-reasons li { background: var(--adm-bg); border: 1px solid var(--adm-line); padding: 3px 8px; font-size: 13px; }
+.vr-agaves { font-size: 14px; margin: 6px 0 10px; text-transform: capitalize; }
+.vr-agaves strong { text-transform: none; }
+.vr-evidence { margin-bottom: 10px; }
+.vr-heading { color: var(--adm-muted); }
+.vr-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin: 8px 0 4px; }
+.vr-links a { color: var(--adm-yellow); }
+.vr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vr-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+.vr-form label { display: grid; gap: 4px; font-size: 13px; color: var(--adm-muted); flex: 1 1 280px; }
+.vr-form input { background: var(--adm-bg); color: var(--adm-text); border: 1px solid var(--adm-line); padding: 8px 10px; font-size: 15px; }
+.vr-form input:focus { outline: 2px solid var(--adm-yellow); outline-offset: 0; }
+.vr-filters { margin-bottom: 16px; }

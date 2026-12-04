@@ -1,23 +1,30 @@
-# Venues map layer ingest (plan v2). SAVE BY HAND to .github/workflows/venues-ingest.yml.
-# Claude cannot write under .github. After saving, add the repo secrets listed below if missing.
+# Venues ingest, Phase 1 (automation handoff 4 Dec 2026). SAVE BY HAND to .github/workflows/venues-ingest.yml.
+# Claude cannot write under .github.
 #
-# Secrets used (names only, never values in Git):
-#   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (both already exist for the keepalive and seed jobs)
+# Secrets used (names only, never values in Git). Both already exist for the keepalive and seed jobs:
+#   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 #
-# Nothing here publishes a venue. The export step only writes venues that already passed the
-# publish rule with human approved claims. With no approved venues the file is empty.
+# NOTHING HERE PUBLISHES OR HIDES A VENUE. venues.status is never changed in Phase 1.
+# Nightly, it:
+#   1. runs the venue tests (no network)
+#   2. resolve (possible duplicates to merge_review), geocode check (20 unchecked pins), fetch menus (25 new places),
+#      extract (proposed claims only)
+#   3. scores every venue and records what the auto-approve rule WOULD do: venue_decisions rows with dry_run = true,
+#      venues.confidence_score and venues.queue_reason, and one pipeline_runs row (stage nightly)
+#   4. nothing else: no backup branch and no artifacts, because this repository is public
+# AUTO_PUBLISH stays 0. Phase 2 adds the publish path behind AUTO_PUBLISH=1 and VENUES_PUBLISH_WRITES=1.
 name: Venues ingest
 
 on:
   schedule:
-    - cron: "41 3 * * *" # nightly, 03:41 UTC
+    - cron: "41 3 * * *" # nightly, 03:41 UTC (GitHub often starts scheduled jobs late; judge runs by pipeline_runs)
   workflow_dispatch:
     inputs:
       stage:
-        description: "Which stages to run"
+        description: "What to run"
         type: choice
-        default: backup_only
-        options: [backup_only, fetch_extract_export, discover_seeds, discover_overture]
+        default: nightly
+        options: [nightly, score_only, discover_seeds, discover_overture]
       seeds_file:
         description: "Seeds CSV path (discover_seeds)"
         default: scripts/venues/seeds/barcelona.csv
@@ -32,7 +39,7 @@ on:
         required: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: venues-ingest
@@ -41,11 +48,14 @@ concurrency:
 env:
   NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
   SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  AUTO_PUBLISH: "0"
+  # Scheduled runs have no inputs: treat them as "nightly".
+  STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || 'nightly' }}
 
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,65 +68,30 @@ jobs:
         run: npm run test:venues
 
       - name: Install menu tools (pdftotext, tesseract)
-        if: github.event_name == 'workflow_dispatch' && inputs.stage != 'backup_only'
+        if: env.STAGE == 'nightly' || env.STAGE == 'discover_seeds' || env.STAGE == 'discover_overture'
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa
 
       - name: Discover from seeds
-        if: github.event_name == 'workflow_dispatch' && inputs.stage == 'discover_seeds'
+        if: env.STAGE == 'discover_seeds'
         run: node scripts/venues/discover.mjs --seeds "${{ inputs.seeds_file }}"
 
       - name: Install DuckDB CLI
-        if: github.event_name == 'workflow_dispatch' && inputs.stage == 'discover_overture'
+        if: env.STAGE == 'discover_overture'
         run: |
           curl -fsSL -o duckdb.zip https://github.com/duckdb/duckdb/releases/download/v1.1.3/duckdb_cli-linux-amd64.zip
           unzip -o duckdb.zip && sudo mv duckdb /usr/local/bin/duckdb
 
       - name: Discover from Overture (bounding box)
-        if: github.event_name == 'workflow_dispatch' && inputs.stage == 'discover_overture'
+        if: env.STAGE == 'discover_overture'
         run: node scripts/venues/discover.mjs --overture --release "${{ inputs.overture_release }}" --bbox="${{ inputs.overture_bbox }}" --licence "${{ inputs.overture_licence }}"
 
-      - name: Resolve, geocode check, fetch menus, extract, export
-        if: github.event_name == 'workflow_dispatch' && (inputs.stage == 'fetch_extract_export' || inputs.stage == 'discover_seeds' || inputs.stage == 'discover_overture')
-        run: |
-          node scripts/venues/resolve.mjs
-          node scripts/venues/geocode_check.mjs --limit 20
-          node scripts/venues/fetch_menu.mjs --limit 25
-          node scripts/venues/extract.mjs
-          node scripts/venues/export.mjs --out venues.geojson
+      - name: Resolve, geocode check, fetch, extract, then score (dry run)
+        if: env.STAGE == 'nightly' || env.STAGE == 'discover_seeds' || env.STAGE == 'discover_overture'
+        run: node scripts/venues/nightly.mjs --stages all --geocode-limit 20 --fetch-limit 25 --write
 
-      - name: Upload geojson as an artifact (no public bucket yet)
-        if: github.event_name == 'workflow_dispatch' && (inputs.stage == 'fetch_extract_export' || inputs.stage == 'discover_seeds' || inputs.stage == 'discover_overture')
-        uses: actions/upload-artifact@v4
-        with:
-          name: venues-geojson
-          path: venues.geojson
-          if-no-files-found: ignore
+      - name: Score only (dry run)
+        if: env.STAGE == 'score_only'
+        run: node scripts/venues/nightly.mjs --write
 
-      - name: Nightly CSV export of public tables (never venue_submissions)
-        run: node scripts/venues/backup_export.mjs --out backup
-
-      - name: Artifact copy of the backup
-        uses: actions/upload-artifact@v4
-        with:
-          name: venues-backup-csv
-          path: backup
-          retention-days: 30
-
-      - name: Push CSVs to the venues-data branch
-        run: |
-          git config user.name "venues-bot"
-          git config user.email "venues-bot@users.noreply.github.com"
-          git fetch origin venues-data || true
-          if git rev-parse --verify origin/venues-data >/dev/null 2>&1; then
-            git checkout -B venues-data origin/venues-data
-          else
-            git checkout --orphan venues-data
-            git rm -rf . >/dev/null 2>&1 || true
-          fi
-          mkdir -p data
-          cp backup/*.csv data/
-          git add data
-          if git diff --cached --quiet; then echo "No changes to back up"; else
-            git commit -m "Venues backup $(date -u +%Y-%m-%d)"
-            git push origin venues-data
-          fi
+      # No backup or artifact upload here: this repo is PUBLIC, so a venues-data branch or an Actions artifact would publish
+      # licence numbers, report messages and (later) contact emails. Backups go somewhere private instead (open question).

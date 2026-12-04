@@ -1,0 +1,183 @@
+// Nightly venues run, Phase 1 (automation handoff 4 Dec 2026). Scores every venue and records what the
+// auto-approve rule would do. It NEVER changes venues.status in Phase 1: there is no code path for that here.
+//
+//   node scripts/venues/nightly.mjs                 read only: prints a summary, saves .tmp/venues/decisions_<date>.json
+//   node scripts/venues/nightly.mjs --write         also writes venue_decisions (dry_run = true), venues.confidence_score
+//                                                   and venues.queue_reason, and one pipeline_runs row (stage nightly)
+//   node scripts/venues/nightly.mjs --stages all    first runs resolve, geocode_check, fetch_menu and extract (they write
+//                                                   their own rows: snapshots, proposed claims, merge_review, pins)
+//
+// Env (from .env.local or GitHub secrets, never printed): NEXT_PUBLIC_SUPABASE_URL or SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+// AUTO_PUBLISH is read and reported only. Phase 2 adds the publish path behind AUTO_PUBLISH=1 and VENUES_PUBLISH_WRITES=1.
+
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { createClient } from "@supabase/supabase-js";
+import { buildAliasTable } from "./lib/aliases.mjs";
+import { parseArgs } from "./lib/stage.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs } from "./lib/decide.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+for (const f of [".env.local", ".env"]) {
+  const p = path.join(root, f);
+  if (!fs.existsSync(p)) continue;
+  for (const line of fs.readFileSync(p, "utf-8").split("\n")) {
+    const m = line.match(/^([^#=]+)=(.*)$/);
+    if (m && !process.env[m[1].trim()]) process.env[m[1].trim()] = m[2].trim().replace(/^["']|["']$/g, "");
+  }
+}
+
+const args = parseArgs();
+const WRITE = Boolean(args.write);
+const PAGE = 1000;
+const now = new Date();
+let failState = null; // { db, runId } once a run row exists, so a failure can be recorded
+
+async function readAll(db, table, columns, filter = (q) => q) {
+  const out = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await filter(db.from(table).select(columns)).range(from, from + PAGE - 1);
+    if (error) throw new Error(`${table}: ${error.message}`);
+    out.push(...data);
+    if (data.length < PAGE) return out;
+  }
+}
+
+function runEarlierStages() {
+  const steps = [
+    ["resolve.mjs"], ["geocode_check.mjs", "--limit", String(args["geocode-limit"] || 20)],
+    ["fetch_menu.mjs", "--limit", String(args["fetch-limit"] || 25)], ["extract.mjs"],
+  ];
+  const results = {};
+  for (const [file, ...rest] of steps) {
+    const r = spawnSync(process.execPath, [path.join(root, "scripts", "venues", file), ...rest], { stdio: "inherit", cwd: root });
+    results[file.replace(".mjs", "")] = r.status === 0 ? "ok" : "failed";
+  }
+  return results;
+}
+
+async function main() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are needed (in .env.local or secrets).");
+  const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+
+  let runId = null;
+  if (WRITE) {
+    const { data, error } = await db.from("pipeline_runs").insert({ stage: "nightly" }).select("id").single();
+    if (error) throw new Error(`pipeline_runs: ${error.message}`);
+    runId = data.id;
+    failState = { db, runId };
+  }
+
+  const stages = args.stages === "all" ? runEarlierStages() : { earlier_stages: "skipped" };
+
+  const variantSlugs = angustifoliaSlugs(buildAliasTable(fs.readFileSync(path.join(root, "data", "Species_Final - Website.csv"), "utf8")));
+  const venues = await readAll(db, "venues",
+    "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,pin_verified_at,closed_signals",
+    (q) => q.in("status", ["candidate", "in_review", "published"]));
+  const claimRows = await readAll(db, "venue_claims",
+    "venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
+  const reports = await readAll(db, "venue_reports", "venue_id,kind,handled_at", (q) => q.is("handled_at", null));
+
+  const claimsBy = new Map();
+  for (const c of claimRows) {
+    if (!claimsBy.has(c.venue_id)) claimsBy.set(c.venue_id, []);
+    claimsBy.get(c.venue_id).push(c);
+  }
+  const reportsBy = new Map();
+  for (const r of reports) reportsBy.set(r.venue_id, [...(reportsBy.get(r.venue_id) || []), r]);
+  const shared = sharedDomains(venues.filter((v) => v.status !== "closed"));
+
+  const results = venues.map((venue) => ({
+    venue,
+    result: classifyVenue({
+      venue,
+      claims: normalizeClaims(claimsBy.get(venue.id) || [], variantSlugs),
+      sharedWebsite: Boolean(venue.website_domain && shared.has(venue.website_domain)),
+      openReports: reportsBy.get(venue.id) || [],
+    }, now),
+  }));
+  const { held } = applyJumpHold(results);
+
+  // Summary: decision against current status, and the most common reasons.
+  const matrix = {}, reasons = {};
+  for (const { venue, result } of results) {
+    const k = `${venue.status} -> ${result.decision}`;
+    matrix[k] = (matrix[k] || 0) + 1;
+    for (const r of result.reasons) reasons[`${result.decision}: ${r}`] = (reasons[`${result.decision}: ${r}`] || 0) + 1;
+  }
+  const scores = results.map((r) => r.result.score).sort((a, b) => a - b);
+  const summary = {
+    run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_writes: "not in Phase 1",
+    stages, venues: results.length, jump_held: held, status_to_decision: matrix,
+    reasons: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1])),
+    score_median: scores[Math.floor(scores.length / 2)] ?? null,
+  };
+
+  const outDir = path.join(root, ".tmp", "venues");
+  fs.mkdirSync(outDir, { recursive: true });
+  const outFile = path.join(outDir, `decisions_${now.toISOString().slice(0, 10)}.json`);
+  fs.writeFileSync(outFile, JSON.stringify({
+    summary,
+    venues: results.map(({ venue, result }) => ({
+      slug: venue.slug, name: venue.name, city: venue.city, region: venue.region, status: venue.status, type: venue.venue_type,
+      tier: venue.verification_tier, decision: result.decision, reasons: result.reasons, score: result.score, parts: result.parts,
+      agaves: result.agaves, evidence_url: result.evidence_url,
+    })),
+  }, null, 2));
+
+  if (WRITE) await writeDecisions(db, runId, results);
+
+  // A failed earlier stage does not stop scoring, but it marks the night as failed so the digest reports it.
+  const failedStages = Object.entries(stages).filter(([, s]) => s === "failed").map(([k]) => k);
+  if (WRITE) {
+    await db.from("pipeline_runs").update({
+      ok: failedStages.length === 0, finished_at: new Date().toISOString(),
+      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held },
+      notes: `Phase 1 dry run: decisions recorded, venues.status unchanged. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
+    }).eq("id", runId);
+  }
+  console.log(JSON.stringify(summary, null, 2));
+  console.log(`Details: ${path.relative(root, outFile)}`);
+  if (failedStages.length) { console.error(`[nightly] earlier stages failed: ${failedStages.join(", ")}`); process.exitCode = 1; }
+}
+
+/** One open row per venue: refresh it when the decision is unchanged, otherwise supersede it and add a new one. */
+async function writeDecisions(db, runId, results) {
+  const open = await readAll(db, "venue_decisions", "id,venue_id,decision,reasons", (q) => q.eq("review_state", "open"));
+  const openBy = new Map(open.map((d) => [d.venue_id, d]));
+  const inserts = [], supersede = [];
+  for (const { venue, result } of results) {
+    const row = {
+      run_id: runId, venue_id: venue.id, decided_at: now.toISOString(), decision: result.decision, reasons: result.reasons,
+      score: result.score, agaves: result.agaves, evidence: result.evidence, evidence_url: result.evidence_url, dry_run: true,
+    };
+    const prev = openBy.get(venue.id);
+    if (prev && prev.decision === result.decision && JSON.stringify(prev.reasons) === JSON.stringify(result.reasons)) {
+      const { error } = await db.from("venue_decisions").update(row).eq("id", prev.id);
+      if (error) throw new Error(`venue_decisions update: ${error.message}`);
+    } else {
+      if (prev) supersede.push(prev.id);
+      inserts.push(row);
+    }
+    const { error } = await db.from("venues").update({ confidence_score: result.score, queue_reason: result.queue_reason }).eq("id", venue.id);
+    if (error) throw new Error(`venues score: ${error.message}`);
+  }
+  for (let i = 0; i < supersede.length; i += 200) {
+    const { error } = await db.from("venue_decisions").update({ review_state: "superseded" }).in("id", supersede.slice(i, i + 200));
+    if (error) throw new Error(`venue_decisions supersede: ${error.message}`);
+  }
+  for (let i = 0; i < inserts.length; i += 200) {
+    const { error } = await db.from("venue_decisions").insert(inserts.slice(i, i + 200));
+    if (error) throw new Error(`venue_decisions insert: ${error.message}`);
+  }
+}
+
+main().catch(async (err) => {
+  console.error("[nightly] failed:", String(err?.message || err).slice(0, 500));
+  if (failState) await failState.db.from("pipeline_runs").update({ ok: false, finished_at: new Date().toISOString(), notes: String(err?.message || err).slice(0, 500) }).eq("id", failState.runId);
+  process.exitCode = 1;
+});

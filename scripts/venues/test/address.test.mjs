@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addressKey, sameAddressOk } from "../lib/address.mjs";
+import { addressKey, sameAddressOk, geocodeAddress } from "../lib/address.mjs";
+
+test("geocoder address drops suites and ZIP+4 but keeps the house number", () => {
+  assert.equal(geocodeAddress("1765 N Elston Ave Ste 107, Chicago, IL 60642-1501"), "1765 N Elston Ave, Chicago, IL 60642");
+  assert.equal(geocodeAddress("100 Main St, Suite 2B, Austin, TX 78701"), "100 Main St, Austin, TX 78701");
+  assert.equal(geocodeAddress("9 Elm St #4, Boston, MA 02108"), "9 Elm St, Boston, MA 02108");
+  assert.equal(geocodeAddress("275 Baker St NW, Atlanta, GA 30313"), "275 Baker St NW, Atlanta, GA 30313");
+});
 
 test("address key", () => {
   assert.equal(addressKey("1080 E 10th Ave"), "1080 10th");

@@ -14,7 +14,10 @@ Plan: project doc `VENUES_MAP_LAYER_PLAN_2026-11-02.md` (plan v2). Goal: a visit
 | `fetch_menu.mjs` | 4 | At most 6 pages per site, 1 request per second per host, robots.txt and noindex obeyed, conditional requests, content hash. `pdftotext` for PDFs, `tesseract` for images (low confidence), Playwright only with `--render`. Blocks are recorded as `blocked` and never worked around. |
 | `extract.mjs` | 5 | Reads cached menu text for new snapshots and writes `proposed` claims and `unknown_terms`. |
 | `export.mjs` | 7 | Builds `venues.geojson` from approved, unexpired claims on venues that pass the publish rule (`lib/publish.mjs`). |
-| `backup_export.mjs` | | Nightly CSV export of the public tables for the `venues-data` branch. Never exports `venue_submissions`. |
+| `lib/score.mjs` | | Internal 0 to 100 confidence score per venue (agaves, lines, tier, freshness, penalties). Never public. `AUTO_MIN` 60. |
+| `lib/decide.mjs` | | Phase 1 decision per venue: publish, queue (review sheet), hold or hide. Wraps `lib/autopublish.mjs`; pin mismatches queue, never hide; more than 50 new publishes in one run all queue (jump hold). |
+| `nightly.mjs` | 6 | Scores every venue. Read only by default (summary plus `.tmp/venues/decisions_<date>.json`); `--write` records dry-run rows in `venue_decisions`, the score on `venues` and a `pipeline_runs` row. Never changes `venues.status` in Phase 1. `--stages all` runs stages 2 to 5 first. |
+| `backup_export.mjs` | | CSV export of the venue tables (never `venue_submissions`). NOT run by the workflow: the repository is public, so a backup branch or an Actions artifact would publish licence numbers and report messages. Run it locally, or send backups somewhere private. |
 
 Every stage writes a `pipeline_runs` row with counts and failure reasons from the fixed list: `blocked`, `no_menu_found`, `image_only`, `no_species`, `timeout`, `parse_error`.
 
@@ -33,7 +36,7 @@ node scripts/venues/extract.mjs
 node scripts/venues/export.mjs --out venues.geojson
 ```
 
-The workflow lives in `docs/github-workflows/venues-ingest.yml`. Save it by hand to `.github/workflows/` (Claude cannot write under `.github`).
+The workflow lives in `docs/github-workflows/venues-ingest.yml`. Save it by hand to `.github/workflows/` (Claude cannot write under `.github`). Nightly at 03:41 UTC it runs `nightly.mjs --stages all --write` (dry run: decisions only, `venues.status` never changes). Actions logs in a public repository are public, so stages print counts only, never venue rows.
 
 ## Seeds file format
 
