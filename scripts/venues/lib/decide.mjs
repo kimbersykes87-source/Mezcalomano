@@ -1,0 +1,157 @@
+// Phase 1 decision for one venue (automation handoff 4 Dec 2026, section 4.2). Pure function.
+// Wraps decideVenue (autopublish.mjs) with the confidence score and the extra review-sheet checks, and maps
+// everything to the four venue_decisions values:
+//   publish  passes the rule and scores AUTO_MIN or more
+//   queue    a human should look: one agave, weak or cocktail-only lines, OCR only, one bottle only, shared
+//            website, grey zone score, or (set by the runner) the sudden jump hold
+//   hold     not enough evidence yet and nothing for a human to judge (no agaves, no website, pin not checked)
+//   hide     take down: licence not active, closure signal, open report, agaves gone twice, evidence expired
+// Nothing here writes anything. In Phase 1 the runner stores these as dry-run rows only.
+
+import { decideVenue } from "./autopublish.mjs";
+import { scoreVenue, AUTO_MIN } from "./score.mjs";
+
+export const EVIDENCE_CAP = 8;
+export const JUMP_HOLD = 50;
+
+/** Slugs of deck species that are angustifolia relatives (they never count toward the 2-agave rule). */
+export function angustifoliaSlugs(aliasTable) {
+  const out = new Set();
+  for (const v of aliasTable?.aliases?.values?.() ?? []) {
+    for (const e of Array.isArray(v) ? v : [v]) if (e && e.angustifoliaVariant && e.slug) out.add(e.slug);
+  }
+  return out;
+}
+
+/**
+ * Turn database claim rows into the shape decideVenue expects.
+ * rows: venue_claims joined to their snapshot: { species_slug, species_group, line_text, heading, confidence, state, source_kind,
+ *        snapshot: { fetched_at, format, url } }
+ */
+export function normalizeClaims(rows, variantSlugs = new Set()) {
+  return rows
+    .filter((r) => r.state !== "rejected" && r.kind !== "rejected")
+    .map((r) => {
+      const format = r.snapshot?.format ?? null;
+      const ocr = format === "ocr" || r.confidence === "low_ocr";
+      return {
+        species_slug: r.species_slug ?? null,
+        species_group: r.species_group ?? null,
+        line_text: r.line_text ?? null,
+        heading: r.heading ?? null,
+        confidence: r.confidence ?? null,
+        url: r.snapshot?.url ?? null,
+        observed_at: r.snapshot?.fetched_at ?? r.reviewed_at ?? null,
+        ocr,
+        angustifolia_variant: Boolean(r.species_slug && variantSlugs.has(r.species_slug)),
+        counts: !ocr && (r.confidence === "strong" || r.confidence === "normal"),
+      };
+    });
+}
+
+/**
+ * @param {object} input
+ * @param {object} input.venue venues row
+ * @param {Array}  input.claims normalized claims (normalizeClaims)
+ * @param {boolean} [input.sharedWebsite] the website domain is used by venues in more than one state
+ * @param {Array}  [input.openReports]
+ * @param {number} [input.consecutiveMisses]
+ * @param {string[]} [input.pausedTypes]
+ */
+export function classifyVenue({ venue, claims, sharedWebsite = false, openReports = [], consecutiveMisses = 0, pausedTypes = [] }, now = new Date()) {
+  // The pin counts as checked when a person or the geocode stage verified it, or when a state licence list
+  // placed the venue (licence tier needs the licence address within 100 m of the venue).
+  const pinChecked = Boolean(venue.pin_verified_at) || venue.verification_tier === "licence";
+  // geocode_check.mjs records a pin more than 100 m from its address as a "pin_mismatch" entry in closed_signals.
+  // That is a pin to fix on the review page, not a closure, so it queues instead of hiding.
+  const signals = Array.isArray(venue.closed_signals) ? venue.closed_signals.filter((s) => !s.resolved) : [];
+  const pinMismatch = signals.some((s) => s.type === "pin_mismatch");
+  const closures = signals.filter((s) => s.type !== "pin_mismatch");
+  const closureSignal = closures.length > 0;
+  const base = decideVenue({
+    venue: { ...venue, closed_signals: closures, pin_distance_m: pinChecked && !pinMismatch ? 0 : null },
+    claims, openReports, consecutiveMisses, pausedTypes,
+  }, now);
+
+  const maxAgeOk = (c) => base.distinct.includes(c.species_slug || c.species_group);
+  const counted = claims.filter((c) => c.counts && !c.angustifolia_variant && maxAgeOk(c));
+  const { score, parts } = scoreVenue({
+    claims: counted, tier: venue.verification_tier ?? null, pinChecked, sharedWebsite,
+    openReports: openReports.length, closureSignal,
+  }, now);
+
+  const allNamed = new Set(claims.filter((c) => !c.angustifolia_variant).map((c) => c.species_slug || c.species_group));
+  const countedDistinct = base.distinct.length;
+  const reasons = [...base.reasons];
+  let decision;
+
+  if (base.decision === "hide") {
+    decision = "hide";
+  } else if (base.decision === "publish") {
+    if (sharedWebsite) { decision = "queue"; reasons.push("shared_website"); }
+    else if (score < AUTO_MIN) { decision = "queue"; reasons.push("grey_zone_score"); }
+    else decision = "publish";
+  } else {
+    // Hold reasons a person can settle go to the review sheet; the rest wait for more evidence.
+    const queue = [];
+    if (pinMismatch && countedDistinct >= 2) queue.push("pin_mismatch");
+    if (reasons.includes("single_product_only")) queue.push("single_product_only");
+    if (countedDistinct === 1) queue.push("one_agave");
+    if (countedDistinct < 2 && allNamed.size >= 2) {
+      if (claims.some((c) => c.ocr)) queue.push("ocr_only");
+      if (claims.some((c) => c.confidence === "weak")) queue.push("weak_or_cocktail_lines");
+    }
+    if (sharedWebsite) queue.push("shared_website");
+    reasons.push(...queue.filter((r) => !reasons.includes(r)));
+    decision = queue.length ? "queue" : "hold";
+  }
+
+  const evidence = claims
+    .filter((c) => !c.angustifolia_variant)
+    .sort((a, b) => Number(b.counts) - Number(a.counts))
+    .slice(0, EVIDENCE_CAP)
+    .map((c) => ({ line: c.line_text, heading: c.heading, url: c.url, species: c.species_slug || c.species_group, counts: c.counts }));
+
+  return {
+    decision,
+    reasons,
+    score,
+    parts,
+    agaves: [...base.distinct].sort(),
+    evidence,
+    evidence_url: evidence.find((e) => e.url)?.url ?? null,
+    pin_checked: pinChecked,
+    queue_reason: decision === "queue" ? reasons.filter((r) => QUEUE_REASONS.has(r)).join(",") || reasons.join(",") : null,
+  };
+}
+
+export const QUEUE_REASONS = new Set([
+  "pin_mismatch", "single_product_only", "one_agave", "ocr_only", "weak_or_cocktail_lines", "shared_website", "grey_zone_score", "jump_hold",
+]);
+
+/**
+ * Sudden jump hold: when one run would publish more than JUMP_HOLD venues that are not published yet,
+ * all of them wait for a human. Mutates and returns the results.
+ * results: [{ venue, result }]
+ */
+export function applyJumpHold(results, limit = JUMP_HOLD) {
+  const fresh = results.filter((r) => r.result.decision === "publish" && r.venue.status !== "published");
+  if (fresh.length <= limit) return { held: 0, results };
+  for (const r of fresh) {
+    r.result.decision = "queue";
+    r.result.reasons = [...r.result.reasons, "jump_hold"];
+    r.result.queue_reason = "jump_hold";
+  }
+  return { held: fresh.length, results };
+}
+
+/** Domains used by venues in more than one state (or region). Aggregator domains are handled at staging. */
+export function sharedDomains(venues) {
+  const regions = new Map();
+  for (const v of venues) {
+    if (!v.website_domain) continue;
+    if (!regions.has(v.website_domain)) regions.set(v.website_domain, new Set());
+    regions.get(v.website_domain).add(v.region ?? "?");
+  }
+  return new Set([...regions].filter(([, s]) => s.size > 1).map(([d]) => d));
+}

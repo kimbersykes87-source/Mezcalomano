@@ -5,6 +5,21 @@ export function addressKey(a) {
   return m ? `${m[1]} ${m[2]}` : null;
 }
 
+/**
+ * A geocoder-friendly form of a US street address: drops suite and unit parts and the ZIP+4 extension, which
+ * OpenStreetMap search often fails on ("1765 N Elston Ave Ste 107, Chicago, IL 60642-1501" -> "1765 N Elston Ave, Chicago, IL 60642").
+ * The house number stays, so the result is never just a street centroid.
+ */
+export function geocodeAddress(a) {
+  return String(a ?? "")
+    .replace(/\s*(?:,\s*)?\b(?:ste|suite|unit|apt|fl|floor|bldg|building|rm|room|space|spc)\b\.?\s*#?\s*[\w-]+/gi, "")
+    .replace(/\s*#\s*[\w-]+/g, "")
+    .replace(/\b(\d{5})-\d{4}\b/g, "$1")
+    .replace(/\s+,/g, ",")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 import { nameScore } from "./website_finder.mjs";
 
 /**
