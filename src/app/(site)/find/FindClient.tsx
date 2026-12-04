@@ -157,6 +157,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     else { window.history.replaceState(null, "", urlFor(null)); setSelected(null); }
   }
 
+  // A new search, "Search this area" or "Use my location" replaces an open place with the list of results.
+  function showResults() {
+    if (!selected) return;
+    window.history.replaceState(null, "", urlFor(null));
+    setSelected(null);
+  }
+
   // ---- layout: phone or desktop, app height ----
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 900px)");
@@ -296,6 +303,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     setNote("");
     if (s.kind === "place" && s.slug) { setQuery(s.label); openVenue(s.slug); return; }
     if (!s.box) return;
+    showResults();
     setQuery(s.label);
     setArea(s.box);
     setAreaLabel(s.label);
@@ -317,6 +325,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        showResults();
         setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setMoved(false); setLocating(false);
         fitNear(p);
       },
@@ -445,6 +454,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   useEffect(() => { if (mapReady && ipPoint && !initialFitDone.current && venues) { initialFitDone.current = true; fitNear(ipPoint); } }, [ipPoint, mapReady, venues, fitNear]);
 
   function searchThisArea() {
+    showResults();
     const map = mapRef.current;
     if (!map) return;
     const b = map.getBounds();
