@@ -1,44 +1,35 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "mode": "thursday",
   "counts": {
     "BAD_URL": 0,
     "DEAD": 0,
-    "GENERIC": 1,
-    "BLOCKED": 12,
-    "INFO": 43,
-    "OK": 193
+    "GENERIC": 0,
+    "BLOCKED": 15,
+    "INFO": 7,
+    "OK": 230
   },
-  "linksChecked": 249,
-  "autoChanges": [],
-  "urgent": [],
-  "suggestions": [],
-  "firstStrike": [
+  "linksChecked": 252,
+  "autoChanges": [
     {
+      "action": "removed",
       "species": "Espadín",
-      "slug": "espadin",
       "producer": "QuiQuiRiQui",
-      "url": "https://theepicureantrader.com/products/quiquiriqui-casa-espadin-mezcal-1l",
-      "firstFailed": "2026-11-26",
-      "lastFailed": "2026-11-26",
-      "strikes": 1,
-      "verdict": "INFO",
-      "note": "\"QuiQuiRiQui - 'Casa' Mezcal (Espadin | 1L)\" is sold out"
+      "from": "https://theepicureantrader.com/products/quiquiriqui-casa-espadin-mezcal-1l",
+      "why": "\"QuiQuiRiQui - 'Casa' Mezcal (Espadin | 1L)\" is sold out (failing since 2026-11-26)"
     }
   ],
-  "noUs": [
-    "Montana",
-    "Wocomahi"
-  ],
+  "urgent": [],
+  "suggestions": [],
+  "firstStrike": [],
+  "noUs": [],
   "oneUs": [
-    "Lumbre (Creador)",
+    "Montana (Mezcales de Leyenda)",
     "Cimarrón (Chacolo)",
-    "Manso Sahuayo (La Luna)",
     "Lyobaa Coyote (Agua del Sol)",
-    "Churique (Cumbrita de la Sierra)",
     "Warash (Tosba)",
     "Rayo (NETA)",
-    "Henequén (Erstwhile)",
+    "Wocomahi (Lagrimas de Dolores)",
     "Cincoañero (Yuku Savi)",
     "Pulque Chino (NETA)"
   ],
@@ -74,6 +65,11 @@
       "url": "https://astorwines.com/item/45477"
     },
     {
+      "species": "Henequén",
+      "producer": "Erstwhile",
+      "url": "https://www.caskers.com/erstwhile-henequen-mezcal"
+    },
+    {
       "species": "Jabalí",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/jabali/"
@@ -82,6 +78,11 @@
       "species": "Madrecuixe",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/madrecuixe/"
+    },
+    {
+      "species": "Pulquero",
+      "producer": "Rey Campero",
+      "url": "https://gomadreshop.com/products/rey-campero-pulquero"
     },
     {
       "species": "Tepextate",
@@ -100,12 +101,17 @@
     },
     {
       "species": "Verde",
+      "producer": "Lamata",
+      "url": "https://gomadreshop.com/products/lamata-verde-puntas-nuevo-leon-mex"
+    },
+    {
+      "species": "Verde",
       "producer": "Pechotierra",
       "url": "https://www.cuchillo.ca/items/pecho-tierra-verde"
     }
   ],
-  "catalogProducts": 1899,
+  "catalogProducts": 1938,
   "suspendedHosts": [],
-  "pullRequest": "https://github.com/kimbersykes87-source/Mezcalomano/pull/42",
-  "runUrl": "https://github.com/kimbersykes87-source/Mezcalomano/actions/runs/45875675835"
+  "pullRequest": "",
+  "runUrl": "https://github.com/kimbersykes87-source/Mezcalomano/actions/runs/47284410190"
 }
