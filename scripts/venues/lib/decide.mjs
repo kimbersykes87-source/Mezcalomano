@@ -70,6 +70,8 @@ export function normalizeClaims(rows, variantSlugs = new Set()) {
       const format = r.snapshot?.format ?? null;
       const ocr = format === "ocr" || r.confidence === "low_ocr";
       return {
+        claim_id: r.id ?? null,
+        state: r.state ?? null,
         species_slug: r.species_slug ?? null,
         species_group: r.species_group ?? null,
         line_text: r.line_text ?? null,
@@ -206,4 +208,31 @@ export function settledByReview(review, result) {
   if ((result.reasons ?? []).some((r) => !before.has(r))) return false;
   if ((result.agaves ?? []).length < (review.agaves ?? []).length) return false;
   return true;
+}
+
+/**
+ * Phase 2 publish step (DECISIONS 2026-12-04): what tonight's decisions do to the site.
+ *   publish   a candidate or in-review place that passes goes live
+ *   put_back  a place the nightly run hid earlier that passes again goes back live
+ *   hide      a live place with a hard signal comes off (unless Kimber approved it with the same signals)
+ * Live places that only queue or hold stay live until Kimber rejects them. Places a person rejected are never
+ * touched (the runner does not score them). Settled rows (settledByReview) never act.
+ * results: [{ venue, result, settled }]; lastApplied: Map venue_id -> decision of the last applied nightly row.
+ */
+export function planApply(results, lastApplied = new Map()) {
+  const plan = { publish: [], put_back: [], hide: [] };
+  for (const r of results) {
+    if (r.settled) continue;
+    const { status } = r.venue;
+    const d = r.result.decision;
+    if (d === "publish" && (status === "candidate" || status === "in_review")) plan.publish.push(r);
+    else if (d === "publish" && status === "hidden" && lastApplied.get(r.venue.id) === "hide") plan.put_back.push(r);
+    else if (d === "hide" && status === "published") plan.hide.push(r);
+  }
+  return plan;
+}
+
+/** Proposed claims that counted toward a published place: the publish step approves them so the site shows them. */
+export function claimsToApprove(claims) {
+  return [...new Set(claims.filter((c) => c.counts && !c.angustifolia_variant && c.state === "proposed" && c.claim_id).map((c) => c.claim_id))];
 }

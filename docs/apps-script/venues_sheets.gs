@@ -246,12 +246,17 @@ function sendDigest() {
     .map(function (r) { return "  " + (REASONS[r] || r) + ": " + d.queue_reasons[r]; });
   var fresh = (d.new_places || []).map(function (v) { return "  " + v.name + ", " + [v.city, v.state].filter(function (x) { return x; }).join(", ") + " (" + v.status + ")"; });
   var runs = d.nightly_runs || {};
+  var a = d.auto || { published: 0, put_back: 0, hidden: 0, went_live: [], hidden_places: [] };
+  var autoLines = "Nightly publish step this week: " + a.published + " published, " + a.put_back + " put back, " + a.hidden + " hidden\n" +
+    (a.went_live.length ? "Went live:\n  " + a.went_live.join("\n  ") + "\n" : "") +
+    (a.hidden_places.length ? "Hidden (approve on the review page to put one back):\n  " + a.hidden_places.join("\n  ") + "\n" : "") + "\n";
   var alarm = runs.failed_in_a_row >= 2 ? "ATTENTION: the nightly run failed " + runs.failed_in_a_row + " times in a row.\n\n" : "";
   var text = alarm +
-    "Venues, week to " + new Date().toISOString().slice(0, 10) + " (the nightly check does not publish or hide on its own yet)\n\n" +
+    "Venues, week to " + new Date().toISOString().slice(0, 10) + "\n\n" +
     "Published now: " + d.published + "\n" +
     "Nightly check would publish " + d.would.publish + ", queue " + d.would.queue + ", hold " + d.would.hold + ", hide " + d.would.hide + "\n" +
     "Waiting for your review: " + d.waiting_for_review + "\n" + (reasonLines.length ? reasonLines.join("\n") + "\n" : "") +
+    autoLines +
     "Reviewed this week: " + d.reviewed_this_week.approved + " approved, " + d.reviewed_this_week.rejected + " rejected\n" +
     "Nightly runs this week: " + runs.total + " (" + runs.failed + " failed), last " + (runs.last || "none") + "\n\n" +
     "New places this week: " + (fresh.length ? "\n" + fresh.join("\n") : "none") + "\n\n" +

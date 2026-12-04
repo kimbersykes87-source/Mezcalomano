@@ -124,9 +124,9 @@ async function load(): Promise<PublicVenueData> {
     let species = [...new Set(keys.filter((s): s is string => !!s && s !== "espadin"))];
     // A bare "karwinskii" chip adds nothing once a line has named the card (Madrecuixe, Barril...).
     if (species.some((s) => ["madrecuixe", "bicuixe", "tobaziche", "barril", "cuishe"].includes(s))) species = species.filter((s) => s !== "cuishe_group");
-    // Same rule as staging: at least two non-espadín species, the five karwinskii names counting as one.
-    const distinct = new Set(species.map((s) => (["madrecuixe", "bicuixe", "tobaziche", "barril", "cuishe", "cuishe_group"].includes(s) ? "karwinskii" : s)));
-    if (distinct.size < 2) continue;
+    // Same rule as the nightly check: at least two non-espadín agaves, the five karwinskii names counting
+    // separately (DECISIONS 2026-12-04).
+    if (species.length < 2) continue;
     const snaps = mine.map((c) => (c.snapshot_id ? snapById.get(c.snapshot_id) : undefined)).filter((s): s is SnapshotRow => !!s);
     snaps.sort((a, b) => b.fetched_at.localeCompare(a.fetched_at));
     const menu = snaps.find((s) => { try { return new URL(s.url).pathname.replace(/\/$/, "") !== ""; } catch { return false; } });
