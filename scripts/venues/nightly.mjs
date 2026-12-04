@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { parseArgs } from "./lib/stage.mjs";
+import { pickRechecks, recheckOutcome, signalsAfterRecheck, RECHECK_LIMIT } from "./lib/recheck.mjs";
 import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, settledByReview, planApply, claimsToApprove } from "./lib/decide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -47,10 +48,12 @@ async function readAll(db, table, columns, filter = (q) => q) {
   }
 }
 
-function runEarlierStages() {
+function runEarlierStages(recheckIds = []) {
   const steps = [
     ["resolve.mjs"], ["geocode_check.mjs", "--limit", String(args["geocode-limit"] || 20)],
-    ["fetch_menu.mjs", "--limit", String(args["fetch-limit"] || 25)], ["extract.mjs"],
+    ["fetch_menu.mjs", "--limit", String(args["fetch-limit"] || 25)],
+    ...(recheckIds.length ? [["fetch_menu.mjs", "--ids", recheckIds.join(",")]] : []),
+    ["extract.mjs"],
   ];
   const results = {};
   for (const [file, ...rest] of steps) {
@@ -74,9 +77,24 @@ async function main() {
     failState = { db, runId };
   }
 
-  const stages = args.stages === "all" ? runEarlierStages() : { earlier_stages: "skipped" };
+  // Re-checks: live places whose newest evidence is due (recheck.mjs), fetched with the new places.
+  const runStart = new Date().toISOString();
+  const variantSlugsEarly = angustifoliaSlugs(buildAliasTable(fs.readFileSync(path.join(root, "data", "Species_Final - Website.csv"), "utf8")));
+  let recheckIds = [];
+  if (args.stages === "all") {
+    const live = await readAll(db, "venues", "id,status,venue_type,website,last_checked_at", (q) => q.eq("status", "published"));
+    const evidence = await readAll(db, "venue_claims", "venue_id,state,snapshot:venue_menu_snapshots(fetched_at)", (q) => q.neq("state", "rejected"));
+    const newest = new Map();
+    for (const c of evidence) {
+      const at = (Array.isArray(c.snapshot) ? c.snapshot[0] : c.snapshot)?.fetched_at;
+      if (at && (!newest.has(c.venue_id) || at > newest.get(c.venue_id))) newest.set(c.venue_id, at);
+    }
+    recheckIds = pickRechecks(live, newest, now, Number(args["recheck-limit"] ?? RECHECK_LIMIT));
+  }
+  const stages = args.stages === "all" ? runEarlierStages(recheckIds) : { earlier_stages: "skipped" };
+  const recheck = recheckIds.length && WRITE ? await applyRechecks(db, recheckIds, runStart, variantSlugsEarly) : { picked: recheckIds.length };
 
-  const variantSlugs = angustifoliaSlugs(buildAliasTable(fs.readFileSync(path.join(root, "data", "Species_Final - Website.csv"), "utf8")));
+  const variantSlugs = variantSlugsEarly;
   // Hidden places are scored only when the nightly run hid them and no person rejected them since,
   // so a hard signal that clears can put them back. Rejected places stay hidden for good.
   const reviewedBy = await latestReviews(db);
@@ -86,7 +104,7 @@ async function main() {
     (q) => q.in("status", ["candidate", "in_review", "published", "hidden"])))
     .filter((v) => v.status !== "hidden" || (lastApplied.get(v.id) === "hide" && reviewedBy.get(v.id)?.review_state !== "rejected"));
   const claimRows = await readAll(db, "venue_claims",
-    "id,venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
+    "id,venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,expires_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
   const reports = await readAll(db, "venue_reports", "venue_id,kind,handled_at", (q) => q.is("handled_at", null));
 
   const claimsBy = new Map();
@@ -127,7 +145,7 @@ async function main() {
   const scores = results.map((r) => r.result.score).sort((a, b) => a - b);
   const summary = {
     run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_step: APPLY ? "on" : "dry run", publish_plan: planned,
-    stages, venues: results.length, jump_held: held, settled_by_review: settled, status_to_decision: matrix,
+    stages, rechecks: recheck, venues: results.length, jump_held: held, settled_by_review: settled, status_to_decision: matrix,
     reasons: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1])),
     score_median: scores[Math.floor(scores.length / 2)] ?? null,
   };
@@ -153,13 +171,52 @@ async function main() {
   if (WRITE) {
     await db.from("pipeline_runs").update({
       ok: failedStages.length === 0, finished_at: new Date().toISOString(),
-      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled, applied },
+      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled, applied, rechecks: recheck },
       notes: `${APPLY ? "Publish step on" : "Publish step dry run (AUTO_PUBLISH not 1)"}: planned ${JSON.stringify(planned)}. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
     }).eq("id", runId);
   }
   console.log(JSON.stringify(summary, null, 2));
   console.log(`Details: ${path.relative(root, outFile)}`);
   if (failedStages.length) { console.error(`[nightly] earlier stages failed: ${failedStages.join(", ")}`); process.exitCode = 1; }
+}
+
+/**
+ * After tonight's fetch and extract: for each re-checked place with a menu fetched tonight, confirm the agaves found
+ * (approve their proposed claims, expire approved claims for agaves no longer listed) or record a miss in
+ * closed_signals. Claim changes reach the site, so they wait for AUTO_PUBLISH=1; the miss record is written with --write.
+ */
+async function applyRechecks(db, ids, since, variantSlugs) {
+  const out = { picked: ids.length, fetched: 0, confirmed: 0, missed: 0, claims_approved: 0, claims_expired: 0 };
+  const { data: venues, error } = await db.from("venues").select("id,closed_signals").in("id", ids);
+  if (error) throw new Error(`recheck venues: ${error.message}`);
+  const rows = await readAll(db, "venue_claims",
+    "id,venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,expires_at,snapshot:venue_menu_snapshots(fetched_at,format,url)",
+    (q) => q.in("venue_id", ids));
+  const { data: snaps } = await db.from("venue_menu_snapshots").select("venue_id").in("venue_id", ids).eq("status", "ok").gte("fetched_at", since);
+  const fetched = new Set((snaps ?? []).map((s) => s.venue_id));
+  const at = new Date().toISOString();
+  for (const v of venues ?? []) {
+    if (!fetched.has(v.id)) continue; // no menu tonight (blocked, down): not a miss, evidence just ages
+    out.fetched++;
+    const mine = rows.filter((r) => r.venue_id === v.id);
+    const isTonight = (r) => ((Array.isArray(r.snapshot) ? r.snapshot[0] : r.snapshot)?.fetched_at ?? "") >= since;
+    const r = recheckOutcome(normalizeClaims(mine.filter(isTonight), variantSlugs), normalizeClaims(mine.filter((x) => !isTonight(x)), variantSlugs));
+    out[r.outcome === "miss" ? "missed" : "confirmed"]++;
+    const { error: sErr } = await db.from("venues").update({ closed_signals: signalsAfterRecheck(v.closed_signals, r.outcome, at) }).eq("id", v.id);
+    if (sErr) throw new Error(`recheck signals: ${sErr.message}`);
+    if (!APPLY) continue;
+    if (r.approve.length) {
+      const { error: e } = await db.from("venue_claims").update({ state: "approved", reviewed_by: "recheck", reviewed_at: at }).in("id", r.approve).eq("state", "proposed");
+      if (e) throw new Error(`recheck approve: ${e.message}`);
+      out.claims_approved += r.approve.length;
+    }
+    if (r.expire.length) {
+      const { error: e } = await db.from("venue_claims").update({ expires_at: at }).in("id", r.expire);
+      if (e) throw new Error(`recheck expire: ${e.message}`);
+      out.claims_expired += r.expire.length;
+    }
+  }
+  return out;
 }
 
 /** Decision of the last row the publish step applied, per venue (put back needs to know the run hid it). */

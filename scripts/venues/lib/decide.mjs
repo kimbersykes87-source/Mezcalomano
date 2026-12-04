@@ -10,6 +10,7 @@
 
 import { decideVenue } from "./autopublish.mjs";
 import { scoreVenue, AUTO_MIN } from "./score.mjs";
+import { missesInARow } from "./recheck.mjs";
 
 export const EVIDENCE_CAP = 8;
 export const JUMP_HOLD = 50;
@@ -63,9 +64,10 @@ function splitKarwinskii(claims) {
  * rows: venue_claims joined to their snapshot: { species_slug, species_group, line_text, heading, confidence, state, source_kind,
  *        snapshot: { fetched_at, format, url } }
  */
-export function normalizeClaims(rows, variantSlugs = new Set()) {
+export function normalizeClaims(rows, variantSlugs = new Set(), now = new Date()) {
+  // Claims a re-check found gone carry expires_at (recheck.mjs); like rejected ones they no longer count.
   return splitKarwinskii(rows
-    .filter((r) => r.state !== "rejected" && r.kind !== "rejected"))
+    .filter((r) => r.state !== "rejected" && r.kind !== "rejected" && !(r.expires_at && new Date(r.expires_at) <= now)))
     .map((r) => {
       const format = r.snapshot?.format ?? null;
       const ocr = format === "ocr" || r.confidence === "low_ocr";
@@ -95,7 +97,7 @@ export function normalizeClaims(rows, variantSlugs = new Set()) {
  * @param {number} [input.consecutiveMisses]
  * @param {string[]} [input.pausedTypes]
  */
-export function classifyVenue({ venue, claims, sharedWebsite = false, openReports = [], consecutiveMisses = 0, pausedTypes = [] }, now = new Date()) {
+export function classifyVenue({ venue, claims, sharedWebsite = false, openReports = [], consecutiveMisses, pausedTypes = [] }, now = new Date()) {
   // The pin counts as checked when a person or the geocode stage verified it, or when a state licence list
   // placed the venue (licence tier needs the licence address within 100 m of the venue).
   const pinChecked = Boolean(venue.pin_verified_at) || venue.verification_tier === "licence";
@@ -103,11 +105,13 @@ export function classifyVenue({ venue, claims, sharedWebsite = false, openReport
   // That is a pin to fix on the review page, not a closure, so it queues instead of hiding.
   const signals = Array.isArray(venue.closed_signals) ? venue.closed_signals.filter((s) => !s.resolved) : [];
   const pinMismatch = signals.some((s) => s.type === "pin_mismatch");
-  const closures = signals.filter((s) => s.type !== "pin_mismatch");
+  // agaves_missing entries come from re-checks (recheck.mjs): two in a row hide as species_gone_twice, not as a closure.
+  const closures = signals.filter((s) => s.type !== "pin_mismatch" && s.type !== "agaves_missing");
+  const misses = consecutiveMisses ?? missesInARow(venue.closed_signals);
   const closureSignal = closures.length > 0;
   const base = decideVenue({
     venue: { ...venue, closed_signals: closures, pin_distance_m: pinChecked && !pinMismatch ? 0 : null },
-    claims, openReports, consecutiveMisses, pausedTypes,
+    claims, openReports, consecutiveMisses: misses, pausedTypes,
   }, now);
 
   const maxAgeOk = (c) => base.distinct.includes(c.species_slug || c.species_group);
