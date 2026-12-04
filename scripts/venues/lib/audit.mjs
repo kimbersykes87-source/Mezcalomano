@@ -59,3 +59,50 @@ export function wilson(successes, total, z = 1.96) {
   const m = z * Math.sqrt((p * (1 - p)) / total + (z * z) / (4 * total * total));
   return { p, low: (c - m) / d, high: (c + m) / d };
 }
+
+// ---------- Phase 2 weekly audit (DECISIONS 2026-12-04) ----------
+// Once a week the nightly run picks 10 live places that a machine published (the 3 Dec import or the nightly publish
+// step) and no person approved. They go on the review sheet marked "Audit": approve means the machine was right, reject
+// means it was wrong and hides the place. The digest reports the share it got right (with the Wilson interval above).
+// Places the nightly step published since the last pick come first, so the audit measures the step as well as the import.
+
+export const WEEKLY_AUDIT_SIZE = 10;
+export const AUDIT_EVERY_DAYS = 7;
+export const REAUDIT_AFTER_DAYS = 180;
+const DAY = 86400000;
+
+/** A pick is due when there has never been one, or the last was about a week ago (half a day of slack for run times). */
+export function auditDue(lastPickedAt, now = new Date()) {
+  if (!lastPickedAt) return true;
+  return (now - new Date(lastPickedAt)) / DAY >= AUDIT_EVERY_DAYS - 0.5;
+}
+
+/**
+ * This week's audit. venues: [{ id, venue_type, status, auto_published_at }] as they stand after tonight's publish step.
+ * approved: Set of venue ids a person approved. audits: [{ venue_id, picked_at, outcome }] earlier picks.
+ * Returns venue ids: places published since lastPickedAt first, then the rest, each spread across venue types.
+ */
+export function pickWeeklyAudit({ venues, approved = new Set(), audits = [], lastPickedAt = null, now = new Date(), size = WEEKLY_AUDIT_SIZE }) {
+  const skip = new Set(audits
+    .filter((a) => a.outcome == null || (now - new Date(a.picked_at)) / DAY < REAUDIT_AFTER_DAYS)
+    .map((a) => a.venue_id));
+  const pool = venues
+    .filter((v) => v.status === "published" && v.auto_published_at && !approved.has(v.id) && !skip.has(v.id))
+    .map((v) => ({ ...v, needs_audit: false }));
+  const since = lastPickedAt ? new Date(lastPickedAt) : null;
+  const isNew = (v) => Boolean(since && new Date(v.auto_published_at) > since);
+  const seed = Number(now.toISOString().slice(0, 10).replaceAll("-", ""));
+  const fresh = pickAudit(pool.filter(isNew), { n: size, seed }).slice(0, size);
+  const rest = pickAudit(pool.filter((v) => !isNew(v)), { n: size - fresh.length, seed: seed + 1 }).slice(0, size - fresh.length);
+  return [...fresh, ...rest].map((v) => v.id);
+}
+
+/** The share the machine got right: { reviewed, correct, wrong, accuracy 0 to 100 or null, low, high }. */
+export function auditAccuracy(audits) {
+  const correct = audits.filter((a) => a.outcome === "correct").length;
+  const wrong = audits.filter((a) => a.outcome === "wrong").length;
+  const reviewed = correct + wrong;
+  const w = wilson(correct, reviewed);
+  const pct = (x) => (x == null ? null : Math.round(100 * x));
+  return { reviewed, correct, wrong, accuracy: pct(w.p), low: pct(w.low), high: pct(w.high) };
+}

@@ -18,6 +18,7 @@ import { createClient } from "@supabase/supabase-js";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { parseArgs } from "./lib/stage.mjs";
 import { pickRechecks, recheckOutcome, signalsAfterRecheck, RECHECK_LIMIT } from "./lib/recheck.mjs";
+import { auditDue, pickWeeklyAudit } from "./lib/audit.mjs";
 import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, chainDomains, angustifoliaSlugs, settledByReview, planApply, claimsToApprove } from "./lib/decide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -100,7 +101,7 @@ async function main() {
   const reviewedBy = await latestReviews(db);
   const lastApplied = await lastAppliedDecisions(db);
   const venues = (await readAll(db, "venues",
-    "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,pin_verified_at,closed_signals",
+    "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,pin_verified_at,closed_signals,auto_published_at",
     (q) => q.in("status", ["candidate", "in_review", "published", "hidden"])))
     .filter((v) => v.status !== "hidden" || (lastApplied.get(v.id) === "hide" && reviewedBy.get(v.id)?.review_state !== "rejected"));
   const claimRows = await readAll(db, "venue_claims",
@@ -174,13 +175,19 @@ async function main() {
     if (error) throw new Error(`mark chain: ${error.message}`);
     applied.marked_chain = markChain.length;
   }
+  const audit = await weeklyAudit(db, runId, results, plan, reviewedBy);
+  summary.audit = { due: audit.due, picked: audit.picked, ...(audit.note ? { note: audit.note } : {}) };
+  if (audit.names.length) {
+    const saved = JSON.parse(fs.readFileSync(outFile, "utf8"));
+    fs.writeFileSync(outFile, JSON.stringify({ ...saved, summary, audit: audit.names }, null, 2));
+  }
 
   // A failed earlier stage does not stop scoring, but it marks the night as failed so the digest reports it.
   const failedStages = Object.entries(stages).filter(([, s]) => s === "failed").map(([k]) => k);
   if (WRITE) {
     await db.from("pipeline_runs").update({
       ok: failedStages.length === 0, finished_at: new Date().toISOString(),
-      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled, applied, rechecks: recheck },
+      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled, applied, rechecks: recheck, audit: summary.audit },
       notes: `${APPLY ? "Publish step on" : "Publish step dry run (AUTO_PUBLISH not 1)"}: planned ${JSON.stringify(planned)}. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
     }).eq("id", runId);
   }
@@ -226,6 +233,35 @@ async function applyRechecks(db, ids, since, variantSlugs) {
     }
   }
   return out;
+}
+
+/**
+ * Weekly audit (lib/audit.mjs): about once a week pick 10 machine-published live places nobody approved, for the review
+ * sheet. The picks are written with --write; a read-only run reports what it would pick.
+ */
+async function weeklyAudit(db, runId, results, plan, reviewedBy) {
+  const { data, error } = await db.from("venue_audits").select("venue_id,picked_at,outcome").order("picked_at", { ascending: false }).limit(5000);
+  if (error && WRITE) throw new Error(`venue_audits: ${error.message}`);
+  const audits = data ?? [];
+  const note = error ? "venue_audits table not there yet: preview only" : null;
+  const lastPickedAt = audits[0]?.picked_at ?? null;
+  if (!auditDue(lastPickedAt, now)) return { due: false, picked: 0, names: [] };
+  const at = now.toISOString();
+  const after = new Map([...plan.publish.map((r) => [r.venue.id, "published"]), ...plan.put_back.map((r) => [r.venue.id, "published"]), ...plan.hide.map((r) => [r.venue.id, "hidden"])]);
+  const venues = results.map(({ venue }) => ({
+    ...venue,
+    status: after.get(venue.id) ?? venue.status,
+    auto_published_at: plan.publish.some((r) => r.venue.id === venue.id) ? at : venue.auto_published_at,
+  }));
+  const approved = new Set([...reviewedBy.values()].filter((r) => r.review_state === "approved").map((r) => r.venue_id));
+  const ids = pickWeeklyAudit({ venues, approved, audits, lastPickedAt, now });
+  const byId = new Map(venues.map((v) => [v.id, v]));
+  const names = ids.map((id) => { const v = byId.get(id); return `${v.name} (${v.city}, ${v.region}, ${v.venue_type})`; });
+  if (WRITE && ids.length) {
+    const { error: e } = await db.from("venue_audits").insert(ids.map((venue_id) => ({ venue_id, run_id: runId })));
+    if (e) throw new Error(`venue_audits insert: ${e.message}`);
+  }
+  return { due: true, picked: ids.length, names, note };
 }
 
 /** Decision of the last row the publish step applied, per venue (put back needs to know the run hid it). */

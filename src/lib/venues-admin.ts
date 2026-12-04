@@ -11,6 +11,7 @@ import { isLoggedIn } from "@/lib/admin/auth";
  *
  * Phase 2 rule: Approve puts the place live (or keeps it live); Reject hides it (status hidden, never deleted, so the
  * same place does not come back unchecked). Edit pin corrects the pin. All three are a person acting, so they apply at once.
+ * Weekly audit rows (venue_audits) use the same two actions: approve = the machine was right, reject = it was wrong (hidden).
  */
 
 export const REVIEWER = "kimber";
@@ -63,8 +64,29 @@ export async function reviewQueue(db: SupabaseClient) {
       .in("decision", ["queue", "hide"])
       .order("decided_at", { ascending: false })
       .range(from, to));
-  return rows.map((r) => {
-    const v = r.venue ?? {};
+  return [...rows.map((r) => queueItem(r, r.venue ?? {})), ...(await auditItems(db))];
+}
+
+/** Open weekly audit picks, shown with the place's latest evidence. Empty until the venue_audits table exists. */
+async function auditItems(db: SupabaseClient) {
+  const { data: audits, error } = await db.from("venue_audits")
+    .select("id,picked_at,venue:venues(id,slug,name,address,city,region,status,venue_type,chain_status,website,verification_tier,licence_state,licence_number,first_seen_at,lat,lng,closed_signals,auto_published_at)")
+    .is("outcome", null).order("picked_at", { ascending: true }).limit(200);
+  if (error || !audits?.length) return [];
+  const ids = audits.map((a) => (Array.isArray(a.venue) ? a.venue[0] : a.venue)?.id).filter(Boolean);
+  const { data: latest } = await db.from("venue_decisions").select("venue_id,score,agaves,evidence,evidence_url,decided_at")
+    .in("venue_id", ids).in("review_state", ["open", "approved"]).order("decided_at", { ascending: false });
+  const by = new Map<string, Row>();
+  for (const d of latest ?? []) if (!by.has(d.venue_id)) by.set(d.venue_id, d);
+  return audits.map((a) => {
+    const v = ((Array.isArray(a.venue) ? a.venue[0] : a.venue) ?? {}) as Row;
+    const d = by.get(v.id) ?? {};
+    return queueItem({ ...d, id: a.id, decision: "audit", reasons: ["audit"], decided_at: a.picked_at, dry_run: false }, v);
+  });
+}
+
+function queueItem(r: Row, v: Row) {
+  {
     const mismatch = (Array.isArray(v.closed_signals) ? v.closed_signals : []).find((s: Row) => s?.type === "pin_mismatch" && !s.resolved);
     return {
       decision_id: r.id,
@@ -93,7 +115,7 @@ export async function reviewQueue(db: SupabaseClient) {
       pin_off_by_m: mismatch?.meters ?? null,
       admin_link: v.slug ? adminLink(v.slug) : null,
     };
-  });
+  }
 }
 
 /** Every place with the internal details, for the "all places" sheet. Supabase stays the source of truth. */
@@ -182,7 +204,7 @@ export async function decide(db: SupabaseClient, item: DecideItem, caller: Calle
   if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, error: "decision_id missing" };
   const first = await db.from("venue_decisions").select(DECISION_COLS).eq("id", id).single();
   let row = first.data;
-  if (first.error || !row) return { ok: false, error: "decision not found" };
+  if (first.error || !row) return decideAudit(db, id, item, caller);
   // A sheet row can be a day old: if the nightly run replaced it, act on the place's current open row.
   if (row.review_state === "superseded") {
     const { data: current } = await db.from("venue_decisions").select(DECISION_COLS).eq("venue_id", row.venue_id).eq("review_state", "open").maybeSingle();
@@ -223,6 +245,37 @@ export async function decide(db: SupabaseClient, item: DecideItem, caller: Calle
   return { ok: false, error: "action must be approve, reject or edit_pin" };
 }
 
+/**
+ * Answer a weekly audit pick. Approve records that the machine was right (and approves the place's open publish row, so
+ * the nightly run leaves it alone). Reject records that it was wrong, hides the place and rejects its open row.
+ */
+async function decideAudit(db: SupabaseClient, id: string, item: DecideItem, caller: Caller): Promise<{ ok: boolean; error?: string; applied?: boolean }> {
+  const { data: audit, error } = await db.from("venue_audits").select("id,venue_id,outcome,venue:venues(id,status)").eq("id", id).maybeSingle();
+  if (error || !audit) return { ok: false, error: "decision not found" };
+  if (audit.outcome) return { ok: false, error: `audit already marked ${audit.outcome}` };
+  if (item.action !== "approve" && item.action !== "reject") return { ok: false, error: "an audit row takes approve or reject" };
+  const reason = item.action === "reject" ? String(item.reason ?? "").trim().slice(0, 300) : null;
+  if (item.action === "reject" && !reason) return { ok: false, error: "a reject needs a reason" };
+  const reviewedBy = caller.via === "sheet" ? `${REVIEWER} (sheet)` : REVIEWER;
+  const now = new Date().toISOString();
+  const { error: upd } = await db.from("venue_audits")
+    .update({ outcome: item.action === "approve" ? "correct" : "wrong", reviewed_by: reviewedBy, reviewed_at: now, note: reason })
+    .eq("id", audit.id).is("outcome", null);
+  if (upd) return { ok: false, error: upd.message };
+  const review = { review_state: item.action === "approve" ? "approved" : "rejected", reviewed_by: reviewedBy, reviewed_at: now, reject_reason: reason };
+  let open = db.from("venue_decisions").update(review).eq("venue_id", audit.venue_id).eq("review_state", "open");
+  if (item.action === "approve") open = open.eq("decision", "publish");
+  const { error: dErr } = await open;
+  if (dErr) return { ok: false, error: `audit saved, review row not updated: ${dErr.message}` };
+  if (item.action === "approve") return { ok: true, applied: false };
+  const venue = (Array.isArray(audit.venue) ? audit.venue[0] : audit.venue) as Row | null;
+  const next = statusAfterReview("reject", venue?.status ?? null);
+  if (!next) return { ok: true, applied: false };
+  const { error: vErr } = await db.from("venues").update({ status: next }).eq("id", audit.venue_id);
+  if (vErr) return { ok: false, error: `audit saved, status not changed: ${vErr.message}` };
+  return { ok: true, applied: true };
+}
+
 /** Weekly digest numbers for the email the review sheet sends to hola@ (no venue rows, counts only plus a short list). */
 export async function digest(db: SupabaseClient, now = new Date()) {
   const weekAgo = new Date(now.getTime() - 7 * 86400000).toISOString();
@@ -236,6 +289,13 @@ export async function digest(db: SupabaseClient, now = new Date()) {
   const { data: appliedRows } = await db.from("venue_decisions").select("decision,reasons,venue:venues(name,city,region)")
     .gte("applied_at", weekAgo).order("applied_at", { ascending: false }).limit(200);
   const label = (r: Row) => { const v = (Array.isArray(r.venue) ? r.venue[0] : r.venue) as Row | null; return v ? `${v.name}, ${[v.city, v.region].filter(Boolean).join(", ")}` : "?"; };
+  const { data: auditRows } = await db.from("venue_audits").select("picked_at,outcome,reviewed_at,note,venue:venues(name,city,region)").order("picked_at", { ascending: false }).limit(5000);
+  const audits = auditRows ?? [];
+  const accuracy = (list: Row[]) => {
+    const correct = list.filter((a) => a.outcome === "correct").length, wrong = list.filter((a) => a.outcome === "wrong").length;
+    return { correct, wrong, accuracy: correct + wrong ? Math.round((100 * correct) / (correct + wrong)) : null };
+  };
+  const reviewedWeek = audits.filter((a) => a.reviewed_at && a.reviewed_at >= weekAgo);
   const sumApplied = (k: string) => (runs ?? []).reduce((n, r) => n + Number((r.counts as Row | null)?.applied?.[k] ?? 0), 0);
 
   const byDecision: Record<string, number> = {};
@@ -259,6 +319,13 @@ export async function digest(db: SupabaseClient, now = new Date()) {
       published: sumApplied("publish"), put_back: sumApplied("put_back"), hidden: sumApplied("hide"),
       went_live: (appliedRows ?? []).filter((r) => r.decision === "publish").slice(0, 25).map(label),
       hidden_places: (appliedRows ?? []).filter((r) => r.decision === "hide").slice(0, 25).map((r) => `${label(r)} (${(r.reasons ?? []).join(", ")})`),
+    },
+    audit: {
+      picked_this_week: audits.filter((a) => a.picked_at >= weekAgo).length,
+      waiting: audits.filter((a) => !a.outcome).length,
+      this_week: accuracy(reviewedWeek),
+      all_time: accuracy(audits),
+      wrong_this_week: reviewedWeek.filter((a) => a.outcome === "wrong").slice(0, 25).map((a) => `${label(a)}${a.note ? ` (${a.note})` : ""}`),
     },
   };
 }
