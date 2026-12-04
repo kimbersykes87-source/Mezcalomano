@@ -13,6 +13,7 @@
  *   DIGEST_TO              optional, defaults to hola@mezcalomano.com
  *
  * "Publish approved" puts approved places live; "Remove rejected" hides rejected ones (kept on file, never deleted).
+ * Rows marked "Audit" are the weekly audit of places the machine put live: approve = right, reject = wrong (hidden).
  * Triggers (installVenuesTriggers): all places nightly about 05:00 London, review sheet rebuild and digest email
  * Mondays about 06:00 London.
  * Source of truth for this code: repo docs/apps-script/venues_sheets.gs.
@@ -35,6 +36,7 @@ var PLACES_HEADERS = [
 var OUTREACH_HEADERS = ["slug", "name", "city", "state", "outreach status", "outreach notes", "contact name (from their site)", "last contacted"];
 
 var REASONS = {
+  audit: "Weekly audit: put live by the machine, is it right?",
   pin_mismatch: "Pin far from the address",
   pin_not_within_100m: "Pin not confirmed within 100 m",
   single_product_only: "One bottle or flight only",
@@ -124,7 +126,7 @@ function rebuildReview() {
     var lines = (it.evidence || []).slice(0, 3).map(function (e) { return (e.heading ? e.heading + ": " : "") + (e.line || ""); }).join("\n");
     return [
       keep.action || "", keep.reason || "",
-      it.decision === "hide" ? "Hide" : "Needs a look",
+      it.decision === "hide" ? "Hide" : it.decision === "audit" ? "Audit" : "Needs a look",
       it.name, it.city || "", it.state || "", it.type || "", it.tier === "licence" ? "licence" : "website only", it.score,
       (it.reasons || []).map(function (r) { return REASONS[r] || r; }).join(", "),
       (it.agaves || []).join(", "), lines, it.evidence_url || "", it.website || "", it.licence || "",
@@ -144,7 +146,7 @@ function rebuildReview() {
   sh.hideColumns(REVIEW_HEADERS.length);
   sh.setColumnWidth(12, 380);
   sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setNote(null);
-  sh.getRange("A1").setNote("Choose approve or reject, give a reason for each reject, then use the Venues menu. Publish approved puts places live; Remove rejected hides them.");
+  sh.getRange("A1").setNote("Choose approve or reject, give a reason for each reject, then use the Venues menu. Publish approved puts places live; Remove rejected hides them. Audit rows: approve if the machine was right, reject (with a reason) if not.");
   PropertiesService.getScriptProperties().setProperty("REVIEW_REBUILT_AT", new Date().toISOString());
   return rows.length;
 }
@@ -250,13 +252,18 @@ function sendDigest() {
   var autoLines = "Nightly publish step this week: " + a.published + " published, " + a.put_back + " put back, " + a.hidden + " hidden\n" +
     (a.went_live.length ? "Went live:\n  " + a.went_live.join("\n  ") + "\n" : "") +
     (a.hidden_places.length ? "Hidden (approve on the review page to put one back):\n  " + a.hidden_places.join("\n  ") + "\n" : "") + "\n";
+  var au = d.audit || { picked_this_week: 0, waiting: 0, this_week: { correct: 0, wrong: 0, accuracy: null }, all_time: { correct: 0, wrong: 0, accuracy: null }, wrong_this_week: [] };
+  var pct = function (x) { return x.accuracy == null ? "nothing reviewed yet" : x.accuracy + "% right (" + x.correct + " right, " + x.wrong + " wrong)"; };
+  var auditLines = "Audit of machine-published places: " + au.picked_this_week + " picked this week, " + au.waiting + " waiting on the sheet\n" +
+    "  This week: " + pct(au.this_week) + "\n  All time: " + pct(au.all_time) + "\n" +
+    (au.wrong_this_week.length ? "  Wrong this week (now hidden):\n    " + au.wrong_this_week.join("\n    ") + "\n" : "") + "\n";
   var alarm = runs.failed_in_a_row >= 2 ? "ATTENTION: the nightly run failed " + runs.failed_in_a_row + " times in a row.\n\n" : "";
   var text = alarm +
     "Venues, week to " + new Date().toISOString().slice(0, 10) + "\n\n" +
     "Published now: " + d.published + "\n" +
     "Nightly check would publish " + d.would.publish + ", queue " + d.would.queue + ", hold " + d.would.hold + ", hide " + d.would.hide + "\n" +
     "Waiting for your review: " + d.waiting_for_review + "\n" + (reasonLines.length ? reasonLines.join("\n") + "\n" : "") +
-    autoLines +
+    autoLines + auditLines +
     "Reviewed this week: " + d.reviewed_this_week.approved + " approved, " + d.reviewed_this_week.rejected + " rejected\n" +
     "Nightly runs this week: " + runs.total + " (" + runs.failed + " failed), last " + (runs.last || "none") + "\n\n" +
     "New places this week: " + (fresh.length ? "\n" + fresh.join("\n") : "none") + "\n\n" +

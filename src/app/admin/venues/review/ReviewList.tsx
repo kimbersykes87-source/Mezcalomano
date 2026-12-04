@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 type Evidence = { line: string | null; heading: string | null; url: string | null; species: string | null; counts: boolean };
 export type Item = {
   decision_id: string;
-  decision: "queue" | "hide";
+  decision: "queue" | "hide" | "audit";
   reasons: string[];
   score: number | null;
   agaves: string[];
@@ -30,6 +30,7 @@ export type Item = {
 
 /** Plain words for the rule's reasons. Unknown codes show as they are. */
 const REASON: Record<string, string> = {
+  audit: "Weekly audit: put live by the machine. Approve if it deserves to be live, reject if not (it is hidden)",
   pin_mismatch: "Pin is far from the address",
   pin_not_within_100m: "Pin not confirmed within 100 m",
   single_product_only: "Only one bottle or flight names the agaves",
@@ -106,7 +107,7 @@ function Card({ item, done, onDone }: { item: Item; done?: Done; onDone: (d: Don
           </p>
         </div>
         <div className={`vr-score${item.decision === "hide" ? " vr-hide" : ""}`}>
-          {item.decision === "hide" ? "Would hide" : "Needs a look"}
+          {item.decision === "hide" ? "Would hide" : item.decision === "audit" ? "Audit" : "Needs a look"}
           <span>score {item.score ?? "?"}</span>
         </div>
       </div>
@@ -260,6 +261,11 @@ export default function ReviewList({ items, focus }: { items: Item[]; focus: str
           <div className="adm-tile-label">Would hide</div>
           <div className="adm-tile-value">{items.filter((i) => i.decision === "hide").length}</div>
           <div className="adm-tile-change">&nbsp;</div>
+        </div>
+        <div className="adm-tile">
+          <div className="adm-tile-label">Audit</div>
+          <div className="adm-tile-value">{items.filter((i) => i.decision === "audit").length}</div>
+          <div className="adm-tile-change">machine-published, check them</div>
         </div>
       </section>
 
