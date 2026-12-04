@@ -242,12 +242,18 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
 
   useEffect(() => setShown(PAGE), [kind, species, area, origin]);
 
-  const speciesOptions = useMemo(() => {
-    const count = new Map<string, number>();
-    for (const v of venues ?? []) for (const s of v.species) count.set(s, (count.get(s) ?? 0) + 1);
-    return [...count.entries()].map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " "), img: info[key]?.img ?? null }));
-  }, [venues, names, info]);
-  const speciesCount = useMemo(() => Object.fromEntries(speciesOptions.map((o) => [o.key, o.n])), [speciesOptions]);
+  // How many places list each agave or group (the agave card uses this for group chips too).
+  const speciesCount = useMemo(() => {
+    const count: Record<string, number> = {};
+    for (const v of venues ?? []) for (const s of v.species) count[s] = (count[s] ?? 0) + 1;
+    return count;
+  }, [venues]);
+  // The picker offers only the 40 agaves in the deck; groups (Karwinskii, Americana group...) stay on place chips.
+  const speciesOptions = useMemo(
+    () => Object.entries(speciesCount).filter(([key]) => info[key]?.page)
+      .map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " "), img: info[key]?.img ?? null })),
+    [speciesCount, names, info],
+  );
   const pickerOptions = useMemo(() => {
     const q = fold(agaveQuery.trim());
     const list = speciesOptions.filter((o) => !q || fold(o.name).includes(q));
