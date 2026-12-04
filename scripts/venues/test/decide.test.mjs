@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scoreVenue, agavePoints, linePoints, freshnessPoints, AUTO_MIN } from "../lib/score.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms, settledByReview } from "../lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms, settledByReview, planApply, claimsToApprove } from "../lib/decide.mjs";
 import { statusFor } from "../apply_reviews.mjs";
 import { table } from "./helpers.mjs";
 
@@ -167,4 +167,34 @@ test("catch-up maps the latest review to the status the review page now sets", (
   assert.equal(statusFor("rejected", "published"), "hidden");
   assert.equal(statusFor("rejected", "hidden"), null);
   assert.equal(statusFor("rejected", "closed"), null);
+});
+
+test("the publish step adds passing places, hides hard signals, puts back only what it hid, and leaves the rest", () => {
+  const r = (id, status, decision, extra = {}) => ({ venue: { id, status }, result: { decision }, ...extra });
+  const results = [
+    r("new", "candidate", "publish"),
+    r("review", "in_review", "publish"),
+    r("live", "published", "publish"),
+    r("liveQueue", "published", "queue"),
+    r("liveHold", "published", "hold"),
+    r("closing", "published", "hide"),
+    r("approvedHide", "published", "hide", { settled: true }),
+    r("autoHidden", "hidden", "publish"),
+    r("otherHidden", "hidden", "publish"),
+    r("candQueue", "candidate", "queue"),
+  ];
+  const plan = planApply(results, new Map([["autoHidden", "hide"], ["otherHidden", "publish"]]));
+  assert.deepEqual(plan.publish.map((x) => x.venue.id), ["new", "review"]);
+  assert.deepEqual(plan.put_back.map((x) => x.venue.id), ["autoHidden"]);
+  assert.deepEqual(plan.hide.map((x) => x.venue.id), ["closing"]);
+});
+
+test("publishing approves only the proposed claims that counted", () => {
+  const c = normalizeClaims([
+    row("tobala", "Tobala", { id: "a", state: "proposed" }),
+    row("tepextate", "Tepextate", { id: "b", state: "approved" }),
+    row("jabali", "Jabali", { id: "c", state: "proposed", confidence: "weak" }),
+    row("cuishe", "Cuishe", { id: "d", state: "rejected" }),
+  ]);
+  assert.deepEqual(claimsToApprove(c), ["a"]);
 });

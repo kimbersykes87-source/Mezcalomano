@@ -232,6 +232,11 @@ export async function digest(db: SupabaseClient, now = new Date()) {
   const reviewed = await readAll((from, to) => db.from("venue_decisions").select("review_state").in("review_state", ["approved", "rejected"]).gte("reviewed_at", weekAgo).range(from, to));
   const { count: published } = await db.from("venues").select("id", { count: "exact", head: true }).eq("status", "published");
   const { data: fresh } = await db.from("venues").select("name,city,region,status").gte("first_seen_at", weekAgo).order("first_seen_at", { ascending: false }).limit(25);
+  // What the nightly publish step did this week (rows it applied), so Kimber can put a hidden place back.
+  const { data: appliedRows } = await db.from("venue_decisions").select("decision,reasons,venue:venues(name,city,region)")
+    .gte("applied_at", weekAgo).order("applied_at", { ascending: false }).limit(200);
+  const label = (r: Row) => { const v = (Array.isArray(r.venue) ? r.venue[0] : r.venue) as Row | null; return v ? `${v.name}, ${[v.city, v.region].filter(Boolean).join(", ")}` : "?"; };
+  const sumApplied = (k: string) => (runs ?? []).reduce((n, r) => n + Number((r.counts as Row | null)?.applied?.[k] ?? 0), 0);
 
   const byDecision: Record<string, number> = {};
   const reasons: Record<string, number> = {};
@@ -250,5 +255,10 @@ export async function digest(db: SupabaseClient, now = new Date()) {
     reviewed_this_week: { approved: reviewed.filter((r) => r.review_state === "approved").length, rejected: reviewed.filter((r) => r.review_state === "rejected").length },
     nightly_runs: { total: nightly.length, failed: nightly.filter((r) => r.ok === false).length, failed_in_a_row: failedInARow, last: nightly[0]?.finished_at ?? nightly[0]?.started_at ?? null },
     new_places: (fresh ?? []).map((v) => ({ name: v.name, city: v.city, state: v.region, status: v.status })),
+    auto: {
+      published: sumApplied("publish"), put_back: sumApplied("put_back"), hidden: sumApplied("hide"),
+      went_live: (appliedRows ?? []).filter((r) => r.decision === "publish").slice(0, 25).map(label),
+      hidden_places: (appliedRows ?? []).filter((r) => r.decision === "hide").slice(0, 25).map((r) => `${label(r)} (${(r.reasons ?? []).join(", ")})`),
+    },
   };
 }

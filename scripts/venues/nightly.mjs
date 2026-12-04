@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { parseArgs } from "./lib/stage.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, settledByReview } from "./lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, settledByReview, planApply, claimsToApprove } from "./lib/decide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 for (const f of [".env.local", ".env"]) {
@@ -31,6 +31,8 @@ for (const f of [".env.local", ".env"]) {
 
 const args = parseArgs();
 const WRITE = Boolean(args.write);
+// The publish step changes the site only with --write and AUTO_PUBLISH=1 (the kill switch in the workflow).
+const APPLY = WRITE && process.env.AUTO_PUBLISH === "1";
 const PAGE = 1000;
 const now = new Date();
 let failState = null; // { db, runId } once a run row exists, so a failure can be recorded
@@ -75,11 +77,16 @@ async function main() {
   const stages = args.stages === "all" ? runEarlierStages() : { earlier_stages: "skipped" };
 
   const variantSlugs = angustifoliaSlugs(buildAliasTable(fs.readFileSync(path.join(root, "data", "Species_Final - Website.csv"), "utf8")));
-  const venues = await readAll(db, "venues",
+  // Hidden places are scored only when the nightly run hid them and no person rejected them since,
+  // so a hard signal that clears can put them back. Rejected places stay hidden for good.
+  const reviewedBy = await latestReviews(db);
+  const lastApplied = await lastAppliedDecisions(db);
+  const venues = (await readAll(db, "venues",
     "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,pin_verified_at,closed_signals",
-    (q) => q.in("status", ["candidate", "in_review", "published"]));
+    (q) => q.in("status", ["candidate", "in_review", "published", "hidden"])))
+    .filter((v) => v.status !== "hidden" || (lastApplied.get(v.id) === "hide" && reviewedBy.get(v.id)?.review_state !== "rejected"));
   const claimRows = await readAll(db, "venue_claims",
-    "venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
+    "id,venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
   const reports = await readAll(db, "venue_reports", "venue_id,kind,handled_at", (q) => q.is("handled_at", null));
 
   const claimsBy = new Map();
@@ -91,11 +98,12 @@ async function main() {
   for (const r of reports) reportsBy.set(r.venue_id, [...(reportsBy.get(r.venue_id) || []), r]);
   const shared = sharedDomains(venues.filter((v) => v.status !== "closed"));
 
-  const results = venues.map((venue) => ({
+  const results = venues.map((venue) => ({ venue, claims: normalizeClaims(claimsBy.get(venue.id) || [], variantSlugs) })).map(({ venue, claims }) => ({
     venue,
+    claims,
     result: classifyVenue({
       venue,
-      claims: normalizeClaims(claimsBy.get(venue.id) || [], variantSlugs),
+      claims,
       sharedWebsite: Boolean(venue.website_domain && shared.has(venue.website_domain)),
       openReports: reportsBy.get(venue.id) || [],
     }, now),
@@ -104,9 +112,10 @@ async function main() {
 
   // Places Kimber already approved or rejected, with nothing material changed since, stay off the review queue.
   const openIds = new Set((await readAll(db, "venue_decisions", "venue_id", (q) => q.eq("review_state", "open"))).map((d) => d.venue_id));
-  const reviewedBy = await latestReviews(db);
   for (const r of results) r.settled = !openIds.has(r.venue.id) && settledByReview(reviewedBy.get(r.venue.id), r.result);
   const settled = results.filter((r) => r.settled).length;
+  const plan = planApply(results, lastApplied);
+  const planned = { publish: plan.publish.length, put_back: plan.put_back.length, hide: plan.hide.length };
 
   // Summary: decision against current status, and the most common reasons.
   const matrix = {}, reasons = {};
@@ -117,7 +126,7 @@ async function main() {
   }
   const scores = results.map((r) => r.result.score).sort((a, b) => a - b);
   const summary = {
-    run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_writes: "not yet (Phase 2 step 2)",
+    run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_step: APPLY ? "on" : "dry run", publish_plan: planned,
     stages, venues: results.length, jump_held: held, settled_by_review: settled, status_to_decision: matrix,
     reasons: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1])),
     score_median: scores[Math.floor(scores.length / 2)] ?? null,
@@ -133,17 +142,19 @@ async function main() {
       tier: venue.verification_tier, decision: result.decision, reasons: result.reasons, score: result.score, parts: result.parts,
       agaves: result.agaves, evidence_url: result.evidence_url,
     })).map((v, i) => (results[i].settled ? { ...v, settled_by_review: true } : v)),
+    publish_plan: Object.fromEntries(Object.entries(plan).map(([k, list]) => [k, list.map((r) => `${r.venue.name} (${r.venue.city}, ${r.venue.region})`)])),
   }, null, 2));
 
   if (WRITE) await writeDecisions(db, runId, results);
+  const applied = APPLY ? await applyPlan(db, plan) : { publish: 0, put_back: 0, hide: 0, claims_approved: 0 };
 
   // A failed earlier stage does not stop scoring, but it marks the night as failed so the digest reports it.
   const failedStages = Object.entries(stages).filter(([, s]) => s === "failed").map(([k]) => k);
   if (WRITE) {
     await db.from("pipeline_runs").update({
       ok: failedStages.length === 0, finished_at: new Date().toISOString(),
-      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled },
-      notes: `Decisions recorded; nightly never changes venues.status yet. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
+      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled, applied },
+      notes: `${APPLY ? "Publish step on" : "Publish step dry run (AUTO_PUBLISH not 1)"}: planned ${JSON.stringify(planned)}. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
     }).eq("id", runId);
   }
   console.log(JSON.stringify(summary, null, 2));
@@ -151,9 +162,45 @@ async function main() {
   if (failedStages.length) { console.error(`[nightly] earlier stages failed: ${failedStages.join(", ")}`); process.exitCode = 1; }
 }
 
+/** Decision of the last row the publish step applied, per venue (put back needs to know the run hid it). */
+async function lastAppliedDecisions(db) {
+  const rows = await readAll(db, "venue_decisions", "venue_id,decision,applied_at",
+    (q) => q.not("applied_at", "is", null).order("applied_at", { ascending: false }));
+  const by = new Map();
+  for (const r of rows) if (!by.has(r.venue_id)) by.set(r.venue_id, r.decision);
+  return by;
+}
+
+/** Apply tonight's plan: status changes, counted claims approved, and the decision rows marked applied. */
+async function applyPlan(db, plan) {
+  const at = new Date().toISOString();
+  const ids = (list) => list.map((r) => r.venue.id);
+  const chunks = (a) => Array.from({ length: Math.ceil(a.length / 200) }, (_, i) => a.slice(i * 200, i * 200 + 200));
+  const update = async (table, values, list, label) => {
+    for (const part of chunks(list)) {
+      const { error } = await db.from(table).update(values).in(table === "venues" ? "id" : "venue_id", part);
+      if (error) throw new Error(`${label}: ${error.message}`);
+    }
+  };
+  const live = [...plan.publish, ...plan.put_back];
+  const claimIds = live.flatMap((r) => claimsToApprove(r.claims));
+  for (const part of chunks(claimIds)) {
+    const { error } = await db.from("venue_claims").update({ state: "approved", reviewed_by: "nightly", reviewed_at: at }).in("id", part).eq("state", "proposed");
+    if (error) throw new Error(`approve claims: ${error.message}`);
+  }
+  await update("venues", { status: "published", auto_published_at: at }, ids(plan.publish), "publish");
+  await update("venues", { status: "published" }, ids(plan.put_back), "put back");
+  await update("venues", { status: "hidden" }, ids(plan.hide), "hide");
+  for (const part of chunks(ids([...live, ...plan.hide]))) {
+    const { error } = await db.from("venue_decisions").update({ dry_run: false, applied_at: at }).in("venue_id", part).eq("review_state", "open");
+    if (error) throw new Error(`mark applied: ${error.message}`);
+  }
+  return { publish: plan.publish.length, put_back: plan.put_back.length, hide: plan.hide.length, claims_approved: claimIds.length };
+}
+
 /** Latest approved or rejected review per venue. */
 async function latestReviews(db) {
-  const rows = await readAll(db, "venue_decisions", "venue_id,decision,reasons,agaves,reviewed_at",
+  const rows = await readAll(db, "venue_decisions", "venue_id,decision,reasons,agaves,review_state,reviewed_at",
     (q) => q.in("review_state", ["approved", "rejected"]).order("reviewed_at", { ascending: false }));
   const by = new Map();
   for (const r of rows) if (!by.has(r.venue_id)) by.set(r.venue_id, r);
