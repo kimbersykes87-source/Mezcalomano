@@ -1,18 +1,20 @@
-# Venues ingest, Phase 1 (automation handoff 4 Dec 2026). SAVE BY HAND to .github/workflows/venues-ingest.yml.
+# Venues ingest, Phase 2 (automation handoff 4 Dec 2026). SAVE BY HAND to .github/workflows/venues-ingest.yml.
 # Claude cannot write under .github.
 #
 # Secrets used (names only, never values in Git). Both already exist for the keepalive and seed jobs:
 #   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 #
-# NOTHING HERE PUBLISHES OR HIDES A VENUE. venues.status is never changed in Phase 1.
 # Nightly, it:
 #   1. runs the venue tests (no network)
 #   2. resolve (possible duplicates to merge_review), geocode check (20 unchecked pins), fetch menus (25 new places),
 #      extract (proposed claims only)
-#   3. scores every venue and records what the auto-approve rule WOULD do: venue_decisions rows with dry_run = true,
-#      venues.confidence_score and venues.queue_reason, and one pipeline_runs row (stage nightly)
-#   4. nothing else: no backup branch and no artifacts, because this repository is public
-# AUTO_PUBLISH stays 0. Phase 2 adds the publish path behind AUTO_PUBLISH=1 and VENUES_PUBLISH_WRITES=1.
+#   3. scores every venue and records the decision: venue_decisions rows, venues.confidence_score and queue_reason,
+#      and one pipeline_runs row (stage nightly)
+#   4. the publish step (DECISIONS 2026-12-04): passing new places go live, live places with a hard signal are
+#      hidden, places it hid go back when they pass again. Live places that only queue or hold stay live.
+#      More than 50 new places in one night all wait for review instead (the jump hold).
+#   5. nothing else: no backup branch and no artifacts, because this repository is public
+# KILL SWITCH: AUTO_PUBLISH below. "1" lets the publish step change the site; "0" makes it a dry run (counts only).
 name: Venues ingest
 
 on:
@@ -48,7 +50,7 @@ concurrency:
 env:
   NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
   SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-  AUTO_PUBLISH: "0"
+  AUTO_PUBLISH: "1" # kill switch: set to "0" to stop the publish step
   # Scheduled runs have no inputs: treat them as "nightly".
   STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || 'nightly' }}
 
