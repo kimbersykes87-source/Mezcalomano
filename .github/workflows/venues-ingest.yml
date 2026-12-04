@@ -1,0 +1,97 @@
+# Venues ingest, Phase 1 (automation handoff 4 Dec 2026). SAVE BY HAND to .github/workflows/venues-ingest.yml.
+# Claude cannot write under .github.
+#
+# Secrets used (names only, never values in Git). Both already exist for the keepalive and seed jobs:
+#   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+#
+# NOTHING HERE PUBLISHES OR HIDES A VENUE. venues.status is never changed in Phase 1.
+# Nightly, it:
+#   1. runs the venue tests (no network)
+#   2. resolve (possible duplicates to merge_review), geocode check (20 unchecked pins), fetch menus (25 new places),
+#      extract (proposed claims only)
+#   3. scores every venue and records what the auto-approve rule WOULD do: venue_decisions rows with dry_run = true,
+#      venues.confidence_score and venues.queue_reason, and one pipeline_runs row (stage nightly)
+#   4. nothing else: no backup branch and no artifacts, because this repository is public
+# AUTO_PUBLISH stays 0. Phase 2 adds the publish path behind AUTO_PUBLISH=1 and VENUES_PUBLISH_WRITES=1.
+name: Venues ingest
+
+on:
+  schedule:
+    - cron: "41 3 * * *" # nightly, 03:41 UTC (GitHub often starts scheduled jobs late; judge runs by pipeline_runs)
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "What to run"
+        type: choice
+        default: nightly
+        options: [nightly, score_only, discover_seeds, discover_overture]
+      seeds_file:
+        description: "Seeds CSV path (discover_seeds)"
+        default: scripts/venues/seeds/barcelona.csv
+      overture_release:
+        description: "Overture release id, e.g. 2026-10-21.0 (discover_overture)"
+        required: false
+      overture_bbox:
+        description: "west,south,east,north (discover_overture)"
+        required: false
+      overture_licence:
+        description: "Licence string read from the release notes"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: venues-ingest
+  cancel-in-progress: false
+
+env:
+  NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  AUTO_PUBLISH: "0"
+  # Scheduled runs have no inputs: treat them as "nightly".
+  STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || 'nightly' }}
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Tests (no network)
+        run: npm run test:venues
+
+      - name: Install menu tools (pdftotext, tesseract)
+        if: env.STAGE == 'nightly' || env.STAGE == 'discover_seeds' || env.STAGE == 'discover_overture'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa
+
+      - name: Discover from seeds
+        if: env.STAGE == 'discover_seeds'
+        run: node scripts/venues/discover.mjs --seeds "${{ inputs.seeds_file }}"
+
+      - name: Install DuckDB CLI
+        if: env.STAGE == 'discover_overture'
+        run: |
+          curl -fsSL -o duckdb.zip https://github.com/duckdb/duckdb/releases/download/v1.1.3/duckdb_cli-linux-amd64.zip
+          unzip -o duckdb.zip && sudo mv duckdb /usr/local/bin/duckdb
+
+      - name: Discover from Overture (bounding box)
+        if: env.STAGE == 'discover_overture'
+        run: node scripts/venues/discover.mjs --overture --release "${{ inputs.overture_release }}" --bbox="${{ inputs.overture_bbox }}" --licence "${{ inputs.overture_licence }}"
+
+      - name: Resolve, geocode check, fetch, extract, then score (dry run)
+        if: env.STAGE == 'nightly' || env.STAGE == 'discover_seeds' || env.STAGE == 'discover_overture'
+        run: node scripts/venues/nightly.mjs --stages all --geocode-limit 20 --fetch-limit 25 --write
+
+      - name: Score only (dry run)
+        if: env.STAGE == 'score_only'
+        run: node scripts/venues/nightly.mjs --write
+
+      # No backup or artifact upload here: this repo is PUBLIC, so a venues-data branch or an Actions artifact would publish
+      # licence numbers, report messages and (later) contact emails. Backups go somewhere private instead (open question).
