@@ -23,14 +23,49 @@ export function angustifoliaSlugs(aliasTable) {
   return out;
 }
 
+// The five karwinskii names count as separate agaves (DECISIONS 2026-12-04). Extraction stores them all as
+// cuishe_group, so the name the line used picks the deck species. Madrecuixe is matched (and removed) before
+// Cuishe so "madre cuixe" is not also read as Cuishe.
+const KARWINSKII_FORMS = [
+  ["madrecuixe", /madre\s*-?\s*cui(x|sh)es?/gi],
+  ["bicuixe", /bicui(x|sh)es?/gi],
+  ["tobaziche", /toba(z|s)iches?/gi],
+  ["barril", /\bbarril(es)?\b/gi],
+  ["cuishe", /\bcui(x|sh)es?\b/gi],
+];
+
+/** Deck species slugs a line names for the karwinskii group, in a fixed order; empty when it names none. */
+export function karwinskiiForms(text) {
+  let t = (text ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const out = [];
+  for (const [slug, re] of KARWINSKII_FORMS) {
+    if (t.match(re)) { out.push(slug); t = t.replace(re, " "); }
+  }
+  return out;
+}
+
+/** Split cuishe_group claims into the forms their line names. A bare "karwinskii" line stays the group,
+ *  unless the venue also names a form, so the group never adds a second agave on its own. */
+function splitKarwinskii(claims) {
+  const out = [];
+  for (const c of claims) {
+    if (c.species_group !== "cuishe_group" || c.species_slug) { out.push(c); continue; }
+    const forms = karwinskiiForms(c.line_text || c.heading);
+    if (!forms.length) { out.push(c); continue; }
+    for (const slug of forms) out.push({ ...c, species_slug: slug, species_group: null });
+  }
+  const named = out.some((c) => KARWINSKII_FORMS.some(([s]) => s === c.species_slug));
+  return named ? out.filter((c) => c.species_group !== "cuishe_group" || c.species_slug) : out;
+}
+
 /**
  * Turn database claim rows into the shape decideVenue expects.
  * rows: venue_claims joined to their snapshot: { species_slug, species_group, line_text, heading, confidence, state, source_kind,
  *        snapshot: { fetched_at, format, url } }
  */
 export function normalizeClaims(rows, variantSlugs = new Set()) {
-  return rows
-    .filter((r) => r.state !== "rejected" && r.kind !== "rejected")
+  return splitKarwinskii(rows
+    .filter((r) => r.state !== "rejected" && r.kind !== "rejected"))
     .map((r) => {
       const format = r.snapshot?.format ?? null;
       const ocr = format === "ocr" || r.confidence === "low_ocr";
