@@ -19,15 +19,6 @@ export default function ContactPage() {
             Need help with an order, a shipping question, or anything else? Use the form and
             we&apos;ll take it from there.
           </p>
-          <div className="c-note">
-            <i aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </i>
-            <span>We&apos;ll reply within 1 to 2 business days.</span>
-          </div>
         </div>
         <div className="c-form">
           <ContactForm />

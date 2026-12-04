@@ -157,6 +157,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     else { window.history.replaceState(null, "", urlFor(null)); setSelected(null); }
   }
 
+  // A new search, "Search this area" or "Use my location" replaces an open place with the list of results.
+  function showResults() {
+    if (!selected) return;
+    window.history.replaceState(null, "", urlFor(null));
+    setSelected(null);
+  }
+
   // ---- layout: phone or desktop, app height ----
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 900px)");
@@ -242,12 +249,18 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
 
   useEffect(() => setShown(PAGE), [kind, species, area, origin]);
 
-  const speciesOptions = useMemo(() => {
-    const count = new Map<string, number>();
-    for (const v of venues ?? []) for (const s of v.species) count.set(s, (count.get(s) ?? 0) + 1);
-    return [...count.entries()].map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " "), img: info[key]?.img ?? null }));
-  }, [venues, names, info]);
-  const speciesCount = useMemo(() => Object.fromEntries(speciesOptions.map((o) => [o.key, o.n])), [speciesOptions]);
+  // How many places list each agave or group (the agave card uses this for group chips too).
+  const speciesCount = useMemo(() => {
+    const count: Record<string, number> = {};
+    for (const v of venues ?? []) for (const s of v.species) count[s] = (count[s] ?? 0) + 1;
+    return count;
+  }, [venues]);
+  // The picker offers only the 40 agaves in the deck; groups (Karwinskii, Americana group...) stay on place chips.
+  const speciesOptions = useMemo(
+    () => Object.entries(speciesCount).filter(([key]) => info[key]?.page)
+      .map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " "), img: info[key]?.img ?? null })),
+    [speciesCount, names, info],
+  );
   const pickerOptions = useMemo(() => {
     const q = fold(agaveQuery.trim());
     const list = speciesOptions.filter((o) => !q || fold(o.name).includes(q));
@@ -290,6 +303,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     setNote("");
     if (s.kind === "place" && s.slug) { setQuery(s.label); openVenue(s.slug); return; }
     if (!s.box) return;
+    showResults();
     setQuery(s.label);
     setArea(s.box);
     setAreaLabel(s.label);
@@ -311,6 +325,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        showResults();
         setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setMoved(false); setLocating(false);
         fitNear(p);
       },
@@ -439,6 +454,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   useEffect(() => { if (mapReady && ipPoint && !initialFitDone.current && venues) { initialFitDone.current = true; fitNear(ipPoint); } }, [ipPoint, mapReady, venues, fitNear]);
 
   function searchThisArea() {
+    showResults();
     const map = mapRef.current;
     if (!map) return;
     const b = map.getBounds();
