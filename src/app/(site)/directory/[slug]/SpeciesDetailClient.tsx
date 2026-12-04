@@ -9,6 +9,8 @@ import { speciesDirectorySlug } from "@/lib/slug";
 import type { Species } from "@/types/species";
 import { cardImageAlt, compassWords, managementLabel, sizeClassLabel, uniqueProducerNames } from "@/lib/species-meta";
 import WhereToFind from "@/components/WhereToFind";
+import FindCta from "@/components/FindCta";
+import { ParcelIcon } from "@/components/VisitOrderIcons";
 
 /** The compass cell holds three words in this order. */
 const COMPASS_SLOTS = ["Smoke", "Agave", "Fermentation"];
@@ -177,12 +179,16 @@ export default function SpeciesDetailClient({
                 ) : null}
               </dl>
             ) : null}
-            {producers.length > 0 ? (
-              <a className="d-cta" href="#grab-a-bottle">
-                Grab a bottle
-                <Chevron dir="down" />
-              </a>
-            ) : null}
+            <div className="d-ctas">
+              {producers.length > 0 ? (
+                <a className="d-cta d-cta-alt" href="#grab-a-bottle">
+                  <ParcelIcon size={18} />
+                  Order
+                  {usProducerCount > 0 ? <><b className="d-cta-n">{usProducerCount}</b> <span className="d-cta-w">{usProducerCount === 1 ? "maker" : "makers"}</span></> : null}
+                </a>
+              ) : null}
+              <FindCta slug={slug} />
+            </div>
           </div>
           <div className="d-img">
             <AgaveImage src={image} alt={cardImageAlt(species.common_name, species.scientific_name)} eager />
@@ -264,6 +270,7 @@ export default function SpeciesDetailClient({
 
       {showBottleSection ? (
         <section className="d-sec" id="grab-a-bottle" aria-labelledby="grab-a-bottle-title">
+          <p className="d-eyebrow"><ParcelIcon size={14} /> Order</p>
           <h2 id="grab-a-bottle-title">
             Grab a bottle of <span className="notranslate" translate="no">{species.common_name}</span>
           </h2>

@@ -47,7 +47,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
             <Link href="/about" className="mobile-nav-link" onClick={onClose}>ABOUT</Link>
           </li>
           <li className="mobile-nav-item">
-            <Link href="/map" className="mobile-nav-link" onClick={onClose}>MAP</Link>
+            <Link href="/map" className="mobile-nav-link" onClick={onClose}>WHERE IT GROWS</Link>
           </li>
           {process.env.NEXT_PUBLIC_VENUES_LAYER === "1" && (
             <li className="mobile-nav-item">

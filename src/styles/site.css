@@ -413,7 +413,6 @@
 .l-card{display:block;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);overflow:hidden}
 .l-card .im{aspect-ratio:1/1;padding:16px;position:relative;background:radial-gradient(circle at 50% 45%,rgba(132,134,109,.22),rgba(132,134,109,0) 70%)}
 .l-card img{display:block;width:100%;height:100%;object-fit:contain}
-.l-badge{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:#84866D;color:#14150F;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;justify-content:center;text-align:center}
 .l-card .tx{padding:6px 18px 18px}
 .l-card h3{margin:0;font-size:26px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
 .l-card p{margin:6px 0 0;font-size:15px;font-style:italic;font-weight:300;color:#D4D3CB}
@@ -456,7 +455,6 @@
 .l-card .tx{padding:4px 12px 14px}
 .l-card h3{font-size:19px}
 .l-card p{font-size:13px}
-.l-badge{font-size:10px;left:8px;top:8px;padding:4px 8px}
 .l-how{margin-top:48px}
 .l-how .s-wrap{padding-top:40px;padding-bottom:40px}
 .l-steps{grid-template-columns:1fr}
@@ -878,7 +876,7 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-agave-head button{width:44px;height:44px;border:0;background:none;color:#FFFFFF;font-size:26px;cursor:pointer}
 .f-agave ul{overflow:auto;padding:0 8px 16px}
 .f-agave li button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#FFFFFF;font:inherit;font-size:16px;text-align:left;cursor:pointer}
-.f-agave li button span{font-size:13px;color:#D4D3CB}
+
 .f-agave li button[aria-pressed="true"]{background:rgba(132,134,109,.35)}
 .f-agave li button:hover{background:rgba(255,255,255,.06)}
 .f-app{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - 72px);min-height:560px;max-width:1440px;margin:0 auto;padding:16px 24px 24px;gap:16px}
@@ -897,8 +895,10 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-rows li+li{border-top:1px solid rgba(255,255,255,.08)}
 .f-row{display:block;width:100%;padding:12px 18px;border:0;background:none;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
 .f-row:hover,.f-row.hover{background:rgba(255,255,255,.06)}
-.f-rtop{display:flex;align-items:center;gap:10px}
-.f-rname{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-rtop{display:flex;align-items:flex-start;gap:10px}
+.f-rtop .f-dot{margin-top:5px}
+.f-rtop .f-rdist{margin-top:3px}
+.f-rname{flex:1 1 auto;min-width:0;font-size:20px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .f-rdist{flex:none;font-size:13px;font-weight:400;color:#84866D}
 .f-rmeta{display:block;margin:2px 0 0 22px;font-size:13px;color:#D4D3CB}
 .f-rchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0 22px}
@@ -925,17 +925,64 @@ a.f-sp:hover{border-color:#FFFFFF}
 .f-checked{margin-top:12px;font-size:13px;color:#B9B8B0}
 .f-tier{margin-top:4px;font-size:13px;color:#B9B8B0}
 .f-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.f-actions button.on{color:#DFB725;border-color:#DFB725}
 .f-actions a,.f-actions button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:transparent;color:#FFFFFF;font:inherit;font-size:14px;cursor:pointer}
 .f-small{margin-top:18px;font-size:13px;color:#B9B8B0}
 .f-small a{text-decoration:underline;text-underline-offset:3px;color:#D4D3CB}
 .f-handle{flex:none;display:flex;justify-content:center;align-items:center;height:28px;touch-action:none;cursor:grab}
 .f-handle i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.36)}
 .f-map .maplibregl-ctrl-attrib{background:rgba(39,41,38,.85);color:#D4D3CB}
+button.f-sp{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
+button.f-sp:hover{border-color:#FFFFFF}
+.f-rowli{position:relative}
+.f-rowli:hover,.f-rowli.hover{background:rgba(255,255,255,.06)}
+.f-rowli .f-row:hover{background:none}
+.f-rowli .f-rchips{margin:0;padding:0 60px 12px 40px}
+.f-rowli .f-row{padding-bottom:8px}
+button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
+.f-rchips button.f-more-n{border:0;background:none;padding:0 4px;min-height:26px;font:inherit;font-size:13px;color:#D4D3CB;cursor:pointer}
+.f-rowli .f-row{padding-right:60px}
+.f-rowli .f-star{position:absolute;top:4px;right:6px}
+.f-star{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#D4D3CB;cursor:pointer}
+.f-star:hover{color:#FFFFFF}
+.f-star.on{color:#DFB725}
+.f-dtitle{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.f-dtitle .f-star{margin-top:2px}
+.f-others ul{display:grid;gap:4px}
+.f-others li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#D4D3CB}
+.f-others .f-linkbtn{text-align:left;min-height:44px}
+.f-suggestline{margin:4px 18px 20px;font-size:14px;color:#D4D3CB}
+.f-orderlink{display:inline-flex;align-items:center;gap:5px}
+.f-orderlink svg{flex:none;color:#DFB725}
+.f-onlineshop{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:#D4D3CB}
+.f-onlineshop svg{flex:none;color:#DFB725}
+.f-suggestline a,.f-far a{text-decoration:underline;text-underline-offset:3px;color:#FFFFFF}
+.f-agave-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.f-agave-tools input{flex:1 1 180px;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;outline:0}
+.f-agave-tools input:focus{border-color:#FFFFFF}
+.f-sort{display:flex;gap:6px}
+.f-sort button{height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:none;color:#FFFFFF;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-sort button[aria-pressed="true"]{background:#84866D;border-color:#84866D}
+.f-agave li button{justify-content:flex-start;gap:12px}
+.f-agname{flex:1 1 auto;min-width:0}
+.f-agn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 9px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:700;font-stretch:75%;color:#B86744;font-variant-numeric:tabular-nums}
+.f-agave li button em{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#D4D3CB}
+.f-thumb{flex:none;width:30px;height:42px;border-radius:4px;object-fit:cover;background:rgba(255,255,255,.08)}
+.f-agave-none{padding:12px;font-size:14px;color:#D4D3CB}
+.f-acard .f-agave-in{max-height:none}
+.f-acard-body{display:flex;gap:16px;padding:4px 20px 8px}
+.f-acard-body img{flex:none;width:96px;height:auto;border-radius:8px}
+.f-acard-body p{font-size:15px;color:#E6E4DA}
+.f-acount{margin-top:10px;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB!important}
+.f-acount b,.f-spn{font-size:17px;font-weight:700;font-stretch:75%;color:#B86744}
+.f-spn{font-size:15px;margin-left:2px}
+.f-acard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 20px 20px}
+.f-acard-actions .f-directions{flex:1 1 180px;margin:0;border:0;font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.f-acard-read{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);font-size:14px}
+@media (min-width:901px){.f-agave{align-items:center}.f-agave-in{border-radius:16px}}
 .f-map .maplibregl-ctrl-attrib a{color:#D4D3CB}
 @media (max-width:900px){
-.f-intro .s-wrap{padding-top:10px;padding-bottom:0}
-.f-intro h1{font-size:24px}
-.f-intro p{display:none}
+.f-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .f-bar{border-bottom:0}
 .f-bar .s-wrap{padding-top:8px;padding-bottom:8px;gap:8px}
 .f-searchbox input{height:44px}
@@ -956,7 +1003,51 @@ a.f-sp:hover{border-color:#FFFFFF}
 .f-detail h2{font-size:28px}
 }
 
+/* Find it near you: place and city pages (/find/<slug>) */
+.fp{border-top:1px solid rgba(255,255,255,.10)}
+.fp .s-wrap{max-width:760px;padding-top:24px;padding-bottom:64px}
+.fp-crumbs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.fp-crumbs a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
+.fp h1{margin:10px 0 0;font-size:48px;line-height:1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.fp-meta{margin-top:10px;font-size:17px;color:#D4D3CB}
+.fp-addr{margin-top:4px;font-size:17px}
+.fp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fp-actions .f-directions{flex:1 1 220px;margin:0;padding:0 24px}
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 180px;height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.36);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fp-sec{margin-top:8px}
+.fp-list{display:grid;gap:8px}
+.fp-list a{display:block;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.fp-list a:hover{border-color:#FFFFFF}
+.fp-list b{display:block;font-size:19px;line-height:1.15;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.fp-list span{display:block;margin-top:4px;font-size:14px;color:#D4D3CB}
+.fp-list .fp-ag{color:#B9B8B0;font-size:13px}
+@media (max-width:900px){.fp h1{font-size:34px}}
+
 /* Species pages: Where to find it */
+.d-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.d-ctas .d-cta{margin-top:0}
+.d-cta-alt{background:transparent;border:1px solid #84866D;color:#FFFFFF!important}
+.d-cta-n{font-size:20px;font-weight:700;font-stretch:75%;letter-spacing:.02em;color:#B86744}
+.d-cta-w{color:#D4D3CB}
+.d-cta-alt:hover{border-color:#FFFFFF}
+.d-eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#DFB725}
+.l-findlink svg{display:inline-block;flex:none}
+.l-findlink{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.l-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;letter-spacing:.04em;color:#D4D3CB}
+.l-key span{display:inline-flex;align-items:center;gap:6px}
+.l-key svg{flex:none}
+/* Directory card stats: Order (makers selling in the US) top left, Visit (places in the visitor's state) top right.
+   One quiet dark capsule each over the plant; the number is the thing that changes, so it carries the color
+   (terracotta, set large and bold so it reads on the dark capsule). */
+.l-stat{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:rgba(20,21,15,.78);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#D4D3CB;line-height:1}
+.l-stat-visit{left:auto;right:12px}
+.l-stat svg{display:block;flex:none}
+.l-stat-w{font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.l-stat b{font-size:18px;font-weight:700;font-stretch:75%;letter-spacing:.02em;color:#B86744;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.l-stat{top:8px;left:8px;height:28px;padding:0 9px 0 8px;gap:5px}.l-stat-visit{left:auto;right:8px}.l-stat b{font-size:17px}}
+@media (max-width:600px){.l-stat-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.l-findlink{margin-top:6px}
+.l-findlink a{text-decoration:underline;text-decoration-color:#84866D;text-underline-offset:3px}
 .d-find ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
 .d-find li a.d-find-v{display:block;height:100%;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
 .d-find li a.d-find-v:hover{border-color:#FFFFFF}

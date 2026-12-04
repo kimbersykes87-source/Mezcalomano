@@ -5,6 +5,11 @@ import Link from "next/link";
 import type maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicVenue } from "@/lib/venues-public";
+import {
+  STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, isAppleDevice, miles,
+  placeLine, typeLabel, hasOnlineShop, readSaved, writeSaved, type AgaveInfo, type Point,
+} from "@/lib/venues-shared";
+import { ParcelIcon } from "@/components/VisitOrderIcons";
 
 /*
  * "Find it near you", map first.
@@ -15,7 +20,6 @@ import type { PublicVenue } from "@/lib/venues-public";
  * asks the browser; that point stays in the browser. DRAFT copy throughout, pending Siona's sign-off.
  */
 
-type Point = { lat: number; lng: number };
 type Box = { w: number; s: number; e: number; n: number };
 type Kind = "all" | "drink" | "buy";
 type Snap = "peek" | "half" | "full";
@@ -29,43 +33,12 @@ const DARK = "#272926";
 const PAGE = 40;
 const NEAR_MI = 10;
 
-const STATE_NAMES: Record<string, string> = {
-  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
-  DE: "Delaware", DC: "Washington, DC", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
-  IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
-  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
-  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
-  NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
-  RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
-  VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
-};
-
-function miles(a: Point, b: Point): number {
-  const r = (d: number) => (d * Math.PI) / 180;
-  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
-  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
-}
-const fmtMiles = (m: number) => (m < 10 ? `${m.toFixed(1)} mi` : `${Math.round(m).toLocaleString("en-US")} mi`);
-const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const inBox = (b: Box, p: Point) => p.lat >= b.s && p.lat <= b.n && p.lng >= b.w && p.lng <= b.e;
 const boxOf = (pts: Point[], padMi = 1): Box => {
   const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng);
   const d = padMi / 69;
   return { w: Math.min(...lngs) - d, s: Math.min(...lats) - d, e: Math.max(...lngs) + d, n: Math.max(...lats) + d };
 };
-const typeLabel = (v: PublicVenue) => (v.type === "store" ? "Shop" : v.type === "bar" ? "Bar" : "Restaurant");
-const placeLine = (v: PublicVenue) => [v.city, v.region].filter(Boolean).join(", ");
-const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-
-function checkedLine(v: PublicVenue): string | null {
-  if (!v.checked) return null;
-  const dt = new Date(`${v.checked}T12:00:00Z`);
-  if (Number.isNaN(dt.getTime())) return null;
-  return v.type === "store"
-    ? `Listed on their website on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`
-    : `Menu checked ${dt.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`;
-}
-
 function Arrow() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -74,7 +47,8 @@ function Arrow() {
   );
 }
 
-export default function FindClient({ names, preview, initialSpecies }: { names: Record<string, string>; preview: boolean; initialSpecies: string }) {
+export default function FindClient({ info, preview, initialSpecies }: { info: Record<string, AgaveInfo>; preview: boolean; initialSpecies: string }) {
+  const names = useMemo(() => Object.fromEntries(Object.entries(info).map(([k, v]) => [k, v.name])), [info]);
   const [venues, setVenues] = useState<PublicVenue[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [device, setDevice] = useState<Point | null>(null);
@@ -99,6 +73,13 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
   const [appH, setAppH] = useState(600);
   const [copied, setCopied] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [apple, setApple] = useState(false);
+  const [agaveCard, setAgaveCard] = useState<string | null>(null);
+  const [agaveQuery, setAgaveQuery] = useState("");
+  const [agaveSort, setAgaveSort] = useState<"az" | "rare">("az");
+  const [saved, setSaved] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const pendingIn = useRef<string | null>(null);
 
   const appRef = useRef<HTMLDivElement | null>(null);
   const mapEl = useRef<HTMLDivElement | null>(null);
@@ -131,6 +112,10 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
     if (t === "drink" || t === "buy") setKind(t);
     const v = p.get("venue");
     if (v) setSelected(v);
+    const near = p.get("in");
+    if (near && !v) pendingIn.current = near;
+    setApple(isAppleDevice());
+    setSaved(readSaved());
     const onPop = () => setSelected(new URLSearchParams(window.location.search).get("venue"));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -145,6 +130,16 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
     return `${window.location.pathname}${q ? `?${q}` : ""}`;
   }, [preview, species, kind]);
   useEffect(() => { window.history.replaceState(window.history.state, "", urlFor(selected)); }, [species, kind]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Saved places live in this browser only.
+  function toggleSaved(slug: string) {
+    setSaved((cur) => {
+      const next = cur.includes(slug) ? cur.filter((x) => x !== slug) : [...cur, slug];
+      writeSaved(next);
+      if (next.length === 0) setSavedOnly(false);
+      return next;
+    });
+  }
 
   function openVenue(slug: string, fly = true) {
     if (slug !== selected) window.history.pushState({ venue: slug }, "", urlFor(slug));
@@ -219,12 +214,23 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
   }), [venues, kind, species]);
 
   const listed = useMemo(() => {
-    const inArea = area ? base.filter((v) => inBox(area, v)) : base;
-    const rows = inArea.map((v) => ({ v, d: origin ? miles(origin, v) : null }));
+    const pool = savedOnly ? base.filter((v) => saved.includes(v.slug)) : area ? base.filter((v) => inBox(area, v)) : base;
+    const rows = pool.map((v) => ({ v, d: origin ? miles(origin, v) : null }));
     if (origin) rows.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
     else rows.sort((a, b) => a.v.name.localeCompare(b.v.name));
-    return rows;
-  }, [base, area, origin]);
+    // One row per business per city: the nearest location, with a count of the others there.
+    const seen = new Map<string, { v: PublicVenue; d: number | null; others: number }>();
+    const out: { v: PublicVenue; d: number | null; others: number }[] = [];
+    for (const r of rows) {
+      const k = `${chainKey(r.v)}|${cityKey(r.v) ?? r.v.slug}`;
+      const hit = seen.get(k);
+      if (hit && !savedOnly) { hit.others += 1; continue; }
+      const row = { ...r, others: 0 };
+      seen.set(k, row);
+      out.push(row);
+    }
+    return out;
+  }, [base, area, origin, saved, savedOnly]);
 
   const nearestOverall = useMemo(() => {
     if (!origin || !base.length) return null;
@@ -239,10 +245,15 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
   const speciesOptions = useMemo(() => {
     const count = new Map<string, number>();
     for (const v of venues ?? []) for (const s of v.species) count.set(s, (count.get(s) ?? 0) + 1);
-    return [...count.entries()].map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " ") })).sort((a, b) => a.name.localeCompare(b.name));
-  }, [venues, names]);
+    return [...count.entries()].map(([key, n]) => ({ key, n, name: names[key] ?? key.replace(/_/g, " "), img: info[key]?.img ?? null }));
+  }, [venues, names, info]);
+  const speciesCount = useMemo(() => Object.fromEntries(speciesOptions.map((o) => [o.key, o.n])), [speciesOptions]);
+  const pickerOptions = useMemo(() => {
+    const q = fold(agaveQuery.trim());
+    const list = speciesOptions.filter((o) => !q || fold(o.name).includes(q));
+    return agaveSort === "rare" ? list.sort((a, b) => a.n - b.n || a.name.localeCompare(b.name)) : list.sort((a, b) => a.name.localeCompare(b.name));
+  }, [speciesOptions, agaveQuery, agaveSort]);
   const nameOf = (s: string) => names[s] ?? s.replace(/_/g, " ");
-  const linkable = (s: string) => !!names[s] && !s.endsWith("_group") && !s.startsWith("x_");
 
   // ---- search suggestions from our own list: cities, states, places ----
   const suggestions = useMemo<Suggestion[]>(() => {
@@ -405,6 +416,18 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
     map.setFilter("venue-hover", ["==", ["get", "slug"], hovered ?? ""]);
   }, [selected, hovered, mapReady]);
 
+  // Links from the city pages: /find?in=chicago-il opens the map on that city.
+  useEffect(() => {
+    if (!mapReady || !venues || !pendingIn.current) return;
+    const key = pendingIn.current;
+    pendingIn.current = null;
+    const vs = venues.filter((v) => cityKey(v) === key);
+    if (!vs.length) return;
+    initialFitDone.current = true;
+    pick({ kind: "city", label: placeLine(vs[0]), sub: "", key: `c:${key}`, box: boxOf(vs, 2),
+      center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
+  }, [mapReady, venues]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // First view: near the visitor's rough city when we know it, else the lower 48.
   useEffect(() => {
     if (!mapReady || !venues || initialFitDone.current) return;
@@ -429,7 +452,7 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
   }
 
   async function share(v: PublicVenue) {
-    const url = `${window.location.origin}/find?venue=${encodeURIComponent(v.slug)}${preview ? "&preview=venues" : ""}`;
+    const url = `${window.location.origin}/find/${encodeURIComponent(v.slug)}${preview ? "?preview=venues" : ""}`;
     try {
       if (navigator.share) { await navigator.share({ title: v.name, text: `${v.name}, ${placeLine(v)}`, url }); return; }
       await navigator.clipboard.writeText(url);
@@ -442,9 +465,24 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
   const states = new Set((venues ?? []).map((v) => v.region)).size;
   const sel = selected ? venues?.find((v) => v.slug === selected) ?? null : null;
   const selDist = sel && origin ? miles(origin, sel) : null;
+  const otherLocations = sel && venues
+    ? venues.filter((v) => v.slug !== sel.slug && chainKey(v) === chainKey(sel))
+      .map((v) => ({ v, d: miles(origin ?? sel, v) })).sort((a, b) => a.d - b.d).slice(0, 6)
+    : [];
+  const buyLink = species && info[species]?.page ? (
+    <Link className="f-orderlink" href={`/directory/${species}#grab-a-bottle`}><ParcelIcon size={14} /> order a bottle of {nameOf(species)}</Link>
+  ) : null;
+  const isSaved = (slug: string) => saved.includes(slug);
+  const star = (slug: string, name: string) => (
+    <button type="button" className={`f-star ${isSaved(slug) ? "on" : ""}`} aria-pressed={isSaved(slug)}
+      aria-label={isSaved(slug) ? `Remove ${name} from saved` : `Save ${name}`} onClick={() => toggleSaved(slug)}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill={isSaved(slug) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
+    </button>
+  );
   const visible = listed.slice(0, shown);
 
   const summary = !venues ? "Loading places…"
+    : savedOnly ? `${listed.length} saved ${listed.length === 1 ? "place" : "places"}`
     : area ? `${listed.length.toLocaleString("en-US")} ${listed.length === 1 ? "place" : "places"} in ${areaLabel || "this area"}`
     : origin ? `${nearCount} within ${NEAR_MI} mi${device ? " of you" : ""} · nearest first`
     : `${listed.length.toLocaleString("en-US")} places`;
@@ -455,29 +493,43 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         All places
       </button>
-      <h2>{sel.name}</h2>
+      <div className="f-dtitle"><h2>{sel.name}</h2>{star(sel.slug, sel.name)}</div>
       <p className="f-dmeta">
         {typeLabel(sel)}{sel.chain === "chain" ? " · Chain" : sel.chain === "independent" ? " · Independent" : ""}
         {selDist != null ? ` · ${fmtMiles(selDist)}` : ""}
       </p>
       {sel.address ? <p className="f-addr">{sel.address}</p> : <p className="f-addr">{placeLine(sel)}</p>}
-      <a className="f-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${sel.name} ${sel.address ?? placeLine(sel)}`)}`} target="_blank" rel="noopener noreferrer" data-track-group="venue-directions">
+      <a className="f-directions" href={directionsUrl(sel, apple)} target="_blank" rel="noopener noreferrer" data-track-group="venue-directions">
         Directions <Arrow />
       </a>
       <h3 className="f-dh">Agaves on their {sel.type === "store" ? "shelf" : "menu"}</h3>
       <ul className="f-species">
         {sel.species.map((s) => (
-          <li key={s}>{linkable(s) ? <Link className="f-sp" href={`/directory/${s}`}>{nameOf(s)}</Link> : <span className="f-sp">{nameOf(s)}</span>}</li>
+          <li key={s}><button type="button" className="f-sp" onClick={() => setAgaveCard(s)} aria-haspopup="dialog">{nameOf(s)}</button></li>
         ))}
       </ul>
       <p className="f-checked">{checkedLine(sel)}</p>
       {sel.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
+      {hasOnlineShop(sel) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Takes orders on their website. Ask them about delivery to your state.</p> : null}
       <div className="f-actions">
         {sel.website ? <a href={sel.website} target="_blank" rel="noopener noreferrer" data-track-group="venue-site">{hostOf(sel.website)} <Arrow /></a> : null}
-        {sel.menuUrl ? <a href={sel.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{sel.type === "store" ? "Their agave list" : "Their menu"} <Arrow /></a> : null}
+        {sel.menuUrl ? <a href={sel.menuUrl} target="_blank" rel="noopener noreferrer" data-track-group="venue-menu">{sel.type === "store" ? "Their shop" : "Their menu"} <Arrow /></a> : null}
         <button type="button" onClick={() => share(sel)}>{copied ? "Link copied" : "Share"}</button>
       </div>
-      <p className="f-small">Menus and shelves change, so call ahead. <Link href={`/contact?venue=${encodeURIComponent(sel.slug)}`}>Report a problem</Link></p>
+      {otherLocations.length ? (
+        <div className="f-others">
+          <h3 className="f-dh">Other locations</h3>
+          <ul>
+            {otherLocations.map(({ v, d }) => (
+              <li key={v.slug}><button type="button" className="f-linkbtn" onClick={() => openVenue(v.slug)}>{v.address ?? placeLine(v)}</button> <span>{fmtMiles(d)}</span></li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="f-small">
+        Menus and shelves change, so call ahead. <Link href={`/contact?venue=${encodeURIComponent(sel.slug)}`}>Report a problem</Link>
+        {" · "}<Link href={`/contact?venue=${encodeURIComponent(sel.slug)}&owner=1`}>Own this place? Update your agave list</Link>
+      </p>
     </div>
   ) : null;
 
@@ -494,36 +546,42 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
                 <button type="button" className="f-linkbtn" onClick={() => { clearSearch(); openVenue(nearestOverall.v.slug); }}>Show it</button>
               </p>
             ) : null}
+            {buyLink ? <p>Or {buyLink}.</p> : null}
             <p>Know a bar or shop with a real agave list? <Link href="/contact?venue=suggest">Tell us about it</Link>.</p>
           </div>
         ) : (
           <>
             {!area && origin && nearestOverall && nearestOverall.d > 25 ? (
-              <p className="f-far">The nearest place is {fmtMiles(nearestOverall.d)} away. We add more as we read more menus.</p>
+              <p className="f-far">The nearest place is {fmtMiles(nearestOverall.d)} away. We add more as we read more menus.{buyLink ? <> Or {buyLink}.</> : null}</p>
             ) : null}
             <ol className="f-rows">
-              {visible.map(({ v, d }) => {
+              {visible.map(({ v, d, others }) => {
                 const more = v.species.length - 3;
                 return (
-                  <li key={v.slug}>
-                    <button type="button" className={`f-row ${hovered === v.slug ? "hover" : ""}`} onClick={() => openVenue(v.slug)}
-                      onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
+                  <li key={v.slug} className={`f-rowli ${hovered === v.slug ? "hover" : ""}`}
+                    onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)}>
+                    <button type="button" className="f-row" onClick={() => openVenue(v.slug)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
                       <span className="f-rtop">
                         <i className={`f-dot ${v.type === "store" ? "ring" : ""}`} aria-hidden="true" />
                         <span className="f-rname">{v.name}</span>
                         {d != null ? <span className="f-rdist">{fmtMiles(d)}</span> : null}
                       </span>
-                      <span className="f-rmeta">{typeLabel(v)} · {placeLine(v)}</span>
-                      <span className="f-rchips">
-                        {v.species.slice(0, 3).map((s) => <span key={s} className="f-sp sm">{nameOf(s)}</span>)}
-                        {more > 0 ? <span className="f-more-n">+{more}</span> : null}
-                      </span>
+                      <span className="f-rmeta">{typeLabel(v)} · {placeLine(v)}{others ? ` · ${others + 1} locations` : ""}</span>
                     </button>
+                    {/* Agave chips sit outside the row button so each can open its agave card. */}
+                    <span className="f-rchips">
+                      {v.species.slice(0, 3).map((s) => (
+                        <button key={s} type="button" className="f-sp sm" aria-haspopup="dialog" onClick={() => setAgaveCard(s)}>{nameOf(s)}</button>
+                      ))}
+                      {more > 0 ? <button type="button" className="f-more-n" onClick={() => openVenue(v.slug)} aria-label={`${more} more agaves at ${v.name}`}>+{more}</button> : null}
+                    </span>
+                    {star(v.slug, v.name)}
                   </li>
                 );
               })}
             </ol>
             {listed.length > shown ? <button type="button" className="f-showmore" onClick={() => setShown((n) => n + PAGE)}>Show more places</button> : null}
+            <p className="f-suggestline">Know a place we missed? <Link href="/contact?venue=suggest">Suggest it</Link></p>
           </>
         )}
     </div>
@@ -579,6 +637,9 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
             {([["all", "All"], ["drink", "Bars and restaurants"], ["buy", "Shops"]] as [Kind, string][]).map(([k, label]) => (
               <button key={k} type="button" className="f-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>
             ))}
+            {saved.length ? (
+              <button type="button" className="f-chip" aria-pressed={savedOnly} onClick={() => { setSavedOnly((x) => !x); if (selected) closeVenue(); }}>Saved ({saved.length})</button>
+            ) : null}
           </div>
           {note ? <p className="f-note">{note}</p> : null}
         </div>
@@ -591,12 +652,49 @@ export default function FindClient({ names, preview, initialSpecies }: { names: 
               <b>Choose an agave</b>
               <button type="button" onClick={() => setAgaveOpen(false)} aria-label="Close">×</button>
             </div>
+            <div className="f-agave-tools">
+              <input type="search" placeholder="Search agaves" aria-label="Search agaves" value={agaveQuery} onChange={(e) => setAgaveQuery(e.target.value)} autoComplete="off" />
+              <div className="f-sort" role="group" aria-label="Sort">
+                <button type="button" aria-pressed={agaveSort === "az"} onClick={() => setAgaveSort("az")}>A to Z</button>
+                <button type="button" aria-pressed={agaveSort === "rare"} onClick={() => setAgaveSort("rare")}>Rarest first</button>
+              </div>
+            </div>
             <ul>
-              <li><button type="button" aria-pressed={!species} onClick={() => { setSpecies(""); setAgaveOpen(false); }}>Any agave <span>{total}</span></button></li>
-              {speciesOptions.map((o) => (
-                <li key={o.key}><button type="button" aria-pressed={species === o.key} onClick={() => { setSpecies(o.key); setAgaveOpen(false); }}>{o.name} <span>{o.n}</span></button></li>
+              {!agaveQuery ? <li><button type="button" aria-pressed={!species} onClick={() => { setSpecies(""); setAgaveOpen(false); }}><i className="f-thumb none" aria-hidden="true" /><span className="f-agname">Any agave</span><b className="f-agn">{total}</b></button></li> : null}
+              {pickerOptions.map((o) => (
+                <li key={o.key}>
+                  <button type="button" aria-pressed={species === o.key} onClick={() => { setSpecies(o.key); setAgaveOpen(false); setAgaveQuery(""); }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- small deck card thumbnails */}
+                    {o.img ? <img className="f-thumb" src={o.img} alt="" loading="lazy" /> : <i className="f-thumb none" aria-hidden="true" />}
+                    <span className="f-agname">{o.name}</span>{o.n <= RARE_MAX ? <em>Rare</em> : null}<b className="f-agn">{o.n}</b>
+                  </button>
+                </li>
               ))}
+              {pickerOptions.length === 0 ? <li className="f-agave-none">No agave by that name on these lists yet.</li> : null}
             </ul>
+          </div>
+        </div>
+      ) : null}
+
+      {agaveCard ? (
+        <div className="f-agave f-acard" role="dialog" aria-label={nameOf(agaveCard)} onClick={(e) => e.target === e.currentTarget && setAgaveCard(null)}>
+          <div className="f-agave-in">
+            <div className="f-agave-head">
+              <b>{nameOf(agaveCard)}</b>
+              <button type="button" onClick={() => setAgaveCard(null)} aria-label="Close">×</button>
+            </div>
+            <div className="f-acard-body">
+              {/* eslint-disable-next-line @next/next/no-img-element -- one deck card */}
+              {info[agaveCard]?.img ? <img src={info[agaveCard]!.img!} alt="" /> : null}
+              <div>
+                {info[agaveCard]?.line ? <p>{info[agaveCard]!.line}</p> : null}
+                <p className="f-acount">{(speciesCount[agaveCard] ?? 0) <= RARE_MAX ? "Only " : "At "}<b>{speciesCount[agaveCard] ?? 0}</b> {speciesCount[agaveCard] === 1 ? "place" : "places"} in the US</p>
+              </div>
+            </div>
+            <div className="f-acard-actions">
+              <button type="button" className="f-directions" onClick={() => { const k = agaveCard; setAgaveCard(null); setSelected(null); setSpecies(k); }}>Show only {nameOf(agaveCard)}</button>
+              {info[agaveCard]?.page ? <Link className="f-acard-read" href={`/directory/${agaveCard}`}>Read about it <Arrow /></Link> : null}
+            </div>
           </div>
         </div>
       ) : null}

@@ -9,6 +9,9 @@ import { getMatrixCardUrlMap, resolveSpeciesImageUrl } from "@/lib/matrix-card-u
 import { toAgaveCard, type AgaveCard } from "@/lib/agave-cards";
 import { cardImageAlt } from "@/lib/species-meta";
 import type { Species } from "@/types/species";
+import { allVenues, roughGeo, venuesLayerOnClient } from "@/lib/venues-client";
+import { STATE_NAMES } from "@/lib/venues-shared";
+import { ParcelIcon, StoreIcon } from "@/components/VisitOrderIcons";
 
 /** Cards shown before "Show all": three rows of four on desktop. */
 const FIRST_PAGE = 12;
@@ -17,7 +20,7 @@ const FIRST_PAGE = 12;
 const FAN_NAMES = ["Arroqueño", "Madrecuixe", "Tobalá", "Tepextate"];
 const QUICK_NAMES = ["Tobalá", "Espadín", "Madrecuixe"];
 
-type FilterId = "all" | "us" | "oaxaca" | "wild";
+type FilterId = "all" | "us" | "oaxaca" | "wild" | "visit";
 const FILTERS: { id: FilterId; label: string; test: (c: AgaveCard) => boolean }[] = [
   { id: "all", label: "All", test: () => true },
   { id: "us", label: "Sold in the US", test: (c) => c.usCount > 0 },
@@ -56,6 +59,22 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
   const [filter, setFilter] = useState<FilterId>("all");
   const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLElement>(null);
+  // Visit badge: how many places in the visitor's state list each agave. Empty when the state is unknown,
+  // outside the US, or the venue layer is off.
+  const findOn = venuesLayerOnClient();
+  const [places, setPlaces] = useState<Record<string, number>>({});
+  const [region, setRegion] = useState<string | null>(null);
+  useEffect(() => {
+    if (!findOn) return;
+    Promise.all([allVenues(), roughGeo()]).then(([vs, g]) => {
+      if (!g.region) return;
+      const n: Record<string, number> = {};
+      for (const v of vs) if (v.region === g.region) for (const s of v.species) n[s] = (n[s] ?? 0) + 1;
+      setRegion(g.region);
+      setPlaces(n);
+    });
+  }, [findOn]);
+  const stateName = region ? STATE_NAMES[region] ?? region : "";
 
   // Species normally arrive from the server; only fetch in the browser if that failed.
   const loadSpecies = useCallback(async () => {
@@ -86,7 +105,7 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
   const fan = FAN_NAMES.map((n) => byName.get(n)).filter((c): c is AgaveCard => Boolean(c));
   const quick = QUICK_NAMES.map((n) => byName.get(n)).filter((c): c is AgaveCard => Boolean(c));
 
-  const activeTest = FILTERS.find((f) => f.id === filter)?.test ?? (() => true);
+  const activeTest = filter === "visit" ? (c: AgaveCard) => (places[c.slug] ?? 0) > 0 : FILTERS.find((f) => f.id === filter)?.test ?? (() => true);
   const filtered = cards.filter((c) => activeTest(c) && matchesSearch(c, query));
   const searching = query.trim() !== "" || filter !== "all";
   const showAll = expanded || searching;
@@ -168,6 +187,16 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
             <div>
               <h2 id="directory-all">All 40 agaves</h2>
               <p>Tap a plant to read its card, then find a bottle.</p>
+              {/* DRAFT copy, pending Siona's sign-off. Key to the two card badges. */}
+              <p className="l-key">
+                <span><ParcelIcon size={14} /> Makers you can order from</span>
+                {findOn && region ? <span><StoreIcon size={14} /> Places to visit in {stateName}</span> : null}
+              </p>
+              {findOn ? (
+                <p className="l-findlink">
+                  Want to taste one? <Link href="/find">Find a bar or shop near you</Link>
+                </p>
+              ) : null}
             </div>
             {!loading && !fetchError ? (
               <span className="l-count" aria-live="polite">
@@ -187,6 +216,16 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                 {f.label}
               </button>
             ))}
+            {findOn && region && Object.keys(places).length ? (
+              <button
+                type="button"
+                className={`l-pill${filter === "visit" ? " on" : ""}`}
+                aria-pressed={filter === "visit"}
+                onClick={() => setFilter("visit")}
+              >
+                Visit in {stateName}
+              </button>
+            ) : null}
           </div>
 
           {loading ? (
@@ -219,8 +258,17 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
                   <Link className="l-card" href={`/directory/${c.slug}`}>
                     <div className="im">
                       {c.usCount > 0 ? (
-                        <span className="l-badge">
-                          {c.usCount} US {c.usCount === 1 ? "shop" : "shops"}
+                        <span className="l-stat" title={`${c.usCount} ${c.usCount === 1 ? "maker sells" : "makers sell"} it in the US`}>
+                          <ParcelIcon size={14} />
+                          <span className="l-stat-w">Order</span>
+                          <b>{c.usCount}</b>
+                        </span>
+                      ) : null}
+                      {places[c.slug] ? (
+                        <span className="l-stat l-stat-visit" title={`${places[c.slug]} ${places[c.slug] === 1 ? "place" : "places"} to visit in ${stateName}`}>
+                          <StoreIcon size={14} />
+                          <span className="l-stat-w">Visit</span>
+                          <b>{places[c.slug]}</b>
                         </span>
                       ) : null}
                       <AgaveImage src={c.img} alt={cardImageAlt(c.name, c.sci)} />
