@@ -27,8 +27,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
         <div>
           <h1 className="adm-live-title">Venues review</h1>
           <p className="adm-sub">
-            Places the nightly check could not settle on its own, and published places it would take down. Phase 1: Approve and
-            Reject only record your decision. Nothing is published or hidden yet. Edit pin moves the pin straight away.
+            Places the nightly check could not settle on its own, and published places it would take down. Approve puts the
+            place live, Reject takes it off (kept on file), Edit pin moves the pin. All three apply straight away.
           </p>
         </div>
       </div>

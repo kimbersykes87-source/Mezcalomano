@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { authorise, decide, venuesDb, type DecideItem } from "@/lib/venues-admin";
 
 /**
@@ -6,7 +7,8 @@ import { authorise, decide, venuesDb, type DecideItem } from "@/lib/venues-admin
  * Body: { items: [{ decision_id, action: "approve" | "reject" | "edit_pin", reason?, lat?, lng? }] } (at most 500),
  * or one item on its own. The sheet's "Publish approved" and "Remove rejected" menu items send their rows here.
  *
- * Phase 1: approve and reject are recorded only (applied: false); venues.status never changes.
+ * Approve puts the place live, reject hides it (never deleted). applied: true when the place's status changed.
+ * Any change refreshes the public site's cached venue list.
  * Auth: admin login, or Bearer VENUES_SHEET_TOKEN.
  */
 export const dynamic = "force-dynamic";
@@ -31,5 +33,6 @@ export async function POST(request: Request) {
     results.push({ decision_id: item.decision_id ?? null, action: item.action ?? null, ...r });
   }
   const failed = results.filter((r) => !r.ok).length;
-  return NextResponse.json({ ok: failed === 0, done: results.length - failed, failed, phase: 1, results });
+  if (results.some((r) => "applied" in r && r.applied)) revalidateTag("venues", "max");
+  return NextResponse.json({ ok: failed === 0, done: results.length - failed, failed, phase: 2, results });
 }

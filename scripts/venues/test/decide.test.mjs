@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scoreVenue, agavePoints, linePoints, freshnessPoints, AUTO_MIN } from "../lib/score.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms } from "../lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms, settledByReview } from "../lib/decide.mjs";
+import { statusFor } from "../apply_reviews.mjs";
 import { table } from "./helpers.mjs";
 
 const NOW = new Date("2026-12-04T12:00:00Z");
@@ -145,4 +146,25 @@ test("a bare karwinskii line adds no second agave beside a named form", () => {
   assert.deepEqual(r.agaves, ["madrecuixe"]);
   const alone = classifyVenue({ venue, claims: claims([g("Agave karwinskii, joven"), row("tobala", "Tobala, Real Minero")]) }, NOW);
   assert.deepEqual(alone.agaves, ["cuishe_group", "tobala"]);
+});
+
+test("a reviewed place stays settled until something material changes", () => {
+  const review = { decision: "queue", reasons: ["pin_mismatch", "pin_not_within_100m"], agaves: ["cuishe_group", "tobala"] };
+  const same = { decision: "queue", reasons: ["pin_mismatch", "pin_not_within_100m"], agaves: ["madrecuixe", "tobala"] };
+  assert.equal(settledByReview(review, same), true);
+  assert.equal(settledByReview(review, { ...same, reasons: ["pin_mismatch"] }), true);
+  assert.equal(settledByReview(review, { ...same, agaves: ["madrecuixe", "tobala", "tepextate"] }), true);
+  assert.equal(settledByReview(review, { ...same, reasons: [...same.reasons, "shared_website"] }), false);
+  assert.equal(settledByReview(review, { ...same, agaves: ["tobala"] }), false);
+  assert.equal(settledByReview(review, { decision: "hide", reasons: ["closure_signal"], agaves: same.agaves }), false);
+  assert.equal(settledByReview(null, same), false);
+  assert.equal(settledByReview(review, { decision: "publish", reasons: [], agaves: same.agaves }), false);
+});
+
+test("catch-up maps the latest review to the status the review page now sets", () => {
+  assert.equal(statusFor("approved", "in_review"), "published");
+  assert.equal(statusFor("approved", "published"), null);
+  assert.equal(statusFor("rejected", "published"), "hidden");
+  assert.equal(statusFor("rejected", "hidden"), null);
+  assert.equal(statusFor("rejected", "closed"), null);
 });

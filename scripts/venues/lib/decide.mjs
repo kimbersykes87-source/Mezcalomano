@@ -190,3 +190,20 @@ export function sharedDomains(venues) {
   }
   return new Set([...regions].filter(([, s]) => s.size > 1).map(([d]) => d));
 }
+
+/**
+ * A place Kimber approved or rejected stays settled: the nightly run adds no new review row for it unless something
+ * material changed since that review. Material means: it now would hide (a hard signal) when it did not before, it
+ * has a reason it did not have when reviewed, or it lost agaves. A better score, more agaves or the same reasons
+ * never send it back. Rows that are not for review (publish, hold) never need settling.
+ * review: the latest approved or rejected venue_decisions row { decision, reasons, agaves }; result: classifyVenue output.
+ */
+export function settledByReview(review, result) {
+  if (!review) return false;
+  if (result.decision !== "queue" && result.decision !== "hide") return false;
+  if (result.decision === "hide" && review.decision !== "hide") return false;
+  const before = new Set(review.reasons ?? []);
+  if ((result.reasons ?? []).some((r) => !before.has(r))) return false;
+  if ((result.agaves ?? []).length < (review.agaves ?? []).length) return false;
+  return true;
+}

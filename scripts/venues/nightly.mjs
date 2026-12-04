@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { parseArgs } from "./lib/stage.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs } from "./lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, settledByReview } from "./lib/decide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 for (const f of [".env.local", ".env"]) {
@@ -102,6 +102,12 @@ async function main() {
   }));
   const { held } = applyJumpHold(results);
 
+  // Places Kimber already approved or rejected, with nothing material changed since, stay off the review queue.
+  const openIds = new Set((await readAll(db, "venue_decisions", "venue_id", (q) => q.eq("review_state", "open"))).map((d) => d.venue_id));
+  const reviewedBy = await latestReviews(db);
+  for (const r of results) r.settled = !openIds.has(r.venue.id) && settledByReview(reviewedBy.get(r.venue.id), r.result);
+  const settled = results.filter((r) => r.settled).length;
+
   // Summary: decision against current status, and the most common reasons.
   const matrix = {}, reasons = {};
   for (const { venue, result } of results) {
@@ -111,8 +117,8 @@ async function main() {
   }
   const scores = results.map((r) => r.result.score).sort((a, b) => a - b);
   const summary = {
-    run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_writes: "not in Phase 1",
-    stages, venues: results.length, jump_held: held, status_to_decision: matrix,
+    run_id: runId, write: WRITE, auto_publish_env: process.env.AUTO_PUBLISH ?? "unset (off)", publish_writes: "not yet (Phase 2 step 2)",
+    stages, venues: results.length, jump_held: held, settled_by_review: settled, status_to_decision: matrix,
     reasons: Object.fromEntries(Object.entries(reasons).sort((a, b) => b[1] - a[1])),
     score_median: scores[Math.floor(scores.length / 2)] ?? null,
   };
@@ -126,7 +132,7 @@ async function main() {
       slug: venue.slug, name: venue.name, city: venue.city, region: venue.region, status: venue.status, type: venue.venue_type,
       tier: venue.verification_tier, decision: result.decision, reasons: result.reasons, score: result.score, parts: result.parts,
       agaves: result.agaves, evidence_url: result.evidence_url,
-    })),
+    })).map((v, i) => (results[i].settled ? { ...v, settled_by_review: true } : v)),
   }, null, 2));
 
   if (WRITE) await writeDecisions(db, runId, results);
@@ -136,8 +142,8 @@ async function main() {
   if (WRITE) {
     await db.from("pipeline_runs").update({
       ok: failedStages.length === 0, finished_at: new Date().toISOString(),
-      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held },
-      notes: `Phase 1 dry run: decisions recorded, venues.status unchanged. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
+      counts: { venues: results.length, ...Object.fromEntries(Object.entries(matrix).map(([k, v]) => [k.replace(" -> ", "_to_"), v])), jump_held: held, settled_by_review: settled },
+      notes: `Decisions recorded; nightly never changes venues.status yet. Stages: ${JSON.stringify(stages)}`.slice(0, 500),
     }).eq("id", runId);
   }
   console.log(JSON.stringify(summary, null, 2));
@@ -145,12 +151,27 @@ async function main() {
   if (failedStages.length) { console.error(`[nightly] earlier stages failed: ${failedStages.join(", ")}`); process.exitCode = 1; }
 }
 
-/** One open row per venue: refresh it when the decision is unchanged, otherwise supersede it and add a new one. */
+/** Latest approved or rejected review per venue. */
+async function latestReviews(db) {
+  const rows = await readAll(db, "venue_decisions", "venue_id,decision,reasons,agaves,reviewed_at",
+    (q) => q.in("review_state", ["approved", "rejected"]).order("reviewed_at", { ascending: false }));
+  const by = new Map();
+  for (const r of rows) if (!by.has(r.venue_id)) by.set(r.venue_id, r);
+  return by;
+}
+
+/** One open row per venue: refresh it when the decision is unchanged, otherwise supersede it and add a new one.
+ *  A place with no open row that Kimber already reviewed gets no new row unless something material changed. */
 async function writeDecisions(db, runId, results) {
   const open = await readAll(db, "venue_decisions", "id,venue_id,decision,reasons", (q) => q.eq("review_state", "open"));
   const openBy = new Map(open.map((d) => [d.venue_id, d]));
   const inserts = [], supersede = [];
-  for (const { venue, result } of results) {
+  for (const { venue, result, settled } of results) {
+    if (settled) {
+      const { error } = await db.from("venues").update({ confidence_score: result.score, queue_reason: null }).eq("id", venue.id);
+      if (error) throw new Error(`venues score: ${error.message}`);
+      continue;
+    }
     const row = {
       run_id: runId, venue_id: venue.id, decided_at: now.toISOString(), decision: result.decision, reasons: result.reasons,
       score: result.score, agaves: result.agaves, evidence: result.evidence, evidence_url: result.evidence_url, dry_run: true,
