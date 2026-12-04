@@ -18,7 +18,7 @@ import { createClient } from "@supabase/supabase-js";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { parseArgs } from "./lib/stage.mjs";
 import { pickRechecks, recheckOutcome, signalsAfterRecheck, RECHECK_LIMIT } from "./lib/recheck.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, settledByReview, planApply, claimsToApprove } from "./lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, chainDomains, angustifoliaSlugs, settledByReview, planApply, claimsToApprove } from "./lib/decide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 for (const f of [".env.local", ".env"]) {
@@ -115,6 +115,7 @@ async function main() {
   const reportsBy = new Map();
   for (const r of reports) reportsBy.set(r.venue_id, [...(reportsBy.get(r.venue_id) || []), r]);
   const shared = sharedDomains(venues.filter((v) => v.status !== "closed"));
+  const chains = chainDomains(venues.filter((v) => v.status !== "closed"));
 
   const results = venues.map((venue) => ({ venue, claims: normalizeClaims(claimsBy.get(venue.id) || [], variantSlugs) })).map(({ venue, claims }) => ({
     venue,
@@ -123,6 +124,7 @@ async function main() {
       venue,
       claims,
       sharedWebsite: Boolean(venue.website_domain && shared.has(venue.website_domain)),
+      chainSite: Boolean(venue.website_domain && chains.has(venue.website_domain)),
       openReports: reportsBy.get(venue.id) || [],
     }, now),
   }));
@@ -133,7 +135,9 @@ async function main() {
   for (const r of results) r.settled = !openIds.has(r.venue.id) && settledByReview(reviewedBy.get(r.venue.id), r.result);
   const settled = results.filter((r) => r.settled).length;
   const plan = planApply(results, lastApplied);
-  const planned = { publish: plan.publish.length, put_back: plan.put_back.length, hide: plan.hide.length };
+  // Locations of a chain website get the Chain label (shown on the site), so it waits for AUTO_PUBLISH=1.
+  const markChain = results.filter((r) => r.venue.website_domain && chains.has(r.venue.website_domain) && r.venue.chain_status !== "chain").map((r) => r.venue.id);
+  const planned = { publish: plan.publish.length, put_back: plan.put_back.length, hide: plan.hide.length, mark_chain: markChain.length };
 
   // Summary: decision against current status, and the most common reasons.
   const matrix = {}, reasons = {};
@@ -165,6 +169,11 @@ async function main() {
 
   if (WRITE) await writeDecisions(db, runId, results);
   const applied = APPLY ? await applyPlan(db, plan) : { publish: 0, put_back: 0, hide: 0, claims_approved: 0 };
+  if (APPLY && markChain.length) {
+    const { error } = await db.from("venues").update({ chain_status: "chain" }).in("id", markChain);
+    if (error) throw new Error(`mark chain: ${error.message}`);
+    applied.marked_chain = markChain.length;
+  }
 
   // A failed earlier stage does not stop scoring, but it marks the night as failed so the digest reports it.
   const failedStages = Object.entries(stages).filter(([, s]) => s === "failed").map(([k]) => k);

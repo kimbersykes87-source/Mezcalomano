@@ -93,11 +93,14 @@ export function normalizeClaims(rows, variantSlugs = new Set(), now = new Date()
  * @param {object} input.venue venues row
  * @param {Array}  input.claims normalized claims (normalizeClaims)
  * @param {boolean} [input.sharedWebsite] the website domain is used by venues in more than one state
+ * @param {boolean} [input.chainSite] that shared domain belongs to a chain (chainDomains): each location then passes on
+ *        its own pin and address, and the shared website is no reason to queue (DECISIONS 2026-12-04)
  * @param {Array}  [input.openReports]
  * @param {number} [input.consecutiveMisses]
  * @param {string[]} [input.pausedTypes]
  */
-export function classifyVenue({ venue, claims, sharedWebsite = false, openReports = [], consecutiveMisses, pausedTypes = [] }, now = new Date()) {
+export function classifyVenue({ venue, claims, sharedWebsite: sharedDomain = false, chainSite = false, openReports = [], consecutiveMisses, pausedTypes = [] }, now = new Date()) {
+  const sharedWebsite = sharedDomain && !chainSite;
   // The pin counts as checked when a person or the geocode stage verified it, or when a state licence list
   // placed the venue (licence tier needs the licence address within 100 m of the venue).
   const pinChecked = Boolean(venue.pin_verified_at) || venue.verification_tier === "licence";
@@ -184,6 +187,16 @@ export function applyJumpHold(results, limit = JUMP_HOLD) {
     r.result.queue_reason = "jump_hold";
   }
   return { held: fresh.length, results };
+}
+
+export const CHAIN_MIN_LOCATIONS = 4;
+
+/** Shared domains that belong to a chain: used across states by 4 or more locations (DECISIONS 2026-11-15, 4+ is a chain). */
+export function chainDomains(venues, min = CHAIN_MIN_LOCATIONS) {
+  const shared = sharedDomains(venues);
+  const count = new Map();
+  for (const v of venues) if (v.website_domain && shared.has(v.website_domain)) count.set(v.website_domain, (count.get(v.website_domain) ?? 0) + 1);
+  return new Set([...count].filter(([, n]) => n >= min).map(([d]) => d));
 }
 
 /** Domains used by venues in more than one state (or region). Aggregator domains are handled at staging. */
