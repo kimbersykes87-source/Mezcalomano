@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scoreVenue, agavePoints, linePoints, freshnessPoints, AUTO_MIN } from "../lib/score.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms, settledByReview, planApply, claimsToApprove } from "../lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms, settledByReview, planApply, claimsToApprove, chainDomains } from "../lib/decide.mjs";
 import { statusFor } from "../apply_reviews.mjs";
 import { table } from "./helpers.mjs";
 
@@ -197,4 +197,27 @@ test("publishing approves only the proposed claims that counted", () => {
     row("cuishe", "Cuishe", { id: "d", state: "rejected" }),
   ]);
   assert.deepEqual(claimsToApprove(c), ["a"]);
+});
+
+test("a website shared across states by 4 or more locations is a chain", () => {
+  const v = (d, region) => ({ website_domain: d, region });
+  const venues = [
+    v("wally.com", "CA"), v("wally.com", "CA"), v("wally.com", "CA"), v("wally.com", "NV"),
+    v("twostate.com", "NY"), v("twostate.com", "NJ"),
+    v("local.com", "TX"), v("local.com", "TX"), v("local.com", "TX"), v("local.com", "TX"),
+  ];
+  assert.deepEqual([...chainDomains(venues)], ["wally.com"]);
+});
+
+test("a chain location passes on its own pin; a shared website that is not a chain still queues", () => {
+  const rows = claims([row("tobala", "Tobala, Real Minero"), row("tepextate", "Tepextate, Rey Campero")]);
+  const chain = classifyVenue({ venue, claims: rows, sharedWebsite: true, chainSite: true }, NOW);
+  assert.equal(chain.decision, "publish");
+  assert.ok(!chain.reasons.includes("shared_website"));
+  const notChain = classifyVenue({ venue, claims: rows, sharedWebsite: true }, NOW);
+  assert.equal(notChain.decision, "queue");
+  assert.ok(notChain.reasons.includes("shared_website"));
+  const noPin = classifyVenue({ venue: { ...venue, verification_tier: "website_only", pin_verified_at: null }, claims: rows, sharedWebsite: true, chainSite: true }, NOW);
+  assert.equal(noPin.decision, "hold");
+  assert.ok(noPin.reasons.includes("pin_not_within_100m"));
 });
