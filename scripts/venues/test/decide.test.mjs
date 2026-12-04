@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scoreVenue, agavePoints, linePoints, freshnessPoints, AUTO_MIN } from "../lib/score.mjs";
-import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs } from "../lib/decide.mjs";
+import { classifyVenue, normalizeClaims, applyJumpHold, sharedDomains, angustifoliaSlugs, karwinskiiForms } from "../lib/decide.mjs";
 import { table } from "./helpers.mjs";
 
 const NOW = new Date("2026-12-04T12:00:00Z");
@@ -123,4 +123,26 @@ test("angustifolia relatives are read from the alias table", () => {
   const slugs = angustifoliaSlugs(table);
   assert.ok(slugs.size > 0);
   assert.ok(!slugs.has("espadin"));
+});
+
+test("karwinskii names are read as separate deck agaves", () => {
+  assert.deepEqual(karwinskiiForms("Madre Cuixe, Real Minero"), ["madrecuixe"]);
+  assert.deepEqual(karwinskiiForms("Ensamble Madrecuishe y Tobasiche"), ["madrecuixe", "tobaziche"]);
+  assert.deepEqual(karwinskiiForms("Bicuixe | Barril | Cuishe"), ["bicuixe", "barril", "cuishe"]);
+  assert.deepEqual(karwinskiiForms("Agave karwinskii"), []);
+});
+
+test("two karwinskii names count as two agaves and can publish", () => {
+  const g = (line) => row(null, line, { species_group: "cuishe_group" });
+  const r = classifyVenue({ venue, claims: claims([g("Madrecuixe, Del Maguey"), g("Tobaziche, Rey Campero")]) }, NOW);
+  assert.deepEqual(r.agaves, ["madrecuixe", "tobaziche"]);
+  assert.equal(r.decision, "publish");
+});
+
+test("a bare karwinskii line adds no second agave beside a named form", () => {
+  const g = (line) => row(null, line, { species_group: "cuishe_group" });
+  const r = classifyVenue({ venue, claims: claims([g("Madrecuixe, Del Maguey"), g("Agave karwinskii, joven")]) }, NOW);
+  assert.deepEqual(r.agaves, ["madrecuixe"]);
+  const alone = classifyVenue({ venue, claims: claims([g("Agave karwinskii, joven"), row("tobala", "Tobala, Real Minero")]) }, NOW);
+  assert.deepEqual(alone.agaves, ["cuishe_group", "tobala"]);
 });
