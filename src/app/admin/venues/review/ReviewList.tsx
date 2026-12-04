@@ -159,8 +159,8 @@ function Card({ item, done, onDone }: { item: Item; done?: Done; onDone: (d: Don
 
       {done && (
         <p className={done.state === "error" ? "adm-err" : "adm-ok"}>
-          {done.state === "approved" && "Approved (recorded; Phase 2 acts on it)"}
-          {done.state === "rejected" && `Rejected: ${done.note}`}
+          {done.state === "approved" && "Approved: live on the site"}
+          {done.state === "rejected" && `Rejected and taken off the site: ${done.note}`}
           {done.state === "pin_saved" && `Pin saved: ${done.note}`}
         </p>
       )}

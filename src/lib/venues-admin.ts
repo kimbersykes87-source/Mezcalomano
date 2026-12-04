@@ -3,14 +3,14 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { isLoggedIn } from "@/lib/admin/auth";
 
 /**
- * Venues automation, Phase 1 (handoff 4 Dec 2026): data for the review page and the two Drive sheets, and the
+ * Venues automation (handoff 4 Dec 2026): data for the review page and the two Drive sheets, and the
  * one write path for review decisions. Server only, service key. Never used by the public site.
  *
  * Auth: the admin login cookie (review page) or `Authorization: Bearer <VENUES_SHEET_TOKEN>` (the Apps Script in
  * the sheets, which keeps its copy in Script Properties). The token must be 24 characters or more.
  *
- * Phase 1 rule: approving or rejecting records the decision only. Nothing here changes venues.status.
- * Edit pin is the one direct change to a venue, because it is a person correcting a fact.
+ * Phase 2 rule: Approve puts the place live (or keeps it live); Reject hides it (status hidden, never deleted, so the
+ * same place does not come back unchecked). Edit pin corrects the pin. All three are a person acting, so they apply at once.
  */
 
 export const REVIEWER = "kimber";
@@ -167,12 +167,28 @@ const validPin = (lat: unknown, lng: unknown) =>
   typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng) &&
   lat >= 18 && lat <= 72 && lng >= -180 && lng <= -60; // the US, Alaska and Hawaii included
 
-/** Apply one review action. Phase 1: approve and reject only record the review. */
+/** Status a review sets: approve puts a place live, reject hides it. A closed place stays closed. */
+export function statusAfterReview(action: "approve" | "reject", current: string | null): string | null {
+  if (current === "closed") return null;
+  const next = action === "approve" ? "published" : "hidden";
+  return current === next ? null : next;
+}
+
+const DECISION_COLS = "id,venue_id,review_state,venue:venues(id,status,closed_signals)";
+
+/** Apply one review action. Approve and reject change the place's status at once; edit_pin moves the pin. */
 export async function decide(db: SupabaseClient, item: DecideItem, caller: Caller): Promise<{ ok: boolean; error?: string; applied?: boolean }> {
   const id = typeof item.decision_id === "string" ? item.decision_id.trim() : "";
   if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, error: "decision_id missing" };
-  const { data: row, error } = await db.from("venue_decisions").select("id,venue_id,review_state,venue:venues(id,closed_signals)").eq("id", id).single();
-  if (error || !row) return { ok: false, error: "decision not found" };
+  const first = await db.from("venue_decisions").select(DECISION_COLS).eq("id", id).single();
+  let row = first.data;
+  if (first.error || !row) return { ok: false, error: "decision not found" };
+  // A sheet row can be a day old: if the nightly run replaced it, act on the place's current open row.
+  if (row.review_state === "superseded") {
+    const { data: current } = await db.from("venue_decisions").select(DECISION_COLS).eq("venue_id", row.venue_id).eq("review_state", "open").maybeSingle();
+    if (current) row = current;
+  }
+  const venue = (Array.isArray(row.venue) ? row.venue[0] : row.venue) as Row | null;
   const reviewedBy = caller.via === "sheet" ? `${REVIEWER} (sheet)` : REVIEWER;
   const now = new Date().toISOString();
 
@@ -182,17 +198,19 @@ export async function decide(db: SupabaseClient, item: DecideItem, caller: Calle
     if (item.action === "reject" && !reason) return { ok: false, error: "a reject needs a reason" };
     const { error: upd } = await db.from("venue_decisions")
       .update({ review_state: item.action === "approve" ? "approved" : "rejected", reviewed_by: reviewedBy, reviewed_at: now, reject_reason: reason })
-      .eq("id", id).eq("review_state", "open");
+      .eq("id", row.id).eq("review_state", "open");
     if (upd) return { ok: false, error: upd.message };
-    // Phase 2 publishes approved places and archives rejected ones here, behind VENUES_PUBLISH_WRITES=1.
-    return { ok: true, applied: false };
+    const next = statusAfterReview(item.action, venue?.status ?? null);
+    if (!next) return { ok: true, applied: false };
+    const { error: vErr } = await db.from("venues").update({ status: next }).eq("id", row.venue_id);
+    if (vErr) return { ok: false, error: `review saved, status not changed: ${vErr.message}` };
+    return { ok: true, applied: true };
   }
 
   if (item.action === "edit_pin") {
     if (!validPin(item.lat, item.lng)) return { ok: false, error: "lat and lng must be numbers inside the US" };
     const lat = Math.round(item.lat! * 1e6) / 1e6;
     const lng = Math.round(item.lng! * 1e6) / 1e6;
-    const venue = (Array.isArray(row.venue) ? row.venue[0] : row.venue) as Row | null;
     const signals = (Array.isArray(venue?.closed_signals) ? venue!.closed_signals : []).map((s: Row) =>
       s?.type === "pin_mismatch" && !s.resolved ? { ...s, resolved: true, resolved_by: reviewedBy, resolved_at: now } : s);
     const { error: upd } = await db.from("venues").update({

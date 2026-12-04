@@ -1,5 +1,5 @@
 /**
- * Mezcalómano venues sheets (automation handoff 4 Dec 2026, Phase 1). Bound to the "Venues review" sheet in
+ * Mezcalómano venues sheets (automation handoff 4 Dec 2026, Phase 2). Bound to the "Venues review" sheet in
  * Shared Drive 05_WEBSITE/VENUES; also writes the "Venues all places" sheet by its ID. Runs as hola@.
  *
  * Supabase stays the source of truth. The sheets pull from protected routes on admin.mezcalomano.com:
@@ -12,7 +12,7 @@
  *   VENUES_API_BASE        optional, defaults to https://admin.mezcalomano.com
  *   DIGEST_TO              optional, defaults to hola@mezcalomano.com
  *
- * Phase 1: "Publish approved" and "Remove rejected" record your decisions; nothing is published or hidden yet.
+ * "Publish approved" puts approved places live; "Remove rejected" hides rejected ones (kept on file, never deleted).
  * Triggers (installVenuesTriggers): all places nightly about 05:00 London, review sheet rebuild and digest email
  * Mondays about 06:00 London.
  * Source of truth for this code: repo docs/apps-script/venues_sheets.gs.
@@ -144,7 +144,7 @@ function rebuildReview() {
   sh.hideColumns(REVIEW_HEADERS.length);
   sh.setColumnWidth(12, 380);
   sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setNote(null);
-  sh.getRange("A1").setNote("Choose approve or reject, give a reason for each reject, then use the Venues menu. Phase 1 records your decisions only.");
+  sh.getRange("A1").setNote("Choose approve or reject, give a reason for each reject, then use the Venues menu. Publish approved puts places live; Remove rejected hides them.");
   PropertiesService.getScriptProperties().setProperty("REVIEW_REBUILT_AT", new Date().toISOString());
   return rows.length;
 }
@@ -186,12 +186,12 @@ function nameFor_(rows, id) {
 
 function publishApproved() {
   var r = sendActions_("approve");
-  report_("Approved: " + r.sent + " recorded. Phase 1 records your decision; publishing starts in Phase 2.", r.failed);
+  report_("Approved: " + r.sent + ". They are live on the site (or stay live) and will not come back unless something changes.", r.failed);
 }
 
 function removeRejected() {
   var r = sendActions_("reject");
-  report_("Rejected: " + r.sent + " recorded and kept on file, so the same place does not come back unchecked.", r.failed);
+  report_("Rejected: " + r.sent + ". They are off the site and kept on file, so the same place does not come back unchecked.", r.failed);
 }
 
 function report_(msg, failed) {
@@ -248,7 +248,7 @@ function sendDigest() {
   var runs = d.nightly_runs || {};
   var alarm = runs.failed_in_a_row >= 2 ? "ATTENTION: the nightly run failed " + runs.failed_in_a_row + " times in a row.\n\n" : "";
   var text = alarm +
-    "Venues, week to " + new Date().toISOString().slice(0, 10) + " (Phase 1, nothing is published or hidden automatically)\n\n" +
+    "Venues, week to " + new Date().toISOString().slice(0, 10) + " (the nightly check does not publish or hide on its own yet)\n\n" +
     "Published now: " + d.published + "\n" +
     "Nightly check would publish " + d.would.publish + ", queue " + d.would.queue + ", hold " + d.would.hold + ", hide " + d.would.hide + "\n" +
     "Waiting for your review: " + d.waiting_for_review + "\n" + (reasonLines.length ? reasonLines.join("\n") + "\n" : "") +
