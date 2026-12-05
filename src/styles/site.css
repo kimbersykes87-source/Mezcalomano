@@ -839,6 +839,12 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .m-about{border-top:1px solid rgba(255,255,255,.10)}
 .m-about .s-wrap{padding-top:40px;padding-bottom:56px;max-width:860px}
 .m-about h2{margin:0 0 16px;font-size:28px;line-height:1.1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.m-about summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.m-about summary::-webkit-details-marker{display:none}
+.m-about summary h2{margin:0}
+.m-about summary svg{flex:none;transition:transform .2s ease}
+.m-about details[open] summary svg{transform:rotate(180deg)}
+.m-about details[open] summary{margin-bottom:16px}
 .m-about p{margin:0 0 14px;font-size:18px;line-height:1.6}
 .m-about a{text-decoration:underline}
 @media (max-width:600px){.a-body h2{font-size:28px}.m-about .s-wrap{padding-top:28px;padding-bottom:40px}.m-about p{font-size:16px}}
@@ -884,7 +890,6 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-app{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - 72px);min-height:560px;max-width:1440px;margin:0 auto;padding:16px 24px 24px;gap:16px}
 .f-mapbox{position:relative;order:2;min-width:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#2B2D2A}
 .f-map{width:100%;height:100%}
-.f-areabtn{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;height:44px;padding:0 20px;border-radius:999px;border:0;background:#FFFFFF;color:#14150F;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .f-legend{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;gap:6px 14px;padding:6px 12px;border-radius:999px;background:rgba(39,41,38,.85);font-size:12px;color:#D4D3CB}
 .f-legend span{display:inline-flex;align-items:center;gap:6px}
 .f-dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:#DFB725}
@@ -958,6 +963,8 @@ button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 .f-orderlink svg{flex:none;color:#DFB725}
 .f-onlineshop{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:#D4D3CB}
 .f-onlineshop svg{flex:none;color:#DFB725}
+.f-credit{margin:0 18px 20px;font-size:11px;line-height:1.5;color:#B9B8B0}
+.f-credit a{text-decoration:underline;text-underline-offset:2px}
 .f-suggestline a,.f-far a{text-decoration:underline;text-underline-offset:3px;color:#FFFFFF}
 .f-agave-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
 .f-agave-tools input{flex:1 1 180px;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);color:#FFFFFF;font:inherit;font-size:16px;outline:0}
@@ -999,10 +1006,19 @@ button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 .f-hide-sm{display:none}.f-show-sm{display:inline}
 .f-searchbox input{padding:0 42px 0 38px;font-size:15px}
 .f-sicon{left:13px}
-.f-app{display:block;height:calc(100svh - 180px);min-height:420px;padding:0;max-width:none}
+.f-app{display:block;height:100svh;min-height:420px;padding:0;max-width:none}
 .f-mapbox{position:absolute;inset:0;border-radius:0;border:0}
-.f-legend{top:12px;bottom:auto;left:52px}
-.f-areabtn{top:52px}
+/* The search bar floats over the top of the map, fading into it. */
+.f-app>.f-bar{position:absolute;top:0;left:0;right:0;z-index:12;background:linear-gradient(#272926 72%,rgba(39,41,38,0));border:0}
+.f-app>.f-bar .s-wrap{padding:10px 12px 18px}
+.f-app>.f-bar .f-chiprow{margin:0 -12px;padding:0 12px}
+.f-legend{top:124px;bottom:auto;left:12px}
+.f-map .maplibregl-ctrl-top-right{top:116px}
+/* An open place is a card floating over the map, not the list sheet. */
+.f-panel.card{left:8px;right:8px;bottom:8px;height:auto;max-height:64%;border-radius:16px;border-bottom:1px solid rgba(255,255,255,.14);overflow-y:auto;overscroll-behavior:contain}
+.f-panel.card .f-detail{padding-top:12px}
+/* The newsletter band in the footer is dropped under the map on phones. */
+body:has(.f-root) .s-news{display:none}
 .f-panel{position:absolute;left:0;right:0;bottom:0;z-index:10;border-radius:16px 16px 0 0;background:#272926;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transition:height .25s ease}
 .f-panel.dragging{transition:none}
 .f-panel-head{padding:0 16px 10px}

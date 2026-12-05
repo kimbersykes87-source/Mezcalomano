@@ -56,7 +56,6 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   const [origin, setOrigin] = useState<Point | null>(null);
   const [area, setArea] = useState<Box | null>(null);
   const [areaLabel, setAreaLabel] = useState("");
-  const [moved, setMoved] = useState(false);
   const [locating, setLocating] = useState(false);
   const [note, setNote] = useState("");
   const [kind, setKind] = useState<Kind>("all");
@@ -142,14 +141,18 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }
 
   function openVenue(slug: string, fly = true) {
+    if (isMobile && appRef.current) {
+      const top = appRef.current.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY < top - 2) window.scrollTo({ top, behavior: "smooth" });
+    }
     if (slug !== selected) window.history.pushState({ venue: slug }, "", urlFor(slug));
     setSelected(slug);
     if (isMobile && snap === "peek") setSnap("half");
     const v = venues?.find((x) => x.slug === slug);
     const map = mapRef.current;
     // An offset, not padding: easeTo keeps padding on the camera, and it would add to the next fitBounds.
-    const pad = mapPadding();
-    const dy = typeof pad === "number" ? 0 : (pad.top - pad.bottom) / 2;
+    // On phones the place card is about to cover the lower 64%: keep the pin in the gap above it.
+    const dy = isMobile ? (128 - (Math.round(appH * 0.64) + 16)) / 2 : 0;
     if (fly && v && map) map.easeTo({ center: [v.lng, v.lat], zoom: Math.max(map.getZoom(), 14), duration: 600, offset: [0, dy] });
   }
   function closeVenue() {
@@ -175,11 +178,12 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       const el = appRef.current;
       if (!el) return;
       if (mq.matches) {
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        el.style.height = `${Math.max(420, window.innerHeight - top)}px`;
+        // The map fills the whole screen; the banner and site header sit above it and come back with a scroll up.
+        el.style.height = `${Math.max(420, window.innerHeight)}px`;
       } else el.style.height = "";
     };
     fit();
+    if (mq.matches && appRef.current) window.scrollTo({ top: appRef.current.getBoundingClientRect().top + window.scrollY });
     window.addEventListener("resize", fit);
     const ro = new ResizeObserver(() => { if (appRef.current) setAppH(appRef.current.clientHeight); mapRef.current?.resize(); });
     if (appRef.current) ro.observe(appRef.current);
@@ -188,7 +192,11 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }, []);
   const snapH = useMemo(() => ({ peek: 132, half: Math.round(appH * 0.5), full: appH - 48 }), [appH]);
   const sheetH = dragH ?? snapH[snap];
-  const mapPadding = useCallback(() => (isMobile ? { top: 24, left: 24, right: 24, bottom: Math.min(sheetH, snapH.half) + 16 } : 48), [isMobile, sheetH, snapH]);
+  // Phones: the search bar floats over the top of the map (about 120px), the list or place card covers the bottom.
+  // With a place open, its card can cover up to 64% of the screen, so the pin sits in the gap above it.
+  const mapPadding = useCallback(() => (isMobile
+    ? { top: 128, left: 24, right: 24, bottom: selected ? Math.round(appH * 0.64) + 16 : Math.min(sheetH, snapH.half) + 16 }
+    : 48), [isMobile, sheetH, snapH, selected, appH]);
 
   function onDragStart(e: React.PointerEvent) {
     dragRef.current = { y: e.clientY, h: sheetH };
@@ -307,14 +315,14 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     setQuery(s.label);
     setArea(s.box);
     setAreaLabel(s.label);
-    setMoved(false);
+   
     if (s.center && !device) setOrigin(s.center);
     if (s.kind === "state") setOrigin(device ?? null);
     fitBox(s.box);
     if (isMobile) setSnap("half");
   }
   function clearSearch() {
-    setQuery(""); setArea(null); setAreaLabel(""); setMoved(false); setNote("");
+    setQuery(""); setArea(null); setAreaLabel(""); setNote("");
     setOrigin(device ?? ipPoint ?? null);
   }
 
@@ -326,7 +334,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       (pos) => {
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         showResults();
-        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setMoved(false); setLocating(false);
+        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setLocating(false);
         fitNear(p);
       },
       () => { setLocating(false); setNote("We could not get your location. Search for a city instead."); },
@@ -357,7 +365,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       const map = new lib.Map({ container: mapEl.current, style: STYLE_URL, bounds: [[US_BOX.w, US_BOX.s], [US_BOX.e, US_BOX.n]], fitBoundsOptions: { padding: 24 }, attributionControl: false });
       mapRef.current = map;
       map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
-      map.addControl(new lib.AttributionControl({ compact: true, customAttribution: "Places: Overture Maps" }), "top-left");
+      // Map credits are a text line under the list (required by OpenStreetMap and OpenFreeMap), not an (i) on the map.
       map.on("load", () => {
         const set = (id: string, prop: string, val: unknown) => { if (map.getLayer(id)) map.setPaintProperty(id, prop as never, val as never); };
         set("background", "background-color", DARK);
@@ -395,11 +403,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
           map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
           map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
         }
-        // A move by the visitor (drag, pinch, zoom buttons) offers "Search this area".
-        map.on("moveend", (e) => { if ((e as unknown as { originalEvent?: unknown }).originalEvent) setMoved(true); });
-        map.on("zoomend", (e) => { if ((e as unknown as { originalEvent?: unknown }).originalEvent) setMoved(true); });
-        // Start with the credits folded into the (i) button; they open on tap.
-        mapEl.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+        // A move by the visitor (drag, pinch, zoom buttons): the list follows the map.
+        map.on("moveend", (e) => { if ((e as unknown as { originalEvent?: unknown }).originalEvent) followRef.current(); });
         readyRef.current = true;
         setMapReady(true);
       });
@@ -453,19 +458,20 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }, [mapReady, venues, origin, selected, fitNear]);
   useEffect(() => { if (mapReady && ipPoint && !initialFitDone.current && venues) { initialFitDone.current = true; fitNear(ipPoint); } }, [ipPoint, mapReady, venues, fitNear]);
 
-  function searchThisArea() {
-    showResults();
+  // The list shows what is on the map after the visitor moves it. An open place stays open.
+  function followMap() {
     const map = mapRef.current;
     if (!map) return;
     const b = map.getBounds();
     setArea({ w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() });
     setAreaLabel("this area");
+    setSavedOnly(false);
     const c = map.getCenter();
     if (!device) setOrigin({ lat: c.lat, lng: c.lng });
-    setMoved(false);
-    if (isMobile && snap === "peek") setSnap("half");
     listRef.current?.scrollTo({ top: 0 });
   }
+  const followRef = useRef(followMap);
+  followRef.current = followMap;
 
   async function share(v: PublicVenue) {
     const url = `${window.location.origin}/find/${encodeURIComponent(v.slug)}${preview ? "?preview=venues" : ""}`;
@@ -598,8 +604,66 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
             </ol>
             {listed.length > shown ? <button type="button" className="f-showmore" onClick={() => setShown((n) => n + PAGE)}>Show more places</button> : null}
             <p className="f-suggestline">Know a place we missed? <Link href="/contact?venue=suggest">Suggest it</Link></p>
+            <p className="f-credit">
+              Map <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>{" "}
+              <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>, data{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Places: Overture Maps.
+            </p>
           </>
         )}
+    </div>
+  );
+
+  // On phones the search bar floats over the map; on desktop it sits above the map and list.
+  const searchBar = (
+    <div className="f-bar" role="search">
+      <div className="s-wrap">
+        <div className="f-searchbox">
+          <svg className="f-sicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input
+            type="search"
+            placeholder="City, state or place"
+            aria-label="Search a city, state or place"
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); if (!e.target.value) clearSearch(); }}
+            onFocus={() => setSuggestOpen(true)}
+            onBlur={() => setTimeout(() => setSuggestOpen(false), 150)}
+            onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) { e.preventDefault(); pick(suggestions[0]); (e.target as HTMLInputElement).blur(); } }}
+            autoComplete="off"
+            role="combobox"
+            aria-expanded={suggestOpen && suggestions.length > 0}
+            aria-controls="f-suggest"
+          />
+          <button type="button" className="f-locbtn" onClick={locate} disabled={locating} aria-label={device ? "Using your location" : "Use my location"} title="Use my location">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill={device ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8z" /></svg>
+          </button>
+          {suggestOpen && suggestions.length > 0 ? (
+            <ul className="f-suggest" id="f-suggest" role="listbox">
+              {suggestions.map((s) => (
+                <li key={s.key} role="option" aria-selected="false">
+                  <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}>
+                    <b>{s.label}</b><span>{s.kind === "place" ? s.sub : `${s.kind === "city" ? "City" : "State"} · ${s.sub}`}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+        {/* The agave picker sits beside the search box (same row on phones), so the type chips below fit on one line. */}
+        <button type="button" className="f-chip f-agavechip" aria-pressed={!!species} aria-expanded={agaveOpen} onClick={() => setAgaveOpen((o) => !o)}>
+          <span>{species ? nameOf(species) : <><span className="f-hide-sm">Any agave</span><span className="f-show-sm">Agave</span></>}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div className="f-chiprow" role="group" aria-label="Filters">
+          {([["all", "All"], ["drink", "Bars and restaurants"], ["buy", "Shops"]] as [Kind, string][]).map(([k, label]) => (
+            <button key={k} type="button" className="f-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>
+          ))}
+          {saved.length ? (
+            <button type="button" className="f-chip" aria-pressed={savedOnly} onClick={() => { setSavedOnly((x) => !x); if (selected) closeVenue(); }}>Saved ({saved.length})</button>
+          ) : null}
+        </div>
+        {note ? <p className="f-note">{note}</p> : null}
+      </div>
     </div>
   );
 
@@ -612,55 +676,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
         </div>
       </section>
 
-      <div className="f-bar" role="search">
-        <div className="s-wrap">
-          <div className="f-searchbox">
-            <svg className="f-sicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <input
-              type="search"
-              placeholder="City, state or place"
-              aria-label="Search a city, state or place"
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); if (!e.target.value) clearSearch(); }}
-              onFocus={() => setSuggestOpen(true)}
-              onBlur={() => setTimeout(() => setSuggestOpen(false), 150)}
-              onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) { e.preventDefault(); pick(suggestions[0]); (e.target as HTMLInputElement).blur(); } }}
-              autoComplete="off"
-              role="combobox"
-              aria-expanded={suggestOpen && suggestions.length > 0}
-              aria-controls="f-suggest"
-            />
-            <button type="button" className="f-locbtn" onClick={locate} disabled={locating} aria-label={device ? "Using your location" : "Use my location"} title="Use my location">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill={device ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8z" /></svg>
-            </button>
-            {suggestOpen && suggestions.length > 0 ? (
-              <ul className="f-suggest" id="f-suggest" role="listbox">
-                {suggestions.map((s) => (
-                  <li key={s.key} role="option" aria-selected="false">
-                    <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}>
-                      <b>{s.label}</b><span>{s.kind === "place" ? s.sub : `${s.kind === "city" ? "City" : "State"} · ${s.sub}`}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-          {/* The agave picker sits beside the search box (same row on phones), so the type chips below fit on one line. */}
-          <button type="button" className="f-chip f-agavechip" aria-pressed={!!species} aria-expanded={agaveOpen} onClick={() => setAgaveOpen((o) => !o)}>
-            <span>{species ? nameOf(species) : <><span className="f-hide-sm">Any agave</span><span className="f-show-sm">Agave</span></>}</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <div className="f-chiprow" role="group" aria-label="Filters">
-            {([["all", "All"], ["drink", "Bars and restaurants"], ["buy", "Shops"]] as [Kind, string][]).map(([k, label]) => (
-              <button key={k} type="button" className="f-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>
-            ))}
-            {saved.length ? (
-              <button type="button" className="f-chip" aria-pressed={savedOnly} onClick={() => { setSavedOnly((x) => !x); if (selected) closeVenue(); }}>Saved ({saved.length})</button>
-            ) : null}
-          </div>
-          {note ? <p className="f-note">{note}</p> : null}
-        </div>
-      </div>
+      {!isMobile ? searchBar : null}
 
       {agaveOpen ? (
         <div className="f-agave" role="dialog" aria-label="Choose an agave" onClick={(e) => e.target === e.currentTarget && setAgaveOpen(false)}>
@@ -717,20 +733,20 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       ) : null}
 
       <section className="f-app" ref={appRef} aria-label="Places">
+        {isMobile ? searchBar : null}
         <div className="f-mapbox">
           <div className="f-map" ref={mapEl} aria-hidden="true" />
-          {moved ? <button type="button" className="f-areabtn" onClick={searchThisArea}>Search this area</button> : null}
           <p className="f-legend" aria-hidden="true">
             <span><i className="f-dot" /> Bar or restaurant</span>
             <span><i className="f-dot ring" /> Shop</span>
           </p>
         </div>
         <aside
-          className={`f-panel ${dragH != null ? "dragging" : ""}`}
-          style={isMobile ? { height: sheetH } : undefined}
+          className={`f-panel ${dragH != null ? "dragging" : ""} ${isMobile && sel ? "card" : ""}`}
+          style={isMobile && !sel ? { height: sheetH } : undefined}
           aria-label={sel ? sel.name : "Places list"}
         >
-          {isMobile ? (
+          {isMobile && !sel ? (
             <div className="f-handle" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
               role="button" tabIndex={0} aria-label={snap === "full" ? "Collapse list" : "Expand list"}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSnap((s) => (s === "peek" ? "half" : s === "half" ? "full" : "peek")); } }}>

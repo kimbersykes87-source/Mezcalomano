@@ -52,16 +52,21 @@ export default async function FindPage({ searchParams }: PageProps) {
       {/* DRAFT copy, pending Siona's sign-off. */}
       <section className="m-about" aria-label="About this list">
         <div className="s-wrap">
-          <h2>How we built this list</h2>
-          <p>
-            Every place here lists at least two agaves other than espadín on its own website, on a menu or in its
-            online shop. We read those pages, matched each name to an agave in the Discovery Deck, and checked each
-            place against public records where the state publishes them.
-          </p>
-          <p>
-            Menus and shelves change, so each card says when we last looked. Call ahead before you make a trip. If
-            something is wrong, use Report a problem on the card and we will fix it.
-          </p>
+          <details>
+            <summary>
+              <h2>How we built this list</h2>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Every place here lists at least two agaves other than espadín on its own website, on a menu or in its
+              online shop. We read those pages, matched each name to an agave in the Discovery Deck, and checked each
+              place against public records where the state publishes them.
+            </p>
+            <p>
+              Menus and shelves change, so each card says when we last looked. Call ahead before you make a trip. If
+              something is wrong, use Report a problem on the card and we will fix it.
+            </p>
+          </details>
         </div>
       </section>
     </>
