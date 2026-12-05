@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
 import { USER_AGENT } from "./lib/robots.mjs";
+import { zipOf } from "./lib/licence_link.mjs";
 
 const DIR = path.resolve(".cache/venues/licences");
 const URL_ = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch";
@@ -27,11 +28,22 @@ async function batch(rows) {
   return [];
 }
 
-const states = (process.argv.slice(2).length ? process.argv.slice(2) : ["TX", "CA"]).map((s) => s.toUpperCase());
+// --zips-from <places.json>: geocode only licences in the ZIP codes of those places (a JSON array with region and
+// address), so a second pass on a few unlinked places does not geocode a whole state.
+const argv = process.argv.slice(2);
+const zf = argv.includes("--zips-from") ? argv[argv.indexOf("--zips-from") + 1] : null;
+const zipsByState = new Map();
+if (zf) for (const p of JSON.parse(fs.readFileSync(zf, "utf8"))) {
+  const z = zipOf(p.address);
+  if (z) zipsByState.set(p.region, (zipsByState.get(p.region) ?? new Set()).add(z));
+}
+const named = argv.filter((a, i) => /^[A-Za-z]{2}$/.test(a) && argv[i - 1] !== "--zips-from");
+const states = (named.length ? named : ["TX", "CA"]).map((s) => s.toUpperCase());
 for (const st of states) {
   const file = path.join(DIR, `${st}.json`);
   const rows = JSON.parse(fs.readFileSync(file, "utf8"));
-  const todo = rows.map((r, i) => ({ ...r, i })).filter((r) => r.lat == null && r.address);
+  const zips = zf ? zipsByState.get(st) ?? new Set() : null;
+  const todo = rows.map((r, i) => ({ ...r, i })).filter((r) => r.lat == null && r.address && r.geocode_match !== "none" && (!zips || zips.has(r.zip)));
   console.log(`${st}: ${todo.length} to geocode of ${rows.length}`);
   let done = 0;
   for (let k = 0; k < todo.length; k += BATCH) {

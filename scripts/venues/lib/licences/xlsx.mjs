@@ -38,10 +38,16 @@ export function parseSheet(sheetXml, sharedXml = "") {
 }
 
 /** Read the first worksheet of an .xlsx file into objects keyed by its header row. */
-export function readXlsx(file) {
-  const rows = parseSheet(part(file, "xl/worksheets/sheet1.xml"), part(file, "xl/sharedStrings.xml"));
-  const header = rows.shift() ?? [];
-  return rows.map((r) => Object.fromEntries(header.map((h, i) => [String(h).trim(), r[i] ?? ""])));
+export function readXlsx(file, headerCell) {
+  return rowsToObjects(parseSheet(part(file, "xl/worksheets/sheet1.xml"), part(file, "xl/sharedStrings.xml")), headerCell);
+}
+
+/** Rows to objects. headerCell (a regex) finds the header row when title lines sit above it (New Jersey report). */
+export function rowsToObjects(rows, headerCell) {
+  const at = headerCell ? rows.findIndex((r) => r.some((c) => headerCell.test(String(c).trim()))) : 0;
+  if (at < 0) return [];
+  const header = rows[at] ?? [];
+  return rows.slice(at + 1).map((r) => Object.fromEntries(header.map((h, i) => [String(h).trim(), r[i] ?? ""])));
 }
 
 /** Parse an HTML table saved with an .xls name (Oklahoma ABLE lists). The first row with several cells is the header. */
