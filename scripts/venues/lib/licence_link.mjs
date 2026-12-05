@@ -10,7 +10,8 @@ import { addressKey, distinctive } from "./address.mjs";
 // The ZIP at the end of a one-line address ("..., NY 10018", "..., CA 90706-6221, USA"); a leading street number never counts.
 export const zipOf = (a) => (String(a ?? "").match(/[^\d](\d{5})(?:-\d{4})?\s*(?:,?\s*(?:USA|US|United States))?\s*$/i) || [])[1] ?? null;
 const root = (u) => { try { return new URL(/^https?:/.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return null; } };
-const fits = (place, r) => (place.venue_type === "store" ? r.venue_type === "store" : r.venue_type !== "store");
+// A by-the-drink licence that also allows package sales (Florida plain 4COP) fits a shop too.
+const fits = (place, r) => (place.venue_type === "store" ? r.venue_type === "store" || r.package_sales === true : r.venue_type !== "store");
 
 // Names as letters only: apostrophes, hyphens and spaces go, a closing plural s goes ("Don's Liquors" = "DONS LIQUOR",
 // "Amster Wine" = "AMSTERWINE", "daydreamer" = "Day Dreamer", "Pogo's" = "PO-GO'S").
