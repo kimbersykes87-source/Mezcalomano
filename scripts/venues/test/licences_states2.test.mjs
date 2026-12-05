@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { flAdapter, dcAdapter, waAdapter, okAdapter, mdAdapter, ilAdapter, wiAdapter } from "../lib/licences/index.mjs";
 import { parseSheet } from "../lib/licences/xlsx.mjs";
+import { linkPlace } from "../lib/licence_link.mjs";
 
 const today = "2026-11-30";
 
@@ -18,6 +19,22 @@ test("Florida maps series 3PS to store and 4COP to bar, S modifier to restaurant
   assert.equal(flAdapter(row({ "License Number": "B2", Series: "4COP", Modifier: "SRX" }), today).venue_type, "restaurant");
   assert.equal(flAdapter(row({ "License Number": "BEV1100103", Series: "11AL" }), today), null);
   assert.equal(flAdapter(row({ "License Number": "B4", Series: "4COP", "Primary Status": "30" }), today), null);
+});
+
+test("Florida plain 4COP allows package sales and links to a shop; special 4COP and series 5 to 8 do not", () => {
+  const row = (o) => ({ "Location Address 1": "1646 SW 27 AVENUE", "Location City": "MIAMI", "Location ZIP": "33145", DBA: "JENSENS LIQUORS",
+    "Owner Name": "JENSENS LIQUORS INC", "Primary Status": "20", "Expiration Date": "03/31/2027", ...o });
+  const quota = flAdapter(row({ "License Number": "BEV2301825", Series: "4COP" }), today);
+  assert.equal(quota.venue_type, "bar");
+  assert.equal(quota.package_sales, true);
+  assert.equal(flAdapter(row({ "License Number": "B5", Series: "4COP", Modifier: "SFS" }), today).package_sales, undefined);
+  assert.equal(flAdapter(row({ "License Number": "B6", Series: "5COP" }), today).package_sales, undefined);
+  const shop = { name: "Jensen's Liquors", address: "1646 SW 27th Ave, Miami, FL 33145-2045", venue_type: "store" };
+  const res = linkPlace(shop, [quota]);
+  assert.equal(res.how, "same_address");
+  assert.equal(res.licence.licence_number, "BEV2301825");
+  const special = flAdapter(row({ "License Number": "B7", Series: "4COP", Modifier: "SFS" }), today);
+  assert.equal(linkPlace(shop, [special]).how, "other_type");
 });
 
 test("DC keeps active retail class C venues with coordinates and drops delivery and clubs", () => {

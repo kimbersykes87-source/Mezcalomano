@@ -146,6 +146,8 @@ const ymd = (v) => { const s = clean(v); return /^\d{8}$/.test(s) ? `${s.slice(0
 // Florida. DBPR "Retail Alcoholic Beverage Licenses" extract bd4006lic.csv (daily). Status 20 current, 21 temporary certificate.
 // Series 3*PS package store with liquor; 4COP to 8COP quota and special liquor licences for on-premises consumption.
 // A modifier starting with S marks a special licence (SFS food service, SH hotel and others), so a restaurant.
+// A plain 4COP (quota licence, no modifier) also allows package sales, so many liquor shops hold one: it is marked
+// package_sales and links to a shop as well as a bar. Special licences (S modifiers) do not allow package sales of spirits.
 export function flAdapter(row, today) {
   const series = clean(row.Series).toUpperCase();
   const mod = clean(row.Modifier).toUpperCase();
@@ -157,8 +159,10 @@ export function flAdapter(row, today) {
   const expires = dateOnly(row["Expiration Date"]);
   if (!activeByDate(expires, today)) return null;
   const addr = [row["Location Address 1"], row["Location Address 2"]].map(clean).filter(Boolean).join(" ");
-  return base("FL", row["License Number"], `${series}${mod ? " " + mod : ""}`, "active", expires, row["Owner Name"], row.DBA,
+  const lic = base("FL", row["License Number"], `${series}${mod ? " " + mod : ""}`, "active", expires, row["Owner Name"], row.DBA,
     addr, row["Location City"], row["Location ZIP"], NaN, NaN, venue);
+  if (lic && series === "4COP" && !mod) lic.package_sales = true;
+  return lic;
 }
 
 // District of Columbia. ABCA "Alcohol License Business Locations" (opendata.dc.gov, CC BY 4.0). Class A liquor store,
