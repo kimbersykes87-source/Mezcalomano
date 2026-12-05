@@ -10,6 +10,11 @@ const title = (v) => clean(v).toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpper
 const dateOnly = (v) => {
   const s = clean(v);
   if (!s) return null;
+  // California ABC writes "31-DEC-2026".
+  const mon = s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/);
+  const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  if (mon && MONTHS.includes(mon[2].toUpperCase()))
+    return `${mon[3]}-${String(MONTHS.indexOf(mon[2].toUpperCase()) + 1).padStart(2, "0")}-${mon[1].padStart(2, "0")}`;
   const m = s.match(/^(\d{4})[-/](\d{2})[-/](\d{2})/) || s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (!m) return null;
   return m[1].length === 4 ? `${m[1]}-${m[2]}-${m[3]}` : `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
