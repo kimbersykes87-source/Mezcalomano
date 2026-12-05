@@ -38,6 +38,12 @@ const VARIANTS = {
   alto: ["alto", "inaequidens", "agave inaequidens"],
   lamparillo: ["lamparillo", "asperrima", "agave asperrima"],
   lyobaa_coyote: ["lyobaa coyote", "lyobaa", "agave lyobaa"],
+  // The five Agave karwinskii names are five separate agaves (DECISIONS 2026-12-04 and 2026-12-05: never a group).
+  cuishe: ["cuishe", "cuishes", "cuixe", "cuixes"],
+  madrecuixe: ["madrecuixe", "madrecuishe", "madre cuixe", "madre cuishe", "madrecuixes", "madrecuishes"],
+  bicuixe: ["bicuixe", "bicuishe", "bicuixes", "bicuishes"],
+  barril: ["barril", "barriles"],
+  tobaziche: ["tobaziche", "tobasiche", "tobaziches", "tobasiches"],
 };
 
 /**
@@ -50,25 +56,22 @@ export const CONTEXT_REQUIRED = new Set([
 ]);
 
 /**
- * Ambiguous alias groups: local names that overlap in practice, so a menu
- * saying one of them proves "this group", not one deck species.
+ * Bare scientific names that several deck agaves share ("karwinskii", "agave americana"). Species are always
+ * individual agaves, never groups (DECISIONS 2026-12-05): a line that only gives one of these names is recorded
+ * under these keys for review, but it is never shown, never counted towards publishing and never a species.
  */
 export const GROUPS = {
   cuishe_group: {
-    label: "Cuishe group",
+    label: "Karwinskii, form not named",
     scientific: "agave karwinskii",
-    aliases: [
-      "cuishe", "cuishes", "cuixe", "cuixes", "madrecuishe", "madrecuixe", "madre cuishe", "madre cuixe",
-      "bicuishe", "bicuixe", "barril", "barriles", "tobasiche", "tobaziche", "tobasiches", "tobaziches",
-      "agave karwinskii", "karwinskii", "agave kerchovei", "kerchovei",
-    ],
+    aliases: ["agave karwinskii", "karwinskii", "agave kerchovei", "kerchovei"],
   },
-  americana_group: { label: "Agave americana group", scientific: "agave americana", aliases: ["agave americana"] },
-  rhodacantha_group: { label: "Agave rhodacantha group", scientific: "agave rhodacantha", aliases: ["agave rhodacantha"] },
+  americana_group: { label: "Agave americana, form not named", scientific: "agave americana", aliases: ["agave americana"] },
+  rhodacantha_group: { label: "Agave rhodacantha, form not named", scientific: "agave rhodacantha", aliases: ["agave rhodacantha"] },
 };
 
-/** Species that belong to a group by scientific name are still matched by their own common name. */
-const GROUP_MEMBER_SLUGS = new Set(["cuishe", "barril", "madrecuixe", "bicuixe", "tobaziche"]);
+/** Keys for a bare shared scientific name. Never a species, never shown. */
+export const isUnnamedGroup = (key) => typeof key === "string" && key.endsWith("_group");
 
 /** Other agave names that are not in the deck. They count as non espadin. */
 export const EXTENDED_SPECIES = [
@@ -138,10 +141,6 @@ export function buildAliasTable(csvText) {
       scientific: s.scientific, deck: true, espadin: s.slug === ESPADIN_SLUG,
     };
     const names = new Set([foldAccents(s.name).replace(/[^a-z0-9]+/g, " ").trim(), ...(VARIANTS[s.slug] || [])]);
-    if (GROUP_MEMBER_SLUGS.has(s.slug)) {
-      for (const n of [...names]) addAlias(aliases, n, groupEntry("cuishe_group"));
-      continue;
-    }
     const sci = foldAccents(s.scientific).replace(/[^a-z0-9]+/g, " ").trim();
     const sharing = bySci.get(sci) || [];
     if (sci && !sci.includes(" sp ")) {

@@ -360,10 +360,11 @@ export function analyzeMenu(input, table) {
   return result;
 }
 
-/** Distinct species (or groups) with at least one counted claim. */
+/** Distinct species with at least one counted claim. A bare shared name (karwinskii, agave americana) is
+ *  never a species, so it never counts (DECISIONS 2026-12-05). */
 export function countDistinct(claims) {
   const set = new Set();
-  for (const c of claims) if (c.counts) set.add(c.species_slug || c.species_group);
+  for (const c of claims) if (c.counts && (c.species_slug || !String(c.species_group ?? "").endsWith("_group"))) set.add(c.species_slug || c.species_group);
   return [...set];
 }
 

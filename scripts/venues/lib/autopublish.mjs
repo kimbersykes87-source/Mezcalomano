@@ -53,7 +53,7 @@ export function decideVenue({ venue, claims, openReports = [], consecutiveMisses
 
   const maxAge = claimMaxAgeDays(venue.venue_type) * DAY;
   const live = claims.filter((c) => c.counts && !c.angustifolia_variant && now - new Date(c.observed_at) <= maxAge);
-  const distinct = [...new Set(live.map((c) => c.species_slug || c.species_group))];
+  const distinct = [...new Set(live.map((c) => c.species_slug || c.species_group).filter((k) => k && !k.endsWith("_group")))];   // never groups (DECISIONS 2026-12-05)
   // One ensemble bottle naming two species is one product, not two pours.
   const distinctLines = new Set(live.map((c) => c.line_text ?? `${c.species_slug}|${c.observed_at}`)).size;
   if (distinct.length >= MIN_DISTINCT_SPECIES && distinctLines < 2) hold.push("single_product_only");

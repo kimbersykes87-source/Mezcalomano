@@ -50,7 +50,7 @@ test("angustifolia variants do not count", () => {
 
 test("two species from one ensemble bottle hold the venue", () => {
   const line = "Bozal Espadín-Barril-Mexicano Ensamble Mezcal (750ml)";
-  const d = decideVenue({ venue, claims: [claim("cuishe_group", undefined, { line_text: line }), claim("mexicano", undefined, { line_text: line })] }, NOW);
+  const d = decideVenue({ venue, claims: [claim("barril", undefined, { line_text: line }), claim("mexicano", undefined, { line_text: line })] }, NOW);
   assert.equal(d.decision, "hold");
   assert.ok(d.reasons.includes("single_product_only"));
 });

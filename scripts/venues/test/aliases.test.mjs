@@ -27,12 +27,15 @@ test("accents are folded in aliases", () => {
   assert.equal(table.aliases.get("cimarron").slug, "cimarron");
 });
 
-test("cuishe, madrecuishe, barril and tobasiche map to one group, not a species", () => {
-  for (const a of ["cuishe", "madrecuishe", "madrecuixe", "barril", "tobasiche", "tobaziche", "bicuixe", "cuixe"]) {
+test("the five karwinskii names are five separate species, never a group (DECISIONS 2026-12-05)", () => {
+  const want = { cuishe: "cuishe", cuixe: "cuishe", madrecuishe: "madrecuixe", madrecuixe: "madrecuixe", "madre cuishe": "madrecuixe",
+    barril: "barril", tobasiche: "tobaziche", tobaziche: "tobaziche", bicuixe: "bicuixe", bicuishe: "bicuixe" };
+  for (const [a, slug] of Object.entries(want)) {
     const e = table.aliases.get(a);
-    assert.equal(e.type, "group", a);
-    assert.equal(e.group, "cuishe_group");
+    assert.equal(e.type, "species", a);
+    assert.equal(e.slug, slug, a);
   }
+  assert.equal(table.aliases.get("karwinskii").type, "group");   // bare shared name: recorded for review, never a species
 });
 
 test("bare latin names resolve sensibly", () => {

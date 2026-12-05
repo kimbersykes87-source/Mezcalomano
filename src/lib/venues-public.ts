@@ -31,7 +31,7 @@ export interface PublicVenue {
   checked: string | null;
   /** A shop whose agave list we read from its own online shop. Says nothing about delivery. */
   onlineShop?: boolean;
-  /** Species keys: deck slugs (tobala, tepextate) or groups (cuishe_group). Espadín is never listed. */
+  /** Species keys: deck slugs (tobala, tepextate) or extended species (x_lechuguilla). Never a group. Espadín is never listed. */
   species: string[];
 }
 
@@ -40,19 +40,15 @@ export interface PublicVenueData {
   venues: PublicVenue[];
 }
 
-/** Species groups that cannot be pinned to one deck species, with the deck pages they belong to. */
+/** Agaves outside the deck that can appear on a venue, with the deck pages they belong to. No groups: a bare
+ *  "karwinskii" or "agave americana" line is never shown (DECISIONS 2026-12-05). */
 export const SPECIES_GROUPS: Record<string, { name: string; pages: string[] }> = {
-  // Agave karwinskii goes by five names in the deck. Each line shows the name its menu used (karwinskiiNames);
-  // this key is left only for lines that say "karwinskii" and nothing else.
-  cuishe_group: { name: "Karwinskii", pages: [] },
-  americana_group: { name: "Americana group", pages: [] },
-  rhodacantha_group: { name: "Rhodacantha group", pages: [] },
   x_lechuguilla: { name: "Lechuguilla", pages: [] },
 };
 
 /**
  * The deck card(s) a karwinskii line names, as the menu wrote it (decided 3 Dec 2026): Madrecuixe, Bicuixe,
- * Tobaziche, Barril or Cuishe. Counting rules are unchanged: the pipeline still counts all five as one species.
+ * Tobaziche, Barril or Cuishe. Each is its own agave; a bare "karwinskii" line is never shown (DECISIONS 2026-12-05).
  */
 export function karwinskiiNames(line: string): string[] {
   const t = line.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -122,8 +118,9 @@ async function load(): Promise<PublicVenueData> {
       return [c.species_slug ?? c.species_group];
     });
     let species = [...new Set(keys.filter((s): s is string => !!s && s !== "espadin"))];
-    // A bare "karwinskii" chip adds nothing once a line has named the card (Madrecuixe, Barril...).
-    if (species.some((s) => ["madrecuixe", "bicuixe", "tobaziche", "barril", "cuishe"].includes(s))) species = species.filter((s) => s !== "cuishe_group");
+    // Species are always individual agaves, never groups (DECISIONS 2026-12-05): a line that only says "karwinskii" or
+    // "agave americana" is never shown and never counts.
+    species = species.filter((s) => !s.endsWith("_group"));
     // Same rule as the nightly check: at least two non-espadín agaves, the five karwinskii names counting
     // separately (DECISIONS 2026-12-04).
     if (species.length < 2) continue;

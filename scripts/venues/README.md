@@ -46,7 +46,7 @@ CSV with header `name,address,city,country_code,lat,lng,website,list_name,note`.
 ## Rules that matter
 
 - A species match counts only on a bottle listing style line (price, volume, ABV, village or producer) or under a mezcal, agave or destilados heading. Cocktail and marketing mentions are `weak` and go to review.
-- Espadín is recorded but never counted. Blends count only for the species the line names. Local names that overlap (cuishe group) count once, as a group.
+- Espadín is recorded but never counted. Blends count only for the species the line names. Species are always individual agaves, never groups: Cuishe, Madrecuixe, Bicuixe, Tobaziche and Barril each count on their own, and a bare shared name (karwinskii, agave americana, agave rhodacantha) is recorded for review but never counted or shown.
 - OCR output is a proposal only (`low_ocr`), never counted.
 - Menu text is never stored whole: capped matched lines only.
 - Machines propose, humans approve. `export.mjs` needs approved claims, a fresh snapshot, a verified pin, no open reports and `status = published`.
