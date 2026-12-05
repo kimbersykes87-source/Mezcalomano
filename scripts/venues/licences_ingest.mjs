@@ -23,7 +23,9 @@ const SOURCES = {
   TX: { json: "https://data.texas.gov/resource/7hf9-qc9f.json?$limit=100000&$where=" + encodeURIComponent("license_type in('P','MB')") },
   CA: { zip: "https://www.abc.ca.gov/wp-content/uploads/DailyExport-CSV.zip" },
   // Added 2026-12-01. Detail and terms: Project doc VENUES_LICENCE_SOURCES_2026-12-01.
-  FL: { csv: "https://www2.myfloridalicense.com/sto/file_download/extracts/bd4006lic.csv", encoding: "latin1" },
+  // The DBPR host now puts a Cloudflare check in front of scripts: a copy Kimber saves by hand as manual/FL.csv wins.
+  FL: { csv: "https://www2.myfloridalicense.com/sto/file_download/extracts/bd4006lic.csv", encoding: "latin1", manual: "FL.csv",
+        from: "https://www2.myfloridalicense.com/alcoholic-beverages-and-tobacco/public-records/ (Retail Alcoholic Beverage Licenses)" },
   DC: { csv: "https://opendata.dc.gov/api/download/v1/items/cabe9dcef0b344518c7fae1a3def7de1/csv?layers=5" },
   WA: { page: "https://lcb.wa.gov/records/frequently-requested-lists", xlsx: [/On%20Premise\d+(_\d+)?\.xlsx/, /Off%20Premise\d+(_\d+)?\.xlsx/] },
   OK: { page: "https://oklahoma.gov/able-commission/brand-registration/brand-registration-reports/listing-of-licensees-by-license-type.html",
@@ -37,7 +39,11 @@ const SOURCES = {
   ] },
   IL: { json: "https://data.cityofchicago.org/resource/r5kz-chrr.json?$limit=500000&$where=" + encodeURIComponent(
     "license_status='AAI' AND license_description in('Tavern','Package Goods','Consumption on Premises - Incidental Activity')") },
-  WI: { csv: "https://data.milwaukee.gov/dataset/1aba8821-f5f6-4031-b469-5c39c90e99c7/resource/45c027b5-fa66-4de2-aa7e-d9314292093d/download/liquorlicenses.csv" },
+  // Milwaukee city clerk list, plus the statewide Department of Revenue search for the rest of the state (added 2026-12-05).
+  WI: { parts: [
+    { _source: "mke", csv: "https://data.milwaukee.gov/dataset/1aba8821-f5f6-4031-b469-5c39c90e99c7/resource/45c027b5-fa66-4de2-aa7e-d9314292093d/download/liquorlicenses.csv" },
+    { _source: "dor", json: "https://ww2.revenue.wi.gov/WebServicesPublicWeb/rest/liquor/all?search=&city=&rn_low=0&rn_high=2147483647&AB=0&AC=0&AL=0&BB=0&BL=0&CW=0", key: "subject" },
+  ] },
   // Added 2026-12-05. Detail and terms: docs/VENUES_LICENCE_SOURCES_2026-12-05.md.
   GA: { page: "https://dor.georgia.gov/active-alcohol-licenses", xlsx: [/alcohol-accounts-active-[a-z]+-\d{4}xlsx\/download/] },
   NE: { page: "https://lcc.nebraska.gov/licensing-sdl/active-license-roster", xlsx: [/Active%20Roster%20\d{8}\.xlsx/] },
@@ -52,6 +58,9 @@ const SOURCES = {
   // Las Vegas city only (not North Las Vegas, unincorporated Clark County or Reno). Daily.
   NV: { arcgis: "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/LIVE_CLV_BUS/FeatureServer/3",
         where: "LICENSETYPE='Liq'", fields: "LICENSENO,CATEGORY,LICSTATUS,EXPDTTM,BUS_NAME,DBANAME,BUS_ADDRESS,BUS_CITY,BUS_ZIP", geometry: true },
+  // Phoenix only (city map service, hourly): state series 6 bar, 9 liquor store, 11 hotel, 12 restaurant, one layer each.
+  AZ: { parts: [4, 7, 9, 10].map((id) => ({ _source: `series-layer-${id}`, arcgis: `https://maps.phoenix.gov/pub/rest/services/Public/LIQUOR_RACMap/MapServer/${id}`,
+    fields: "LICENSE_SERIES,LICENSE_TYPE,LICENSE_STATUS,STATE_LICENSE,BUSINESS_NAME,BUSINESS_ADDRESS,ZIP_CODE", geometry: true })) },
   // Free lists whose hosts refuse scripts (bot filter, or robots.txt for PA): Kimber downloads them in a browser into
   // .cache/venues/licences/manual/ under these names. The ingest never fetches them.
   NJ: { manual: "NJ.xlsx", header: /^License Number$/, from: "https://www.njoag.gov/ (ABC, Retail License Report, monthly xlsx)" },
@@ -92,11 +101,15 @@ async function get(url) {
 async function loadPart(src) {
   if (src.manual) {
     const f = path.join(OUT, "manual", src.manual);
-    if (!fs.existsSync(f)) throw new Error(`no ${f}: download it by hand from ${src.from}`);
-    if (f.endsWith(".csv")) return Papa.parse(fs.readFileSync(f, "utf8").replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
+    // A manual file is optional where the agency link still exists (Florida): without it, the link is tried.
+    if (!fs.existsSync(f) && !src.csv) throw new Error(`no ${f}: download it by hand from ${src.from}`);
+  }
+  if (src.manual && fs.existsSync(path.join(OUT, "manual", src.manual))) {
+    const f = path.join(OUT, "manual", src.manual);
+    if (f.endsWith(".csv")) return Papa.parse(fs.readFileSync(f, src.encoding ?? "utf8").replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
     return readXlsx(f, src.header);
   }
-  if (src.json) return JSON.parse((await get(src.json)).toString("utf8"));
+  if (src.json) { const d = JSON.parse((await get(src.json)).toString("utf8")); return src.key ? d[src.key] ?? [] : d; }
   if (src.arcgis) return arcgis(src.arcgis, src);
   if (src.csv) return Papa.parse((await get(src.csv)).toString(src.encoding ?? "utf8").replace(/^\uFEFF/, ""), { header: true, skipEmptyLines: true }).data;
   if (src.xlsx) {

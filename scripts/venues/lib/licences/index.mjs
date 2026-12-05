@@ -404,3 +404,33 @@ export function nvAdapter(row, today) {
     row.BUS_ZIP, Number(row._lat), Number(row._lng), NV_KEEP.get(cat));
 }
 ADAPTERS.NV = nvAdapter;
+
+// ---- Gap states, added 2026-12-05 (docs/VENUES_LICENCE_SOURCES_2026-12-05.md, "Gap states").
+// Wisconsin statewide: Department of Revenue retail licence search (JSON behind the public search page; clerks report
+// each July). Flags: AL "Class A" liquor = store, BL "Class B" liquor = bar or restaurant. Beer, cider and wine only dropped.
+// The list has no licence number, so the number is built from municipality, zip and street (stable across runs).
+// Milwaukee city stays on the city clerk list (wiAdapter), so its rows here are skipped and linked numbers do not change.
+const wiKey = (v) => clean(v).toUpperCase().replace(/[^A-Z0-9 ]/g, "").replace(/ /g, "-");
+export function wiDorAdapter(row, today) {
+  const al = Number(row.AL) === 1, bl = Number(row.BL) === 1;
+  if (!al && !bl) return null;
+  if (clean(row.municipality).toUpperCase() === "MILWAUKEE" && clean(row.munitype).toUpperCase() === "CITY") return null;
+  const expires = dateOnly(row.expireDate);
+  if (!activeByDate(expires, today)) return null;
+  const type = [bl && "Class B liquor", al && "Class A liquor"].filter(Boolean).join(", ");
+  return base("WI", `DOR-${wiKey(row.municipality)}-${clean(row.zip).slice(0, 5)}-${wiKey(row.address)}`, type, "active", expires,
+    row.entityName, row.businessName, row.address, row.city, row.zip, NaN, NaN, bl ? null : "store");
+}
+ADAPTERS.WI = (row, today) => (row._source === "dor" ? wiDorAdapter(row, today) : wiAdapter(row, today));
+
+// Arizona, Phoenix only: city liquor map service (hourly), one layer per state series. Spirits series kept:
+// 6 bar, 9 liquor store, 11 hotel/motel, 12 restaurant. The number is the state licence number. AGENT_NAME can be a
+// person, so it is never read.
+const AZ_KEEP = new Map([[6, null], [9, "store"], [11, null], [12, "restaurant"]]);
+export function azAdapter(row) {
+  const series = Number(row.LICENSE_SERIES);
+  if (!AZ_KEEP.has(series) || clean(row.LICENSE_STATUS).toUpperCase() !== "ACTIVE") return null;
+  return base("AZ", row.STATE_LICENSE, `Series ${series} ${clean(row.LICENSE_TYPE)}`, "active", null, "", row.BUSINESS_NAME,
+    row.BUSINESS_ADDRESS, "Phoenix", row.ZIP_CODE, Number(row._lat), Number(row._lng), AZ_KEEP.get(series));
+}
+ADAPTERS.AZ = azAdapter;
