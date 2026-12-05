@@ -36,6 +36,10 @@ test("CA keeps active type 21, 47, 48 licences only", () => {
   assert.equal(caAdapter({ ...row, "License Type": "41" }, TODAY), null);
   assert.equal(caAdapter({ ...row, "Type Status": "PEND" }, TODAY), null);
   assert.equal(caAdapter({ ...row, "Lic or App": "APP" }, TODAY), null);
+  // The ABC export of Dec 2026 writes dates as "31-DEC-2026"; they were read as no date at all.
+  assert.equal(caAdapter({ ...row, "Expir Date": "31-DEC-2026" }, "2026-12-05").licence_expires_on, "2026-12-31");
+  assert.equal(caAdapter({ ...row, "Expir Date": "1-Jul-2027" }, "2026-12-05").licence_expires_on, "2027-07-01");
+  assert.equal(caAdapter({ ...row, "Expir Date": "30-NOV-2026" }, "2026-12-05"), null);
 });
 
 test("CO keeps stores and taverns, drops delivery permits", () => {
