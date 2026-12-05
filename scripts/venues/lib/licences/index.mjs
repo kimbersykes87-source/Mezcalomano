@@ -434,3 +434,125 @@ export function azAdapter(row) {
     row.BUSINESS_ADDRESS, "Phoenix", row.ZIP_CODE, Number(row._lat), Number(row._lng), AZ_KEEP.get(series));
 }
 ADAPTERS.AZ = azAdapter;
+
+// ---- Sources added 2026-12-05, third pass (docs/VENUES_LICENCE_SOURCES_2026-12-05.md, part 3). All are files Kimber
+// downloads by hand into .cache/venues/licences/manual/; scripts/venues/manual_convert.py turns the .xls, UTF-16 and PDF
+// ones into CSV first. Same rule: spirits licences only.
+
+// Virginia. ABC "Find a License" export (LicenseSearchReport.xlsx). Control state: packaged spirits are sold only in ABC
+// stores, so only active mixed beverage licences are kept. Virginia has no bar licence; hotels count as restaurants.
+const VA_KEEP = /^(Restaurant|Restaurant with Caterer|Restaurant Limited|Hotel with Restaurant.*|Resort Complex with Restaurant.*|Culinary Lodging Resort.*)$/;
+export function vaAdapter(row, today) {
+  const t = clean(row["ESTABLISHMENT TYPE"]);
+  if (clean(row["MIXED BEVERAGE STATUS"]) !== "Active" || !VA_KEEP.test(t)) return null;
+  const expires = dateOnly(row["MIXED BEVERAGE EXPIRATION DATE"]);
+  if (!activeByDate(expires, today)) return null;
+  return base("VA", row["LICENSE #"], `Mixed Beverage ${t}`, "active", expires, row["COMPANY / APPLICANT NAME"],
+    row["FACILITY OR ESTABLISHMENT NAME"], row.ADDRESS, row.CITY, row.ZIP, NaN, NaN, /^Restaurant/.test(t) ? null : "restaurant");
+}
+
+// Maine. BABLO licence data extract (Excel, monthly). Control state: agency liquor stores are private shops that resell the
+// state's spirits (store). On-premises beer, wine and spirits: lounges are bars, the rest restaurants. Clubs, caterers,
+// vessels, arenas and manufacturers dropped.
+const ME_ON = new Map([["Class A Lounge", "bar"], ["Class A Restaurant/Lounge", null], ["Class A Restaurant", "restaurant"],
+  ["Restaurant (not Class A)", "restaurant"], ["Hotel", "restaurant"], ["Hotel (Food Optional)", "restaurant"],
+  ["Bed and Breakfast", "restaurant"], ["Golf Course", "restaurant"], ["Bowling Center", "bar"]]);
+export function meAdapter(row, today) {
+  const t = clean(row["License Type"]), p = clean(row["Premises Type Name"]);
+  let venue;
+  if (t === "Off-Premises: Agency Liquor Store") venue = "store";
+  else if (t === "On-Premises: Beer, Wine & Spirits" && ME_ON.has(p)) venue = ME_ON.get(p);
+  else return null;
+  if (clean(row["License Status"]) !== "Active") return null;
+  const expires = dateOnly(row["License Expiration Date"]);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [row["Premises Address Line 1"], row["Premises Address Line 2"]].map(clean).filter(Boolean).join(" ");
+  return base("ME", row["License Number"], `${t} (${p})`, "active", expires, row["Legal Entity Name"], row["Premises Name"],
+    addr, row["Premises City/Town"], row["Premises Zip Code"], NaN, NaN, venue);
+}
+
+// Massachusetts statewide. ABCC "Retail Active License Report" (all towns; .xls, converted to MA_statewide.csv). All alcohol
+// package stores are stores; on premises with spirits: restaurants and innholders are restaurants, general on-premises and
+// taverns are bars. Clubs, farm pouring permits, wine and malt only dropped. Boston rows stay on the Boston list (part one).
+const MA_SPIRITS = /^(All Alcoholic Beverages|All Alcohol Converted from Wine and Malt|Distilled Spirits.*)$/;
+const MA_ON = new Map([["Restaurant", "restaurant"], ["Hotel/Innkeeper", "restaurant"], ["General On-Premises", "bar"], ["Tavern", "bar"]]);
+export function maStatewideAdapter(row, today) {
+  let venue;
+  if (clean(row.OFF_TYPE) === "Package Store" && MA_SPIRITS.test(clean(row.OFF_CATEGORY))) venue = "store";
+  else if (MA_ON.has(clean(row.ON_TYPE)) && MA_SPIRITS.test(clean(row.ON_CATEGORY))) venue = MA_ON.get(clean(row.ON_TYPE));
+  else return null;
+  if (clean(row.EXPIRATION_STATUS) !== "Active" || clean(row.CITY).toUpperCase() === "BOSTON") return null;
+  const expires = dateOnly(row.EXPIRATION_DATE);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [`${clean(row.ST_NO)} ${clean(row.ADDRESS1)}`, row.ADDRESS2].map(clean).filter(Boolean).join(" ");
+  return base("MA", row.LICENSE_NO, `${clean(row.LICENSE_TYPE)} ${clean(row.OFF_TYPE || row.ON_TYPE)}`, "active", expires,
+    row.BUSINESS_NAME, row.DBA, addr, row.CITY, clean(row.ZIP).padStart(5, "0"), NaN, NaN, venue);
+}
+
+// Indiana. ATC permit database, Tableau crosstab export (converted to IN_utf8.csv). Beer, wine and liquor permits only:
+// package store = store; restaurant (209, 210, 210-1) and hotel = restaurant. Drug stores, clubs, river boats, caterers dropped.
+export function inAdapter(row, today) {
+  const t = clean(row["License Type"]);
+  const venue = t === "Beer Wine & Liquor - Package Store" ? "store"
+    : /^Beer Wine & Liquor - (Restaurant \(\d+(-\d)?\)|Hotel)$/.test(t) ? "restaurant" : undefined;
+  if (venue === undefined || clean(row["License Status"]) !== "Active") return null;
+  const expires = dateOnly(row["Expiration Date"]);
+  if (!activeByDate(expires, today)) return null;
+  const addr = [row.Address ?? row["Address "], row["Line 2"]].map(clean).filter(Boolean).join(" ");
+  return base("IN", row["License No."], t, "active", expires, row.Name, row.DBA, addr, row.City, row.Zip, NaN, NaN, venue);
+}
+
+// Kansas. KDOR active liquor licensee lists, saved as CSV: retailers (package liquor stores) and drinking establishments
+// (classes 12 to 08). Clubs and caterers alone dropped. The address is one string: "street  City KS  zip  County".
+export function ksAdapter(row, today) {
+  const t = clean(row["License Type"]);
+  const venue = t === "Retailer's License" ? "store"
+    : /^(Drinking Establishment|Hotel Drinking Establishment)/.test(t) || t === "Public Venue License" ? null : undefined;
+  if (venue === undefined) return null;
+  const expires = dateOnly(row["License Effective To"]);
+  if (!activeByDate(expires, today)) return null;
+  // The city follows the last double space before "KS"; street names can hold double spaces too ("602 E Santa Fe  Street").
+  const m = String(row.Address ?? "").match(/^(.*?)\s+KS\s+(\d{5})/i);
+  const parts = (m ? m[1] : String(row.Address ?? "")).split(/\s{2,}/).map(clean).filter(Boolean);
+  const city = m && parts.length > 1 ? parts.pop() : "";
+  return base("KS", row["License Number"], t, "active", expires, row.Owner, row["Business Name"], parts.join(" "),
+    city, m ? m[2] : "", NaN, NaN, venue);
+}
+
+// North Dakota. Attorney General licence list, retail alcoholic beverage licences (PDF, converted to ND.csv). One state
+// licence covers on and off sale of beer, wine and liquor, so the list cannot tell a bar from a store.
+export function ndAdapter(row, today) {
+  if (clean(row.status) !== "Issued" || !/^AA\d+$/.test(clean(row.licence))) return null;
+  const expires = dateOnly(row.expires);
+  if (!activeByDate(expires, today)) return null;
+  return base("ND", row.licence, "Retail alcoholic beverage (A)", "active", expires, row.legal_name, row.dba, row.address,
+    row.city, row.zip, NaN, NaN, null);
+}
+
+// Hawaii, Maui County only. Department of Liquor Control list of licensees, fiscal year 2026 to 2027 (PDF, converted to
+// HI_maui.csv). GEN (general) classes allow spirits: retail = store, dispenser = bar, restaurant and hotel = restaurant.
+// Beer and wine (B/W), clubs, caterers, wholesale and manufacturers dropped. Licences run to 30 June 2027.
+const HI_KEEP = new Map([["RET GEN", "store"], ["DISP GEN", "bar"], ["REST GEN", "restaurant"], ["HOTEL", "restaurant"]]);
+export function hiAdapter(row, today) {
+  const k = clean(row.class_kind).toUpperCase();
+  if (!HI_KEEP.has(k)) return null;
+  return base("HI", `MAUI-${clean(row.lic)}`, `Maui ${k}`, "active", "2027-06-30", row.licensee, row.trade_name,
+    row.location, row.town, "", NaN, NaN, HI_KEEP.get(k));
+}
+
+// Vermont and Montana sell spirits only through state agency stores run by private agents. The state store lists (pasted
+// from 802spirits.com/OurStores and revenue.mt.gov, saved as CSV) stand in for a licence list: stores only, no expiry.
+const slug = (v) => clean(v).toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+export function vtAdapter(row) {
+  return base("VT", `VT-802-${slug(row.name)}-${clean(row.zip)}`, "802Spirits agency store", "active", null, null, row.name,
+    row.address, row.city, row.zip, NaN, NaN, "store");
+}
+export function mtAdapter(row) {
+  return base("MT", `MT-AGENCY-${clean(row.store_no)}`, "Agency liquor store", "active", null, null,
+    `Agency Liquor Store ${clean(row.city)}`, row.address, row.city, "", NaN, NaN, "store");
+}
+
+Object.assign(ADAPTERS, {
+  VA: vaAdapter, ME: meAdapter, IN: inAdapter, KS: ksAdapter, ND: ndAdapter, HI: hiAdapter, VT: vtAdapter, MT: mtAdapter,
+  MA: (row, today) => (row._source === "statewide" ? maStatewideAdapter(row, today) : maAdapter(row, today)),
+});
