@@ -866,6 +866,8 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-suggest span{font-size:13px;color:#D4D3CB}
 .f-chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
 .f-chiprow::-webkit-scrollbar{display:none}
+.f-agavechip{min-width:0}
+.f-show-sm{display:none}
 .f-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:transparent;color:#FFFFFF;font:inherit;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
 .f-chip[aria-pressed="true"]{background:#84866D;border-color:#84866D}
 .f-note{flex:1 1 100%;font-size:14px;color:#F2B8A0}
@@ -989,8 +991,14 @@ button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 .f-sicon{top:13px}
 .f-locbtn{width:40px;height:40px}
 .f-chip{height:36px;padding:0 14px;font-size:12px}
-.f-searchbox{flex:1 1 100%;max-width:none}
+.f-searchbox{flex:1 1 0;max-width:none}
+.f-bar .f-agavechip{flex:0 1 auto;max-width:44%;height:44px;padding:0 12px}
+.f-agavechip span{overflow:hidden;text-overflow:ellipsis}
 .f-chiprow{flex:1 1 100%;margin:0 -16px;padding:0 16px}
+.f-chiprow .f-chip{flex:1 0 auto;justify-content:center;padding:0 10px;font-size:11px;letter-spacing:.04em}
+.f-hide-sm{display:none}.f-show-sm{display:inline}
+.f-searchbox input{padding:0 42px 0 38px;font-size:15px}
+.f-sicon{left:13px}
 .f-app{display:block;height:calc(100svh - 180px);min-height:420px;padding:0;max-width:none}
 .f-mapbox{position:absolute;inset:0;border-radius:0;border:0}
 .f-legend{top:12px;bottom:auto;left:52px}
