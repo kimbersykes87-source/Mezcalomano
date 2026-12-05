@@ -121,7 +121,7 @@ for (const v of cand.values()) {
   if (!claims.length && ev) {
     const when = `${ev.checked_on ?? NOW.toISOString().slice(0, 10)}T00:00:00Z`;
     const fold = (t) => (t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    for (const sp of v.counted ?? []) {
+    for (const sp of (v.counted ?? []).filter((k) => !k.endsWith("_group"))) {   // never groups (DECISIONS 2026-12-05)
       const word = sp.replace(/^x_/, "").replace(/_group$/, "").replace(/_/g, " ");
       const line = (ev.lines ?? []).find((l) => fold(l).includes(word.split(" ")[0].slice(0, 5))) ?? `${sp} (${ev.via})`;
       claims.push({ species_slug: sp, counts: true, line_text: line, source_kind: v.type === "store" ? "catalog_product" : "menu_line", source_url: v.website, observed_at: when });

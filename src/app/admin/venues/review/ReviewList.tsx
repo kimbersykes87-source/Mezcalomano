@@ -48,7 +48,8 @@ const REASON: Record<string, string> = {
   evidence_expired: "Evidence too old",
 };
 const label = (r: string) => REASON[r] ?? r.replace(/_/g, " ");
-const agaveName = (k: string) => (k === "cuishe_group" ? "Cuishe group" : k === "americana_group" ? "Americana group" : k.replace(/_/g, " "));
+// A *_group key is a bare shared name (karwinskii, agave americana): never a species, so it is marked, not named as one.
+const agaveName = (k: string) => (k.endsWith("_group") ? `${k.replace(/_group$/, "").replace("cuishe", "karwinskii")}, form not named (not shown)` : k.replace(/_/g, " "));
 
 /** "40.7128, -74.006" pasted from a map, or two numbers. */
 function parsePin(text: string): { lat: number; lng: number } | null {

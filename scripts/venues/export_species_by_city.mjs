@@ -61,7 +61,8 @@ async function fresh(url, kind) {
   return ok;
 }
 
-// The Cuishe group (Agave karwinskii) splits into its deck forms by the name the line used; "karwinskii" alone stays the group.
+// Agave karwinskii goes by five deck names, each its own agave; the name the line used picks it. A line that only says
+// "karwinskii" names no agave and is left out (DECISIONS 2026-12-05: species are always individual, never groups).
 const KARWINSKII = [
   [/madre\s*-?\s*cui(x|sh)e/i, "madrecuixe", "Madrecuixe"], [/bicui(x|sh)e/i, "bicuixe", "Bicuixe"],
   [/toba(z|s)iche/i, "tobaziche", "Tobaziche"], [/\bbarril(es)?\b/i, "barril", "Barril"], [/\bcui(x|sh)es?\b/i, "cuishe", "Cuishe"],
@@ -69,7 +70,7 @@ const KARWINSKII = [
 function karwinskiiForm(text) {
   const t = (text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   for (const [re, key, label] of KARWINSKII) if (re.test(t)) return { key, label };
-  return { key: "cuishe_group", label: "Cuishe group (form not named)" };
+  return null;
 }
 
 // rank: counted 3, listed 2, mentioned 1
@@ -92,6 +93,7 @@ for (const v of venues.values()) {
       // Castilla is an angustifolia variant: it never verifies a venue, but a real pour is still a counted line here.
       if (c.species_slug === "castilla" && rank === 1 && c.features?.price) rank = 3;
       const form = c.species_group === "cuishe_group" ? karwinskiiForm(c.matched_alias || c.line_text) : null;
+      if (!form && !c.species_slug && String(c.species_group ?? "").endsWith("_group")) continue;   // bare shared name: no agave
       hits.push({ v, label: form ? form.label : c.species_name, key: form ? form.key : c.species_slug || c.species_group, rank, line: c.line_text, url: s.url, kind: s.kind, nameInLine: nameRe.test(c.line_text) });
     }
   }
@@ -107,7 +109,7 @@ function addTo(city, state, h) {
 }
 // Stores: catalog and sitemap reads (city_stores.mjs, cc_verify.mjs). A store's counted listing is rank 3;
 // store wording is "Listed on their website", never stock. Venue ids are prefixed so they never clash with bars.
-const LABEL = new Map([["cuishe_group", "Cuishe group"]]);
+const LABEL = new Map();
 for (const r of Papa.parse(fs.readFileSync("data/Species_Final - Website.csv", "utf8"), { header: true, skipEmptyLines: true }).data) LABEL.set(toSlug(r.common_name), r.common_name);
 for (const h of hits) LABEL.set(h.key, h.label);
 const storeRecs = [];
@@ -131,12 +133,12 @@ for (const s of storeRecs) {
       const forms = new Map();
       for (const l of s.lines) {
         if (!/karwinsk|cui(x|sh)|barril|toba(z|s)iche/i.test(l.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) continue;
-        const f = karwinskiiForm(l); if (!forms.has(f.key)) forms.set(f.key, { ...f, line: l });
+        const f = karwinskiiForm(l); if (f && !forms.has(f.key)) forms.set(f.key, { ...f, line: l });
       }
-      if (!forms.size) forms.set("cuishe_group", { ...karwinskiiForm(""), line: "" });
       for (const f of forms.values()) hits.push({ v: venues.get(s.id), label: f.label, key: f.key, rank: 3, line: f.line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
       continue;
     }
+    if (key.endsWith("_group")) continue;   // bare shared name: no agave
     const line = s.lines.find((l) => new RegExp(key.replace(/_group$/, "").replace(/_/g, ".?"), "i").test(l.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) ?? "";
     hits.push({ v: venues.get(s.id), label: LABEL.get(key) ?? key, key, rank: 3, line: line.replace(/\s+p\d{6,}$/, "").replace(/^buy /, ""), url: "", kind: "store", nameInLine: false });
   }

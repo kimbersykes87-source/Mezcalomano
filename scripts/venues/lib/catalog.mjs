@@ -67,7 +67,7 @@ export function analyzeCatalog(products, table) {
       reasons: weakWord ? [...c.reasons, "everyday_word_no_spirit_signal"] : c.reasons,
     };
   });
-  result.distinctNonEspadin = [...new Set(result.claims.filter((c) => c.counts && !c.angustifolia_variant).map((c) => c.species_slug || c.species_group))];
+  result.distinctNonEspadin = [...new Set(result.claims.filter((c) => c.counts && !c.angustifolia_variant).map((c) => c.species_slug || c.species_group).filter((k) => k && !k.endsWith("_group")))];
   result.catalog = { products: products.length, mezcal_products: mezcal.length };
   if (mezcal.length === 0) return { ...result, status: "no_menu_found", failureReason: "no_menu_found" };
   return result;

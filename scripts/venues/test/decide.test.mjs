@@ -145,7 +145,7 @@ test("a bare karwinskii line adds no second agave beside a named form", () => {
   const r = classifyVenue({ venue, claims: claims([g("Madrecuixe, Del Maguey"), g("Agave karwinskii, joven")]) }, NOW);
   assert.deepEqual(r.agaves, ["madrecuixe"]);
   const alone = classifyVenue({ venue, claims: claims([g("Agave karwinskii, joven"), row("tobala", "Tobala, Real Minero")]) }, NOW);
-  assert.deepEqual(alone.agaves, ["cuishe_group", "tobala"]);
+  assert.deepEqual(alone.agaves, ["tobala"]);   // a bare karwinskii line is never an agave (DECISIONS 2026-12-05)
 });
 
 test("a reviewed place stays settled until something material changes", () => {

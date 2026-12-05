@@ -46,18 +46,17 @@ test("marketing prose is weak even under a mezcal heading", () => {
   assert.ok(r.claims.every((c) => !c.counts));
 });
 
-test("ambiguous cuishe group lines count once, as a group", () => {
+test("karwinskii lines count as their own agaves; a bare karwinskii line counts for none", () => {
   const r = analyzeMenu({ text: fixture("cuishe_group.txt") }, table);
-  assert.deepEqual(slugs(r), ["cuishe_group"]);
-  assert.ok(r.claims.every((c) => c.species_slug === null && c.species_group === "cuishe_group"));
-  assert.equal(r.claims[0].species_name, "Cuishe group");
-  assert.equal(badgeFor(r.distinctNonEspadin.length), null); // one group is not two species
+  assert.deepEqual(slugs(r), ["barril", "bicuixe", "cuishe", "madrecuixe", "tobaziche"]);
+  assert.ok(!r.distinctNonEspadin.includes("cuishe_group"));
+  assert.equal(badgeFor(r.distinctNonEspadin.length), "Deep list");
 });
 
 test("PDF text layer with column spacing is read as a bottle list", () => {
   const r = analyzeMenu({ text: fixture("menu_pdf.txt"), format: "pdf" }, table);
   assert.equal(r.status, "ok");
-  assert.deepEqual(slugs(r), ["coyote", "cuishe_group", "sierra_negra", "tepextate", "tobala"]);
+  assert.deepEqual(slugs(r), ["coyote", "madrecuixe", "sierra_negra", "tepextate", "tobala"]);
   assert.equal(badgeFor(r.distinctNonEspadin.length), "Deep list");
   assert.equal(r.espadin.length, 1);
 });
@@ -214,7 +213,7 @@ test("maguey verde salmiana is one species; Nobel Coyote is a brand", () => {
 test("weber azul in a long description does not count", () => {
   const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
   const prose = "Mezcal je slovo používané pro široké spektrum destilátů vyráběného z agáve, například Agave tequilana Weber azul, 40% a dalších druhů.";
-  assert.deepEqual(t(`## Mezcal\n${prose}\nBRUXO 3 (Barril, OAXACA) 14`), ["cuishe_group"]);
+  assert.deepEqual(t(`## Mezcal\n${prose}\nBRUXO 3 (Barril, OAXACA) 14`), ["barril"]);
 });
 
 test("a venue name or page title is not a pour", () => {
