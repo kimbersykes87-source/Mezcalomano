@@ -101,7 +101,7 @@ async function main() {
   const reviewedBy = await latestReviews(db);
   const lastApplied = await lastAppliedDecisions(db);
   const venues = (await readAll(db, "venues",
-    "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,pin_verified_at,closed_signals,auto_published_at",
+    "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,licence_checked_at,pin_verified_at,closed_signals,auto_published_at",
     (q) => q.in("status", ["candidate", "in_review", "published", "hidden"])))
     .filter((v) => v.status !== "hidden" || (lastApplied.get(v.id) === "hide" && reviewedBy.get(v.id)?.review_state !== "rejected"));
   const claimRows = await readAll(db, "venue_claims",

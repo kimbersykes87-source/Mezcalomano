@@ -14,13 +14,30 @@ export const MENU_CLAIM_DAYS = 365;
 export const CONSECUTIVE_MISSES_TO_HIDE = 2;
 const DAY = 86400000;
 
+// A licence past its expiry date is often a renewal in progress: agencies keep renewing licences on their active lists
+// under the old date for weeks or months (Colorado, Dec 2026: 22% of the active list). The date alone hides a place only
+// after LICENCE_GRACE_DAYS. Seen on the agency's active list after the expiry date (refresh_licences.mjs sets
+// licence_checked_at), it stays up while that sighting is at most LICENCE_SEEN_DAYS old.
+export const LICENCE_GRACE_DAYS = 30;
+export const LICENCE_SEEN_DAYS = 14;
+
+/** "lapsed" (hide), "renewal_pending" (past the date, inside the grace or seen on the list since) or null (in date). */
+export function licenceDateState(venue, now = new Date()) {
+  const exp = venue.licence_expires_on;
+  if (!exp || exp >= now.toISOString().slice(0, 10)) return null;
+  const seen = venue.licence_checked_at ? new Date(venue.licence_checked_at) : null;
+  if (seen && seen.toISOString().slice(0, 10) > exp && now - seen <= LICENCE_SEEN_DAYS * DAY) return "renewal_pending";
+  if (now - new Date(`${exp}T00:00:00Z`) <= LICENCE_GRACE_DAYS * DAY) return "renewal_pending";
+  return "lapsed";
+}
+
 export function claimMaxAgeDays(venueType) {
   return venueType === "store" ? STORE_CLAIM_DAYS : MENU_CLAIM_DAYS;
 }
 
 /**
  * @param {object} input
- * @param {object} input.venue { venue_type, chain_status, licence_status, licence_expires_on, website, pin_distance_m, closed_signals, needs_audit }
+ * @param {object} input.venue { venue_type, chain_status, licence_status, licence_expires_on, licence_checked_at, website, pin_distance_m, closed_signals, needs_audit }
  * @param {Array}  input.claims [{ species_slug, species_group, counts, angustifolia_variant, source_kind, observed_at }]
  * @param {Array}  [input.openReports]
  * @param {number} [input.consecutiveMisses] checks in a row where the species were no longer found
@@ -28,9 +45,8 @@ export function claimMaxAgeDays(venueType) {
  */
 export function decideVenue({ venue, claims, openReports = [], consecutiveMisses = 0, pausedTypes = [] }, now = new Date()) {
   const hide = [], hold = [];
-  const today = now.toISOString().slice(0, 10);
   if (venue.licence_status && venue.licence_status !== "active") hide.push("licence_not_active");
-  if (venue.licence_expires_on && venue.licence_expires_on < today) hide.push("licence_expired");
+  if (licenceDateState(venue, now) === "lapsed") hide.push("licence_expired");
   if (Array.isArray(venue.closed_signals) && venue.closed_signals.some((s) => !s.resolved)) hide.push("closure_signal");
   if (openReports.length > 0) hide.push("open_report");
   if (consecutiveMisses >= CONSECUTIVE_MISSES_TO_HIDE) hide.push("species_gone_twice");
