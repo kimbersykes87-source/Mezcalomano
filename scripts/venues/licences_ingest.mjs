@@ -38,6 +38,25 @@ const SOURCES = {
   IL: { json: "https://data.cityofchicago.org/resource/r5kz-chrr.json?$limit=500000&$where=" + encodeURIComponent(
     "license_status='AAI' AND license_description in('Tavern','Package Goods','Consumption on Premises - Incidental Activity')") },
   WI: { csv: "https://data.milwaukee.gov/dataset/1aba8821-f5f6-4031-b469-5c39c90e99c7/resource/45c027b5-fa66-4de2-aa7e-d9314292093d/download/liquorlicenses.csv" },
+  // Added 2026-12-05. Detail and terms: docs/VENUES_LICENCE_SOURCES_2026-12-05.md.
+  GA: { page: "https://dor.georgia.gov/active-alcohol-licenses", xlsx: [/alcohol-accounts-active-[a-z]+-\d{4}xlsx\/download/] },
+  NE: { page: "https://lcc.nebraska.gov/licensing-sdl/active-license-roster", xlsx: [/Active%20Roster%20\d{8}\.xlsx/] },
+  KY: { arcgis: "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/ABC_State_ActiveLicenses/FeatureServer/0" },
+  // Boston: the dataset page has a bot check, the resource file does not. If the file name changes, take the new one
+  // from https://data.boston.gov/dataset/liquor-licenses in a browser.
+  MA: { csv: "https://data.boston.gov/dataset/47d501bf-8bfa-4076-944f-da0aedb60c8a/resource/aab353c1-c797-4053-a3fc-e893f5ccf547/download/tmpg3_vq710.csv" },
+  MN: { parts: [
+    { _source: "on", arcgis: "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0" },
+    { _source: "off", arcgis: "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0" },
+  ] },
+  // Las Vegas city only (not North Las Vegas, unincorporated Clark County or Reno). Daily.
+  NV: { arcgis: "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/LIVE_CLV_BUS/FeatureServer/3",
+        where: "LICENSETYPE='Liq'", fields: "LICENSENO,CATEGORY,LICSTATUS,EXPDTTM,BUS_NAME,DBANAME,BUS_ADDRESS,BUS_CITY,BUS_ZIP", geometry: true },
+  // Free lists whose hosts refuse scripts (bot filter, or robots.txt for PA): Kimber downloads them in a browser into
+  // .cache/venues/licences/manual/ under these names. The ingest never fetches them.
+  NJ: { manual: "NJ.xlsx", header: /^License Number$/, from: "https://www.njoag.gov/ (ABC, Retail License Report, monthly xlsx)" },
+  PA: { manual: "PA.csv", from: "https://plcbplus.pa.gov/pub/LicenseExport.aspx (PLCB+ License Search, Data Export)" },
+  MI: { manual: "MI.xlsx", header: /^(LARA Business ID|Account Name)$/, from: "https://www.michigan.gov/lara (MLCC Master License List xlsx)" },
 };
 
 const pause = () => new Promise((r) => setTimeout(r, 1100)); // one request a second per host
@@ -51,13 +70,14 @@ async function linkFrom(page, re) {
 }
 
 // ArcGIS feature layer, paged, attributes only.
-async function arcgis(layer) {
+// where and fields narrow the query (Las Vegas: liquor rows only, and never the contact columns); geometry adds _lat, _lng.
+async function arcgis(layer, { where = "1=1", fields = "*", geometry = false } = {}) {
   const out = [];
   for (let offset = 0; ; offset += 1000) {
-    const q = new URLSearchParams({ where: "1=1", outFields: "*", returnGeometry: "false", resultOffset: String(offset), resultRecordCount: "1000", f: "json" });
+    const q = new URLSearchParams({ where, outFields: fields, returnGeometry: String(geometry), outSR: "4326", resultOffset: String(offset), resultRecordCount: "1000", f: "json" });
     const d = JSON.parse((await get(`${layer}/query?${q}`)).toString("utf8"));
     const f = d.features ?? [];
-    out.push(...f.map((x) => x.attributes));
+    out.push(...f.map((x) => (geometry && x.geometry ? { ...x.attributes, _lat: x.geometry.y, _lng: x.geometry.x } : x.attributes)));
     if (f.length < 1000) return out;
     await pause();
   }
@@ -70,8 +90,14 @@ async function get(url) {
 }
 
 async function loadPart(src) {
+  if (src.manual) {
+    const f = path.join(OUT, "manual", src.manual);
+    if (!fs.existsSync(f)) throw new Error(`no ${f}: download it by hand from ${src.from}`);
+    if (f.endsWith(".csv")) return Papa.parse(fs.readFileSync(f, "utf8").replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
+    return readXlsx(f, src.header);
+  }
   if (src.json) return JSON.parse((await get(src.json)).toString("utf8"));
-  if (src.arcgis) return arcgis(src.arcgis);
+  if (src.arcgis) return arcgis(src.arcgis, src);
   if (src.csv) return Papa.parse((await get(src.csv)).toString(src.encoding ?? "utf8").replace(/^\uFEFF/, ""), { header: true, skipEmptyLines: true }).data;
   if (src.xlsx) {
     const rows = [];
@@ -110,7 +136,10 @@ async function load(state) {
   return Papa.parse(csv.split("\n").slice(1).join("\n"), { header: true, skipEmptyLines: true }).data;
 }
 
-const states = process.argv.slice(2).map((s) => s.toUpperCase());
+// --raw also keeps the unfiltered rows in .cache/venues/licences/raw/<STATE>.json, so match_live.mjs can tell a beer and
+// wine or lapsed licence from a place that is not on the list. Cache only: never committed (public repository).
+const KEEP_RAW = process.argv.includes("--raw");
+const states = process.argv.slice(2).filter((s) => !s.startsWith("--")).map((s) => s.toUpperCase());
 const run = states.length ? states : Object.keys(SOURCES);
 fs.mkdirSync(OUT, { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
@@ -120,10 +149,14 @@ for (const st of run) {
   // One state's broken source link must not lose the states already downloaded.
   let rows;
   try { rows = await load(st); } catch (err) { console.error(`${st}: FAILED ${err.message}`); continue; }
+  if (KEEP_RAW) { fs.mkdirSync(path.join(OUT, "raw"), { recursive: true }); fs.writeFileSync(path.join(OUT, "raw", `${st}.json`), JSON.stringify(rows)); }
   // Some lists carry one row per owner or manager (Missouri): one record per licence number.
   const adapted = [...new Map(rows.map((r) => ADAPTERS[st](r, today)).filter(Boolean).map((r) => [r.licence_number, r])).values()];
   const { kept, dropped } = prefilter(adapted);
   all.push(...kept);
+  // The name prefilter drops grocery-looking stores ("Wally's Market"). match_live.mjs still links a verified place to
+  // them, so they are kept apart in <STATE>.dropped.json, which nothing else reads.
+  fs.writeFileSync(path.join(OUT, `${st}.dropped.json`), JSON.stringify(dropped));
   console.log(`${st}: raw ${rows.length}, adapted ${adapted.length}, prefilter dropped ${dropped.length}, kept ${kept.length}`);
 }
 // Chain labels need every state together so national chains are counted across the pilot.
