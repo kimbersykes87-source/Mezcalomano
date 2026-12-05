@@ -50,7 +50,11 @@ const SOURCES = {
   KY: { arcgis: "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/ABC_State_ActiveLicenses/FeatureServer/0" },
   // Boston: the dataset page has a bot check, the resource file does not. If the file name changes, take the new one
   // from https://data.boston.gov/dataset/liquor-licenses in a browser.
-  MA: { csv: "https://data.boston.gov/dataset/47d501bf-8bfa-4076-944f-da0aedb60c8a/resource/aab353c1-c797-4053-a3fc-e893f5ccf547/download/tmpg3_vq710.csv" },
+  MA: { parts: [
+    { _source: "boston", csv: "https://data.boston.gov/dataset/47d501bf-8bfa-4076-944f-da0aedb60c8a/resource/aab353c1-c797-4053-a3fc-e893f5ccf547/download/tmpg3_vq710.csv" },
+    // Every other town: ABCC retail report, converted by manual_convert.py from the .xls download.
+    { _source: "statewide", manual: "MA_statewide.csv", from: "https://www.mass.gov/info-details/abcc-active-licenses (ABCC ePLACE, Retail Active License Report .xls)" },
+  ] },
   MN: { parts: [
     { _source: "on", arcgis: "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0" },
     { _source: "off", arcgis: "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0" },
@@ -66,6 +70,18 @@ const SOURCES = {
   NJ: { manual: "NJ.xlsx", header: /^License Number$/, from: "https://www.njoag.gov/ (ABC, Retail License Report, monthly xlsx)" },
   PA: { manual: "PA.csv", from: "https://plcbplus.pa.gov/pub/LicenseExport.aspx (PLCB+ License Search, Data Export)" },
   MI: { manual: "MI.xlsx", header: /^(LARA Business ID|Account Name)$/, from: "https://www.michigan.gov/lara (MLCC Master License List xlsx)" },
+  // Third pass, 5 Dec 2026 (sources doc, part 3). Run python3 -I scripts/venues/manual_convert.py first for IN, ND and HI.
+  VA: { manual: "VA.xlsx", header: /^LICENSE #$/, from: "https://www.abc.virginia.gov/licenses/find-a-license (licensee export)" },
+  ME: { manual: "ME.xlsx", header: /^Premises Name$/, from: "https://www.maine.gov/dafs/bablo/liquor-licensing/license-data" },
+  IN: { manual: "IN_utf8.csv", from: "https://www.in.gov/atc/alcohol-permit-resources/alcohol-permit-database (Tableau crosstab, then manual_convert.py)" },
+  KS: { parts: [
+    { _source: "retail", manual: "KS_retail.csv", encoding: "latin1", from: "https://www.kdor.ks.gov/Apps/LiquorLicensee/Active.aspx (retailers)" },
+    { _source: "onprem", manual: "KS_onprem.csv", encoding: "latin1", from: "https://www.kdor.ks.gov/Apps/LiquorLicensee/Active.aspx (drinking establishments)" },
+  ] },
+  ND: { manual: "ND.csv", from: "https://attorneygeneral.nd.gov (Licensees-AlcoholBeverage.pdf, then manual_convert.py)" },
+  HI: { manual: "HI_maui.csv", from: "https://www.mauicounty.gov (List of Licensees by DBA pdf, then manual_convert.py)" },
+  VT: { manual: "VT_802spirits.csv", from: "https://www.802spirits.com/OurStores (page text saved as CSV)" },
+  MT: { manual: "MT_agency_stores.csv", from: "https://revenue.mt.gov/card/alcoholic-beverages/agency-liquor-stores/list (table saved as CSV)" },
 };
 
 const pause = () => new Promise((r) => setTimeout(r, 1100)); // one request a second per host
@@ -106,7 +122,7 @@ async function loadPart(src) {
   }
   if (src.manual && fs.existsSync(path.join(OUT, "manual", src.manual))) {
     const f = path.join(OUT, "manual", src.manual);
-    if (f.endsWith(".csv")) return Papa.parse(fs.readFileSync(f, src.encoding ?? "utf8").replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
+    if (/\.csv$/i.test(f)) return Papa.parse(fs.readFileSync(f, src.encoding ?? "utf8").replace(/^﻿/, ""), { header: true, skipEmptyLines: true }).data;
     return readXlsx(f, src.header);
   }
   if (src.json) { const d = JSON.parse((await get(src.json)).toString("utf8")); return src.key ? d[src.key] ?? [] : d; }

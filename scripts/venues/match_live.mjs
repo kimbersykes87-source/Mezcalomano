@@ -17,7 +17,7 @@ import path from "node:path";
 import { linkPlace, LINKED, findRaw, rawReason, zipOf } from "./lib/licence_link.mjs";
 
 // States whose source covers some cities or counties only (see docs/VENUES_LICENCE_SOURCES_2026-12-05.md).
-const SCOPED = new Set(["IL", "MD", "WI", "MA", "NJ", "GA", "AZ", "TN", "LA", "NV", "MN", "IN", "PA", "MI", "RI", "KY", "NM", "HI"]);
+const SCOPED = new Set(["IL", "MD", "WI", "NJ", "GA", "AZ", "TN", "LA", "NV", "MN", "PA", "MI", "RI", "KY", "NM", "HI"]);
 
 // Lists with legal names only, no trading names.
 const LEGAL_NAMES_ONLY = new Set(["GA"]);

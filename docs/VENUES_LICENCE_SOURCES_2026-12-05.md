@@ -126,8 +126,8 @@ Research on the states where live places were still unlinked, read only, one req
 | WI | Department of Revenue retail licence search (JSON behind revenue.wi.gov search page), statewide | added (Milwaukee stays on the city list) |
 | AZ | City of Phoenix liquor map service (maps.phoenix.gov LIQUOR_RACMap, hourly), Phoenix only | added; looks incomplete (Dahlia, Upstairs at Flint absent) |
 | FL | DBPR retail extract, Cloudflare check for scripts | a copy saved by hand as manual/FL.csv now wins |
-| IN | ATC permit database (Tableau crosstab download) | browser only, not added |
-| MA | ABCC ePLACE portal "Download Results" | browser only, not added |
+| IN | ATC permit database (Tableau crosstab download) | browser only; added in part 3 from a hand download |
+| MA | ABCC ePLACE portal "Download Results" | browser only; added in part 3 from a hand download |
 | TN | TABC RLPS search by county and type | browser search only |
 | LA | New Orleans Alcohol Beverage Outlets (data.nola.gov) | stale since Aug 2025, no spirits split: not added |
 | RI | Providence Active Business Licenses | frozen since Dec 2021: not added |
@@ -136,3 +136,30 @@ Research on the states where live places were still unlinked, read only, one req
 Read-only match on 5 Dec: WI 1 of 4 (Badger Liquor, 402 State St, Madison), AZ 2 of 13 (BARCOA Agaveria, Vecina).
 The other 3 WI places (Green Bay, Fond du Lac, Eau Claire) are Badger Liquor wholesale warehouses, not shops open to the public.
 8 AZ places are outside Phoenix; Dahlia Tapas Tequila & Wine, Upstairs at Flint and The Mission (Scottsdale) are not on the list.
+
+## Part 3: hand-downloaded lists (third pass, 5 Dec 2026)
+
+Kimber downloaded these in a browser (the hosts refuse scripts, or publish PDFs only). Files go in
+`.cache/venues/licences/manual/`; `scripts/venues/manual_convert.py` turns the .xls, UTF-16 and PDF ones into CSV, then
+`licences_ingest.mjs` reads them like any other source. Spirits licences only, as before.
+
+| State | Source | Format | Kept | Notes |
+|---|---|---|---|---|
+| FL | DBPR retail licensee extract bd4006lic.csv | CSV, daily | 16,914 | same file as before, now a manual download (bot challenge) |
+| VA | ABC Find a License export | XLSX | 6,113 | control state: active mixed beverage restaurants and hotels only |
+| ME | BABLO licence data | XLSX, monthly | 2,321 | agency liquor stores plus on-premises beer, wine and spirits |
+| MA | ABCC Retail Active License Report (all towns) | XLS | 8,383 with Boston | Boston stays on the Boston list; statewide adds every other town |
+| IN | ATC permit database (Tableau crosstab) | UTF-16 text | 5,019 | beer, wine and liquor package stores, restaurants, hotels |
+| KS | KDOR active licensees: retailers, drinking establishments | CSV | 3,224 | clubs and caterers alone dropped |
+| ND | Attorney General licence list, type A | PDF | 1,493 | one state retail licence: cannot tell bar from store |
+| HI | Maui County list of licensees FY 2026 to 2027 | PDF | 267 | Maui only; general classes (spirits) only |
+| VT | 802Spirits store locator | web page | 70 | agency stores (private agents selling state spirits) |
+| MT | Agency liquor store list | web page | 95 | agency stores; listed by town, no trading names |
+
+Not used: Utah (the PDF is dated July 2023, past the 6-month rule), Alaska (renewal list of Oct 2025, past the rule),
+West Virginia (the FY2025 annual report has no outlet list, only a chart of top stores), Honolulu (no licence class
+column, so spirits cannot be told from beer and wine).
+
+Read-only match of the 49 live unlinked places in these states (`match_live.mjs`): 27 link (MA 25, IN 1, KS 1), all
+read by hand (name, address, website). The rest: FL 10 (name or address mismatch 3, venue type mismatch 3, not on list
+2, beer and wine only 1, other type 1), MA 8, IN 3, HI 1 (Oahu, outside the Maui list). Kimber approved; the 27 links were written to Supabase on 5 Dec.
