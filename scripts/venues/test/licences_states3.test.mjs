@@ -14,6 +14,8 @@ test("splitAddress splits one-line and two-line addresses, with a town hint when
   assert.deepEqual(splitAddress("653 33rd Ave _x000D_\r\nColumbus, NE  68601-6425"), { street: "653 33rd Ave", city: "Columbus", zip: "68601" });
   assert.deepEqual(splitAddress("450 FIRST STREET HOBOKEN, NJ 07030", "HOBOKEN"), { street: "450 FIRST STREET", city: "HOBOKEN", zip: "07030" });
   assert.deepEqual(splitAddress("3450 SALMON ST 1ST FL, PHILADELPHIA PA 19134-6025"), { street: "3450 SALMON ST 1ST FL", city: "PHILADELPHIA", zip: "19134" });
+  // NJ ABC report, Nov 2026 file: three lines, the last one "USA".
+  assert.deepEqual(splitAddress("364 GROVE STREET  \r\nJERSEY CITY, NJ  07302\r\nUSA", "JERSEY CITY"), { street: "364 GROVE STREET", city: "JERSEY CITY", zip: "07302" });
 });
 
 test("rowsToObjects finds a header row below title lines", () => {
@@ -144,4 +146,9 @@ test("Michigan keeps SDD (store) and Class C, drops SDM", () => {
   assert.equal(miAdapter(row({ Number: "L-000477520", Group: "Retail - On Premises", Subtype: "Class C" }), today).venue_type, null);
   assert.equal(miAdapter(row({ Number: "L-1", Subtype: "Specially Designated Merchant" }), today), null);
   assert.equal(miAdapter(row({ Number: "L-2", Status: "Escrow" }), today), null);
+  // Workbook layout of 5 Dec 2026: the class sits in "Type (Deprecated)", Subtype is a qualifier.
+  const wb = (o) => row({ "Type (Deprecated)": "Specially Designated Distributor Resort", Subtype: "Resort", ...o });
+  assert.equal(miAdapter(wb({}), today).venue_type, "store");
+  assert.equal(miAdapter(wb({ "Type (Deprecated)": "Class C", Subtype: "Regular" }), today).venue_type, null);
+  assert.equal(miAdapter(wb({ "Type (Deprecated)": "Specially Designated Merchant", Subtype: "N/A" }), today), null);
 });

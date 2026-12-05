@@ -262,7 +262,8 @@ Object.assign(ADAPTERS, { FL: flAdapter, DC: dcAdapter, WA: waAdapter, OK: okAda
 // "Street, City, ST 12345-6789" (one string, sometimes over two lines) into street, city and ZIP. cityHint (the list's own
 // town column) splits "450 FIRST STREET HOBOKEN, NJ 07030", which has no comma after the street.
 export function splitAddress(v, cityHint = "") {
-  const s = clean(String(v ?? "").replace(/_x000D_/g, " ").replace(/[\r\n]+/g, ", ")).replace(/\s+,/g, ",").replace(/,+/g, ",");
+  const s = clean(String(v ?? "").replace(/_x000D_/g, " ").replace(/[\r\n]+/g, ", ")).replace(/\s+,/g, ",").replace(/,+/g, ",")
+    .replace(/,?\s*(USA|United States)\s*$/i, ""); // NJ ABC report ends each address with a "USA" line
   const tail = s.match(/,?\s+[A-Z]{2}\.?\s+(\d{5})(?:-?\d{4})?\s*$/);
   if (!tail) return { street: s, city: "", zip: "" };
   const head = s.slice(0, tail.index).replace(/,\s*$/, "").trim();
@@ -374,7 +375,8 @@ export function paAdapter(row, today) {
 // is the spirits wholesaler; private SDD licensees are the liquor stores. Class C and B-Hotel are on-premises with spirits.
 // SDM (beer and wine to go), tavern (beer and wine), clubs and escrowed licences dropped.
 export function miAdapter(row, today) {
-  const sub = clean(row.Subtype ?? row["Sub Type"]);
+  // The licence class is in "Type (Deprecated)" in the Dec 2026 workbook; "Subtype" there only says Regular, Resort, DDA.
+  const sub = clean(row["Type (Deprecated)"] || row.Type || row.Subtype || row["Sub Type"]);
   const venue = /^Specially Designated Distributor/i.test(sub) || /^SDD/i.test(sub) ? "store"
     : /^Class C/i.test(sub) || /^B-?Hotel/i.test(sub) ? null : undefined;
   if (venue === undefined || !/^(Active|Conditional)$/i.test(clean(row.Status))) return null;
