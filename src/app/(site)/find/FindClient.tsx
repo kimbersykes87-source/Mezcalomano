@@ -645,11 +645,12 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               </ul>
             ) : null}
           </div>
+          {/* The agave picker sits beside the search box (same row on phones), so the type chips below fit on one line. */}
+          <button type="button" className="f-chip f-agavechip" aria-pressed={!!species} aria-expanded={agaveOpen} onClick={() => setAgaveOpen((o) => !o)}>
+            <span>{species ? nameOf(species) : <><span className="f-hide-sm">Any agave</span><span className="f-show-sm">Agave</span></>}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
           <div className="f-chiprow" role="group" aria-label="Filters">
-            <button type="button" className="f-chip f-agavechip" aria-pressed={!!species} aria-expanded={agaveOpen} onClick={() => setAgaveOpen((o) => !o)}>
-              {species ? nameOf(species) : "Any agave"}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
             {([["all", "All"], ["drink", "Bars and restaurants"], ["buy", "Shops"]] as [Kind, string][]).map(([k, label]) => (
               <button key={k} type="button" className="f-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>
             ))}
