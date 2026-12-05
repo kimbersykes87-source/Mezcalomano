@@ -116,3 +116,23 @@ After the NJ, PA and MI downloads there will be more; those states are not count
    (CO 5, the first on 13 Dec; TX 3, CT 2, IL, NY, OK 1 each). Needs a refresh step and a renewal grace rule before then.
 2. Florida: the DBPR extract now returns a Cloudflare bot challenge, so FL cannot refresh and its lapse signal goes stale.
 3. Seven live places stored with region NJ are in Manhattan; their region needs correcting (5 then link to NY licences).
+
+## Gap states (second look, 5 Dec 2026)
+
+Research on the states where live places were still unlinked, read only, one request a second, MezcalomanoBot.
+
+| State | Source | Verdict |
+|---|---|---|
+| WI | Department of Revenue retail licence search (JSON behind revenue.wi.gov search page), statewide | added (Milwaukee stays on the city list) |
+| AZ | City of Phoenix liquor map service (maps.phoenix.gov LIQUOR_RACMap, hourly), Phoenix only | added; looks incomplete (Dahlia, Upstairs at Flint absent) |
+| FL | DBPR retail extract, Cloudflare check for scripts | a copy saved by hand as manual/FL.csv now wins |
+| IN | ATC permit database (Tableau crosstab download) | browser only, not added |
+| MA | ABCC ePLACE portal "Download Results" | browser only, not added |
+| TN | TABC RLPS search by county and type | browser search only |
+| LA | New Orleans Alcohol Beverage Outlets (data.nola.gov) | stale since Aug 2025, no spirits split: not added |
+| RI | Providence Active Business Licenses | frozen since Dec 2021: not added |
+| IL (suburbs), MN, NV (outside Las Vegas), NC, UT, AL, NM, AR, KS, DE, ID, HI | none, lookups one at a time, paid, or records requests | none |
+
+Read-only match on 5 Dec: WI 1 of 4 (Badger Liquor, 402 State St, Madison), AZ 2 of 13 (BARCOA Agaveria, Vecina).
+The other 3 WI places (Green Bay, Fond du Lac, Eau Claire) are Badger Liquor wholesale warehouses, not shops open to the public.
+8 AZ places are outside Phoenix; Dahlia Tapas Tequila & Wine, Upstairs at Flint and The Mission (Scottsdale) are not on the list.
