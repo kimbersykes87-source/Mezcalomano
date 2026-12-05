@@ -4,7 +4,7 @@
  *
  * Reads a finals folder (e.g. D:\Claude\Mezcalomano\exports\TikTok_2026-12-03), uploads each video of one version,
  * its _clean twin and its per-beat review stills to the Cloudflare R2 bucket behind media.mezcalomano.com, then writes
- * the round and its videos to Supabase (tables from migration 20261205120000_social_review.sql).
+ * the round and its videos to Supabase (tables from migration 20261205112630_social_review.sql).
  *
  * Expects, for version v02:
  *   MZM_TT_01_jabali-wild-boar_v02.mp4         the video reviewed (voiceover version)

@@ -10,7 +10,7 @@ All notable changes to the Mezcalómano marketing site project.
   hashtags or voiceover, edit and tick comments done, then Approve or Needs changes. Either approval is enough unless the
   other marks Needs changes. When every video is decided the feedback is emailed once to `SOCIAL_REVIEW_EMAIL_TO` as a
   brief to paste into Claude Code; Copy as Claude brief and Send again on the page.
-- Tables `social_review_rounds`, `social_review_videos`, `social_review_comments` (migration `20261205120000_social_review.sql`).
+- Tables `social_review_rounds`, `social_review_videos`, `social_review_comments` (migration `20261205112630_social_review.sql`).
 - `npm run review:upload`: uploads a finals folder (videos, clean twins, beat stills) to R2 under media.mezcalomano.com and adds the round.
 - Apps Script sender: Script property `ALLOWED_EXTRA_TO` allows recipients outside mezcalomano.com.
 

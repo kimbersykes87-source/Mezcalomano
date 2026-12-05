@@ -16,7 +16,7 @@ import {
 
 /**
  * Social Content review, server side (service role). Data: social_review_rounds, _videos, _comments
- * (migration 20261205120000_social_review.sql). Rounds and videos come from scripts/social-review/upload-round.mjs.
+ * (migration 20261205112630_social_review.sql). Rounds and videos come from scripts/social-review/upload-round.mjs.
  *
  * Who is reviewing: the admin has one shared login, so the page asks "Kimber or Siona?" and keeps the answer in the
  * mm_reviewer cookie (decided 2026-12-05). It labels comments and decisions; it is not a security boundary.
