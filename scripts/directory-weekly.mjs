@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { loadVenueShops, runVenueMatch, selectProposals } from "./lib/venue-match.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -374,6 +375,48 @@ async function main() {
     }
   }
 
+  // 4b. venue data (Monday): shops from the venues database that the catalog scan above does not read.
+  // Read only. Candidates are checked (page loads, in stock, right producer and agave, ships to the
+  // US) before they become suggestions; shops that fail a check are listed in the report, not proposed.
+  let venueMatch = null;
+  const newHosts = [];
+  if (MODE === "monday" && !args.includes("--no-venues") && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const shops = await loadVenueShops({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY });
+      const catalogHosts = new Set(CATALOGS.shops.map((x) => x.host.replace(/^www\./, "")));
+      const pk = (n) => producerKey(canonicalProducer(n));
+      const m = await runVenueMatch({
+        dir, shops,
+        deps: { speciesOf, matchProducer: makeProducerMatcher(dir), canonicalProducer, producerKey: pk, catalogHosts, usHosts: US_HOSTS, UA },
+      });
+      // Count what the catalog suggestions already add, and the links they already swap.
+      const swapped = new Set(suggestions.filter((x) => x.action === "swap").map((x) => `${x.slug}|${x.from}`));
+      const failingUrls = new Set(check.results.filter((r) => failing(r)).map((r) => `${r.slug}|${r.url}`).filter((k) => !swapped.has(k)));
+      const view = dir.species.map((sp) => ({
+        slug: sp.slug,
+        pairs: [...sp.pairs, ...suggestions.filter((x) => x.slug === sp.slug && x.action === "add").map((x) => ({ producer: x.producer, url: x.to }))],
+      }));
+      const picked = selectProposals({
+        species: view, candidates: m.candidates, failingUrls, isUs: (u) => isUs(u) || m.candidates.some((c) => c.newHost && cleanUrl(c.url) === cleanUrl(u)),
+        cleanUrl, producerKey: pk, perProducer: 3, maxUs: CATALOGS.maxUsLinksPerSpecies || 5,
+      });
+      for (const c of picked) {
+        const sp = dir.species.find((x) => x.slug === c.slug);
+        suggestions.push({ action: c.action, species: sp.name, slug: c.slug, producer: c.producerName, from: c.from, to: c.url, title: c.title, shop: c.shop, price: c.price, source: "venue", newHost: c.newHost ? c.host : undefined });
+        if (c.newHost && !newHosts.includes(c.host)) newHosts.push(c.host);
+      }
+      venueMatch = { stats: m.stats, proposed: picked.length, flagged: m.flagged, newBrandLeads: m.newBrandLeads };
+    } catch (e) {
+      console.error("venue match skipped:", e.message);
+      venueMatch = { error: e.message };
+    }
+  }
+  if (newHosts.length) {
+    const shopsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "us-shops.json"), "utf8"));
+    shopsFile.hosts = [...new Set([...shopsFile.hosts, ...newHosts])].sort();
+    fs.writeFileSync(path.join(OUT, "us-shops.json"), JSON.stringify(shopsFile, null, 2) + "\n");
+  }
+
   // 5. coverage after automatic fixes
   const coverage = dir.species.map((sp) => {
     const us = sp.pairs.filter((p) => isUs(p.url) && !failing(byKey.get(`${sp.slug}|${p.url}`) || { verdict: "OK", note: "" }));
@@ -406,7 +449,7 @@ async function main() {
     autoChanges, urgent, suggestions, firstStrike,
     noUs: coverage.filter((c) => c.us.length === 0).map((c) => c.species),
     oneUs: coverage.filter((c) => c.us.length === 1).map((c) => `${c.species} (${c.us[0]})`),
-    blocked, catalogProducts: catalog.length,
+    blocked, catalogProducts: catalog.length, venueMatch, newHosts,
     suspendedHosts: [...suspended.values()],
   };
   fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
@@ -455,6 +498,17 @@ function toMarkdown(r) {
     L.push(`## Check by hand (${r.blocked.length} links on shops that block automated checks)`, "");
     for (const b of r.blocked) L.push(`- ${b.species}, ${b.producer}: ${b.url}`);
     L.push("");
+  }
+  if (r.venueMatch) {
+    const v = r.venueMatch;
+    L.push("", "### Venue data matches", "");
+    if (v.error) L.push(`Venue matching did not run: ${v.error}`);
+    else {
+      L.push(`${v.stats.shopsConsidered} shops from the venues database looked at, ${v.stats.shopsRead} catalogs read, ${v.proposed} links proposed.${v.stats.stoppedEarly ? " Stopped early at the time budget." : ""}`);
+      if (r.newHosts?.length) L.push("", `Shop hosts added to data/us-shops.json in the pull request: ${r.newHosts.join(", ")}`);
+      if (v.flagged.length) { L.push("", "Checked and NOT proposed (flagged for a person):", ""); for (const f of v.flagged.slice(0, 40)) L.push(`- ${f.shop} (${f.state || "US"}, ${f.host}): ${f.reason}`); }
+      if (v.newBrandLeads.length) { L.push("", "Bottles from producers the directory does not list yet (leads for Siona, not proposed):", ""); for (const b of v.newBrandLeads.slice(0, 15)) L.push(`- ${b.species}: [${b.title}](${b.url}) at ${b.shop}`); }
+    }
   }
   return L.join("\n");
 }

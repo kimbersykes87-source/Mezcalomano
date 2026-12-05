@@ -59,6 +59,11 @@ jobs:
 
       - name: Check links, scan US shops, fix what failed twice
         id: run
+        env:
+          # Read only: the venue matching step SELECTs from the venues tables to decide which
+          # shops to look at. It writes nothing to the database.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
@@ -108,6 +113,8 @@ jobs:
           git switch -q -C bot/directory-suggestions
           cp .bot/suggestions.csv "data/Species_Final - Website.csv"
           git add "data/Species_Final - Website.csv"
+          # New shop hosts found through the venue data ship in the same pull request as the links.
+          if [ -f .bot/us-shops.json ]; then cp .bot/us-shops.json data/us-shops.json; git add data/us-shops.json; fi
           git commit -q -m "Directory: suggested US listings ($(date -u +%F))"
           git push -q -f origin bot/directory-suggestions
           {
@@ -115,6 +122,8 @@ jobs:
             echo
             echo "To drop a suggestion before merging, edit \`data/Species_Final - Website.csv\` in this pull request, or reply here."
             echo
+            NH=$(jq -r '(.newHosts // []) | join(", ")' .bot/report.json)
+            if [ -n "$NH" ]; then echo "Also adds these shop hosts to \`data/us-shops.json\` (found through the venue data): $NH"; echo; fi
             echo "| Species | Change | Producer | Bottle | Shop | Price |"
             echo "|---|---|---|---|---|---|"
             jq -r '.suggestions[] | "| \(.species) | \(if .action == "add" then "Add" else "Move to US shop" end) | \(.producer) | [\(.title | gsub("\\|"; "/"))](\(.to)) | \(.shop) | $\(.price | floor) |"' .bot/report.json
