@@ -11,6 +11,7 @@ const PAGES = [
   { href: "/admin/social", label: "Social Media", match: "social" },
   { href: "/admin/qr", label: "Box QR", match: "qr" },
   { href: "/admin/venues/review", label: "Venues review", match: "venues/review" },
+  { href: "/admin/social-review", label: "Social review", match: "social-review" },
 ] as const;
 
 /** Page switcher at the top of every dashboard page (hidden on the login page). */
