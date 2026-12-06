@@ -1,4 +1,16 @@
 {
-  "updated": "2026-12-04T06:50:27.498Z",
-  "links": {}
+  "updated": "2026-12-06T17:14:45.148Z",
+  "links": {
+    "madrecuixe|https://gomadreshop.com/products/neta-madrecuixe-cap": {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Neta",
+      "url": "https://gomadreshop.com/products/neta-madrecuixe-cap",
+      "firstFailed": "2026-12-06",
+      "lastFailed": "2026-12-06",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Neta - Madrecuixe Capón\" is sold out"
+    }
+  }
 }
