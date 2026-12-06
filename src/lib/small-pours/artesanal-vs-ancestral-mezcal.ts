@@ -73,7 +73,7 @@ export const artesanalVsAncestralMezcal: PostEntry = {
       },
       {
         type: "p",
-        text: "Artesanal keeps traditional methods but allows more choice of tools (section 4.4.2). A maker might cook in a pit or a elevated stone basin, crush with mauls, a tahona, a mill or a shredder, ferment in stone, earth, wood, clay or animal skins with the agave fiber in or out, and distill over direct fire in a copper or clay still. It sits between the widest category and the strict ancestral one."
+        text: "Artesanal keeps traditional methods but allows more choice of tools (section 4.4.2). A maker might cook in a pit or an elevated stone basin, crush with mauls, a tahona, a mill or a shredder, ferment in stone, earth, wood, clay or animal skins with the agave fiber in or out, and distill over direct fire in a copper or clay still. It sits between the widest category and the strict ancestral one."
       },
       {
         type: "p",
