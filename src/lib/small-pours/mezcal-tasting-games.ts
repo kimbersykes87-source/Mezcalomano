@@ -11,10 +11,10 @@ export const mezcalTastingGames: PostEntry = {
   status: "draft",
   updated: "2026-10-31",
   image: {
-    src: "/assets/photography/about-hero-2026-10-20-1200.jpg",
-    alt: "The Mezcalómano Discovery Deck box beside four agave cards laid out in a row on a wood table.",
-    width: 1200,
-    height: 504,
+    src: "/small-pours/mezcal-tasting-games-hero.webp",
+    alt: "Overhead view of eight Discovery Deck agave cards laid face up between three glasses of mezcal.",
+    width: 2400,
+    height: 1000,
   },
   body: [
     { type: "h2", text: "What do you need to play?" },

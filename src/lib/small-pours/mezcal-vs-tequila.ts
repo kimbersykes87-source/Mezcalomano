@@ -11,10 +11,10 @@ export const mezcalVsTequila: PostEntry = {
   status: "draft",
   updated: "2026-11-09",
   image: {
-    src: "/assets/photography/about-tile-2-pit.jpg",
-    alt: "A guide explaining the stone roasting pit at a palenque in Oaxaca.",
-    width: 1200,
-    height: 900,
+    src: "/small-pours/mezcal-vs-tequila-hero.webp",
+    alt: "The Weber Azul and Espadín cards from the Discovery Deck side by side on a wooden table.",
+    width: 2400,
+    height: 1000,
   },
   body: [
     { type: "h2", text: "What is the main difference between mezcal and tequila?" },

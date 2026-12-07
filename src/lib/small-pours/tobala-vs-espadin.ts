@@ -11,10 +11,10 @@ export const tobalaVsEspadin: PostEntry = {
   status: "draft",
   updated: "2026-11-09",
   image: {
-    src: "/assets/photography/about-tile-4-agave.jpg",
-    alt: "Rows of agave growing on a hillside in the Oaxacan highlands.",
-    width: 1200,
-    height: 900,
+    src: "/small-pours/tobala-vs-espadin-hero.webp",
+    alt: "The Tobalá and Espadín cards from the Discovery Deck side by side below a glass of clear mezcal on a wooden table.",
+    width: 2400,
+    height: 1000,
   },
   body: [
     { type: "h2", text: "What is the difference between Tobalá and espadín?" },

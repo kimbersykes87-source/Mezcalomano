@@ -11,10 +11,10 @@ export const wormInMezcal: PostEntry = {
   status: "draft",
   updated: "2026-10-31",
   image: {
-    src: "/assets/photography/about-tile-4-agave.jpg",
-    alt: "Rows of agave growing on a hillside in the Oaxacan highlands.",
-    width: 1200,
-    height: 900,
+    src: "/small-pours/worm-in-mezcal-hero.webp",
+    alt: "Three copitas of mezcal with sal de gusano rims, orange slices and an agave leaf on a wooden board.",
+    width: 2400,
+    height: 1000,
   },
   body: [
     { type: "h2", text: "Why is there a worm in some mezcal?" },
