@@ -7,8 +7,11 @@ import { analyzeMenu } from "./extract.mjs";
 import { aliasNeedsContext } from "./aliases.mjs";
 import { foldAccents } from "./text.mjs";
 
-export const MAX_CATALOG_PAGES = 8;
-const MEZCAL_RE = /\bmezcal(es)?\b|\bagave spirit|\bdestilado de agave\b/;
+// Big shops list thousands of products (Leon & Son: over 2,000); 40 pages of 250 reads up to 10,000.
+export const MAX_CATALOG_PAGES = 40;
+// 429 backoff: wait Retry-After (or these defaults, in seconds), at most this many times per page.
+export const BACKOFF_SECONDS = [5, 15, 45];
+const MEZCAL_RE = /\bmezcal(es)?\b|\bmescal\b|\braicilla\b|\bagave spirit|\bdestilado de agave\b/;
 const TEQUILA_ONLY_RE = /\btequila\b/;
 
 // Brand names that contain a species word. Removed from the title before matching. Extend by editing.
@@ -25,6 +28,7 @@ export function normalizeProducts(json, platform) {
       tags: Array.isArray(p.tags) ? p.tags.join(" ") : String(p.tags ?? ""),
       vendor: String(p.vendor ?? ""),
       available: (p.variants ?? []).some((v) => v.available !== false),
+      url: p.handle ? `/products/${p.handle}` : "",
       price: p.variants?.[0]?.price ? `$${p.variants[0].price}` : "",
     }));
   }
@@ -33,8 +37,16 @@ export function normalizeProducts(json, platform) {
       title: String(p.name ?? ""),
       type: (p.categories ?? []).map((c) => c.name).join(" "),
       tags: (p.tags ?? []).map((t) => t.name).join(" "),
-      vendor: "", available: p.is_in_stock !== false,
+      vendor: "", available: p.is_in_stock !== false, url: String(p.permalink ?? ""),
       price: p.prices?.price ? `$${(Number(p.prices.price) / 10 ** (p.prices.currency_minor_unit ?? 2)).toFixed(2)}` : "",
+    }));
+  }
+  if (platform === "lightspeed") {
+    // Lightspeed eCom collection JSON (?format=json): collection.products is an object keyed by id.
+    return Object.values(json?.collection?.products ?? {}).map((p) => ({
+      title: String(p.fulltitle || p.title || ""), type: "", tags: "",
+      vendor: typeof p.brand === "object" ? String(p.brand?.title ?? "") : "",
+      available: p.available !== false, price: p.price?.price ? `$${p.price.price}` : "", url: String(p.url ?? ""),
     }));
   }
   return [];
@@ -56,13 +68,18 @@ export function analyzeCatalog(products, table) {
   const mezcal = products.filter(isMezcalProduct);
   const lines = ["## Mezcal", ...mezcal.map((p) => `${stripBrands(p.title).replace(/\s+/g, " ").trim()} ${p.price}`.trim())];
   const result = analyzeMenu({ text: lines.join("\n"), format: "html" }, table);
-  const byTitle = new Map(mezcal.map((p) => [stripBrands(p.title).replace(/\s+/g, " ").trim(), p]));
+  // Same title listed twice (sizes, a sold out copy): keep the one that can be bought.
+  const byTitle = new Map();
+  for (const p of mezcal) {
+    const k = stripBrands(p.title).replace(/\s+/g, " ").trim();
+    if (!byTitle.has(k) || (!byTitle.get(k).available && p.available)) byTitle.set(k, p);
+  }
   result.claims = result.claims.map((c) => {
     const product = byTitle.get(c.line_text?.replace(/\s+\$[\d.]+$/, ""));
     const weakWord = aliasNeedsContext(c.matched_alias) && !SPIRIT_SIGNAL_RE.test(foldAccents(c.line_text ?? ""));
     return {
       ...c, source_kind: "catalog_product", product_available: product?.available ?? null,
-      vendor: product?.vendor || null,
+      vendor: product?.vendor || null, product_title: product?.title ?? null, product_url: product?.url || null,
       counts: c.counts && !weakWord, confidence: weakWord ? "weak" : c.confidence,
       reasons: weakWord ? [...c.reasons, "everyday_word_no_spirit_signal"] : c.reasons,
     };
@@ -105,6 +122,11 @@ export function detectPlatform(html) {
   const h = String(html ?? "");
   if (/cdn\.shopify\.com|Shopify\.theme|myshopify\.com/i.test(h)) return "shopify";
   if (/wp-content\/plugins\/woocommerce|woocommerce/i.test(h)) return "woocommerce";
+  if (/cdn\.shoplightspeed\.com|seoshop\.net|webshopapp\.com/i.test(h)) return "lightspeed";
+  if (/cdn\d*\.bigcommerce\.com|BCData|stencil-utils/i.test(h)) return "bigcommerce";
+  // Varietal listings (frootbat.com): /varietals/<id>/<name> category pages with ?page=N.
+  if (/href=["'][^"']*\/varietals\/\d+\/[a-z-]+["'?]/i.test(h)) return "varietals";
+  if (/static\.wixstatic\.com|static\.parastorage\.com|<meta[^>]+generator[^>]+Wix\.com/i.test(h)) return "wix";
   return null;
 }
 
@@ -115,7 +137,7 @@ export function catalogUrls(origin, platform, page = 1) {
 }
 
 /** Fetch a store catalog politely (robots.txt, 1 request per second per host, page cap). */
-export async function fetchCatalog(siteUrl, politeGet) {
+export async function fetchCatalog(siteUrl, politeGet, opts = {}) {
   const u = new URL(/^https?:/.test(siteUrl) ? siteUrl : `https://${siteUrl}`);
   // Listed sites are often http or missing www; try the likely variants once before giving up.
   const variants = [...new Set([u.origin, `https://${u.host}`, `https://${u.host.replace(/^www\./, "")}`, `https://www.${u.host.replace(/^www\./, "")}`])];
@@ -126,7 +148,7 @@ export async function fetchCatalog(siteUrl, politeGet) {
     home = h;
     if (["robots", "noindex", "blocked"].includes(h.reason)) break;
   }
-  if (!home.ok) return { ok: false, reason: home.reason };
+  if (!home.ok) return { ok: false, reason: home.reason, botCheck: home.botCheck };
   let platform = detectPlatform(home.text);
   if (!platform) {
     // Custom domains and headless themes hide the platform marker; probe the public product list directly.
@@ -138,16 +160,38 @@ export async function fetchCatalog(siteUrl, politeGet) {
       } catch { /* not JSON */ }
     }
   }
-  if (!platform) return { ok: false, reason: "no_catalog" };
+  // No JSON product list: the home page and platform go back so shop_range.mjs can read listing pages instead.
+  if (!platform || !catalogUrls(origin, platform, 1)) return { ok: false, reason: "no_catalog", platform, origin, home };
+  const r = await readCatalogPages(origin, platform, politeGet, opts);
+  return { ...r, origin, home, platform };
+}
+
+const sleepMs = (ms) => new Promise((res) => setTimeout(res, ms));
+
+/** One page, backing off on 429 (Retry-After, else BACKOFF_SECONDS). Bot checks and other failures return at once. */
+export async function getWithBackoff(url, politeGet, sleep = sleepMs) {
+  let res = await politeGet(url);
+  for (const wait of BACKOFF_SECONDS) {
+    if (res.ok || res.status !== 429 || res.botCheck) return res;
+    await sleep(1000 * Math.min(120, res.retryAfter ?? wait));
+    res = await politeGet(url);
+  }
+  return res;
+}
+
+/** Every page of a Shopify or WooCommerce product list, up to MAX_CATALOG_PAGES. */
+export async function readCatalogPages(origin, platform, politeGet, { sleep = sleepMs, maxPages = MAX_CATALOG_PAGES } = {}) {
   const products = [];
-  for (let page = 1; page <= MAX_CATALOG_PAGES; page++) {
-    const res = await politeGet(catalogUrls(origin, platform, page));
-    if (!res.ok) { if (page === 1) return { ok: false, reason: res.reason }; break; }
+  let truncated = false;
+  for (let page = 1; page <= maxPages; page++) {
+    const res = await getWithBackoff(catalogUrls(origin, platform, page), politeGet, sleep);
+    if (!res.ok) { if (page === 1) return { ok: false, reason: res.reason, botCheck: res.botCheck }; truncated = true; break; }
     let json;
     try { json = JSON.parse(res.text ?? res.body.toString("utf8")); } catch { if (page === 1) return { ok: false, reason: "parse_error" }; break; }
     const batch = normalizeProducts(json, platform);
     products.push(...batch);
     if (batch.length < (platform === "shopify" ? 250 : 100)) break;
+    if (page === maxPages) truncated = true;
   }
-  return { ok: true, platform, products };
+  return { ok: true, platform, products, truncated };
 }

@@ -10,9 +10,10 @@ import Papa from "papaparse";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { politeGet } from "./lib/http.mjs";
-import { analyzeCatalog, fetchCatalog, normalizeProducts } from "./lib/catalog.mjs";
+import { analyzeCatalog, normalizeProducts } from "./lib/catalog.mjs";
 import { analyzeSlugs, fetchSitemapUrls } from "./lib/sitemap.mjs";
 import { readVenueMenus } from "./lib/menu_reader.mjs";
+import { countClaims, fetchShopRange, rangeEvidence, summarizeRange } from "./lib/shop_range.mjs";
 import { htmlToText } from "./lib/text.mjs";
 import { fetchWarcRecord } from "./lib/ccarchive.mjs";
 
@@ -27,12 +28,8 @@ for (const f of fs.readdirSync(DIR).filter((x) => /^hits_\d+\.csv$/.test(x))) hi
 const root = (w) => { try { const p = new URL(/^https?:/.test(w) ? w : `https://${w}`).hostname.toLowerCase().replace(/^www\./, "").split("."); if (/(myshopify|square|wixsite|business|godaddysites|weebly)$/.test(p.at(-2) ?? "")) return p.join("."); const two = p.length > 2 && p.at(-1).length === 2 && /^(co|com|gob|gov|org|net|edu|ac)$/.test(p.at(-2)); return p.slice(two ? -3 : -2).join("."); } catch { return null; } };
 const STORE_HINT = /(store|liquor|beverage|wine|spirits|bottle|cellar)/i;
 
-function countFrom(result) {
-  const counted = result.claims.filter((c) => c.counts && !c.angustifolia_variant);
-  const species = new Set(counted.map((c) => c.species_slug || c.species_group));
-  const lines = new Set(counted.map((c) => c.line_text));
-  return { species: [...species], products: lines.size, lines: [...lines].slice(0, 8) };
-}
+// Groups (cuishe_group) never count as an agave; karwinskii names count one by one.
+const countFrom = countClaims;
 
 const out = [];
 let i = 0;
@@ -45,8 +42,10 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const rec = { domain: l.domain, type: isStore ? "store" : "bar_or_restaurant", where: l.overture_where || l.pilot_states, licence: l.pilot_licences > 0, evidence: null };
     try {
       if (isStore) {
-        const c = await fetchCatalog(site, politeGet);
-        if (c.ok) rec.evidence = { via: `live_${c.platform}`, ...countFrom(analyzeCatalog(c.products, table)) };
+        // The whole mezcal range of the shop, not only the page it lands on (lib/shop_range.mjs).
+        const range = await fetchShopRange(site, politeGet);
+        if (range.ok) rec.evidence = rangeEvidence(range, summarizeRange(range.products, table));
+        else if (range.botCheck) rec.skipped = "bot_check";
         if (!rec.evidence || rec.evidence.species.length < 2) {
           const s = await fetchSitemapUrls(site, politeGet);
           if (s.ok) { const e = { via: "live_sitemap", ...countFrom(analyzeSlugs(s.urls, table).result) }; if (!rec.evidence || e.species.length > rec.evidence.species.length) rec.evidence = e; }

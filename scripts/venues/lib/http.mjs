@@ -36,6 +36,23 @@ async function robotsFor(url) {
   return groups;
 }
 
+// Interstitial pages served instead of the site (Cloudflare "Just a moment...", "Attention Required!").
+export const BOT_CHECK_PAGE = /<title>\s*(just a moment\.*|attention required! \| cloudflare|access denied|please wait\.*)\s*<\/title>|window\._cf_chl_opt|cf-browser-verification/i;
+
+/** True when the response is a bot check (Cloudflare marks challenges with cf-mitigated). */
+export function isBotCheck(status, headers) {
+  const get = (k) => (typeof headers?.get === "function" ? headers.get(k) : headers?.[k]) ?? "";
+  return /challenge/i.test(get("cf-mitigated"));
+}
+
+/** Retry-After as seconds (number or HTTP date); null when absent or unreadable. */
+export function retryAfterSeconds(value, now = Date.now()) {
+  if (!value) return null;
+  if (/^\d+$/.test(value.trim())) return Number(value.trim());
+  const t = Date.parse(value);
+  return Number.isNaN(t) ? null : Math.max(0, Math.round((t - now) / 1000));
+}
+
 /**
  * Fetch one page politely.
  * @returns {{ok:boolean, reason?:string, status?:number, contentType?:string, body?:Buffer, text?:string, etag?:string, lastModified?:string, notModified?:boolean}}
@@ -55,12 +72,17 @@ export async function politeGet(url, { etag, lastModified } = {}) {
     return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error" };
   }
   if (res.status === 304) return { ok: true, notModified: true, status: 304 };
-  if ([401, 403, 429].includes(res.status)) return { ok: false, reason: "blocked", status: res.status };
+  // A Cloudflare (or similar) bot check is a block: recorded and skipped, never worked around.
+  if (isBotCheck(res.status, res.headers)) return { ok: false, reason: "blocked", botCheck: true, status: res.status };
+  // 429 carries Retry-After so a caller reading many pages can back off and try again later.
+  if (res.status === 429) return { ok: false, reason: "blocked", status: 429, retryAfter: retryAfterSeconds(res.headers.get("retry-after")) };
+  if ([401, 403].includes(res.status)) return { ok: false, reason: "blocked", status: res.status };
   if (!res.ok) return { ok: false, reason: "parse_error", status: res.status };
   const contentType = res.headers.get("content-type") || "";
   const body = Buffer.from(await res.arrayBuffer());
   const isText = /text\/html|text\/plain|xml/.test(contentType) || contentType === "";
   const text = isText ? body.toString("utf8") : undefined;
+  if (text && BOT_CHECK_PAGE.test(text.slice(0, 4000))) return { ok: false, reason: "blocked", botCheck: true, status: res.status };
   if (hasNoindex(res.headers, text)) return { ok: false, reason: "noindex", status: res.status };
   return {
     ok: true, status: res.status, contentType, body, text,
