@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { LinkRow, PageData, SuggestionRow } from "@/lib/directory-admin";
+import { shopClashes, type LinkRow, type PageData, type SuggestionRow } from "@/lib/directory-admin";
 
 type Choice = "keep" | "drop";
 type LinkResult = "ok" | "sold_out" | "gone";
@@ -14,6 +14,7 @@ function dropReasons(s: SuggestionRow): string[] {
   if (s.listedUs.length) r.push(`${s.producer} already has a US buy link for ${s.species}`);
   if (s.sameBatch) r.push(`another ${s.producer} bottle for ${s.species} is suggested above`);
   if (s.smallBottle) r.push("small bottle");
+  if (s.sameShopListed) r.push(`${s.producer} is already listed at this shop for ${s.species}: only one link per shop`);
   return r;
 }
 
@@ -37,6 +38,8 @@ function Suggestions({ data }: { data: PageData }) {
   const [result, setResult] = useState<{ ok: boolean; text: string; link?: string } | null>(null);
   const keep = items.filter((s) => choice[s.id] === "keep");
   const drop = items.filter((s) => choice[s.id] === "drop");
+  // Two kept bottles from one producer at one shop would stop the whole batch going live (the seeder refuses it).
+  const clashes = shopClashes(keep, () => []);
 
   if (!data.pr) return <p className="adm-empty">No suggestions waiting. The next Monday scan opens a new batch if it finds any.</p>;
   if (!items.length)
@@ -113,6 +116,7 @@ function Suggestions({ data }: { data: PageData }) {
                   )}
                   {s.limited && <div>limited release, may sell out soon</div>}
                   {s.live && <div className="adm-ok">already live</div>}
+                  {clashes.has(s.id) && <div className="adm-err">{clashes.get(s.id)}</div>}
                 </td>
                 <td>
                   <div className="dr-toggle" role="group" aria-label={`Decision for ${s.title}`}>
@@ -122,7 +126,7 @@ function Suggestions({ data }: { data: PageData }) {
                         type="button"
                         className={`adm-btn${choice[s.id] === c ? " on" : ""}`}
                         aria-pressed={choice[s.id] === c}
-                        disabled={busy || finished}
+                        disabled={busy || finished || (c === "keep" && s.sameShopListed)}
                         onClick={() => setChoice((x) => ({ ...x, [s.id]: c }))}
                       >
                         {c === "keep" ? "Keep" : "Drop"}
@@ -136,9 +140,10 @@ function Suggestions({ data }: { data: PageData }) {
         </tbody>
       </table>
       <div className="vr-actions dr-apply">
-        <button className="adm-btn adm-btn-primary" disabled={busy || finished} onClick={apply}>
+        <button className="adm-btn adm-btn-primary" disabled={busy || finished || clashes.size > 0} onClick={apply}>
           {busy ? "Applying..." : `Apply: keep ${keep.length}, drop ${drop.length}`}
         </button>
+        {clashes.size > 0 && <span className="adm-err">Apply is off until each shop has one bottle per producer (rows in red).</span>}
         {data.waiting && !result && (
           <span className="adm-ok">Saved. Waiting to go live (a GitHub job picks this up every 15 minutes).</span>
         )}

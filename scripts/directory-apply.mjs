@@ -38,6 +38,8 @@ const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const toSlug = (n) => norm(n).trim().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "");
 const cleanUrl = (u) => { try { const x = new URL(u); return `${x.origin}${x.pathname}`.replace(/\/$/, ""); } catch { return u; } };
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+// The seeder's duplicate_producer rule: one producer twice on an agave only with links on different shops.
+const shopKey = (producer, url) => `${norm(producer).replace(/\s+/g, " ").trim()}|${host(url).toLowerCase()}`;
 
 // Same CSV handling as scripts/directory-weekly.mjs, so the file comes back byte for byte apart from the edits.
 function parseCsv(text) {
@@ -83,6 +85,9 @@ async function prepare() {
     const sp = species.find((s) => s.slug === d.species_slug);
     if (!sp) { skipped.push(`${d.species}, ${d.producer}: species not found`); continue; }
     if (sp.pairs.some((p) => cleanUrl(p.url) === cleanUrl(d.url))) { skipped.push(`${d.species}, ${d.producer}: already listed`); continue; }
+    // Never write what the seeder refuses: it would stop every other kept link going live too.
+    const clash = sp.pairs.find((p) => p.url !== d.from_url && shopKey(p.producer, p.url) === shopKey(d.producer, d.url));
+    if (clash) { skipped.push(`${d.species}, ${d.producer}: already listed at ${host(d.url)} (${clash.url}), one link per shop`); continue; }
     const old = d.from_url ? sp.pairs.find((p) => p.url === d.from_url) : null;
     if (old) old.url = d.url;
     else sp.pairs.push({ producer: d.producer, url: d.url });

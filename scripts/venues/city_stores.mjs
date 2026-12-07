@@ -10,7 +10,7 @@ import path from "node:path";
 import Papa from "papaparse";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { politeGet } from "./lib/http.mjs";
-import { analyzeCatalog, fetchCatalog } from "./lib/catalog.mjs";
+import { countClaims, fetchShopRange, rangeEvidence, summarizeRange } from "./lib/shop_range.mjs";
 import { analyzeSlugs, fetchSitemapUrls } from "./lib/sitemap.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { htmlToText } from "./lib/text.mjs";
@@ -46,12 +46,8 @@ for (const r of rows) {
   if (!jobs.has(host)) jobs.set(host, { host, site: `https://${u.hostname}`, name: r.name, locality: r.city, category: r.category, place_id: r.id });
 }
 
-function countFrom(result) {
-  const counted = result.claims.filter((c) => c.counts && !c.angustifolia_variant);
-  const species = new Set(counted.map((c) => c.species_slug || c.species_group));
-  const lines = new Set(counted.map((c) => c.line_text));
-  return { species: [...species], products: lines.size, lines: [...lines].slice(0, 8) };
-}
+// Groups (cuishe_group) never count as an agave; karwinskii names count one by one.
+const countFrom = countClaims;
 
 // Deep mode: a ready store list from deep_jobs.py (radius sweep), written to stores_<City>_deep.json.
 const DEEP = process.env.STORES_JSON;
@@ -66,8 +62,10 @@ await Promise.all(Array.from({ length: Number(process.env.STORE_CONC || 8) }, as
     const j = list[i++];
     const rec = { city: NATIONAL ? j.locality : cfg.city, state: cfg.state, locality: NATIONAL ? j.locality : locs.has((j.locality ?? "").toLowerCase()) ? j.locality : cfg.city, suburb: j.locality, host: j.host, name: j.name, category: j.category, place_id: j.place_id, checked_on: new Date().toISOString().slice(0, 10), evidence: null };
     try {
-      const c = await fetchCatalog(j.site, politeGet);
-      if (c.ok) rec.evidence = { via: `live_${c.platform}`, ...countFrom(analyzeCatalog(c.products, table)) };
+      // The whole mezcal range of the shop, not only the page it lands on (lib/shop_range.mjs).
+      const range = await fetchShopRange(j.site, politeGet);
+      if (range.ok) rec.evidence = rangeEvidence(range, summarizeRange(range.products, table));
+      else if (range.botCheck) { rec.skipped = "bot_check"; out.push({ ...rec, verified: false }); continue; }
       if (!rec.evidence || rec.evidence.species.length < 2) {
         const s = await fetchSitemapUrls(j.site, politeGet);
         if (s.ok) { const e = { via: "live_sitemap", ...countFrom(analyzeSlugs(s.urls, table).result) }; if (!rec.evidence || e.species.length > rec.evidence.species.length) rec.evidence = e; }

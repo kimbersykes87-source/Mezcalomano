@@ -39,6 +39,30 @@ const host = (u: string) => {
   }
 };
 export const reviewKey = (slug: string, url: string) => `${slug}|${cleanUrl(url)}`;
+/**
+ * The seeder's duplicate rule (scripts/lib/producer-data.mjs, duplicate_producer): one producer may appear twice on an
+ * agave only with links on different shops. Same name and same host is refused, and the whole seed stops.
+ */
+export const shopKey = (producer: string, url: string) => `${norm(producer).replace(/\s+/g, " ").trim()}|${host(url).toLowerCase()}`;
+
+/** Kept suggestions that would break that rule: against the agave's current links, and against each other. */
+export function shopClashes(
+  kept: { id: string; slug: string; producer: string; to: string; from?: string }[],
+  pairsOf: (slug: string) => { producer: string; url: string }[],
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const taken = new Set<string>();
+  for (const s of kept) {
+    const k = `${s.slug}|${shopKey(s.producer, s.to)}`;
+    const listed = pairsOf(s.slug).some(
+      (p) => p.url !== s.from && cleanUrl(p.url) !== cleanUrl(s.to) && shopKey(p.producer, p.url) === shopKey(s.producer, s.to),
+    );
+    if (listed) out.set(s.id, `${s.producer} is already listed at ${host(s.to)} for this agave`);
+    else if (taken.has(k)) out.set(s.id, `two ${s.producer} bottles at ${host(s.to)} for one agave: keep only one`);
+    else taken.add(k);
+  }
+  return out;
+}
 
 // ---------- CSV ----------
 function parseCsv(text: string): string[][] {
@@ -162,6 +186,8 @@ export type SuggestionRow = Suggestion & {
   listedOther: string[];
   /** An earlier suggestion in this batch is for the same producer and species. */
   sameBatch: boolean;
+  /** This producer already has a link at this same shop for the agave: keeping it would stop the seed. */
+  sameShopListed: boolean;
   smallBottle: boolean;
   limited: boolean;
   live: boolean;
@@ -263,6 +289,9 @@ export async function loadPage(db: SupabaseClient | null): Promise<PageData> {
         id: suggestionId(s),
         listedUs: listed.filter(isUs),
         listedOther: listed.filter((u) => !isUs(u)),
+        sameShopListed: (sp?.pairs ?? []).some(
+          (p) => p.url !== s.from && cleanUrl(p.url) !== cleanUrl(s.to) && shopKey(p.producer, p.url) === shopKey(s.producer, s.to),
+        ),
         sameBatch: seen.has(batchKey),
         smallBottle: /\b(50|100|200|375)\s?ml\b/i.test(s.title),
         limited: /\b(edition|limited|batch|lote)\b/i.test(s.title),
@@ -345,6 +374,13 @@ export async function applySuggestions(db: SupabaseClient, keep: string[], drop:
   const keepSet = new Set(keep.filter((id) => byId.has(id)));
   const dropSet = new Set(drop.filter((id) => byId.has(id) && !keepSet.has(id)));
   if (keepSet.size + dropSet.size !== byId.size) throw new Error("Decide every suggestion (Keep or Drop) before applying.");
+
+  // Refuse what the seeder would refuse, so one bad pair cannot stop the whole batch going live.
+  const csv = await ghFile(CSV_PATH, "main");
+  const dir = readDirectory(csv ?? "common_name,producers,producer_links\n");
+  const kept = [...keepSet].map((id) => ({ ...byId.get(id)!, id }));
+  const clashes = shopClashes(kept, (slug) => dir.species.find((x) => x.slug === slug)?.pairs ?? []);
+  if (clashes.size) throw new Error(`Not saved: ${[...clashes.values()].join("; ")}.`);
 
   const { data: waiting, error: readErr } = await db
     .from("directory_reviews")
