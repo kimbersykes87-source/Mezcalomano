@@ -247,8 +247,9 @@ export default function GiveawayReveal({ initialCode = "", preview = "" }: { ini
     <main className="gv-wrap">
       <header className="gv-head">
         <div className="gv-eyebrow">Mezcalómano x Mezcal Culture Giveaway</div>
-        {/* The headline itself carries the result, so the answer is the first thing read, not a line under the card. */}
-        <h1 className="gv-title">{r ? (r.won ? COPY.win : COPY.lose) : COPY.title}</h1>
+        {/* A winner's headline carries the result (they already have our email). A non-winner keeps "Did you win?" so the
+            animation is not spoiled; their line appears under the video once it has played (7 Dec, Kimber). */}
+        <h1 className="gv-title">{r?.won ? COPY.win : COPY.title}</h1>
         {!r && <p className="gv-intro">{COPY.intro}</p>}
       </header>
 
@@ -279,6 +280,7 @@ export default function GiveawayReveal({ initialCode = "", preview = "" }: { ini
             {preview && <span className="gv-tag">Rehearsal, results opened early</span>}
             {r && (
               <>
+                {!r.won && <h2>{COPY.lose}</h2>}
                 <p className="gv-card">{COPY.card(r.name)}</p>
                 {r.won && <p>{COPY.winSub}</p>}
                 {!r.won && r.code && (
