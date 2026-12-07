@@ -47,7 +47,7 @@ export async function GET(request: Request) {
     // A failure here must never stop the email, which then goes with the stored figures.
     // It waits at most 25 seconds, so a slow source can never push the send past the 60 second limit.
     await Promise.race([
-      collectDay(week.to, ["web_main", "web_shop", "shop", "email", "contact", "clicks"]),
+      collectDay(week.to, ["web_vercel", "web_main", "web_shop", "shop", "email", "contact", "clicks"]),
       new Promise((resolve) => setTimeout(resolve, 25_000)),
     ]).catch((err) => console.error("[weekly] Sunday re-collect failed:", err instanceof Error ? err.message : err));
     const sent = await sendWeekly(week);

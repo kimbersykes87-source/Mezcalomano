@@ -34,7 +34,22 @@ async function loadRows(from: string, to: string): Promise<Row[]> {
     out.push(...((data ?? []) as Row[]).map((r) => ({ ...r, value: Number(r.value) })));
     if (!data || data.length < 1000) break;
   }
-  return out;
+  return withSiteSource(out);
+}
+
+/**
+ * Headline source for mezcalomano.com: Vercel Web Analytics (`web_vercel`) since 2026-12-07, with
+ * Cloudflare (`web_main`) standing in on any day Vercel has no figures for (before the switch, or a day
+ * its collection failed). Read it as source `SITE`; `web_vercel` and `web_main` stay readable on their own.
+ */
+export const SITE = "site";
+
+function withSiteSource(rows: Row[]): Row[] {
+  const vercelDays = new Set(rows.filter((r) => r.source === "web_vercel").map((r) => r.day));
+  const site = rows
+    .filter((r) => (r.source === "web_vercel") || (r.source === "web_main" && !vercelDays.has(r.day)))
+    .map((r) => ({ ...r, source: SITE }));
+  return rows.concat(site);
 }
 
 export class Period {
@@ -138,8 +153,8 @@ export async function buildSummary(from: string, to: string, opts: { compare?: b
   });
 
   const headlines: Headline[] = [
-    flow("site_visits", "Site visits", "web_main", "visits"),
-    flow("site_views", "Site page views", "web_main", "page_views"),
+    flow("site_visits", "Site visits", SITE, "visits"),
+    flow("site_views", "Site page views", SITE, "page_views"),
     flow("shop_sessions", "Shop sessions", "shop", "sessions"),
     flow("orders", "Orders", "shop", "orders"),
     flow("units", "Decks sold", "shop", "units"),
