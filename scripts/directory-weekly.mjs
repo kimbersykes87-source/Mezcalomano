@@ -234,11 +234,50 @@ async function loadCatalogs(matchProducer = () => "") {
   return products;
 }
 
+// ---------- hand decisions from the admin Directory page ----------
+const HAND_OK_DAYS = 30;
+const HAND_FAIL_DAYS = 14;
+const reviewKey = (slug, url) => `${slug}|${cleanUrl(url)}`;
+
+/**
+ * The latest hand decision per link, from public.directory_reviews (admin Directory page).
+ * Read only. Without Supabase credentials, or if the table is missing, nothing changes.
+ *   handOk:   links the checker cannot open that were opened by hand and fine in the last 30 days.
+ *   handFail: links marked sold out or gone by hand in the last 14 days (fixed this run).
+ *   dropped:  suggestions dropped by hand, never suggested again for that species.
+ */
+async function loadReviews() {
+  const empty = { handOk: new Map(), handFail: new Map(), dropped: new Set(), error: null };
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key || args.includes("--no-reviews")) return empty;
+  try {
+    const q = "select=kind,species_slug,url,result,created_at&order=created_at.desc&limit=10000";
+    const r = await fetch(`${url.replace(/\/$/, "")}/rest/v1/directory_reviews?${q}`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rows = await r.json();
+    const seen = new Set();
+    for (const row of rows) {
+      const k = reviewKey(row.species_slug, row.url);
+      if (seen.has(`${row.kind}|${k}`)) continue; // newest first: only the latest decision counts
+      seen.add(`${row.kind}|${k}`);
+      const age = (NOW - Date.parse(row.created_at)) / DAY;
+      if (row.kind === "suggestion" && row.result === "dropped") empty.dropped.add(k);
+      if (row.kind === "link" && row.result === "ok" && age <= HAND_OK_DAYS) empty.handOk.set(k, row.created_at.slice(0, 10));
+      if (row.kind === "link" && row.result !== "ok" && age <= HAND_FAIL_DAYS) empty.handFail.set(k, { result: row.result, on: row.created_at.slice(0, 10) });
+    }
+  } catch (e) {
+    console.error("hand reviews skipped:", e.message);
+    empty.error = e.message;
+  }
+  return empty;
+}
+
 // ---------- main ----------
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const dir = loadDirectory();
   const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8")) : { links: {} };
+  const reviews = await loadReviews();
 
   // 1. link check
   let check;
@@ -247,6 +286,11 @@ async function main() {
     const tmp = path.join(OUT, "link-check.json");
     try { execFileSync(process.execPath, [path.join(__dirname, "check-producer-links.mjs"), "--json", tmp], { stdio: ["ignore", "ignore", "inherit"] }); } catch { /* exit 1 = problems found */ }
     check = JSON.parse(fs.readFileSync(tmp, "utf8"));
+  }
+  // A link marked sold out or gone by hand counts as failing, whatever the checker saw.
+  for (const r of check.results) {
+    const hf = reviews.handFail.get(reviewKey(r.slug, r.url));
+    if (hf) { r.verdict = "DEAD"; r.note = `marked ${hf.result === "gone" ? "gone" : "sold out"} by hand on ${hf.on}`; r.hand = true; }
   }
   const failing = (r) => ["DEAD", "BAD_URL"].includes(r.verdict) ||
     (r.verdict === "GENERIC" && /homepage|Product removed/i.test(r.note)) ||
@@ -263,6 +307,12 @@ async function main() {
     nextLinks[k] = prev
       ? { ...prev, lastFailed: TODAY, strikes: prev.strikes + (prev.lastFailed === TODAY ? 0 : 1), verdict: r.verdict, note: r.note }
       : { species: r.species, slug: r.slug, producer: r.producer, url: r.url, firstFailed: TODAY, lastFailed: TODAY, strikes: 1, verdict: r.verdict, note: r.note };
+    // A person has already confirmed it: no second strike needed, fix it this run.
+    if (r.hand) {
+      const twoDaysAgo = new Date(NOW - 2 * DAY).toISOString().slice(0, 10);
+      nextLinks[k].strikes = Math.max(nextLinks[k].strikes, 2);
+      if (nextLinks[k].firstFailed > twoDaysAgo) nextLinks[k].firstFailed = twoDaysAgo;
+    }
     if (nextLinks[k].strikes < 2) firstStrike.push(nextLinks[k]);
   }
 
@@ -363,6 +413,7 @@ async function main() {
       const seenProducer = new Set();
       for (const p of inStock.filter((x) => x.species === sp.slug)) {
         if (listedUrls.has(cleanUrl(p.url))) continue;
+        if (reviews.dropped.has(reviewKey(sp.slug, p.url))) continue;
         const name = canonicalProducer(p.producer);
         const pk = producerKey(name);
         if (usProducers.has(pk) || seenProducer.has(pk)) continue;
@@ -397,7 +448,7 @@ async function main() {
         pairs: [...sp.pairs, ...suggestions.filter((x) => x.slug === sp.slug && x.action === "add").map((x) => ({ producer: x.producer, url: x.to }))],
       }));
       const picked = selectProposals({
-        species: view, candidates: m.candidates, failingUrls, isUs: (u) => isUs(u) || m.candidates.some((c) => c.newHost && cleanUrl(c.url) === cleanUrl(u)),
+        species: view, candidates: m.candidates.filter((c) => !reviews.dropped.has(reviewKey(c.slug, c.url))), failingUrls, isUs: (u) => isUs(u) || m.candidates.some((c) => c.newHost && cleanUrl(c.url) === cleanUrl(u)),
         cleanUrl, producerKey: pk, perProducer: 3, maxUs: CATALOGS.maxUsLinksPerSpecies || 5,
       });
       for (const c of picked) {
@@ -422,7 +473,11 @@ async function main() {
     const us = sp.pairs.filter((p) => isUs(p.url) && !failing(byKey.get(`${sp.slug}|${p.url}`) || { verdict: "OK", note: "" }));
     return { species: sp.name, producers: sp.pairs.length, us: us.map((p) => p.producer) };
   });
-  const blocked = check.results.filter((r) => r.verdict === "BLOCKED").map((r) => ({ species: r.species, producer: r.producer, url: r.url }));
+  // Links the checker cannot open. Those opened by hand and fine in the last 30 days are not due again yet.
+  const allBlocked = check.results.filter((r) => r.verdict === "BLOCKED");
+  const blocked = allBlocked.filter((r) => !reviews.handOk.has(reviewKey(r.slug, r.url))).map((r) => ({ species: r.species, slug: r.slug, producer: r.producer, url: r.url }));
+  const handChecked = allBlocked.filter((r) => reviews.handOk.has(reviewKey(r.slug, r.url)))
+    .map((r) => ({ species: r.species, slug: r.slug, producer: r.producer, url: r.url, checkedOn: reviews.handOk.get(reviewKey(r.slug, r.url)) }));
 
   // write
   if (!DRY && autoChanges.length) dir.write();
@@ -449,8 +504,10 @@ async function main() {
     autoChanges, urgent, suggestions, firstStrike,
     noUs: coverage.filter((c) => c.us.length === 0).map((c) => c.species),
     oneUs: coverage.filter((c) => c.us.length === 1).map((c) => `${c.species} (${c.us[0]})`),
-    blocked, catalogProducts: catalog.length, venueMatch, newHosts,
+    blocked, handChecked, catalogProducts: catalog.length, venueMatch, newHosts,
     suspendedHosts: [...suspended.values()],
+    handReviews: { ok: reviews.handOk.size, failing: reviews.handFail.size, dropped: reviews.dropped.size, error: reviews.error },
+    adminUrl: "https://admin.mezcalomano.com/directory",
   };
   fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(OUT, "report.md"), toMarkdown(report));
@@ -496,9 +553,11 @@ function toMarkdown(r) {
   L.push(`- Only one US buy link: ${r.oneUs.length ? r.oneUs.join(", ") : "none"}`, "");
   if (r.blocked.length) {
     L.push(`## Check by hand (${r.blocked.length} links on shops that block automated checks)`, "");
+    L.push(`Open them and mark each one on the Directory page in admin: ${r.adminUrl}`, "");
     for (const b of r.blocked) L.push(`- ${b.species}, ${b.producer}: ${b.url}`);
     L.push("");
   }
+  if (r.handChecked?.length) L.push(`${r.handChecked.length} more blocked links were opened by hand in the last 30 days and are not due yet.`, "");
   if (r.venueMatch) {
     const v = r.venueMatch;
     L.push("", "### Venue data matches", "");

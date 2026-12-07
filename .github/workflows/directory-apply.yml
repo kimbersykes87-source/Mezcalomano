@@ -1,0 +1,86 @@
+name: Directory apply
+
+# Puts Keep/Drop decisions from the admin Directory page (admin.mezcalomano.com/directory) live.
+# The page only records decisions in Supabase, so Vercel holds no GitHub token. Every 15 minutes this job
+# looks for waiting decisions; when there are none it stops after the check.
+# Needs repo secrets NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: directory-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Read waiting decisions and write them into the species CSV
+        id: prep
+        run: node scripts/directory-apply.mjs --prepare --out .bot >> "$GITHUB_OUTPUT"
+
+      - name: Commit to main
+        if: steps.prep.outputs.pending != '0'
+        id: commit
+        run: |
+          if git diff --quiet -- "data/Species_Final - Website.csv" data/us-shops.json; then
+            echo "Nothing kept that is not already live."
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "Mezcalomano directory bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/Species_Final - Website.csv" data/us-shops.json
+          git commit -q -F .bot/apply-commit.txt
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token do not start the Directory seed workflow, so seed here.
+      - uses: actions/setup-node@v4
+        if: steps.commit.outputs.changed == '1'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Seed species to Supabase (puts the links live)
+        if: steps.commit.outputs.changed == '1'
+        run: |
+          npm ci
+          npm run seed:species
+
+      - name: Close the suggestions pull request
+        if: steps.prep.outputs.pending != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh pr list --head bot/directory-suggestions --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then
+            {
+              echo "Applied from the admin Directory page."
+              echo
+              jq -r '"Live: \(.live | length). Dropped: \(.dropped) (never suggested again)."' .bot/apply.json
+              jq -r '.live[] | "- \(.)"' .bot/apply.json
+            } > /tmp/note.md
+            gh pr close "$N" --comment "$(cat /tmp/note.md)" || true
+          fi
+
+      - name: Mark the decisions applied
+        if: steps.prep.outputs.pending != '0'
+        run: node scripts/directory-apply.mjs --mark --out .bot

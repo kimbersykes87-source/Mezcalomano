@@ -151,6 +151,11 @@ jobs:
           fi
           cp /tmp/report.json .bot/report.md /tmp/rep/
           [ -f .bot/link-health.json ] && cp .bot/link-health.json /tmp/rep/
+          # The suggestions behind the open pull request, kept until a run that has new ones
+          # (a Thursday report has none). The admin Directory page reads this file.
+          if [ -f .bot/suggestions.csv ] && [ "${{ github.event.inputs.dry_run }}" != "true" ]; then
+            jq '{date, pullRequest, runUrl, suggestions}' /tmp/report.json > /tmp/rep/suggestions.json
+          fi
           cd /tmp/rep
           git add -A
           git commit -q -m "Report $(date -u +%F) (${{ steps.run.outputs.mode }})" || exit 0
