@@ -3,12 +3,15 @@ import { collectInstagram } from "@/lib/metrics/instagram";
 import { collectClicks, collectContacts } from "@/lib/metrics/local";
 import { collectEmailList, collectShop } from "@/lib/metrics/shopify";
 import { collectTiktok } from "@/lib/metrics/tiktok";
-import { logRun, saveMetrics, type MetricRow } from "@/lib/metrics/store";
+import { collectVercel } from "@/lib/metrics/vercel";
+import { logRun, saveMetrics, serviceClient, type MetricRow } from "@/lib/metrics/store";
+import { addDays } from "@/lib/admin/summary";
 import { londonDayRange, londonToday, londonYesterday } from "@/lib/metrics/time";
 
 type Collector = (day: string, start: Date, end: Date) => Promise<MetricRow[]>;
 
 const COLLECTORS: Record<string, Collector> = {
+  web_vercel: (_d, s, e) => collectVercel(s, e),
   web_main: (_d, s, e) => collectCloudflare(CF_SITES.web_main, s, e),
   web_shop: (_d, s, e) => collectCloudflare(CF_SITES.web_shop, s, e),
   shop: (d, s, e) => collectShop(d, s, e),
@@ -20,7 +23,7 @@ const COLLECTORS: Record<string, Collector> = {
 };
 
 /** Sources that make sense for a day that is still in progress (Instagram and TikTok are level snapshots, not daily). */
-const TODAY_SOURCES = ["web_main", "web_shop", "shop", "email", "contact", "clicks"];
+const TODAY_SOURCES = ["web_vercel", "web_main", "web_shop", "shop", "email", "contact", "clicks"];
 
 /** Collect the given sources for one London day, one at a time, so one failure never blocks the rest. */
 export async function collectDay(day: string, wanted?: string[]): Promise<Record<string, string>> {
@@ -50,5 +53,29 @@ export async function collectLatest(): Promise<Record<string, Record<string, str
   return {
     [yesterday]: await collectDay(yesterday),
     [today]: await collectDay(today, TODAY_SOURCES),
+    ...(await backfillVercel(yesterday)),
   };
+}
+
+/**
+ * Vercel's Hobby plan only answers for the latest 31 days, so fill any of the last 30 days that has no
+ * `web_vercel` rows yet (the first runs after the switch, or a day a run failed). A few days per run keeps
+ * the job inside its time limit; the next run picks up the rest.
+ */
+async function backfillVercel(yesterday: string, perRun = 6): Promise<Record<string, Record<string, string>>> {
+  if (!process.env.VERCEL_ANALYTICS_TOKEN?.trim()) return {};
+  const from = addDays(yesterday, -28);
+  const { data, error } = await serviceClient()
+    .from("metrics_daily")
+    .select("day")
+    .eq("source", "web_vercel")
+    .eq("metric", "page_views")
+    .gte("day", from);
+  if (error) return {};
+  const have = new Set((data ?? []).map((r: { day: string }) => r.day));
+  const missing: string[] = [];
+  for (let d = addDays(yesterday, -1); d >= from && missing.length < perRun; d = addDays(d, -1)) if (!have.has(d)) missing.push(d);
+  const out: Record<string, Record<string, string>> = {};
+  for (const d of missing) out[d] = await collectDay(d, ["web_vercel"]);
+  return out;
 }

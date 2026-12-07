@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/admin/auth";
-import { buildSummary, latestRuns, type Period } from "@/lib/admin/summary";
+import { buildSummary, latestRuns, SITE, type Period } from "@/lib/admin/summary";
 import { latestInstagram, postCards } from "@/lib/admin/instagram-manual";
 import { isCumulative, periodKey as readPeriod, periodRange, longDay } from "@/lib/admin/period";
 import SocialView, { type SocialData, type Stat } from "./SocialView";
@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
 
   const tapMetric = cur.value("instagram", "profile_links_taps") !== null ? "profile_links_taps" : "website_clicks";
   const socialVisits = cur
-    .top("web_main", "visits_by_referrer", 40)
+    .top(SITE, "visits_by_referrer", 40)
     .filter((r) => /instagram|tiktok|facebook|fb\.|meta/i.test(r.name))
     .slice(0, 8);
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/auth";
-import { buildSummary, fmtMoney, fmtNumber, headlineChange, latestRuns, type Headline, type Period } from "@/lib/admin/summary";
+import { buildSummary, fmtMoney, fmtNumber, headlineChange, latestRuns, SITE, type Headline, type Period } from "@/lib/admin/summary";
 import { latestInstagram } from "@/lib/admin/instagram-manual";
 import { PERIODS, isCumulative, periodRange, longDay } from "@/lib/admin/period";
 import PeriodSwitch from "./PeriodSwitch";
@@ -76,7 +76,8 @@ function notesFor(p: Period, sources: string[]) {
 }
 
 const SOURCE_NAMES: Record<string, string> = {
-  web_main: "Website visits (Cloudflare)",
+  web_vercel: "Website visits (Vercel, headline)",
+  web_main: "Website visits (Cloudflare, backup)",
   web_shop: "Shop visits (Cloudflare)",
   shop: "Shop and orders (Shopify)",
   email: "Email list",
@@ -216,13 +217,13 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
         <LineChart
           label="Daily visits to mezcalomano.com and shop sessions"
           series={[
-            { name: "mezcalomano.com visits", color: "#dfb725", points: cur.series("web_main", "visits") },
+            { name: "mezcalomano.com visits", color: "#dfb725", points: cur.series(SITE, "visits") },
             { name: "Shop sessions (Shopify)", color: "#b86744", points: cur.series("shop", "sessions") },
           ]}
         />
         <div className="adm-cols" style={{ marginTop: 16 }}>
-          <TopTable title="Top pages, mezcalomano.com" rows={cur.top("web_main", "page_views_by_path")} unit="Views" />
-          <TopTable title="Where site visitors came from" rows={cur.top("web_main", "visits_by_referrer")} unit="Visits" />
+          <TopTable title="Top pages, mezcalomano.com" rows={cur.top(SITE, "page_views_by_path")} unit="Views" />
+          <TopTable title="Where site visitors came from" rows={cur.top(SITE, "visits_by_referrer")} unit="Visits" />
           <TopTable title="Where shop sessions came from" rows={cur.top("shop", "sessions_by_referrer")} unit="Sessions" />
         </div>
       </section>
@@ -281,7 +282,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
       <details className="adm-section adm-more">
         <summary>More tables: countries, sales by product, shop pages</summary>
         <div className="adm-cols" style={{ marginTop: 12 }}>
-          <TopTable title="Visitor countries, site" rows={cur.top("web_main", "visits_by_country")} unit="Visits" />
+          <TopTable title="Visitor countries, site" rows={cur.top(SITE, "visits_by_country")} unit="Visits" />
           <TopTable title="Orders by country" rows={cur.top("shop", "orders_by_country")} unit="Orders" />
           <TopTable title="Sales by product" rows={cur.top("shop", "units_by_sku")} unit="Decks" />
           <TopTable title="Top pages, shop" rows={cur.top("web_shop", "page_views_by_path")} unit="Views" />
