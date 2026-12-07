@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, useId } from "react";
-import type maplibregl from "maplibre-gl";
+import type * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { loadMaplibre } from "@/lib/maplibre";
 
 import centroid from "@turf/centroid";
 import { ChevronDown } from "lucide-react";
@@ -660,8 +661,7 @@ export default function MapPage() {
     }
     (async () => {
       debug("loading maplibre-gl...");
-      const mod = await import("maplibre-gl");
-      const lib = mod.default ?? mod;
+      const lib = await loadMaplibre();
       if (cancelled) return;
       function tryInit() {
         if (!mapArea) return false;

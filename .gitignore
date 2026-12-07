@@ -22,3 +22,6 @@ CLAUDE.md
 
 # AI answer check output
 ai-check-results/
+
+# Copied from node_modules by scripts/copy-maplibre-worker.mjs
+public/maplibre/
