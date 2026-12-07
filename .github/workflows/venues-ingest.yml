@@ -5,7 +5,8 @@
 #   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 #
 # Nightly, it:
-#   1. runs the venue tests (no network)
+#   1. runs the venue tests (no network), then refreshes licence expiry dates from today's state lists
+#      (lists it cannot download are skipped)
 #   2. resolve (possible duplicates to merge_review), geocode check (20 unchecked pins), fetch menus (25 new places),
 #      extract (proposed claims only)
 #   3. scores every venue and records the decision: venue_decisions rows, venues.confidence_score and queue_reason,
@@ -86,6 +87,23 @@ jobs:
       - name: Discover from Overture (bounding box)
         if: env.STAGE == 'discover_overture'
         run: node scripts/venues/discover.mjs --overture --release "${{ inputs.overture_release }}" --bbox="${{ inputs.overture_bbox }}" --licence "${{ inputs.overture_licence }}"
+
+      # Licence refresh (OPEN_ITEMS 58): today's state lists first, so the lapse rule in the scoring step below acts on
+      # today's expiry dates. Both steps tolerate missing lists: the ingest skips any state it cannot read (FL is behind
+      # a bot check; NJ, PA, MI and the other manual files are browser downloads that never reach this runner), and the
+      # refresh reports those states as no_list and leaves their dates alone. It never hides a place by itself.
+      # continue-on-error: a licence host being down must not stop the nightly run.
+      - name: Licence lists (download, keep raw rows)
+        if: env.STAGE == 'nightly'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/venues/licences_ingest.mjs --raw
+
+      - name: Licence refresh (expiry dates on linked venues)
+        if: env.STAGE == 'nightly'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/venues/refresh_licences.mjs --write
 
       - name: Resolve, geocode check, fetch, extract, then score (dry run)
         if: env.STAGE == 'nightly' || env.STAGE == 'discover_seeds' || env.STAGE == 'discover_overture'
