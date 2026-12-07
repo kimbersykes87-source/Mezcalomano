@@ -11,10 +11,10 @@ export const howToDrinkMezcal: PostEntry = {
   status: "draft",
   updated: "2026-11-09",
   image: {
-    src: "/assets/photography/about-hero-2026-10-20-1200.jpg",
-    alt: "The Mezcalómano Discovery Deck box beside four agave cards laid out in a row on a wood table.",
-    width: 1200,
-    height: 504,
+    src: "/small-pours/how-to-drink-mezcal-hero.webp",
+    alt: "A glass of clear mezcal beside a fan of Discovery Deck agave cards on a wooden table.",
+    width: 2400,
+    height: 1000,
   },
   body: [
     { type: "h2", text: "What is the best way to drink mezcal?" },
