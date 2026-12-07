@@ -288,15 +288,20 @@ export default function GiveawayReveal({ initialCode = "", preview = "" }: { ini
                     {COPY.codeLead} <span className="gv-code-value">{r.code}</span>. {COPY.codeTail}
                   </p>
                 )}
+                {/* Non-winners: the shop is the yellow button and comes first, the agave page is the outlined second
+                    choice, so the code leads to a purchase (7 Dec, Kimber). A winner only gets the agave button. */}
                 <div className="gv-btns">
-                  <a className="gv-btn" href={`https://mezcalomano.com/directory/${r.slug}`}>
-                    {COPY.meet(r.name)}
-                  </a>
                   {!r.won && (
-                    <a className="gv-btn gv-btn--ghost" href={SHOP_URL}>
+                    <a className="gv-btn" href={SHOP_URL}>
                       {COPY.shop}
                     </a>
                   )}
+                  <a
+                    className={r.won ? "gv-btn" : "gv-btn gv-btn--ghost"}
+                    href={`https://mezcalomano.com/directory/${r.slug}`}
+                  >
+                    {COPY.meet(r.name)}
+                  </a>
                 </div>
                 <div className="gv-row">
                   {!still && (
