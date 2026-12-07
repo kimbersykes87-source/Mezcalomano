@@ -1,0 +1,36 @@
+{%- comment -%}
+  Pack size picker: links the single deck and the bundle products so they read as one product.
+  Pass current: the handle of the product being shown. Unpublished packs are skipped automatically.
+{%- endcomment -%}
+{%- liquid
+  assign handles = 'discovery-deck,the-discovery-deck-two-pack,the-discovery-deck-five-pack' | split: ','
+  assign labels = '1 deck,2-pack,5-pack' | split: ','
+  assign qtys = '1,2,5' | split: ','
+  assign current = current | default: 'discovery-deck'
+-%}
+<div class="mm-packs">
+  <p class="mm-packs-label">Pack size</p>
+  <div class="mm-packs-row">
+    {%- for h in handles -%}
+      {%- assign p = all_products[h] -%}
+      {%- if p == blank or p.id == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign q = qtys[forloop.index0] | plus: 0 -%}
+      <a href="{{ p.url }}" class="mm-pack{% if h == current %} is-active{% endif %}"{% if h == current %} aria-current="page"{% endif %}>
+        <span class="mm-pack-name">{{ labels[forloop.index0] }}</span>
+        <span class="mm-pack-price">{{ p.price | money_without_trailing_zeros }}</span>
+        {%- if q > 1 -%}<span class="mm-pack-each">{{ p.price | divided_by: q | money_without_trailing_zeros }} each</span>{%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+<style>
+  .mm-packs{margin:1.2rem 0 1.6rem}
+  .mm-packs-label{font-size:1.3rem;letter-spacing:.06rem;margin:0 0 .6rem}
+  .mm-packs-row{display:flex;gap:.8rem;flex-wrap:wrap}
+  .mm-pack{flex:1 1 9rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1rem .8rem;border:1px solid #84866D;color:inherit;text-decoration:none;line-height:1.3}
+  .mm-pack:hover{border-width:2px;padding:calc(1rem - 1px) calc(.8rem - 1px)}
+  .mm-pack.is-active{background:#84866D;color:#FFFFFF}
+  .mm-pack-name{font-weight:700}
+  .mm-pack-price{font-size:1.4rem}
+  .mm-pack-each{font-size:1.2rem;opacity:.8}
+</style>
