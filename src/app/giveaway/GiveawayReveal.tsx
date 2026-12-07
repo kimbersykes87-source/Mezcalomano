@@ -36,9 +36,16 @@ const COPY = {
 const STORE_KEY = "mm-giveaway-code";
 const clean = (raw: string) => raw.trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 32);
 
-/** Non-winners only, tagged so the giveaway's own traffic to the deck is separable in analytics. */
+/**
+ * Non-winners only, tagged so the giveaway's own traffic to the deck is separable in analytics. Goes through Shopify's
+ * discount link so MEZCALCULTURE is already applied in the cart; the redirect carries the product page and its UTMs
+ * (URL encoded, checked 2026-12-07 that Shopify keeps them).
+ */
 const SHOP_URL =
-  "https://shop.mezcalomano.com/products/discovery-deck?utm_source=mezcal-culture&utm_medium=web&utm_campaign=giveaway-2026&utm_content=reveal-page";
+  "https://shop.mezcalomano.com/discount/MEZCALCULTURE?redirect=" +
+  encodeURIComponent(
+    "/products/discovery-deck?utm_source=mezcal-culture&utm_medium=web&utm_campaign=giveaway-2026&utm_content=reveal-page"
+  );
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
