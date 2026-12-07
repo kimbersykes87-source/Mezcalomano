@@ -201,35 +201,66 @@ async function getJson(url) {
   return null;
 }
 
+// Pages read per shop, across all its feeds. Shopify stops serving deeper pages, and general retailers
+// have whole-store catalogs far past this; those are scoped to their mezcal collections instead.
+const MAX_PAGES_PER_SHOP = 39;
+
+// The feeds a shop is read from: its mezcal collection feeds when `collections` is set (general retailers),
+// otherwise the whole store (shops that sell only agave spirits).
+function catalogFeeds(shop) {
+  const cols = shop.collections || [];
+  return cols.length
+    ? cols.map((c) => `https://${shop.host}/collections/${encodeURIComponent(c)}/products.json`)
+    : [`https://${shop.host}/products.json`];
+}
+
 async function loadCatalogs(matchProducer = () => "") {
   const products = [];
   for (const shop of CATALOGS.shops) {
-    let page = 1, got = 0;
-    while (page < 40) {
-      const d = await getJson(`https://${shop.host}/products.json?limit=250&page=${page}`);
-      if (!d?.products?.length) break;
-      for (const p of d.products) {
-        if ((shop.skipVendors || []).includes(p.vendor)) continue;
-        const available = (p.variants || []).some((v) => v.available);
-        let producer = "";
-        if (shop.producerFrom === "title") producer = producerFromTitle(p.title);
-        else if (shop.producerFrom === "vendor") producer = p.vendor;
-        else if (shop.producerFrom === "match") producer = matchProducer(p.title);
-        else if (shop.producerFrom.startsWith("tag:")) {
-          const pre = shop.producerFrom.slice(4);
-          producer = (p.tags || []).find((t) => t.startsWith(pre))?.slice(pre.length) || p.title.split(/\s+/).slice(0, 2).join(" ");
+    let pages = 0, got = 0, capped = false;
+    const seen = new Set();
+    // Reads one feed page by page; returns how many products it held.
+    const readFeed = async (feed) => {
+      let inFeed = 0;
+      for (let page = 1; ; page++) {
+        if (pages >= MAX_PAGES_PER_SHOP) { capped = true; break; }
+        const d = await getJson(`${feed}?limit=250&page=${page}`);
+        pages++;
+        if (!d?.products?.length) break;
+        inFeed += d.products.length;
+        for (const p of d.products) {
+          if (seen.has(p.handle)) continue; // a bottle in two of the shop's mezcal collections
+          seen.add(p.handle);
+          if ((shop.skipVendors || []).includes(p.vendor)) continue;
+          const available = (p.variants || []).some((v) => v.available);
+          let producer = "";
+          if (shop.producerFrom === "title") producer = producerFromTitle(p.title);
+          else if (shop.producerFrom === "vendor") producer = p.vendor;
+          else if (shop.producerFrom === "match") producer = matchProducer(p.title);
+          else if (shop.producerFrom.startsWith("tag:")) {
+            const pre = shop.producerFrom.slice(4);
+            producer = (p.tags || []).find((t) => t.startsWith(pre))?.slice(pre.length) || p.title.split(/\s+/).slice(0, 2).join(" ");
+          }
+          const typeText = norm(`${p.product_type} ${(p.tags || []).join(" ")} ${p.title}`);
+          if (!/mezcal|destilado|agave|bacanora|maguey/.test(typeText)) continue;
+          products.push({
+            shop: shop.name, host: shop.host, title: p.title, producer: producer.trim(),
+            url: `https://${shop.host}/products/${p.handle}`, price: Number(p.variants?.[0]?.price || 0), available,
+            species: speciesOf(p.title),
+          });
         }
-        const typeText = norm(`${p.product_type} ${(p.tags || []).join(" ")} ${p.title}`);
-        if (!/mezcal|destilado|agave|bacanora|maguey/.test(typeText)) continue;
-        products.push({
-          shop: shop.name, host: shop.host, title: p.title, producer: producer.trim(),
-          url: `https://${shop.host}/products/${p.handle}`, price: Number(p.variants?.[0]?.price || 0), available,
-          species: speciesOf(p.title),
-        });
       }
-      got += d.products.length; page++;
+      return inFeed;
+    };
+    let scope = shop.collections?.length ? `collections ${shop.collections.join(", ")}` : "whole store";
+    for (const feed of catalogFeeds(shop)) got += await readFeed(feed);
+    if (!got && shop.collections?.length) {
+      // Every collection came back empty or missing (renamed by the shop?): read the whole store rather than drop the shop.
+      console.error(`catalog ${shop.host}: collections ${shop.collections.join(", ")} returned nothing, reading the whole store instead`);
+      scope = "whole store, collections empty";
+      got = await readFeed(`https://${shop.host}/products.json`);
     }
-    console.error(`catalog ${shop.host}: ${got} products read`);
+    console.error(`catalog ${shop.host} (${scope}): ${got} products read in ${pages} pages${capped ? `, stopped at the ${MAX_PAGES_PER_SHOP} page cap` : ""}`);
   }
   return products;
 }
