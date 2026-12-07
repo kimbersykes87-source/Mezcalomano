@@ -1,5 +1,5 @@
 {
-  "_about": "US shops whose full catalog the weekly directory job scans for new bottles (Shopify stores only: they publish /products.json). Order matters: earlier shops are preferred when several stock the same bottle. 'producerFrom' says where the shop puts the producer name: 'title' (text before the first ' - '), 'vendor', or 'tag:Producer_'. 'skipVendors' drops stock that is not shipped from the US. 'match' finds a producer the directory already lists inside the product title, for shops that put their own name in 'vendor' and no separator in the title.",
+  "_about": "US shops whose full catalog the weekly directory job scans for new bottles (Shopify stores only: they publish /products.json). Order matters: earlier shops are preferred when several stock the same bottle. 'producerFrom' says where the shop puts the producer name: 'title' (text before the first ' - '), 'vendor', or 'tag:Producer_'. 'skipVendors' drops stock that is not shipped from the US. 'match' finds a producer the directory already lists inside the product title, for shops that put their own name in 'vendor' and no separator in the title. 'collections' (general retailers) reads only those Shopify collection feeds (/collections/<handle>/products.json) instead of the whole store, so the 39 page cap per shop is spent on mezcal; leave it out for agave-only shops and for shops whose mezcal collection misses bottles their whole store has (El Cerrito, Epicurean Trader, checked 2026-12-07). If every listed collection comes back empty the scan reads the whole store instead.",
   "maxUsLinksPerSpecies": 5,
   "shops": [
     {
@@ -16,6 +16,9 @@
       "host": "caskcartel.com",
       "name": "Cask Cartel",
       "producerFrom": "tag:Producer_",
+      "collections": [
+        "mezcal"
+      ],
       "skipVendors": [
         "ConciergeUK"
       ]
@@ -23,7 +26,10 @@
     {
       "host": "flaskfinewines.com",
       "name": "Flask Fine Wine",
-      "producerFrom": "match"
+      "producerFrom": "match",
+      "collections": [
+        "mezcal"
+      ]
     },
     {
       "host": "elcerritoliquor.com",
@@ -33,12 +39,18 @@
     {
       "host": "missionliquor.com",
       "name": "Mission Wine & Spirits",
-      "producerFrom": "match"
+      "producerFrom": "match",
+      "collections": [
+        "mezcal"
+      ]
     },
     {
       "host": "woodencork.com",
       "name": "Wooden Cork",
-      "producerFrom": "match"
+      "producerFrom": "match",
+      "collections": [
+        "mezcal"
+      ]
     },
     {
       "host": "theepicureantrader.com",
@@ -48,12 +60,19 @@
     {
       "host": "bittersandbottles.com",
       "name": "Bitters & Bottles",
-      "producerFrom": "match"
+      "producerFrom": "match",
+      "collections": [
+        "mezcal"
+      ]
     },
     {
       "host": "mashandgrape.com",
       "name": "Mash&Grape",
-      "producerFrom": "match"
+      "producerFrom": "match",
+      "collections": [
+        "mezcal",
+        "agave"
+      ]
     }
   ],
   "producerAliases": {
