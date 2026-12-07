@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type maplibregl from "maplibre-gl";
+import type * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { loadMaplibre } from "@/lib/maplibre";
 import type { PublicVenue } from "@/lib/venues-public";
 import {
   STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, isAppleDevice, miles,
@@ -358,9 +359,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     let cancelled = false;
     (async () => {
       if (mapRef.current || !mapEl.current) return;
-      const mod = await import("maplibre-gl");
+      const lib = await loadMaplibre();
       if (cancelled || !mapEl.current) return;
-      const lib = (mod.default ?? mod) as typeof maplibregl;
       libRef.current = lib;
       const map = new lib.Map({ container: mapEl.current, style: STYLE_URL, bounds: [[US_BOX.w, US_BOX.s], [US_BOX.e, US_BOX.n]], fitBoundsOptions: { padding: 24 }, attributionControl: false });
       mapRef.current = map;
