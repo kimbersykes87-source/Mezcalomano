@@ -6,7 +6,7 @@
         "mm_eyebrow": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<p class=\"mm-eyebrow\">Pre-orders open</p>"
+            "custom_liquid": "<p class=\"mm-eyebrow\">In stock</p>"
           }
         },
         "title": {
@@ -16,6 +16,12 @@
         "price": {
           "type": "price",
           "settings": {}
+        },
+        "mm_pack_picker": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'mm-pack-picker', current: product.handle %}"
+          }
         },
         "mm_lede": {
           "type": "custom_liquid",
@@ -37,13 +43,19 @@
         "mm_box": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<div class=\"mm-box\"><b>When it lands</b>Free US shipping. Pre-orders ship from November 30. Order by December 14 for US Christmas delivery. 30 days, full refund on unopened decks.</div>"
+            "custom_liquid": "<div class=\"mm-box\"><b>When it lands</b>Free US shipping. In stock and ships within 2 business days. Order by December 14 for US Christmas delivery. 30 days, full refund on unopened decks.</div>"
           }
         },
-        "mm_press": {
+        "custom_liquid_bwEVXH": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<div class=\"mm-box\"><b>As featured in</b>“Equal parts educational resource, tasting companion, and conversation starter.” <i>Gear Diary</i><br>“If you or a friend loves mezcal this is a MUST HAVE!” <i>Adventure of a Foodie</i><br>Also in the Mezcalistas and Mezcal Culture 2026 gift guides.</div>"
+            "custom_liquid": "<div class=\"mm-box\">\n  <b>As featured in</b>\n  <span style=\"display:block;margin-top:4px;\">“Equal parts educational resource, tasting companion, and conversation starter.”</span>\n  <span style=\"display:block;margin-top:4px;font-style:italic;opacity:.75;\">Gear Diary</span>\n  <span style=\"display:block;margin-top:16px;\">“If you or a friend loves mezcal this is a MUST HAVE!”</span>\n  <span style=\"display:block;margin-top:4px;font-style:italic;opacity:.75;\">Adventure of a Foodie</span>\n  <span style=\"display:block;margin-top:16px;opacity:.75;\">Also in the Mezcalistas and Mezcal Culture 2026 gift guides.</span>\n</div>"
+          }
+        },
+        "mm_stats": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"mm-stats\"><h2 class=\"mm-stats-h\">What's inside</h2><ul><li><b>40</b><span>agaves across the number cards</span></li><li><b>12</b><span>production roles on the face cards</span></li><li><b>2</b><span>pollinator jokers</span></li><li><b>2</b><span>reference cards: flavor guide and taxonomy notes</span></li></ul></div>"
           }
         },
         "description": {
@@ -55,23 +67,18 @@
           "settings": {
             "share_label": "Share"
           }
-        },
-        "mm_stats": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "<div class=\"mm-stats\"><h2 class=\"mm-stats-h\">What's inside</h2><ul><li><b>40</b><span>agaves across the number cards</span></li><li><b>12</b><span>production roles on the face cards</span></li><li><b>2</b><span>pollinator jokers</span></li><li><b>2</b><span>reference cards: flavor guide and taxonomy notes</span></li></ul></div>"
-          }
         }
       },
       "block_order": [
         "mm_eyebrow",
         "title",
         "price",
+        "mm_pack_picker",
         "mm_lede",
         "quantity_selector",
         "buy_buttons",
         "mm_box",
-        "mm_press",
+        "custom_liquid_bwEVXH",
         "mm_stats",
         "description",
         "share"
