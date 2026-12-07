@@ -35,9 +35,29 @@ function doPost(e) {
       htmlBody: String(body.html),
       name: "Mezcalómano Dashboard",
     });
+    if (/@mezcalomano\.com$/i.test(to)) toInbox_(String(body.subject).slice(0, 200));
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}
+
+/**
+ * Gmail files a message sent from hola@ to hola@ under Sent only, so it never shows in the inbox
+ * (found 2026-12-07: the Monday and Press Watch emails were arriving but looked silent).
+ * Moves the thread just sent into the inbox, unread. Best effort: a miss never fails the send.
+ */
+function toInbox_(subject) {
+  try {
+    Utilities.sleep(3000);
+    var q = 'in:sent newer_than:1d subject:"' + subject.replace(/"/g, "") + '"';
+    var threads = GmailApp.search(q, 0, 1);
+    if (threads.length) {
+      threads[0].moveToInbox();
+      threads[0].markUnread();
+    }
+  } catch (err) {
+    console.log("toInbox_: " + err);
   }
 }
 

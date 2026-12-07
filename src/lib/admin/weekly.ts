@@ -35,9 +35,22 @@ function aiReferrals(s: Summary): { name: string; value: number }[] {
   return s.current.top("web_main", "visits_by_referrer", 500).filter((r) => AI_HOSTS.test(r.name.trim()));
 }
 
-/** Press, blogs and newsletters that sent visitors: no search, social, AI, webmail, direct or our own site. */
-function siteReferrals(s: Summary): { name: string; value: number }[] {
-  return siteVisits(s.current.top("web_main", "visits_by_referrer", 500)).slice(0, 8).map((r) => ({ name: r.host, value: r.visits }));
+/**
+ * Press, blogs and newsletters that sent visitors: no search, social, AI, webmail, direct or our own site.
+ * Counts both mezcalomano.com and shop.mezcalomano.com (Cloudflare), because some coverage links straight to
+ * the shop. Each row says which side the visits landed on.
+ */
+export function siteReferrals(s: Pick<Summary, "current">): { name: string; value: number }[] {
+  const main = siteVisits(s.current.top("web_main", "visits_by_referrer", 500));
+  const shop = siteVisits(s.current.top("web_shop", "visits_by_referrer", 500));
+  const by = new Map<string, { site: number; shop: number }>();
+  for (const r of main) by.set(r.host, { site: r.visits, shop: 0 });
+  for (const r of shop) by.set(r.host, { site: by.get(r.host)?.site ?? 0, shop: r.visits });
+  return [...by]
+    .map(([host, v]) => ({ host, total: v.site + v.shop, where: v.site && v.shop ? `site ${v.site}, shop ${v.shop}` : v.shop ? "shop" : "site" }))
+    .sort((a, b) => b.total - a.total || a.host.localeCompare(b.host))
+    .slice(0, 8)
+    .map((r) => ({ name: `${r.host} (${r.where})`, value: r.total }));
 }
 
 function topList(title: string, rows: { name: string; value: number }[], unit: string): { html: string; text: string } {
@@ -80,7 +93,7 @@ export function renderWeekly(s: Summary): { subject: string; html: string; text:
   const lists = [
     topList("Top pages on mezcalomano.com", s.current.top("web_main", "page_views_by_path", 5), "views"),
     topList("Where site visitors came from", s.current.top("web_main", "visits_by_referrer", 5), "visits"),
-    topList("Press and other sites that sent visitors", siteReferrals(s), "visits"),
+    topList("Press and other sites that sent visitors (site and shop)", siteReferrals(s), "visits"),
     topList("Visits from AI assistants (ChatGPT, Gemini, Claude)", aiReferrals(s), "visits"),
     topList("Where shop sessions came from", s.current.top("shop", "sessions_by_referrer", 5), "sessions"),
     topList("Sales by product", s.current.top("shop", "units_by_sku", 5), "decks"),
