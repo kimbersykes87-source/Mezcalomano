@@ -1,0 +1,87 @@
+// Last resort reader for shops with no product JSON (BigCommerce, Squarespace, headless Shopify, custom sites).
+// Reads the shop's sitemap, keeps product URLs whose slug names mezcal or an agave, and reads the schema.org
+// Product data each page publishes for search engines (name, brand, price, stock, image, description).
+// Same manners as everything else: politeGet obeys robots.txt and throttles per host. (8 Dec 2026)
+
+import { foldAccents } from "../../venues/lib/text.mjs";
+
+const SLUG_RE = /mezcal|mescal|raicilla|bacanora|tobala|espadin|tepextate|tepeztate|cuishe|cuixe|madrecuix|madrecuish|arroquen|jabali|tobaziche|tobasiche|bicuix|bicuish|papalote|salmiana|cenizo|barril|mexicano|coyote|pechuga|ensamble|lumbre|sierra-negra|lamparillo|tepemete|masparillo|espadilla|karwinsk|maguey/;
+const MAX_SITEMAPS = 12;
+const MAX_PRODUCT_PAGES = 200;
+
+const locs = (xml) => [...String(xml).matchAll(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+?)(?:\]\]>)?\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&").trim());
+const textOf = (res) => res.text ?? res.body?.toString("utf8") ?? "";
+
+/** Product JSON-LD objects in a page (top level, arrays and @graph). */
+export function productsInPage(html) {
+  const out = [];
+  for (const m of String(html).matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let j;
+    try { j = JSON.parse(m[1].trim()); } catch { continue; }
+    const walk = (x) => {
+      if (!x || typeof x !== "object") return;
+      if (Array.isArray(x)) return x.forEach(walk);
+      const t = [].concat(x["@type"] ?? []);
+      if (t.includes("Product") || t.includes("ProductGroup")) out.push(x);
+      if (x["@graph"]) walk(x["@graph"]);
+    };
+    walk(j);
+  }
+  return out;
+}
+
+const strip = (s) => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&amp;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
+
+export function jsonLdRow(p, url) {
+  const offers = [].concat(p.offers?.offers ?? p.offers ?? [], ...(p.hasVariant ?? []).map((v) => v.offers ?? [])).filter(Boolean);
+  const price = offers.map((o) => Number(o.price ?? o.lowPrice)).find((n) => Number.isFinite(n) && n > 0) ?? null;
+  const brand = typeof p.brand === "string" ? p.brand : p.brand?.name ?? "";
+  const image = [].concat(p.image ?? [])[0];
+  return {
+    title: strip(p.name), vendor: strip(brand), type: strip(p.category ?? ""), tags: "",
+    url, available: offers.length ? offers.some((o) => /InStock|LimitedAvailability|PreOrder/i.test(String(o.availability ?? ""))) : true,
+    price, sizes: [], image: typeof image === "string" ? image : image?.url ?? null,
+    body: strip(p.description).slice(0, 1500), updated: null,
+  };
+}
+
+/** Product rows from the sitemap, or { ok:false, reason } when there is no usable sitemap. */
+export async function readSitemapShop(origin, get) {
+  const roots = [`${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`, `${origin}/xmlsitemap.php`];
+  const robots = await get(`${origin}/robots.txt`);
+  if (robots.ok) for (const m of textOf(robots).matchAll(/^sitemap:\s*(\S+)/gim)) roots.unshift(m[1]);
+  const seen = new Set();
+  const productUrls = new Set();
+  const queue = [...new Set(roots)];
+  let read = 0;
+  while (queue.length && read < MAX_SITEMAPS) {
+    const u = queue.shift();
+    if (seen.has(u)) continue;
+    seen.add(u);
+    const res = await get(u);
+    if (!res.ok) continue;
+    read++;
+    const xml = textOf(res);
+    const list = locs(xml);
+    if (/<sitemapindex/i.test(xml)) {
+      // Product sitemaps first; skip blog, page and image sitemaps.
+      const kids = list.filter((x) => !/blog|post|page|image|video|categor|collection|tag|author|news/i.test(x));
+      kids.sort((a, c) => /product/i.test(c) - /product/i.test(a));
+      queue.unshift(...kids);
+      continue;
+    }
+    for (const x of list) {
+      const slug = foldAccents(decodeURIComponent(x.split("/").filter(Boolean).pop() ?? "").toLowerCase());
+      if (SLUG_RE.test(slug) && !/tequila(?!.*mezcal)/.test(slug) && !/\b(shirt|hoodie|hat|glass|copita|candle|gift-card|sticker|book|poster|class|tasting|event|ticket|blog)\b/.test(slug)) productUrls.add(x);
+    }
+  }
+  if (!read) return { ok: false, reason: "no_sitemap" };
+  const rows = [];
+  for (const url of [...productUrls].slice(0, MAX_PRODUCT_PAGES)) {
+    const res = await get(url);
+    if (!res.ok) { if (res.botCheck) return { ok: rows.length > 0, rows, reason: "blocked" }; continue; }
+    const p = productsInPage(textOf(res))[0];
+    if (p?.name) rows.push(jsonLdRow(p, url));
+  }
+  return { ok: true, rows, candidates: productUrls.size };
+}

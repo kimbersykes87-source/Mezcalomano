@@ -60,3 +60,15 @@ test("clusters merge subsets and weak extras, keep real expressions apart", () =
   assert.notEqual(assignment[0], assignment[3]);
   assert.equal(assignment[4], assignment[0]);
 });
+
+import { productsInPage, jsonLdRow } from "../lib/sitemap.mjs";
+test("schema.org Product data becomes a row", () => {
+  const html = `<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Neta Tobalá","brand":{"name":"Neta"},
+    "offers":{"@type":"Offer","price":"89.99","availability":"https://schema.org/InStock"},"image":["https://x/y.jpg"]}]}</script>`;
+  const [p] = productsInPage(html);
+  const r = jsonLdRow(p, "https://shop/neta-tobala");
+  assert.equal(r.title, "Neta Tobalá");
+  assert.equal(r.vendor, "Neta");
+  assert.equal(r.price, 89.99);
+  assert.equal(r.available, true);
+});

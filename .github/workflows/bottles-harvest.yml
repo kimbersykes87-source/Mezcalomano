@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bottles-harvest
+  group: bottles-harvest-${{ inputs.only != '' && 'diagnose' || 'build' }}
   cancel-in-progress: true
 
 jobs:

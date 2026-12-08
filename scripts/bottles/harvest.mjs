@@ -3,6 +3,7 @@
 //   shops       our curated US shops and producer sites, read through their public product JSON
 //               (Shopify /products.json or a collection feed, WooCommerce store API) with image and description
 //   venueShops  US stores on the venue map, read with the venue crawler's range reader (titles, prices, stock)
+// Shops with neither fall back to their sitemap and the schema.org Product data on each mezcal product page.
 // Same manners as the venue crawler: robots.txt obeyed, one request a second per host, bot checks skipped,
 // never worked around. Writes .bot/bottles/raw.json (one row per product) and .bot/bottles/harvest-log.json.
 //
@@ -14,6 +15,7 @@ import { politeGet } from "../venues/lib/http.mjs";
 import { getWithBackoff } from "../venues/lib/catalog.mjs";
 import { fetchShopRange } from "../venues/lib/shop_range.mjs";
 import { foldAccents } from "../venues/lib/text.mjs";
+import { readSitemapShop } from "./lib/sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
 const OUT = path.join(ROOT, ".bot", "bottles");
@@ -98,6 +100,11 @@ async function readShop(shop) {
       rows = r.products.map((p) => ({ title: p.title, vendor: p.vendor ?? "", type: p.type ?? "", tags: p.tags ?? "", url: p.url?.startsWith("http") ? p.url : p.url ? `${origin}${p.url}` : origin, available: p.available !== false, price: p.price ? Number(String(p.price).replace(/[^\d.]/g, "")) || null : null, sizes: [], image: null, body: "", updated: null }));
       failure = null;
     } else failure = failure ?? r;
+  }
+  if (!rows.length) {
+    // Still nothing: the sitemap and each product page's schema.org data (what search engines read).
+    const sm = await readSitemapShop(origin, politeGet);
+    if (sm.rows?.length) { rows = sm.rows; platform = "sitemap"; failure = sm.ok ? null : sm; }
   }
   const kept = rows.filter(looksLikeMezcal);
   return { kept, read: rows.length, platform, failure };
