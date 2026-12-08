@@ -3,7 +3,7 @@ name: Bottles harvest (build branch)
 # Bottles per agave, not live yet (Kimber, 2026-12-08: build it all before it goes live).
 # Reads every mezcal product from data/bottles/sources.json and builds the bottle list.
 # Runs on pushes to the build branch only and uploads the results as a workflow artifact.
-# It writes nothing to main, Supabase or the live site.
+# Results are pushed to the claude/bottles-data branch (never main). Nothing goes to Supabase or the live site.
 
 on:
   push:
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bottles-harvest
@@ -38,6 +38,14 @@ jobs:
         if: always()
         run: |
           if [ -f scripts/bottles/build.mjs ] && [ -f .bot/bottles/raw.json ]; then node scripts/bottles/build.mjs; fi
+      - name: Save results to the claude/bottles-data branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp -r .bot/bottles/. /tmp/out/ 2>/dev/null || true
+          cp data/bottles/bottles.json data/bottles/producers.json /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b claude/bottles-data && git add -A
+          git -c user.name="bottles-bot" -c user.email="hola@mezcalomano.com" commit -qm "Bottles harvest $(date -u +%F)" || exit 0
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" claude/bottles-data
       - uses: actions/upload-artifact@v4
         if: always()
         with:

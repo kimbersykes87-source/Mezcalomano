@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import AgaveImage from "@/components/AgaveImage";
 import { parseStates, type AgaveCard } from "@/lib/agave-cards";
@@ -98,12 +98,15 @@ export default function SpeciesDetailClient({
   rail,
   faq = [],
   related = [],
+  bottles = null,
 }: {
   species: Species;
   image: string | null;
   rail: AgaveCard[];
   faq?: { q: string; a: string }[];
   related?: { slug: string; title: string }[];
+  /** "Bottles of this agave" section, rendered on the server (src/components/BottlesOfAgave.tsx). */
+  bottles?: ReactNode;
 }) {
   const slug = speciesDirectorySlug(species);
   // Chahuiqui's "(ensemble)" label lives in the producer names in the CSV.
@@ -333,6 +336,8 @@ export default function SpeciesDetailClient({
           ) : null}
         </section>
       ) : null}
+
+      {bottles}
 
       <WhereToFind slug={slug} name={species.common_name} />
 

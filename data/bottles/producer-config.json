@@ -1,0 +1,189 @@
+{
+ "_about": "Producer names for scripts/bottles/build.mjs. hostProducer: each producer website and the name we show. aliases: other spellings shops use (one canonical name each). notProducers: shop names that some shops put in the vendor field. mezcalistas: producer name to its Mezcalistas brand page, for reviews.",
+ "hostProducer": {
+  "casacortes.mx": "El Jolgorio",
+  "casadonramon.com": "Casa Don Ramón",
+  "claseazul.com": "Clase Azul",
+  "delmaguey.com": "Del Maguey",
+  "elbuhomezcal.com": "El Buho",
+  "eltinieblo.com.mx": "El Tinieblo",
+  "erstwhilemezcal.com": "Erstwhile",
+  "espiritusmisticos.site": "Espíritus Místicos",
+  "grulani.com": "Grulani",
+  "lagrimasdedolores.com": "Lágrimas de Dolores",
+  "laleyenda.io": "La Leyenda",
+  "lalunamezcal.myshopify.com": "La Luna",
+  "lot001brands.com": "Lot 001",
+  "magueymelate.com": "Maguey Melate",
+  "mezcalamaras.com": "Amarás",
+  "mezcalcarreno.com": "Carreño",
+  "mezcalcolores.com": "Mezcal Colores",
+  "mezcaldeleyendas.com": "Mezcal de Leyendas",
+  "mezcaldonmateo.com": "Don Mateo",
+  "mezcalelcortijo.com": "Cortijo",
+  "mezcalkoch.com": "Koch",
+  "mezcalmillumbres.com": "Mil Lumbres",
+  "paqueramezcal.com": "Paquera",
+  "realminero.com.mx": "Real Minero",
+  "sacroimperio.com": "Sacro Imperio",
+  "thankgad.com": "Gracias a Dios",
+  "victoriosomezcal.com": "Victorioso",
+  "100pueblos.com": "100 Pueblos",
+  "drink5sentidos.com": "5 Sentidos",
+  "entre-maguey.com": "Entre Maguey",
+  "mezcallalocura.com": "Lalocura",
+  "quiquiriquimezcal.com": "QuiQuiRiQui",
+  "sietemisterios.com": "Siete Misterios",
+  "netaspirits.com": "Neta",
+  "shop.ilegalmezcal.com": "Ilegal Mezcal",
+  "cuchillo.ca": "Cuchillo"
+ },
+ "aliases": {
+  "Burrito": [],
+  "Cinco Sentidos": [],
+  "Cortijo": [
+   "El Cortijo",
+   "Mezcal El Cortijo"
+  ],
+  "Creador": [],
+  "Cumbrita de la Sierra": [],
+  "Del Maguey": [
+   "Del Maguey Single Village",
+   "Del Maguey Vida"
+  ],
+  "Don Mateo": [],
+  "El Tinieblo": [],
+  "Erstwhile": [],
+  "Gozona": [],
+  "Gracias a Dios": [
+   "GAD",
+   "Thank GAD"
+  ],
+  "Ilegal Mezcal": [
+   "Ilegal"
+  ],
+  "Kilinga": [],
+  "Lagrimas de Dolores": [],
+  "Lamata": [],
+  "Maguey Melate": [
+   "Melate"
+  ],
+  "Mezcal de Leyendas": [],
+  "Mil Lumbres": [],
+  "NETA": [],
+  "Neta": [
+   "Neta Spirits",
+   "Mezcal Neta"
+  ],
+  "Rey Campero": [],
+  "The Lost Explorer": [],
+  "Tosba": [],
+  "100 Pueblos": [],
+  "Agua del Sol": [],
+  "Aguerrido": [],
+  "Amarás": [],
+  "Bozal": [],
+  "Burrito Fiestero": [],
+  "Carreño": [],
+  "Chacolo": [],
+  "Cielo Rojo": [],
+  "Clase Azul": [],
+  "Cuish": [],
+  "Cumbrita de la Sierra (ensemble)": [],
+  "Dixeebe": [],
+  "Dixeebe Mezcal": [],
+  "Don Ramon": [],
+  "El Buho": [
+   "El Búho"
+  ],
+  "El Jolgorio": [],
+  "Entre Maguey": [],
+  "Grulani": [],
+  "Gusto Historico": [],
+  "Hacienda de Bañuelos": [],
+  "Jurame": [],
+  "Koch": [
+   "Koch El Mezcal",
+   "Koch El Mezcal de Oaxaca"
+  ],
+  "La Leyenda": [],
+  "La Luna": [],
+  "La Medida": [],
+  "Lalocura": [
+   "Mezcal Lalocura",
+   "La Locura"
+  ],
+  "Los Cantiles": [],
+  "MDM": [],
+  "Maguey Melate (ensemble)": [],
+  "Mal Bien": [
+   "Mezcal Mal Bien"
+  ],
+  "Mal De Amor": [],
+  "Mal de Amor": [],
+  "Marca Negra": [],
+  "Mazot": [],
+  "Mezcal Colores": [
+   "Colores"
+  ],
+  "Mezcal Vago": [
+   "Vago"
+  ],
+  "Mezcales de Leyenda": [],
+  "Mezcalosfera": [],
+  "Mezonte": [],
+  "Pal'alma": [],
+  "Paquera": [
+   "Paquera Mezcal"
+  ],
+  "Pechotierra": [],
+  "QuiQuiRiQui": [],
+  "Rancho Tepua": [],
+  "Real Minero": [
+   "Mezcal Real Minero"
+  ],
+  "Rezpiral": [],
+  "Rufina": [],
+  "Sacro Imperio": [],
+  "Siete Misterios": [],
+  "Tepanal": [],
+  "Tlamati": [],
+  "Tres Tiempos": [],
+  "Ultramundo": [],
+  "Victorioso": [],
+  "Yuku Savi": [],
+  "5 Sentidos": [
+   "Cinco Sentidos"
+  ],
+  "Wahaka": [
+   "Mezcal Wahaka"
+  ],
+  "Casa Don Ramón": [],
+  "Espíritus Místicos": [],
+  "Lágrimas de Dolores": [],
+  "Lot 001": [],
+  "Cuchillo": []
+ },
+ "notProducers": [
+  "Madre.Shop",
+  "Madre Shop",
+  "Maguey Spirits",
+  "Cask Cartel",
+  "Flask Fine Wine",
+  "El Cerrito Liquor",
+  "Mission Wine & Spirits",
+  "Wooden Cork",
+  "The Epicurean Trader",
+  "Bitters & Bottles",
+  "Mash&Grape",
+  "Mash and Grape",
+  "Default",
+  "Vendor",
+  "Spirits",
+  "Mezcal",
+  "Liquor",
+  "Wine",
+  "Unknown"
+ ],
+ "mezcalistas": {}
+}
