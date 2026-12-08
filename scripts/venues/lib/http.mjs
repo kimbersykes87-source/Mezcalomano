@@ -58,7 +58,7 @@ export function retryAfterSeconds(value, now = Date.now()) {
  * @returns {{ok:boolean, reason?:string, status?:number, contentType?:string, body?:Buffer, text?:string, etag?:string, lastModified?:string, notModified?:boolean}}
  * reason is one of the fixed failure reasons: blocked, timeout, parse_error, or "robots" / "noindex" (skipped, not a failure).
  */
-export async function politeGet(url, { etag, lastModified } = {}) {
+export async function politeGet(url, { etag, lastModified, allowNoindex = false } = {}) {
   const u = new URL(url);
   const groups = await robotsFor(url);
   if (!isAllowed(groups, `${u.pathname}${u.search}`)) return { ok: false, reason: "robots" };
@@ -83,7 +83,8 @@ export async function politeGet(url, { etag, lastModified } = {}) {
   const isText = /text\/html|text\/plain|xml/.test(contentType) || contentType === "";
   const text = isText ? body.toString("utf8") : undefined;
   if (text && BOT_CHECK_PAGE.test(text.slice(0, 4000))) return { ok: false, reason: "blocked", botCheck: true, status: res.status };
-  if (hasNoindex(res.headers, text)) return { ok: false, reason: "noindex", status: res.status };
+  // Sitemaps often carry X-Robots-Tag: noindex (do not index the sitemap itself); callers reading them pass allowNoindex.
+  if (!allowNoindex && hasNoindex(res.headers, text)) return { ok: false, reason: "noindex", status: res.status };
   return {
     ok: true, status: res.status, contentType, body, text,
     etag: res.headers.get("etag") || undefined,

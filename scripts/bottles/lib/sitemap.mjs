@@ -46,7 +46,8 @@ export function jsonLdRow(p, url) {
 }
 
 /** Product rows from the sitemap, or { ok:false, reason } when there is no usable sitemap. */
-export async function readSitemapShop(origin, get) {
+export async function readSitemapShop(origin, politeGet) {
+  const get = (u) => politeGet(u, { allowNoindex: /\.xml|\.php|robots\.txt/i.test(u) });
   const roots = [`${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`, `${origin}/xmlsitemap.php`];
   const robots = await get(`${origin}/robots.txt`);
   if (robots.ok) for (const m of textOf(robots).matchAll(/^sitemap:\s*(\S+)/gim)) roots.unshift(m[1]);
