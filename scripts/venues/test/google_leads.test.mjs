@@ -22,3 +22,10 @@ test("lead type from Google types", () => {
   assert.equal(leadType(["bar", "restaurant"]), "bar");
   assert.equal(leadType(["restaurant"]), "restaurant");
 });
+
+test("cities with no venues go first, ties keep list order", async () => {
+  const { byCoverage, cityKey } = await import("../google_leads.mjs");
+  const counts = new Map([[cityKey("New York", "NY"), 120], [cityKey("Austin", "TX"), 3]]);
+  const out = byCoverage([{ city: "New York", state: "NY" }, { city: "Austin", state: "TX" }, { city: "Boise", state: "ID" }, { city: "Fargo", region: "ND" }], counts);
+  assert.deepEqual(out.map((c) => c.city), ["Boise", "Fargo", "Austin", "New York"]);
+});
