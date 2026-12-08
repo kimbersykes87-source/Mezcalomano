@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
-import { authorise, decide, venuesDb, type DecideItem } from "@/lib/venues-admin";
+import { authorise, decide, decideSubmission, venuesDb, type DecideItem, type SubmissionDecision } from "@/lib/venues-admin";
 
 /**
  * POST /api/admin/venues/decide: approve, reject (with a reason) or edit the pin of review items.
  * Body: { items: [{ decision_id, action: "approve" | "reject" | "edit_pin", reason?, lat?, lng? }] } (at most 500),
  * or one item on its own. The sheet's "Publish approved" and "Remove rejected" menu items send their rows here.
  *
+ * Community adds send { submission_id, action: "approve" | "reject", reason?, lat?, lng?, city?, state?, merge_into? } instead.
  * Approve puts the place live, reject hides it (never deleted). applied: true when the place's status changed.
  * Any change refreshes the public site's cached venue list.
  * Auth: admin login, or Bearer VENUES_SHEET_TOKEN.
@@ -20,7 +21,7 @@ export async function POST(request: Request) {
   const db = venuesDb();
   if (!db) return NextResponse.json({ error: "Database not configured" }, { status: 500 });
 
-  let body: { items?: DecideItem[] } & DecideItem;
+  let body: { items?: (DecideItem & SubmissionDecision)[] } & DecideItem & SubmissionDecision;
   try {
     body = await request.json();
   } catch {
@@ -29,8 +30,9 @@ export async function POST(request: Request) {
   const items = (Array.isArray(body.items) ? body.items : [body]).slice(0, 500);
   const results = [];
   for (const item of items) {
-    const r = await decide(db, item, caller).catch((err) => ({ ok: false, error: String(err?.message ?? err).slice(0, 200) }));
-    results.push({ decision_id: item.decision_id ?? null, action: item.action ?? null, ...r });
+    const run = item.submission_id ? decideSubmission(db, item, caller) : decide(db, item as DecideItem, caller);
+    const r = await run.catch((err) => ({ ok: false, error: String(err?.message ?? err).slice(0, 200) }));
+    results.push({ decision_id: item.decision_id ?? null, submission_id: item.submission_id ?? null, action: item.action ?? null, ...r });
   }
   const failed = results.filter((r) => !r.ok).length;
   if (results.some((r) => "applied" in r && r.applied)) revalidateTag("venues", "max");

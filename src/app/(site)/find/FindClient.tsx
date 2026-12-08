@@ -57,6 +57,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   const [origin, setOrigin] = useState<Point | null>(null);
   const [area, setArea] = useState<Box | null>(null);
   const [areaLabel, setAreaLabel] = useState("");
+  const addHref = `/find/add${preview ? "?preview=venues" : ""}`;
   const [locating, setLocating] = useState(false);
   const [note, setNote] = useState("");
   const [kind, setKind] = useState<Kind>("all");
@@ -550,7 +551,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       ) : null}
       <p className="f-small">
         Menus and shelves change, so call ahead. <Link href={`/contact?venue=${encodeURIComponent(sel.slug)}`}>Report a problem</Link>
-        {" · "}<Link href={`/contact?venue=${encodeURIComponent(sel.slug)}&owner=1`}>Own this place? Update your agave list</Link>
+        {" · "}<Link href={`/find/add?venue=${encodeURIComponent(sel.slug)}${preview ? "&preview=venues" : ""}`}>Saw more agaves here? Add them</Link>
+        {" · "}<Link href={`/find/list-your-place?venue=${encodeURIComponent(sel.slug)}${preview ? "&preview=venues" : ""}`}>Own this place? Keep your agave list current</Link>
       </p>
     </div>
   ) : null;
@@ -569,7 +571,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               </p>
             ) : null}
             {buyLink ? <p>Or {buyLink}.</p> : null}
-            <p>Know a bar or shop with a real agave list? <Link href="/contact?venue=suggest">Tell us about it</Link>.</p>
+            <p>Nothing here yet? Be the first to put {area && areaLabel ? areaLabel : "this spot"} on the map. <Link href={addHref}>Add a place</Link>.</p>
           </div>
         ) : (
           <>
@@ -603,7 +605,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
               })}
             </ol>
             {listed.length > shown ? <button type="button" className="f-showmore" onClick={() => setShown((n) => n + PAGE)}>Show more places</button> : null}
-            <p className="f-suggestline">Know a place we missed? <Link href="/contact?venue=suggest">Suggest it</Link></p>
+            <p className="f-suggestline">Know a place we missed? <Link href={addHref}>Add it in a minute</Link> · Run a bar or shop? <Link href={`/find/list-your-place${preview ? "?preview=venues" : ""}`}>Get on the map</Link></p>
             <p className="f-credit">
               Map <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>{" "}
               <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>, data{" "}
@@ -672,7 +674,9 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       <section className="f-intro">
         <div className="s-wrap">
           <h1>Find it near you</h1>
-          <p>{venues ? `${total.toLocaleString("en-US")} bars, restaurants and shops in ${states} states pouring agaves beyond espadín.` : "Bars, restaurants and shops pouring agaves beyond espadín."}</p>
+          <p>{venues ? `${total.toLocaleString("en-US")} bars, restaurants and shops in ${states} states pouring agaves beyond espadín.` : "Bars, restaurants and shops pouring agaves beyond espadín."}{" "}
+            {/* DRAFT copy, pending Siona's sign-off. */}
+            Found by people who go looking. Spot one we missed? <Link href={addHref}>Add a place</Link></p>
         </div>
       </section>
 

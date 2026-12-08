@@ -1079,3 +1079,17 @@ body:has(.f-root) .s-news{display:none}
 .d-find li span{display:block;margin-top:6px;font-size:14px;color:#D4D3CB}
 .d-find .d-maplink{margin-top:20px}
 @media (max-width:900px){.d-find ol{grid-template-columns:1fr}}
+
+/* Community add forms: /find/add and /find/list-your-place (2026-12-08) */
+.ap-form .ap-fieldset{border:0;padding:0;margin:0 0 20px}
+.ap-form .ap-count{font-size:12px;letter-spacing:.04em;color:#DFB725;margin-left:8px;text-transform:none}
+.ap-form .ap-hint,.ap-form .ap-note,.ap-form .ap-small{font-size:14px;color:#D4D3CB;margin:4px 0 12px}
+.ap-form .ap-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ap-form .ap-chip{border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.04);color:#FFFFFF;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.ap-form .ap-chip.on{background:#DFB725;border-color:#DFB725;color:#272926}
+.ap-form .ap-filter{height:44px;font-size:15px}
+.ap-form .ap-file{color:#D4D3CB;font-size:15px;height:auto;border:0;padding:0;background:none}
+.ap-form .ap-preview{display:block;max-width:100%;max-height:260px;border-radius:12px;margin-top:12px}
+.ap-form .ap-consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#D4D3CB;margin:8px 0 16px}
+.ap-form .ap-consent input{width:auto;height:auto;margin-top:4px}
+.ap-form .ap-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

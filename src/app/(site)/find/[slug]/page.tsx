@@ -121,7 +121,8 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
           ) : null}
           <p className="f-small">
             Menus and shelves change, so call ahead. <Link href={`/contact?venue=${encodeURIComponent(v.slug)}`}>Report a problem</Link>
-            {" · "}<Link href={`/contact?venue=${encodeURIComponent(v.slug)}&owner=1`}>Own this place? Update your agave list</Link>
+            {" · "}<Link href={withQ("/find/add", `venue=${encodeURIComponent(v.slug)}`)}>Saw more agaves here? Add them</Link>
+            {" · "}<Link href={withQ("/find/list-your-place", `venue=${encodeURIComponent(v.slug)}`)}>Own this place? Keep your agave list current</Link>
           </p>
         </div>
       </article>
@@ -156,7 +157,7 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
             </li>
           ))}
         </ul>
-        <p className="f-small">Know a place we missed? <Link href="/contact?venue=suggest">Suggest it</Link></p>
+        <p className="f-small">Know a place we missed? <Link href={withQ("/find/add")}>Add it in a minute</Link> · Run a bar or shop? <Link href={withQ("/find/list-your-place")}>Get on the map</Link></p>
       </div>
     </article>
   );
