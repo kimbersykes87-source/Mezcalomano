@@ -104,7 +104,7 @@ async function readShop(shop) {
   if (!rows.length) {
     // Still nothing: the sitemap and each product page's schema.org data (what search engines read).
     const sm = await readSitemapShop(origin, politeGet);
-    if (sm.rows?.length) { rows = sm.rows; platform = "sitemap"; failure = sm.ok ? null : sm; }
+    if (sm.rows?.length) { rows = sm.rows; platform = "sitemap"; failure = null; } else failure = { ...failure, sitemap: `${sm.reason}: ${sm.error ?? ""}` };
   }
   const kept = rows.filter(looksLikeMezcal);
   return { kept, read: rows.length, platform, failure };
@@ -134,7 +134,7 @@ async function main() {
     let r;
     try { r = await readShop(shop); } catch (e) { r = { kept: [], read: 0, failure: { reason: String(e?.message ?? e).slice(0, 80) } }; }
     log[shop.host] = { kind: shop.kind, platform: r.platform ?? null, read: r.read, kept: r.kept.length, failure: r.failure ? (r.failure.reason ?? "failed") : null,
-      ...(r.failure ? { status: r.failure.status ?? null, error: r.failure.error ?? null, url: r.failure.url ?? null } : {}), seconds: Math.round((Date.now() - t0) / 1000) };
+      ...(r.failure ? { status: r.failure.status ?? null, error: r.failure.error ?? null, url: r.failure.url ?? null, sitemap: r.failure.sitemap ?? null } : {}), seconds: Math.round((Date.now() - t0) / 1000) };
     for (const row of r.kept) all.push({ host: shop.host, kind: shop.kind, us: shop.us ?? usHosts.has(shop.host), venue: !!shop.venue, seenAt, ...row });
     console.log(`${shop.host}: ${r.read} read, ${r.kept.length} mezcal${r.failure ? ` (${r.failure.reason ?? "failed"})` : ""}`);
   });

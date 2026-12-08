@@ -75,7 +75,7 @@ export async function readSitemapShop(origin, get) {
       if (SLUG_RE.test(slug) && !/tequila(?!.*mezcal)/.test(slug) && !/\b(shirt|hoodie|hat|glass|copita|candle|gift-card|sticker|book|poster|class|tasting|event|ticket|blog)\b/.test(slug)) productUrls.add(x);
     }
   }
-  if (!read) return { ok: false, reason: "no_sitemap" };
+  if (!read) return { ok: false, reason: "no_sitemap", error: `tried ${[...seen].slice(0, 4).join(" ")}` };
   const rows = [];
   for (const url of [...productUrls].slice(0, MAX_PRODUCT_PAGES)) {
     const res = await get(url);
@@ -83,5 +83,5 @@ export async function readSitemapShop(origin, get) {
     const p = productsInPage(textOf(res))[0];
     if (p?.name) rows.push(jsonLdRow(p, url));
   }
-  return { ok: true, rows, candidates: productUrls.size };
+  return { ok: rows.length > 0, rows, reason: rows.length ? null : "sitemap_no_products", error: `${read} sitemaps, ${productUrls.size} mezcal URLs, ${rows.length} with product data` };
 }
