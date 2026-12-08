@@ -21,8 +21,9 @@ export interface PublicVenue {
   type: VenueType;
   chain: "independent" | "chain" | "unknown";
   /** "licence": a state licence list confirms the venue; "website": its own website is the only source;
-   *  "submitted": a drinker or the venue sent it and we approved it (DECISIONS 2026-12-08). */
-  tier: "licence" | "website" | "submitted";
+   *  "submitted": a drinker or the venue sent it and we approved it (DECISIONS 2026-12-08);
+   *  "sales": state sales data shows the store bought the agaves (DECISIONS 2026-12-07). */
+  tier: "licence" | "website" | "submitted" | "sales";
   lat: number;
   lng: number;
   website: string | null;
@@ -132,11 +133,15 @@ async function load(): Promise<PublicVenueData> {
     out.push({
       slug: v.slug, name: v.name, address: v.address, city: v.city, region: v.region, type,
       chain: v.chain_status === "chain" ? "chain" : v.chain_status === "independent" ? "independent" : "unknown",
-      tier: v.verification_tier === "licence" ? "licence" : v.verification_tier === "submitted" ? "submitted" : "website",
+      tier: v.verification_tier === "licence" ? "licence" : v.verification_tier === "submitted" ? "submitted"
+        : v.verification_tier === "sales_data" ? "sales" : "website",
       lat: v.lat, lng: v.lng, website: v.website?.startsWith("http") ? v.website : null,
       menuUrl: menu?.url?.startsWith("http") ? menu.url : null,
-      // A submitted place shows the day it was sent ("Submitted on [date]"), never a later re-read.
-      checked: (v.verification_tier === "submitted" ? v.first_seen_at : snaps[0]?.fetched_at ?? v.last_checked_at)?.slice(0, 10) ?? null,
+      // A submitted place shows the day it was sent ("Submitted on [date]"), never a later re-read. A sales data
+      // store shows its latest qualifying purchase (kept in last_checked_at by the import).
+      checked: (v.verification_tier === "submitted" ? v.first_seen_at
+        : v.verification_tier === "sales_data" ? v.last_checked_at
+        : snaps[0]?.fetched_at ?? v.last_checked_at)?.slice(0, 10) ?? null,
       onlineShop: type === "store" && mine.some((c) => c.source_kind === "catalog_product"),
       species,
     });

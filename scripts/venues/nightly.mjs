@@ -85,7 +85,7 @@ async function main() {
   if (args.stages === "all") {
     // Community adds (tier "submitted", DECISIONS 2026-12-08) have no website evidence to re-read: never re-checked here.
     const live = await readAll(db, "venues", "id,status,venue_type,website,last_checked_at", (q) => q.eq("status", "published")
-      .or("verification_tier.is.null,verification_tier.neq.submitted"));
+      .or("verification_tier.is.null,verification_tier.not.in.(submitted,sales_data)"));
     const evidence = await readAll(db, "venue_claims", "venue_id,state,snapshot:venue_menu_snapshots(fetched_at)", (q) => q.neq("state", "rejected"));
     const newest = new Map();
     for (const c of evidence) {
@@ -105,7 +105,7 @@ async function main() {
   const venues = (await readAll(db, "venues",
     "id,slug,name,city,region,status,venue_type,chain_status,website,website_domain,verification_tier,licence_status,licence_expires_on,licence_checked_at,pin_verified_at,closed_signals,auto_published_at",
     // Community adds are settled by a person on the review page, not by the website rule: left out of scoring.
-    (q) => q.in("status", ["candidate", "in_review", "published", "hidden"]).or("verification_tier.is.null,verification_tier.neq.submitted")))
+    (q) => q.in("status", ["candidate", "in_review", "published", "hidden"]).or("verification_tier.is.null,verification_tier.not.in.(submitted,sales_data)")))
     .filter((v) => v.status !== "hidden" || (lastApplied.get(v.id) === "hide" && reviewedBy.get(v.id)?.review_state !== "rejected"));
   const claimRows = await readAll(db, "venue_claims",
     "id,venue_id,kind,species_slug,species_group,line_text,heading,confidence,state,reviewed_at,expires_at,snapshot:venue_menu_snapshots(fetched_at,format,url)");
