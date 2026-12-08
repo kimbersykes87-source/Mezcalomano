@@ -2,6 +2,14 @@
 
 All notable changes to the Mezcalómano marketing site project.
 
+## [2026-12-08] Social review: Send feedback button
+
+### Changed
+- The feedback email no longer goes out by itself on the last decision. It fired while Siona was still typing (round
+  TikTok 2026-12-03 v02: 1 of her 5 comments on the last video made it in). Now a **Send feedback** button unlocks once
+  every video is decided and sends the brief as it stands at that moment; Send again stays for later changes. API: action
+  `send` is the first email (refused until every video is decided, and only once), `resend` is Send again.
+
 ## [2026-12-05] Social review (admin)
 
 ### Added

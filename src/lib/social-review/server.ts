@@ -21,7 +21,7 @@ import {
  * Who is reviewing: the admin has one shared login, so the page asks "Kimber or Siona?" and keeps the answer in the
  * mm_reviewer cookie (decided 2026-12-05). It labels comments and decisions; it is not a security boundary.
  *
- * Email: when every video in a round is decided, the feedback goes once to SOCIAL_REVIEW_EMAIL_TO (Vercel env,
+ * Email: when every video in a round is decided, a reviewer presses Send feedback and it goes to SOCIAL_REVIEW_EMAIL_TO (Vercel env,
  * default hola@) through the same Apps Script as the weekly email. The script must allow that address.
  */
 
@@ -139,13 +139,17 @@ export async function sendFeedback(state: RoundState): Promise<string> {
 }
 
 /**
- * Sends the feedback email the first time every video in the round is decided. Claims the send by setting
- * email_sent_at only where it is still empty, so two reviewers deciding at once cannot send it twice.
- * Returns the address it went to, or null when nothing was sent. A failed send clears the claim again.
+ * The Send feedback button: the first email for a round, only once every video is decided. It used to go out by
+ * itself on the last decision, which cut off comments still being typed (2026-12-07: the email had 1 of Siona's
+ * 5 comments on the last video), so now a reviewer sends it when they are done. Claims the send by setting
+ * email_sent_at only where it is still empty, so two presses at once cannot send it twice.
+ * Returns the address it went to, or null when it was already sent. A failed send clears the claim and throws.
  */
-export async function sendIfComplete(roundId: string): Promise<{ sentTo: string | null; error?: string }> {
+export async function sendFirst(roundId: string): Promise<string | null> {
   const state = await loadRound(roundId);
-  if (!state || state.round.email_sent_at || !allDecided(state.videos)) return { sentTo: null };
+  if (!state) throw new Error("Round not found");
+  if (!allDecided(state.videos)) throw new Error("Decide every video first");
+  if (state.round.email_sent_at) return null;
   const now = new Date().toISOString();
   const { data, error } = await db()
     .from("social_review_rounds")
@@ -154,12 +158,12 @@ export async function sendIfComplete(roundId: string): Promise<{ sentTo: string 
     .is("email_sent_at", null)
     .select("id");
   fail(error);
-  if (!data?.length) return { sentTo: null };
+  if (!data?.length) return null;
   try {
-    return { sentTo: await sendFeedback(state) };
+    return await sendFeedback(state);
   } catch (err) {
     await db().from("social_review_rounds").update({ email_sent_at: null, email_to: null }).eq("id", roundId);
-    return { sentTo: null, error: String((err as Error)?.message ?? err).slice(0, 200) };
+    throw err;
   }
 }
 
