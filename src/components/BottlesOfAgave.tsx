@@ -3,7 +3,13 @@
 import { useMemo, useState } from "react";
 import type { Bottle } from "@/lib/bottles";
 
-type Row = Bottle & { producerSlug: string | null; price: number | null };
+/** Only what the card shows, so a big agave page stays light: the best listing and how many shops list it. */
+export type Row = Pick<Bottle, "id" | "producer" | "name" | "agaves" | "abv" | "maestro" | "image" | "imageCredit" | "inUs" | "usAvailable" | "status" | "lastSeen"> & {
+  producerSlug: string | null;
+  price: number | null;
+  buy: { url: string } | null;
+  shops: number;
+};
 type Filter = "all" | "us" | "notus";
 
 const hostOf = (url: string) => {
@@ -40,6 +46,7 @@ export default function BottlesOfAgave({
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [blends, setBlends] = useState(true);
+  const [limit, setLimit] = useState(24);
   const counts = useMemo(
     () => ({
       all: bottles.length,
@@ -83,8 +90,8 @@ export default function BottlesOfAgave({
         </label>
       </div>
       <ul className="bt-g">
-        {shown.map((b) => {
-          const buy = b.listings.find((l) => l.us && l.available) ?? b.listings.find((l) => l.us) ?? b.listings[0];
+        {shown.slice(0, limit).map((b) => {
+          const buy = b.buy;
           const others = b.agaves.filter((a) => a !== undefined && agaveNames[a] && agaveNames[a] !== name);
           return (
             <li key={b.id} className={`bt-c${b.inUs ? "" : " notus"}`}>
@@ -113,7 +120,7 @@ export default function BottlesOfAgave({
                     {b.price && b.inUs ? ` from $${Math.round(b.price)}` : ""}
                     <small>
                       {hostOf(buy.url)}
-                      {b.listings.length > 1 ? ` + ${b.listings.length - 1} more` : ""}
+                      {b.shops > 1 ? ` + ${b.shops - 1} more` : ""}
                     </small>
                   </a>
                 ) : null}
@@ -123,6 +130,11 @@ export default function BottlesOfAgave({
           );
         })}
       </ul>
+      {shown.length > limit ? (
+        <button type="button" className="bt-more" onClick={() => setLimit((n) => n + 48)}>
+          Show more ({shown.length - limit} to go)
+        </button>
+      ) : null}
       {shown.length === 0 && bottles.length ? <p className="sub">No bottles match these filters.</p> : null}
       {alsoKnown.length ? (
         <div className="bt-k">

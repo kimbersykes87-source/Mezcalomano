@@ -1136,3 +1136,4 @@ body:has(.f-root) .s-news{display:none}
 .bt-k h3 { font-size: 1rem; margin: 0 0 4px; }
 .bt-k ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .bt-kl { font-size: 0.8rem; color: #84866D; }
+.bt-more { display: block; margin: 16px auto 0; padding: 8px 18px; border: 1px solid #84866D; background: transparent; color: inherit; border-radius: 4px; cursor: pointer; }

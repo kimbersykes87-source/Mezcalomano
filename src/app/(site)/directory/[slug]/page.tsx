@@ -129,11 +129,15 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
             name={species.common_name}
             cardImage={image}
             agaveNames={Object.fromEntries(all.map((s) => [toSlug(s.common_name), s.common_name]))}
-            bottles={agaveBottles.map((b) => ({
-              ...b,
-              producerSlug: producerSlugFor(b.producer),
-              price: usPrice(b),
-            }))}
+            bottles={agaveBottles.map((b) => {
+              const buy = b.listings.find((l) => l.us && l.available) ?? b.listings.find((l) => l.us) ?? b.listings[0];
+              return {
+                id: b.id, producer: b.producer, name: b.name, agaves: b.agaves, abv: b.abv, maestro: b.maestro,
+                image: b.image, imageCredit: b.imageCredit ?? null, inUs: b.inUs, usAvailable: b.usAvailable,
+                status: b.status, lastSeen: b.lastSeen, producerSlug: producerSlugFor(b.producer), price: usPrice(b),
+                buy: buy ? { url: buy.url } : null, shops: b.listings.length,
+              };
+            })}
             alsoKnown={curatedOnlyForAgave(toSlug(species.common_name), agaveBottles).map((c) => ({
               ...c,
               producerSlug: producerSlugFor(c.producer),
