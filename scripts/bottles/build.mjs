@@ -174,6 +174,33 @@ function adoptAgaves(groups, weak) {
   }
 }
 
+/**
+ * One producer's expression should have one agave set. Titles that name the agave count three times; agaves read
+ * from a description or shop tags count once. Rows whose agave came from a description, or that have none, take
+ * the winning set for the same producer and the same strong words ("Pechuga", "San Pablo").
+ */
+function settleAgaves(groups, weak) {
+  const votes = new Map();
+  const keyOf = (it) => `${it.producer}|${it.words.filter((w) => !weak.has(w)).sort().join(" ")}`;
+  const all = [...groups.values()].flat();
+  for (const it of all) {
+    if (!it.agaves.length || keyOf(it).endsWith("|")) continue;
+    const m = votes.get(keyOf(it)) ?? votes.set(keyOf(it), new Map()).get(keyOf(it));
+    const a = it.agaves.join(",");
+    m.set(a, (m.get(a) ?? 0) + (it.agavesFrom === "title" ? 3 : 1));
+  }
+  groups.clear();
+  for (const it of all) {
+    const m = votes.get(keyOf(it));
+    if (m && (it.agavesFrom !== "title" || !it.agaves.length)) {
+      const [[best, n], second] = [...m.entries()].sort((a, c) => c[1] - a[1]);
+      if (!second || n > second[1]) { if (best !== it.agaves.join(",")) it.agavesFrom = "same producer's other titles"; it.agaves = best.split(","); }
+    }
+    const key = `${it.producer}|${it.agaves.join(",")}`;
+    (groups.get(key) ?? groups.set(key, []).get(key)).push(it);
+  }
+}
+
 export function buildBottles(raw, table, previous = [], lex) {
   const prev = new Map(previous.map((b) => [b.id, b]));
   const unplaced = [];
@@ -204,8 +231,10 @@ export function buildBottles(raw, table, previous = [], lex) {
   }
   // Words that many producers put in titles say little about which bottle it is.
   const weak = new Set([...producersUsing].filter(([, s]) => s.size >= 25).map(([w]) => w));
+  settleAgaves(groups, weak);
   adoptAgaves(groups, weak);
   const bottles = new Map();
+  const names = new Map();
   for (const items of groups.values()) {
     const { assignment, seeds } = clusterExpressions(items, weak);
     items.forEach((it, i) => {
@@ -216,9 +245,11 @@ export function buildBottles(raw, table, previous = [], lex) {
         abv: null, maestro: null, image: null, imageSource: null, listings: [],
         firstSeen: prev.get(id)?.firstSeen ?? row.seenAt, lastSeen: row.seenAt,
       };
-      // The cleanest title wins as the display name: the producer's own, else the shortest.
+      // Display name: the producer's own title, else the title most shops use (shortest on a tie).
       const display = prettyName(row.title);
-      if (!b.name || (row.kind === "producer" && b.nameFrom !== "producer") || (b.nameFrom !== "producer" && display.length < b.name.length)) { b.name = display; b.nameFrom = row.kind; }
+      if (row.kind === "producer" && b.nameFrom !== "producer") { b.name = display; b.nameFrom = "producer"; }
+      names.set(id, names.get(id) ?? new Map());
+      names.get(id).set(display, (names.get(id).get(display) ?? 0) + 1);
       b.abv ??= abvOf(row);
       b.maestro ??= maestroOf(row);
       if (row.kind === "producer" && row.image && !b.image) { b.image = row.image; b.imageSource = row.url; }
@@ -226,6 +257,14 @@ export function buildBottles(raw, table, previous = [], lex) {
       if (row.seenAt > b.lastSeen) b.lastSeen = row.seenAt;
       bottles.set(id, b);
     });
+  }
+  for (const [id, b] of bottles) {
+    if (b.nameFrom !== "producer") {
+      const pick = [...names.get(id).entries()].sort((a, c) => c[1] - a[1] || a[0].length - c[0].length)[0][0];
+      // SHOUTED shop titles read better in title case.
+      b.name = pick === pick.toUpperCase() ? pick.toLowerCase().replace(/(^|[\s(/-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase()) : pick;
+      b.nameFrom = "retailer";
+    }
   }
   // Bottles from the last build that nobody lists now stay, marked by their last seen date.
   for (const [id, b] of prev) if (!bottles.has(id)) bottles.set(id, { ...b, listings: [] });
