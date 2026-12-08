@@ -27,6 +27,9 @@ const DATA = path.join(ROOT, "data", "bottles");
 const STALE_DAYS = 90;
 const IMAGES = JSON.parse(fs.readFileSync(path.join(DATA, "images.json"), "utf8"));
 /** Photo rule per producer: credited stopgap, cleared, our own, or removed (card art instead). */
+// Pictures collected by images_collect.mjs (data/bottles/image-manifest.json), shown per the tier rules in images.json.
+const MANIFEST = fs.existsSync(path.join(DATA, "image-manifest.json")) ? JSON.parse(fs.readFileSync(path.join(DATA, "image-manifest.json"), "utf8")).pictures ?? {} : {};
+const hostName = (h) => String(h).replace(/^www\./, "").replace(/\.(com|net|org|co|io|mx)$/, "");
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
 const ALGO = 5;
@@ -280,8 +283,15 @@ export function buildBottles(raw, table, previous = [], lex) {
   const out = [...bottles.values()].map((b) => {
     const us = b.listings.filter((l) => l.us);
     const st = imageStatus(b.producer);
+    const pic = MANIFEST[b.id];
+    const rule = pic && IMAGES.tiers?.[pic.tier];
+    if (rule?.show) {
+      b.image = `/bottles/${b.id}.webp`; b.imageSource = pic.page ?? pic.src; b.imageTier = pic.tier;
+      b.imageCreditOverride = rule.credit === "producer" ? b.producer : rule.credit === "host" ? hostName(pic.host) : rule.credit;
+    }
     if (st === "removed") { b.image = null; b.imageSource = null; }
-    b.imageCredit = b.image ? (st === "own" ? "Mezcalómano" : IMAGES.producers?.[b.producer]?.credit ?? b.producer) : null;
+    b.imageCredit = b.image ? (st === "own" ? "Mezcalómano" : IMAGES.producers?.[b.producer]?.credit ?? b.imageCreditOverride ?? b.producer) : null;
+    delete b.imageCreditOverride;
     const days = (now - Date.parse(b.lastSeen)) / 864e5;
     return {
       ...b,
