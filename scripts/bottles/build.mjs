@@ -69,6 +69,8 @@ export function isBottle(row, agaves) {
   const t = fold(String(row.title).replace(/\s\|\s[^|]*(wine|spirits|liquor|shop|store)[^|]*$/i, ""));
   const type = fold(row.type);
   const hay = `${t} ${type}`;
+  // Blog posts and guides that a producer site lists beside its bottles.
+  if (/\b(how to|what is|guide|history|histories|tradition|traditions|recipe|recipes|vs|versus|story|stories|blog|news|difference|differences|best|why|toast to|top \d+)\b/.test(t) || t.split(" ").length > 16) return false;
   if (NOT_A_BOTTLE.test(t) || /\b(case of|caja de|12 pack|6 pack|6pk)\b/.test(t)) return false;
   if (/\btequila\b/.test(t) && !SPIRIT_WORD.test(t)) return false;
   if (/\btequila\b/.test(hay) && !SPIRIT_WORD.test(t) && !/mezcal/.test(type) && !agaves.length) return false;
