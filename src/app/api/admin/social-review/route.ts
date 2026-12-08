@@ -6,7 +6,7 @@ import {
   deleteComment,
   editComment,
   loadRound,
-  sendIfComplete,
+  sendFirst,
   sendNow,
   setDone,
 } from "@/lib/social-review/server";
@@ -20,8 +20,10 @@ import { isReviewer } from "@/lib/social-review/shared";
  *   edit     { commentId, timecode, body }
  *   done     { commentId, done }
  *   delete   { commentId }                      (only its author)
- *   send     { roundId }                        (Send again: emails the feedback as it stands)
- * Returns the round's fresh state, plus sentTo when the feedback email went out.
+ *   send     { roundId }                        (Send feedback: the first email, every video decided)
+ *   resend   { roundId }                        (Send again: emails the feedback as it stands)
+ * Nothing is emailed by itself: only send and resend email. Returns the round's fresh state, plus sentTo when the
+ * feedback email went out.
  */
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -66,7 +68,6 @@ export async function POST(request: Request) {
   try {
     let roundId: string;
     let sentTo: string | null = null;
-    let emailError: string | undefined;
     switch (b.action) {
       case "decide": {
         if (!b.videoId) return bad("videoId missing");
@@ -99,18 +100,19 @@ export async function POST(request: Request) {
       case "send":
         if (!b.roundId) return bad("roundId missing");
         roundId = b.roundId;
+        sentTo = await sendFirst(roundId);
+        if (!sentTo) return bad("Already sent: use Send again", 409);
+        break;
+      case "resend":
+        if (!b.roundId) return bad("roundId missing");
+        roundId = b.roundId;
         sentTo = await sendNow(roundId);
         break;
       default:
         return bad("Unknown action");
     }
-    if (b.action !== "send") {
-      const r = await sendIfComplete(roundId);
-      sentTo = r.sentTo;
-      emailError = r.error;
-    }
     const state = await loadRound(roundId);
-    return NextResponse.json({ ok: true, state, sentTo, emailError }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ ok: true, state, sentTo }, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("[social-review]", err);
     return bad(String((err as Error)?.message ?? err).slice(0, 200), 500);

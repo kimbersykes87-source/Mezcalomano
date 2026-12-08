@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  allDecided,
   buildBrief,
   counts,
   overall,
@@ -28,7 +29,17 @@ function setReviewerCookie(who: Reviewer) {
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-export default function ReviewBoard({ rounds, initial, initialWho }: { rounds: Round[]; initial: RoundState; initialWho: Reviewer | null }) {
+export default function ReviewBoard({
+  rounds,
+  initial,
+  initialWho,
+  emailTo,
+}: {
+  rounds: Round[];
+  initial: RoundState;
+  initialWho: Reviewer | null;
+  emailTo: string;
+}) {
   const router = useRouter();
   const [state, setState] = useState<RoundState>(initial);
   const [who, setWho] = useState<Reviewer | null>(initialWho);
@@ -72,7 +83,6 @@ export default function ReviewBoard({ rounds, initial, initialWho }: { rounds: R
       }
       if (json.state) setState(json.state as RoundState);
       if (json.sentTo) setMsg({ ok: true, text: `Feedback emailed to ${json.sentTo}` });
-      else if (json.emailError) setMsg({ ok: false, text: `Saved, but the email failed: ${json.emailError}` });
       return true;
     } catch {
       setMsg({ ok: false, text: "Network error, nothing saved" });
@@ -158,8 +168,12 @@ export default function ReviewBoard({ rounds, initial, initialWho }: { rounds: R
     }
   };
 
+  const ready = allDecided(videos);
+  const sendFirst = () => {
+    if (window.confirm(`Have you both finished? This emails the feedback below to ${emailTo}.`)) act({ action: "send", roundId: state.round.id });
+  };
   const sendAgain = () => {
-    if (window.confirm(`Email the feedback as it stands now to ${state.round.email_to ?? "the review address"}?`)) act({ action: "send", roundId: state.round.id });
+    if (window.confirm(`Email the feedback as it stands now to ${state.round.email_to ?? emailTo}?`)) act({ action: "resend", roundId: state.round.id });
   };
 
   return (
@@ -197,16 +211,22 @@ export default function ReviewBoard({ rounds, initial, initialWho }: { rounds: R
           <div className="adm-sub">
             {state.round.email_sent_at
               ? `Feedback emailed ${when(state.round.email_sent_at)}${state.round.email_to ? ` to ${state.round.email_to}` : ""}`
-              : "The feedback email goes out by itself when every video is decided"}
+              : ready
+                ? "Every video is decided. When you have both finished commenting, press Send feedback"
+                : "Send feedback unlocks when every video is decided"}
           </div>
         </div>
         <div className="sr-actions">
           <button type="button" className="adm-btn" onClick={copyBrief}>
             {copied ? "Copied" : "Copy as Claude brief"}
           </button>
-          {state.round.email_sent_at && (
+          {state.round.email_sent_at ? (
             <button type="button" className="adm-btn" onClick={sendAgain} disabled={busy || !who}>
               Send again
+            </button>
+          ) : (
+            <button type="button" className="adm-btn adm-btn-primary" onClick={sendFirst} disabled={busy || !who || !ready}>
+              Send feedback
             </button>
           )}
         </div>
