@@ -15,7 +15,7 @@
 // Google data). Names, addresses and pins for a new place come from its own website and Nominatim later.
 //
 // Needs GOOGLE_PLACES_KEY, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Table: venue_leads (migration
-// 20261208103000_venue_leads.sql).
+// 20261208103508_venue_leads.sql).
 
 import fs from "node:fs";
 import { buildAliasTable } from "./lib/aliases.mjs";
