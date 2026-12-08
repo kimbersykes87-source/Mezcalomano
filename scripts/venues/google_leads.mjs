@@ -2,6 +2,8 @@
 // Google discovery, free tier only (Kimber 2026-12-08: "Never incur a cost").
 //
 //   node scripts/venues/google_leads.mjs [--search=140] [--check=25] [--dry-run]
+//   node scripts/venues/google_leads.mjs --cities=scripts/venues/seeds/london_areas.csv --region=GB --queries="mezcal bar|tequila bar|mezcal shop"
+//     (abroad: --region is the Text Search regionCode; the cities file is city,state with the state column holding the metro, e.g. London)
 //
 // 1. search: Places API (New) Text Search with the field mask "places.id,nextPageToken" only. That is the
 //    Text Search Essentials (IDs Only) SKU, which Google does not charge for. Never add a field to SEARCH_MASK:
@@ -31,8 +33,8 @@ export const DETAILS_MASK = "websiteUri,types,businessStatus";
 export const QUERIES = ["mezcal bar", "mezcal liquor store"];
 const API = "https://places.googleapis.com/v1";
 
-export function queriesFor(cities) {
-  return cities.flatMap(({ city, state }) => QUERIES.map((q) => ({ key: `${q} in ${city}, ${state}`, city, state })));
+export function queriesFor(cities, queries = QUERIES) {
+  return cities.flatMap(({ city, state }) => queries.map((q) => ({ key: `${q} in ${city}, ${state}`, city, state })));
 }
 
 /** Venues already on the map per "city|ST" (lowercase), so empty cities go first (Kimber 2026-12-08). */
@@ -66,11 +68,11 @@ export function leadType(types = []) {
   return types.includes("liquor_store") ? "store" : types.includes("restaurant") && !types.includes("bar") ? "restaurant" : "bar";
 }
 
-async function searchText(key, textQuery, pageToken) {
+async function searchText(key, textQuery, pageToken, regionCode = "US") {
   const r = await fetch(`${API}/places:searchText`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": SEARCH_MASK },
-    body: JSON.stringify({ textQuery, regionCode: "US", pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
+    body: JSON.stringify({ textQuery, regionCode, pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
   });
   if (!r.ok) throw new Error(`searchText ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return r.json();
@@ -102,6 +104,9 @@ async function checkSite(url, type, table) {
 async function main() {
   const args = parseArgs();
   const maxSearch = Number(args.search ?? 140), maxCheck = Number(args.check ?? 25), dry = Boolean(args["dry-run"]);
+  const region = String(args.region ?? "US").toUpperCase();
+  if (!/^[A-Z]{2}$/.test(region)) throw new Error(`--region must be a two letter country code, got ${region}`);
+  const queries = args.queries ? String(args.queries).split("|").map((q) => q.trim()).filter(Boolean) : QUERIES;
   const key = process.env.GOOGLE_PLACES_KEY;
   if (!key) throw new Error("GOOGLE_PLACES_KEY is not set");
   const db = getClient();
@@ -111,14 +116,14 @@ async function main() {
   if (dErr) throw new Error(dErr.message);
   const skip = new Set((done ?? []).map((d) => d.query));
   const counts = await coverage(db);
-  const todo = queriesFor(byCoverage(readCities(), counts)).filter((q) => !skip.has(q.key));
+  const todo = queriesFor(byCoverage(readCities(args.cities), counts), queries).filter((q) => !skip.has(q.key));
   let calls = 0, found = 0;
   for (const q of todo) {
     if (calls >= maxSearch) break;
     const ids = [];
     let token;
     do {
-      const res = await searchText(key, q.key, token);
+      const res = await searchText(key, q.key, token, region);
       calls++;
       for (const p of res.places ?? []) ids.push(p.id);
       token = res.nextPageToken;

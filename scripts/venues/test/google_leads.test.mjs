@@ -29,3 +29,11 @@ test("cities with no venues go first, ties keep list order", async () => {
   const out = byCoverage([{ city: "New York", state: "NY" }, { city: "Austin", state: "TX" }, { city: "Boise", state: "ID" }, { city: "Fargo", region: "ND" }], counts);
   assert.deepEqual(out.map((c) => c.city), ["Boise", "Fargo", "Austin", "New York"]);
 });
+
+test("abroad: custom cities and queries build London keys", async () => {
+  const { queriesFor, readCities } = await import("../google_leads.mjs");
+  const cities = readCities("scripts/venues/seeds/london_areas.csv");
+  const q = queriesFor(cities, ["mezcal bar"]);
+  assert.equal(q[0].key, "mezcal bar in Soho, London");
+  assert.equal(q.length, cities.length);
+});
