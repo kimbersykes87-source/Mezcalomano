@@ -29,7 +29,7 @@ const IMAGES = JSON.parse(fs.readFileSync(path.join(DATA, "images.json"), "utf8"
 /** Photo rule per producer: credited stopgap, cleared, our own, or removed (card art instead). */
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 4;
+const ALGO = 5;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -60,7 +60,7 @@ const MISSPELT = [[/\btepexate\b/g, "tepextate"], [/\btepeztae\b/g, "tepeztate"]
   [/\bchuparossa\b|\bchuparosa\b/g, "chuparrosa"], [/\bpapalome\b|\bpapalometl\b/g, "papalote"], [/\btorala\b|\btobola\b|\btobalaa\b/g, "tobala"], [/\barroquen[io]\b/g, "arroqueno"],
   [/\bmadre ?cuis[eh]?\b/g, "madrecuishe"], [/\btobasich[ei]?\b/g, "tobasiche"], [/\bjabalin?\b/g, "jabali"]];
 
-const NOT_A_BOTTLE = /\b(tee|t ?shirt|shirt|hoodie|sweatshirt|bandana|hat|cap|gorra|tote|bag|glass|glasses|glassware|copita|copitas|jicara|jicaras|veladora|candle|sticker|poster|book|libro|apron|socks|pin|gift card|tarjeta|class|tasting|cata|event|ticket|tour|alojamiento|experience|subscription|club|membership|sampler|combo|pack|bundle|kit|flight|package|paquete|gin|vodka|rum|ron|whisky|whiskey|bourbon|scotch|brandy|cognac|wine|vino|rose|riesling|pet nat|petnat|ancestrale|sparkling|champagne|beer|cerveza|ale|ipa|lager|sour|seltzer|soda|cocktail|cocktails|margarita|paloma|negroni|rtd|mixer|mixers|syrup|jarabe|nectar|bitters|salt|sal|sauce|salsa|liqueur|licor|non alcoholic|na|zero proof|infusion)\b/;
+const NOT_A_BOTTLE = /\b(tee|t ?shirt|shirt|hoodie|sweatshirt|bandana|hat|cap|gorra|tote|bag|glass|glasses|glassware|copita|copitas|jicara|jicaras|veladora|candle|sticker|poster|book|libro|apron|socks|pin|gift card|tarjeta|class|tasting|cata|event|ticket|tour|alojamiento|experience|subscription|club|membership|sampler|combo|pack|bundle|kit|flight|package|paquete|gin|vodka|rum|ron|whisky|whiskey|bourbon|scotch|brandy|cognac|wine|vino|rose|riesling|pet nat|petnat|ancestrale|sparkling|champagne|beer|cerveza|ale|ipa|lager|sour|seltzer|soda|cocktail|cocktails|margarita|paloma|negroni|rtd|mixer|mixers|syrup|jarabe|nectar|bitters|salt|sal|sauce|salsa|liqueur|licor|non alcoholic|na|zero proof|infusion|can|cans|canned|desert water|collection|rebate|dice)\b/;
 const SPIRIT_WORD = /\b(mezcal|mezcales|mescal|raicilla|bacanora|destilado|destilados|agave spirit|agave spirits|maguey|comiteco|tuxca)\b/;
 
 /** Is this row an agave spirit bottle? Tequila, sotol, wine, merchandise and packs are not. */
@@ -224,8 +224,14 @@ export function buildBottles(raw, table, previous = [], lex) {
       if (agaves.length > (row.kind === "producer" ? 5 : 2)) agaves = [];
       agavesFrom = "description";
     }
+    // Bacanora is by rule made from Agave angustifolia pacifica.
+    if (!agaves.length && /\bbacanora\b/.test(fold(`${row.title} ${row.type}`))) { agaves = ["pacifica"]; agavesFrom = "bacanora rule"; }
     if (!isBottle(row, agaves)) { skipped++; if (skippedSample.length < 400 && skipped % 6 === 0) skippedSample.push(`${row.host} | ${row.title}`); continue; }
     if (!producer) { unplaced.push({ host: row.host, vendor: row.vendor, title: row.title, why: "producer" }); continue; }
+    const dflt = !agaves.length && config.defaultAgaves?.[producer];
+    if (Array.isArray(dflt) && (dflt.length > 1 ? !/\bpechuga\b/.test(fold(row.title)) : !/\b(pechuga|ensamble|ensemble|blend|destilado con|criollo|silvestre)\b/.test(fold(row.title)))) {
+      agaves = [...dflt].sort(); agavesFrom = "producer default (to confirm)";
+    }
     const words = [...new Set(expressionWords(row, producer, agaves, table))];
     for (const w of words) (producersUsing.get(w) ?? producersUsing.set(w, new Set()).get(w)).add(producer);
     const key = `${producer}|${agaves.join(",")}`;
@@ -346,6 +352,7 @@ function main() {
     builtAt: new Date().toISOString(), rawProducts: raw.length, notBottles: skipped, bottles: bottles.length, producers: producers.length,
     noAgaveNamed: bottles.filter((b) => !b.agaves.length).length,
     producerGuessed: bottles.filter((b) => b.producerGuessed).length,
+    agaveFromProducerDefault: bottles.filter((b) => b.agavesFrom === "producer default (to confirm)").map((b) => `${b.producer}: ${b.name} = ${b.agaves.join("+")}`),
     agaveFromOtherTitles: bottles.filter((b) => b.agavesFrom === "same producer's other titles").length,
     notSoldInUs: bottles.filter((b) => !b.inUs).length,
     perAgave: Object.fromEntries(Object.entries(perAgave).map(([k, v]) => [k, { ...v, producers: v.producers.size }])),

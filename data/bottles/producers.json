@@ -60,7 +60,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 11,
+   "bottles": 10,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/400-conejos/"
   },
@@ -219,7 +219,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 18,
+   "bottles": 17,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/agua-magica/"
   },
@@ -230,7 +230,7 @@
     "espadin",
     "pacifica"
    ],
-   "bottles": 4,
+   "bottles": 3,
    "website": null,
    "mezcalistas": null
   },
@@ -330,7 +330,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 20,
+   "bottles": 19,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/alipus/"
   },
@@ -667,7 +667,9 @@
   {
    "slug": "bacanora-batuq",
    "name": "Bacanora Batuq",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/bacanora-batuq/"
@@ -700,7 +702,7 @@
     "cimarron",
     "papalote"
    ],
-   "bottles": 3,
+   "bottles": 2,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/balancan/"
   },
@@ -717,7 +719,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 36,
+   "bottles": 35,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/banhez/"
   },
@@ -936,7 +938,7 @@
     "tobaziche",
     "verde"
    ],
-   "bottles": 63,
+   "bottles": 62,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/bozal/"
   },
@@ -1223,7 +1225,9 @@
   {
    "slug": "casa-elemental",
    "name": "Casa Elemental",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -1290,7 +1294,9 @@
   {
    "slug": "casa-tetakawi",
    "name": "Casa Tetakawi",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -1302,7 +1308,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 7,
+   "bottles": 5,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/casamigos/"
   },
@@ -1549,7 +1555,9 @@
   {
    "slug": "cielo-rojo",
    "name": "Cielo Rojo",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/cielo-rojo/"
@@ -1603,7 +1611,9 @@
   {
    "slug": "clandestino",
    "name": "Clandestino",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -1611,7 +1621,9 @@
   {
    "slug": "clandestino-humo",
    "name": "Clandestino Humo",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -1827,7 +1839,7 @@
     "madrecuixe",
     "tobala"
    ],
-   "bottles": 10,
+   "bottles": 8,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/corte-vetusto/"
   },
@@ -1892,7 +1904,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 7,
+   "bottles": 6,
    "website": null,
    "mezcalistas": null
   },
@@ -2546,7 +2558,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 8,
+   "bottles": 7,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/dos-hombres/"
   },
@@ -2817,7 +2829,9 @@
   {
    "slug": "el-pima",
    "name": "El Pima",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -3157,7 +3171,9 @@
   {
    "slug": "estaca-bacanora",
    "name": "Estaca Bacanora",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 5,
    "website": null,
    "mezcalistas": null
@@ -3409,7 +3425,9 @@
   {
    "slug": "full-circle",
    "name": "Full Circle",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 3,
    "website": null,
    "mezcalistas": null
@@ -3937,7 +3955,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 19,
+   "bottles": 13,
    "website": "https://shop.ilegalmezcal.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/ilegal/"
   },
@@ -3956,20 +3974,6 @@
    "name": "Imita N A",
    "agaves": [],
    "bottles": 1,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
-   "slug": "impex-collection",
-   "name": "Impex Collection",
-   "agaves": [
-    "bicuixe",
-    "coyote",
-    "madrecuixe",
-    "tobala",
-    "verde"
-   ],
-   "bottles": 7,
    "website": null,
    "mezcalistas": null
   },
@@ -4034,7 +4038,7 @@
     "lamparillo",
     "pacifica"
    ],
-   "bottles": 10,
+   "bottles": 9,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/izo-mezcal/"
   },
@@ -4158,7 +4162,7 @@
     "espadin",
     "pacifica"
    ],
-   "bottles": 9,
+   "bottles": 8,
    "website": null,
    "mezcalistas": null
   },
@@ -4279,7 +4283,7 @@
    "agaves": [
     "weber_azul"
    ],
-   "bottles": 8,
+   "bottles": 7,
    "website": "https://laleyenda.io",
    "mezcalistas": null
   },
@@ -4526,6 +4530,7 @@
     "lamparillo",
     "madrecuixe",
     "masparillo",
+    "pacifica",
     "tepemete",
     "tepextate",
     "verde",
@@ -4945,6 +4950,7 @@
    "slug": "lot-001",
    "name": "Lot 001",
    "agaves": [
+    "pacifica",
     "x_lechuguilla"
    ],
    "bottles": 4,
@@ -5072,7 +5078,7 @@
     "espadin",
     "tobaziche"
    ],
-   "bottles": 25,
+   "bottles": 20,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/madre-mezcal/"
   },
@@ -5132,6 +5138,7 @@
     "jabali",
     "madrecuixe",
     "mexicano",
+    "pacifica",
     "papalote",
     "pulquero",
     "salmiana",
@@ -5141,7 +5148,7 @@
     "tobaziche",
     "verde"
    ],
-   "bottles": 49,
+   "bottles": 48,
    "website": "https://magueymelate.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/maguey-melate/"
   },
@@ -5590,7 +5597,9 @@
   {
    "slug": "metza",
    "name": "Metza",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -5658,7 +5667,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 50,
+   "bottles": 53,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/vago/"
   },
@@ -5980,7 +5989,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 3,
+   "bottles": 2,
    "website": null,
    "mezcalistas": null
   },
@@ -6328,7 +6337,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 5,
+   "bottles": 4,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/ojo-de-tigre/"
   },
@@ -6622,7 +6631,7 @@
     "espadin",
     "pacifica"
    ],
-   "bottles": 7,
+   "bottles": 8,
    "website": null,
    "mezcalistas": null
   },
@@ -6938,7 +6947,7 @@
    "agaves": [
     "espadin",
     "masparillo",
-    "x_lechuguilla"
+    "pacifica"
    ],
    "bottles": 11,
    "website": null,
@@ -7151,7 +7160,7 @@
     "pacifica",
     "x_lechuguilla"
    ],
-   "bottles": 10,
+   "bottles": 9,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/rancho-tepua/"
   },
@@ -7407,7 +7416,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 5,
+   "bottles": 4,
    "website": null,
    "mezcalistas": null
   },
@@ -7802,7 +7811,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 27,
+   "bottles": 23,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/scorpion/"
   },
@@ -8089,7 +8098,7 @@
     "espadin",
     "pacifica"
    ],
-   "bottles": 6,
+   "bottles": 7,
    "website": null,
    "mezcalistas": null
   },
@@ -8290,7 +8299,9 @@
   {
    "slug": "tocho-norte",
    "name": "Tocho Norte",
-   "agaves": [],
+   "agaves": [
+    "pacifica"
+   ],
    "bottles": 1,
    "website": null,
    "mezcalistas": null
@@ -8532,16 +8543,6 @@
     "espadin"
    ],
    "bottles": 2,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
-   "slug": "vago-elote",
-   "name": "Vago Elote",
-   "agaves": [
-    "espadin"
-   ],
-   "bottles": 7,
    "website": null,
    "mezcalistas": null
   },
@@ -8819,7 +8820,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 2,
+   "bottles": 1,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/xicala/"
   },
@@ -8830,7 +8831,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 14,
+   "bottles": 11,
    "website": null,
    "mezcalistas": null
   },
@@ -8905,7 +8906,7 @@
     "madrecuixe",
     "tobala"
    ],
-   "bottles": 8,
+   "bottles": 9,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/yola/"
   },

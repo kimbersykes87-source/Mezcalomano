@@ -124,7 +124,9 @@
    "Colores"
   ],
   "Mezcal Vago": [
-   "Vago"
+   "Mezcal Vago Elote",
+   "Vago",
+   "Vago Elote"
   ],
   "Mezcales de Leyenda": [
    "De Leyendas",
@@ -204,5 +206,63 @@
   "Wooden Cork",
   "vendor-unknown"
  ],
- "mezcalistas": {}
+ "mezcalistas": {},
+ "defaultAgaves": {
+  "_about": "Producers whose plain bottles (joven, reposado, anejo with no agave in the shop title or description) are always the same agave. From general knowledge on 2026-12-08, NOT yet checked against each producer: Kimber or Siona to confirm before go-live. Not applied to pechugas or titles that say ensamble unless the flagship itself is the blend.",
+  "Ilegal": [
+   "espadin"
+  ],
+  "400 Conejos": [
+   "espadin"
+  ],
+  "Casamigos": [
+   "espadin"
+  ],
+  "Xicaru": [
+   "espadin"
+  ],
+  "Peloton de la Muerte": [
+   "espadin"
+  ],
+  "Rosaluna": [
+   "espadin"
+  ],
+  "Scorpion": [
+   "espadin"
+  ],
+  "Monte Alban": [
+   "espadin"
+  ],
+  "Creyente": [
+   "espadin"
+  ],
+  "Sombra": [
+   "espadin"
+  ],
+  "Dos Hombres": [
+   "espadin"
+  ],
+  "Xicala": [
+   "espadin"
+  ],
+  "Bosscal": [
+   "cenizo"
+  ],
+  "Yola": [
+   "espadin",
+   "madrecuixe"
+  ],
+  "Madre": [
+   "cuishe",
+   "espadin"
+  ],
+  "Agua Magica": [
+   "espadin",
+   "tobala"
+  ],
+  "Ojo de Tigre": [
+   "espadin",
+   "tobala"
+  ]
+ }
 }
