@@ -10,6 +10,8 @@ on:
     branches: [claude/bottles-per-agave]
     paths:
       - "scripts/bottles/**"
+      - "!scripts/bottles/images_*.mjs"
+      - "!scripts/bottles/mezcalistas.mjs"
       - "data/bottles/sources.json"
       - ".github/workflows/bottles-harvest.yml"
   workflow_dispatch:

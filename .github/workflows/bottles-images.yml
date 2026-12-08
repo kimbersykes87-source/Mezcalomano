@@ -1,0 +1,54 @@
+name: Bottles images (overnight)
+
+# Collects one picture per bottle (see scripts/bottles/images_collect.mjs): Mezcalistas brand pages, producer sites,
+# then each shop's own photo of the listing. Everything is saved; data/bottles/images.json says which tier the site shows.
+# Results go to branch claude/bottles-images (never main). Nothing is published.
+
+on:
+  push:
+    branches: [claude/bottles-per-agave]
+    paths:
+      - "scripts/bottles/images_*.mjs"
+      - "scripts/bottles/mezcalistas.mjs"
+      - ".github/workflows/bottles-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bottles-images
+  cancel-in-progress: true
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Last harvest (raw listings)
+        run: |
+          mkdir -p .bot/bottles
+          git fetch -q --depth 1 origin claude/bottles-data
+          git show FETCH_HEAD:raw.json > .bot/bottles/raw.json
+      - name: Mezcalistas brand pages
+        continue-on-error: true
+        run: node scripts/bottles/mezcalistas.mjs
+      - name: Producer sites
+        continue-on-error: true
+        run: node scripts/bottles/images_producers.mjs
+      - name: Collect pictures
+        run: node scripts/bottles/images_collect.mjs --raw .bot/bottles/raw.json
+      - name: Save to claude/bottles-images
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp -r .bot/bottles/images/. /tmp/out/ 2>/dev/null || true
+          cp .bot/bottles/mezcalistas.json .bot/bottles/producer-pages.json /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b claude/bottles-images && git add -A
+          git -c user.name="bottles-bot" -c user.email="hola@mezcalomano.com" commit -qm "Bottle pictures $(date -u +%F)" || exit 0
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" claude/bottles-images

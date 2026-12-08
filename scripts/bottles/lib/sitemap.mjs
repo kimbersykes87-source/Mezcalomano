@@ -122,3 +122,38 @@ export async function readSitemapShop(origin, politeGet, { producerSite = false 
   }
   return { ok: rows.length > 0, rows, reason: rows.length ? null : "sitemap_no_products", error: `${read} sitemaps, ${productUrls.size} mezcal URLs, ${rows.length} with product data${rows.length ? "" : ` ${JSON.stringify(why)}`}` };
 }
+
+/** Every page URL a site's sitemaps list (no mezcal filter), for producer sites where any page may be a bottle. */
+export async function sitemapUrls(origin, politeGet, { maxSitemaps = 8, maxUrls = 400 } = {}) {
+  const get = (u) => politeGet(u, { allowNoindex: true });
+  const seen = new Set();
+  const queue = [`${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`, `${origin}/wp-sitemap.xml`];
+  const robots = await get(`${origin}/robots.txt`);
+  if (robots.ok) for (const m of textOf(robots).matchAll(/^sitemap:\s*(\S+)/gim)) queue.unshift(m[1]);
+  const urls = [];
+  let read = 0;
+  while (queue.length && read < maxSitemaps && urls.length < maxUrls) {
+    const u = queue.shift();
+    if (seen.has(u)) continue;
+    seen.add(u);
+    const res = await get(u);
+    if (!res.ok) continue;
+    read++;
+    const xml = textOf(res);
+    const list = locs(xml);
+    if (/<sitemapindex/i.test(xml)) { queue.unshift(...list.filter((x) => !/blog|post|news|image|video|author|tag|categor/i.test(x))); continue; }
+    urls.push(...list);
+  }
+  return [...new Set(urls)].filter((u) => !/\.(jpe?g|png|webp|gif|pdf|xml)(\?|$)/i.test(u) && !/\/(blog|news|category|tag|author|cart|checkout|account|contact|privacy|terms|policies|wp-)/i.test(u));
+}
+
+/** Title, main image and price of any page: schema.org Product, else Open Graph, else the heading. */
+export function pageInfo(html, url) {
+  const p = productsInPage(html)[0];
+  if (p?.name) { const r = jsonLdRow(p, url); return { title: r.title, image: r.image, price: r.price }; }
+  const og = ogRow(html, url) ?? plainRow(html, url, true);
+  if (og) return { title: og.title, image: og.image, price: og.price };
+  const title = strip(meta(html, "og:title") ?? "");
+  const image = meta(html, "og:image");
+  return title && image ? { title, image, price: null } : null;
+}
