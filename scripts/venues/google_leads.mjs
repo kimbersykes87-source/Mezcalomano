@@ -35,6 +35,25 @@ export function queriesFor(cities) {
   return cities.flatMap(({ city, state }) => QUERIES.map((q) => ({ key: `${q} in ${city}, ${state}`, city, state })));
 }
 
+/** Venues already on the map per "city|ST" (lowercase), so empty cities go first (Kimber 2026-12-08). */
+export const cityKey = (city, state) => `${String(city ?? "").trim().toLowerCase()}|${String(state ?? "").trim().toUpperCase()}`;
+
+/** Stable sort: fewest published venues first; ties keep their list order. */
+export function byCoverage(items, counts) {
+  return items.map((x, i) => ({ x, i, n: counts.get(cityKey(x.city, x.state ?? x.region)) ?? 0 }))
+    .sort((a, b) => a.n - b.n || a.i - b.i).map((r) => r.x);
+}
+
+async function coverage(db) {
+  const counts = new Map();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("venues").select("city, region").eq("status", "published").eq("country_code", "US").range(from, from + 999);
+    if (error) throw new Error(error.message);
+    for (const v of data ?? []) { const k = cityKey(v.city, v.region); counts.set(k, (counts.get(k) ?? 0) + 1); }
+    if (!data || data.length < 1000) return counts;
+  }
+}
+
 export function readCities(file = "scripts/venues/seeds/us_cities.csv") {
   return fs.readFileSync(file, "utf8").trim().split("\n").slice(1).map((l) => {
     const [city, state] = l.split(",");
@@ -91,7 +110,8 @@ async function main() {
   const { data: done, error: dErr } = await db.from("venue_lead_searches").select("query").gt("searched_at", new Date(Date.now() - 90 * 864e5).toISOString());
   if (dErr) throw new Error(dErr.message);
   const skip = new Set((done ?? []).map((d) => d.query));
-  const todo = queriesFor(readCities()).filter((q) => !skip.has(q.key));
+  const counts = await coverage(db);
+  const todo = queriesFor(byCoverage(readCities(), counts)).filter((q) => !skip.has(q.key));
   let calls = 0, found = 0;
   for (const q of todo) {
     if (calls >= maxSearch) break;
@@ -115,7 +135,8 @@ async function main() {
   console.log(`search: ${calls} calls, ${found} place ids`);
 
   // 2. Check: a few unchecked leads read through their own website.
-  const { data: leads } = await db.from("venue_leads").select("place_id, region").is("checked_at", null).order("found_at").limit(maxCheck);
+  const { data: pool } = await db.from("venue_leads").select("place_id, city, region").is("checked_at", null).order("found_at").limit(2000);
+  const leads = byCoverage(pool ?? [], counts).slice(0, maxCheck);
   const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
   const tally = {};
   for (const l of leads ?? []) {
