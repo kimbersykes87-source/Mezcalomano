@@ -31,10 +31,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Last harvest (raw listings)
+      - name: Last harvest (raw listings snapshot on claude/bottles-raw)
         run: |
           mkdir -p .bot/bottles
-          git fetch -q --depth 1 origin claude/bottles-data
+          git fetch -q --depth 1 origin claude/bottles-raw
           git show FETCH_HEAD:raw.json > .bot/bottles/raw.json
       - name: Mezcalistas brand pages
         continue-on-error: true
