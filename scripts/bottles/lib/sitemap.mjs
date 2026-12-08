@@ -45,6 +45,21 @@ export function jsonLdRow(p, url) {
   };
 }
 
+const meta = (html, prop) => String(html).match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']*)`, "i"))?.[1] ?? null;
+/** Open Graph tags when a page has no schema.org Product (only pages that say they are a product). */
+export function ogRow(html, url) {
+  const type = meta(html, "og:type");
+  const price = meta(html, "product:price:amount") ?? meta(html, "og:price:amount");
+  if (!/product/i.test(type ?? "") && !price) return null;
+  const title = strip(meta(html, "og:title"));
+  if (!title) return null;
+  return {
+    title, vendor: strip(meta(html, "product:brand") ?? ""), type: "", tags: "", url,
+    available: !/out of stock|oos/i.test(meta(html, "product:availability") ?? ""), price: price ? Number(price) || null : null,
+    sizes: [], image: meta(html, "og:image"), body: strip(meta(html, "og:description")).slice(0, 1500), updated: null,
+  };
+}
+
 /** Product rows from the sitemap, or { ok:false, reason } when there is no usable sitemap. */
 export async function readSitemapShop(origin, politeGet) {
   const get = (u) => politeGet(u, { allowNoindex: /\.xml|\.php|robots\.txt/i.test(u) });
@@ -81,8 +96,10 @@ export async function readSitemapShop(origin, politeGet) {
   for (const url of [...productUrls].slice(0, MAX_PRODUCT_PAGES)) {
     const res = await get(url);
     if (!res.ok) { if (res.botCheck) return { ok: rows.length > 0, rows, reason: "blocked" }; continue; }
-    const p = productsInPage(textOf(res))[0];
+    const html = textOf(res);
+    const p = productsInPage(html)[0];
     if (p?.name) rows.push(jsonLdRow(p, url));
+    else { const og = ogRow(html, url); if (og) rows.push(og); }
   }
   return { ok: rows.length > 0, rows, reason: rows.length ? null : "sitemap_no_products", error: `${read} sitemaps, ${productUrls.size} mezcal URLs, ${rows.length} with product data` };
 }

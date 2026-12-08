@@ -72,3 +72,11 @@ test("schema.org Product data becomes a row", () => {
   assert.equal(r.price, 89.99);
   assert.equal(r.available, true);
 });
+
+import { ogRow } from "../lib/sitemap.mjs";
+test("Open Graph product tags become a row, other pages do not", () => {
+  const html = `<meta property="og:type" content="product"><meta property="og:title" content="Cuish Tobaziche">
+    <meta property="product:price:amount" content="72.00">`;
+  assert.equal(ogRow(html, "u").price, 72);
+  assert.equal(ogRow(`<meta property="og:type" content="website"><meta property="og:title" content="Blog">`, "u"), null);
+});
