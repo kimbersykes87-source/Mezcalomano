@@ -22,7 +22,7 @@ const DISTRIBUTOR_RE = /\b(distribut\w*|imports?|importers?|merchants?|beverages
 const GENERIC = new Set(("mezcal mezcales mescal tequila sotol raicilla bacanora agave agaves maguey spirits spirit producer the de del la el " +
   "los las y and classic default vendor unknown not specified my liquor wine oaxaca mexico mexican artesanal ancestral joven reposado " +
   "anejo blanco cristalino destilado destilados ensamble pechuga silvestre organic organico tradicional casa don dona san santa " +
-  "new york cocktail executive premium gift set").split(" "));
+  "new york cocktail executive premium gift set artisanal reserva original").split(" "));
 
 const onlyGeneric = (f) => f.split(" ").every((w) => GENERIC.has(w) || /^\d+$/.test(w) && w.length < 3);
 
@@ -31,6 +31,15 @@ function isAgaveName(f, table) {
   let t = ` ${f} `;
   for (const m of findMatches(t, table)) t = t.replace(` ${m.alias} `, " ");
   return onlyGeneric(t.trim() || "mezcal");
+}
+
+/** Edit distance of at most one (a dropped, added or swapped letter). */
+function near(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
 }
 
 const titleCase = (s) => s.replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(De|Del|La|El|Los|Las|Y)\b/g, (w, _x, i) => (i === 0 ? w : w.toLowerCase()));
@@ -61,10 +70,11 @@ export function buildLexicon({ raw, table, config, mezcalistasSlugs = [], csvPro
   };
 
   const members = new Set();
+  const curatedBare = new Set();
   // Hand set names are trusted as they are ("Del Maguey" is all filler words to the checks below).
   for (const b of aliasCanon.keys()) if (b.length >= 3 && !notProducers.has(b)) members.add(b);
-  for (const s of mezcalistasSlugs) { const n = titleCase(s.replace(/-/g, " ")); if (ok(n)) { members.add(bare(n)); note(n, 0.5); } }
-  for (const n of csvProducers) if (ok(n)) { members.add(bare(n)); note(n, 1); }
+  for (const s of mezcalistasSlugs) { const n = titleCase(s.replace(/-/g, " ")); if (ok(n)) { members.add(bare(n)); curatedBare.add(bare(n)); note(n, 0.5); } }
+  for (const n of csvProducers) if (ok(n)) { members.add(bare(n)); curatedBare.add(bare(n)); note(n, 1); }
 
   // Vendors: trusted when two shops agree, or when the shop lists many different vendors (so it is not its own name).
   const hostsOf = new Map(), vendorsOfHost = new Map();
@@ -83,14 +93,28 @@ export function buildLexicon({ raw, table, config, mezcalistasSlugs = [], csvPro
     if ((hostsOf.get(b)?.size ?? 0) >= 2 || (vendorsOfHost.get(r.host)?.size ?? 0) >= 10) { members.add(b); if (v !== v.toUpperCase()) note(v); }
   }
 
+  // One shop's spelling of a name several shops (or we) already agree on folds into it: "Derrumbes Durango",
+  // "Ojode Tigre", "Amras". Strong names are hand set, on Mezcalistas, in our CSV, or used by two or more shops.
+  const strong = new Set([...members].filter((b) => aliasCanon.has(b) || (hostsOf.get(b)?.size ?? 0) >= 2 || curatedBare.has(b)));
+  const strongList = [...strong].sort((a, c) => c.length - a.length);
+  const squash = new Map(strongList.map((b) => [b.replace(/ /g, ""), b]));
+  const foldInto = new Map();
+  for (const b of members) {
+    if (strong.has(b)) continue;
+    const same = squash.get(b.replace(/ /g, ""));
+    const base = same ?? strongList.find((x) => x.length >= 5 && b.startsWith(`${x} `)) ?? (b.length >= 6 ? strongList.find((x) => Math.abs(x.length - b.length) <= 1 && near(x, b)) : null);
+    if (base) foldInto.set(b, base);
+  }
   const canonOf = new Map();
   for (const b of members) {
+    if (foldInto.has(b)) continue;
     if (aliasCanon.has(b)) { canonOf.set(b, aliasCanon.get(b)); continue; }
     const sp = [...(spellings.get(b) ?? new Map()).entries()].sort((x, y) => y[1] - x[1]);
     let name = sp.length ? sp[0][0] : titleCase(b);
     name = name.replace(/^\s*mezcal(es)?\s+(?!de\b)/i, "").replace(/\s+mezcal\s*$/i, "").trim() || name;
     canonOf.set(b, name);
   }
+  for (const [b, base] of foldInto) canonOf.set(b, canonOf.get(base));
   // Longest first so "Mezcal de Leyendas" beats "Leyendas" and "Los Siete Misterios" beats "Siete".
   const keys = [...canonOf.keys()].sort((a, c) => c.length - a.length);
 

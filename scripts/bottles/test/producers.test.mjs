@@ -80,3 +80,27 @@ test("Open Graph product tags become a row, other pages do not", () => {
   assert.equal(ogRow(html, "u").price, 72);
   assert.equal(ogRow(`<meta property="og:type" content="website"><meta property="og:title" content="Blog">`, "u"), null);
 });
+
+import { isBottle, prettyName, agavesIn } from "../build.mjs";
+test("only agave spirit bottles are kept", () => {
+  assert.equal(isBottle({ title: "Erstwhile Unisex Tee", type: "", kind: "producer" }, []), false);
+  assert.equal(isBottle({ title: "Espolon Blanco Tequila 750ml", type: "Tequila" }, ["weber_azul"]), false);
+  assert.equal(isBottle({ title: "Ayunta Metodo Ancestrale Rose", type: "Wine" }, []), false);
+  assert.equal(isBottle({ title: "Yuu Baal Jabali Joven Mezcal 375ml | Du Vin Wine Spirits", type: "" }, ["jabali"]), true);
+  assert.equal(isBottle({ title: "Don Amado Anejo", type: "Tequila/Mezcal" }, []), true);
+});
+test("shop noise is stripped from the name we show", () => {
+  assert.equal(prettyName("Bosscal Company # Bosscal Mezcal Joven 750ml Compare at: $49.99 $39.99 WIL"), "Bosscal Mezcal Joven");
+  assert.equal(prettyName("Acronimo Sotol Gin Regular Price $54.00 Sale Price $43.20"), "Acronimo Sotol Gin");
+  assert.equal(prettyName("Beneva Mezcal | 700ML"), "Beneva Mezcal");
+});
+test("shop misspellings still find the agave", () => {
+  assert.deepEqual(agavesIn("El Mero Mero Tepexate Mezcal", table), ["tepextate"]);
+});
+
+import { plainRow } from "../lib/sitemap.mjs";
+test("a plain product page gives its heading; other pages give nothing", () => {
+  const html = `<title>Tobalá | Mezcal X</title><meta property="og:image" content="https://x/t.jpg"><h1 class="a">Tobalá <span>Joven</span></h1>`;
+  assert.equal(plainRow(html, "https://x.com/producto/tobala/").title, "Tobalá Joven");
+  assert.equal(plainRow(html, "https://x.com/blog/tobala-notes"), null);
+});

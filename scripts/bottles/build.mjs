@@ -29,7 +29,7 @@ const IMAGES = JSON.parse(fs.readFileSync(path.join(DATA, "images.json"), "utf8"
 /** Photo rule per producer: credited stopgap, cleared, our own, or removed (card art instead). */
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 2;
+const ALGO = 3;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -55,9 +55,41 @@ export function cleanTitle(title) {
     .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
+// Shop spellings the shared matcher does not know.
+const MISSPELT = [[/\btepexate\b/g, "tepextate"], [/\btepeztae\b/g, "tepeztate"], [/\blechugilla\b/g, "lechuguilla"], [/\bespandin\b|\bespadine\b|\bspadin\b/g, "espadin"],
+  [/\bchuparossa\b|\bchuparosa\b/g, "chuparrosa"], [/\bpapalome\b|\bpapalometl\b/g, "papalote"], [/\btorala\b|\btobola\b|\btobalaa\b/g, "tobala"], [/\barroquen[io]\b/g, "arroqueno"],
+  [/\bmadre ?cuis[eh]?\b/g, "madrecuishe"], [/\btobasich[ei]?\b/g, "tobasiche"], [/\bjabalin?\b/g, "jabali"]];
+
+const NOT_A_BOTTLE = /\b(tee|t ?shirt|shirt|hoodie|sweatshirt|bandana|hat|cap|gorra|tote|bag|glass|glasses|glassware|copita|copitas|jicara|jicaras|veladora|candle|sticker|poster|book|libro|apron|socks|pin|gift card|tarjeta|class|tasting|cata|event|ticket|tour|alojamiento|experience|subscription|club|membership|sampler|combo|pack|bundle|kit|flight|package|paquete|gin|vodka|rum|ron|whisky|whiskey|bourbon|scotch|brandy|cognac|wine|vino|rose|riesling|pet nat|petnat|ancestrale|sparkling|champagne|beer|cerveza|ale|ipa|lager|sour|seltzer|soda|cocktail|cocktails|margarita|paloma|negroni|rtd|mixer|mixers|syrup|jarabe|nectar|bitters|salt|sal|sauce|salsa|liqueur|licor|non alcoholic|na|zero proof|infusion)\b/;
+const SPIRIT_WORD = /\b(mezcal|mezcales|mescal|raicilla|bacanora|destilado|destilados|agave spirit|agave spirits|maguey|comiteco|tuxca)\b/;
+
+/** Is this row an agave spirit bottle? Tequila, sotol, wine, merchandise and packs are not. */
+export function isBottle(row, agaves) {
+  // "Yuu Baal Jabali | Du Vin Wine Spirits": the shop's name after a bar is not part of the product.
+  const t = fold(String(row.title).replace(/\s\|\s[^|]*(wine|spirits|liquor|shop|store)[^|]*$/i, ""));
+  const type = fold(row.type);
+  const hay = `${t} ${type}`;
+  if (NOT_A_BOTTLE.test(t) || /\b(case of|caja de|12 pack|6 pack|6pk)\b/.test(t)) return false;
+  if (/\btequila\b/.test(t) && !SPIRIT_WORD.test(t)) return false;
+  if (/\btequila\b/.test(hay) && !SPIRIT_WORD.test(t) && !/mezcal/.test(type) && !agaves.length) return false;
+  if (/\bsotol\b/.test(t) && !agaves.length && !/\bmezcal\b/.test(fold(row.type))) return false;
+  return SPIRIT_WORD.test(hay) || agaves.length > 0 || row.kind === "producer";
+}
+
+/** A shop title as we show it: no prices, shelf codes, sizes or "Vendor # " prefixes. */
+export function prettyName(title) {
+  let t = String(title ?? "").replace(/\s+/g, " ").trim();
+  if (t.includes(" # ")) t = t.split(" # ").pop();
+  t = t.replace(/^#\s*/, "").replace(/\s(Regular |Sale )?Price\b.*$/i, "").replace(/\sCompare at\b.*$/i, "").replace(/\s\$\s?\d.*$/, "");
+  t = t.replace(/\s*[|,(\[-]?\s*\b\d+(\.\d+)?\s?(ml|cl|l|liter|litre|oz)\b\.?\s*[)\]]?/gi, " ").replace(/\s\bN\/?V\b/g, " ");
+  t = t.replace(/\s*[|:,/-]+\s*$/g, "").replace(/\(\s*\)/g, "").replace(/\s+/g, " ").trim();
+  return t || String(title ?? "").trim();
+}
+
 /** Agave slugs named in a text, with blends and the five karwinskii names handled like the venue matcher. */
 export function agavesIn(text, table) {
-  let t = ` ${String(text ?? "")} `;
+  let t = ` ${foldAccents(String(text ?? "")).replace(/[^a-z0-9]+/g, " ")} `;
+  for (const [re, to] of MISSPELT) t = t.replace(re, to);
   for (const b of BRAND_PHRASES) t = t.replace(new RegExp(b, "ig"), " ");
   const found = new Set();
   for (const m of findMatches(t, table)) {
@@ -147,6 +179,8 @@ export function buildBottles(raw, table, previous = [], lex) {
   const unplaced = [];
   const groups = new Map(); // producer|agaves -> rows
   const producersUsing = new Map(); // word -> producers
+  let skipped = 0;
+  const skippedSample = [];
   for (const row of raw) {
     if (SKIP_VENDOR.test(row.vendor ?? "")) continue;
     let producer = producerFor(row, lex);
@@ -154,7 +188,14 @@ export function buildBottles(raw, table, previous = [], lex) {
     if (!producer && (producer = guessProducer(row, lex))) producerGuessed = true;
     let agaves = agavesIn(row.title, table);
     let agavesFrom = "title";
-    if (!agaves.length && row.kind === "producer") { agaves = agavesIn(row.body, table); agavesFrom = "description"; }
+    if (!agaves.length && row.tags) { agaves = agavesIn(String(row.tags).replace(/\|/g, " . "), table); if (agaves.length > 3) agaves = []; agavesFrom = "shop tags"; }
+    if (!agaves.length && row.body) {
+      // The description names the agave when the title does not. A shop text naming many agaves is a brand blurb, not this bottle.
+      agaves = agavesIn(row.body, table);
+      if (agaves.length > (row.kind === "producer" ? 5 : 2)) agaves = [];
+      agavesFrom = "description";
+    }
+    if (!isBottle(row, agaves)) { skipped++; if (skippedSample.length < 400 && skipped % 6 === 0) skippedSample.push(`${row.host} | ${row.title}`); continue; }
     if (!producer) { unplaced.push({ host: row.host, vendor: row.vendor, title: row.title, why: "producer" }); continue; }
     const words = [...new Set(expressionWords(row, producer, agaves, table))];
     for (const w of words) (producersUsing.get(w) ?? producersUsing.set(w, new Set()).get(w)).add(producer);
@@ -176,7 +217,7 @@ export function buildBottles(raw, table, previous = [], lex) {
         firstSeen: prev.get(id)?.firstSeen ?? row.seenAt, lastSeen: row.seenAt,
       };
       // The cleanest title wins as the display name: the producer's own, else the shortest.
-      const display = String(row.title).replace(/\s+/g, " ").trim();
+      const display = prettyName(row.title);
       if (!b.name || (row.kind === "producer" && b.nameFrom !== "producer") || (b.nameFrom !== "producer" && display.length < b.name.length)) { b.name = display; b.nameFrom = row.kind; }
       b.abv ??= abvOf(row);
       b.maestro ??= maestroOf(row);
@@ -203,7 +244,7 @@ export function buildBottles(raw, table, previous = [], lex) {
       listings: b.listings.sort((a, c) => (c.us - a.us) || (c.available - a.available) || ((a.price ?? 1e9) - (c.price ?? 1e9))),
     };
   });
-  return { bottles: out.sort((a, c) => a.producer.localeCompare(c.producer) || a.name.localeCompare(c.name)), unplaced };
+  return { skipped, skippedSample, bottles: out.sort((a, c) => a.producer.localeCompare(c.producer) || a.name.localeCompare(c.name)), unplaced };
 }
 
 const MZ = JSON.parse(fs.readFileSync(path.join(DATA, "mezcalistas-brands.json"), "utf8")).slugs;
@@ -252,7 +293,7 @@ function main() {
       return { producer, url };
     }).filter((c) => !seen.has(c.producer) && seen.add(c.producer));
   }
-  const { bottles, unplaced } = buildBottles(raw, table, previous, lex);
+  const { bottles, unplaced, skipped, skippedSample } = buildBottles(raw, table, previous, lex);
   const producers = producersOf(bottles);
   const perAgave = {};
   for (const s of table.species) perAgave[s.slug] = { bottles: 0, producers: new Set(), inUs: 0, notInUs: 0 };
@@ -261,7 +302,7 @@ function main() {
     perAgave[a].bottles++; perAgave[a].producers.add(b.producer); perAgave[a][b.inUs ? "inUs" : "notInUs"]++;
   }
   const report = {
-    builtAt: new Date().toISOString(), rawProducts: raw.length, bottles: bottles.length, producers: producers.length,
+    builtAt: new Date().toISOString(), rawProducts: raw.length, notBottles: skipped, bottles: bottles.length, producers: producers.length,
     noAgaveNamed: bottles.filter((b) => !b.agaves.length).length,
     producerGuessed: bottles.filter((b) => b.producerGuessed).length,
     agaveFromOtherTitles: bottles.filter((b) => b.agavesFrom === "same producer's other titles").length,
@@ -269,7 +310,7 @@ function main() {
     perAgave: Object.fromEntries(Object.entries(perAgave).map(([k, v]) => [k, { ...v, producers: v.producers.size }])),
     lexicon: lex.size, unplacedCount: unplaced.length,
     unplacedByHost: Object.fromEntries(Object.entries(unplaced.reduce((m, u) => ((m[u.host] = (m[u.host] ?? 0) + 1), m), {})).sort((a, c) => c[1] - a[1])),
-    unplaced: unplaced.slice(0, 500),
+    unplaced: unplaced.slice(0, 500), notBottlesSample: skippedSample,
   };
   fs.mkdirSync(path.join(ROOT, ".bot", "bottles"), { recursive: true });
   fs.writeFileSync(path.join(DATA, "bottles.json"), JSON.stringify({ _about: "Built by scripts/bottles/build.mjs. Not live yet.", algo: ALGO, builtAt: report.builtAt, bottles }));
