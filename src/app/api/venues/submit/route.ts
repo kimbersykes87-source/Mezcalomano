@@ -1,15 +1,20 @@
-import { createClient } from "@supabase/supabase-js";
-import { createHash } from "node:crypto";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { speciesDirectorySlug } from "@/lib/slug";
 
 /**
- * POST /api/venues/submit (venues map layer, plan v2 sections 7 and 12).
+ * POST /api/venues/submit: community adds for Find it near you (DECISIONS 2026-12-08).
  *
- * Turnstile check, rate limits, one Nominatim lookup, a row in venue_submissions
- * (verification_state unverified, consent_at set), then a notice to hola@ through
- * the existing Apps Script mailer. Two rules from the plan:
- *   - A matching email domain is NOT verification. Nothing here marks a submitter
- *     as the owner. Verification is a human reply handled from hola@.
+ * Two forms send here as multipart form data:
+ *   - kind "drinker" (/find/add): a visitor spotted a place. Email optional.
+ *   - kind "venue" (/find/list-your-place): someone from the place. Email and consent required.
+ * Both need the place, its type and at least two agaves other than espadín, plus a menu link or a photo for venues.
+ * Turnstile check, rate limits, one Nominatim lookup (US only), an optional photo into the private
+ * venue-submissions bucket, a row in venue_submissions (review_state open), then a notice to hola@.
+ *
+ * Nothing publishes from here. Each add waits on /admin/venues/review for one tap. Two rules from the plan:
+ *   - A matching email domain is NOT verification. Nothing here marks a submitter as the owner.
  *   - No email is sent to the submitter. The notice goes to hola@ only.
  */
 
@@ -18,17 +23,10 @@ const NOMINATIM_USER_AGENT = "MezcalomanoBot (hola@mezcalomano.com)";
 
 const MAX_PER_IP_PER_HOUR = 5;
 const MAX_PER_EMAIL_PER_DAY = 3;
-
-type SubmitBody = {
-  name?: string;
-  address?: string;
-  website?: string;
-  email?: string;
-  message?: string;
-  consent?: boolean;
-  company?: string; // honeypot: real people leave it empty
-  token?: string;
-};
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const PHOTO_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const TYPES = ["bar", "restaurant", "store"] as const;
+const BUCKET = "venue-submissions";
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ ok: false, error }, { status });
@@ -86,24 +84,48 @@ function cleanUrl(raw: string): string | null {
   }
 }
 
-async function geocodeOnce(address: string): Promise<{ lat: number; lng: number; note: string } | { lat: null; lng: null; note: string }> {
+type Geo = { lat: number; lng: number; city: string | null; region: string | null; note: string } | { lat: null; lng: null; city: null; region: null; note: string };
+
+/** One Nominatim lookup, US only, with the city and two-letter state for the review card and the place's URL. */
+async function geocodeOnce(address: string): Promise<Geo> {
+  const none = (note: string): Geo => ({ lat: null, lng: null, city: null, region: null, note });
   try {
-    const url = `${NOMINATIM_URL}?format=jsonv2&limit=1&q=${encodeURIComponent(address)}`;
+    const url = `${NOMINATIM_URL}?format=jsonv2&limit=1&addressdetails=1&countrycodes=us&q=${encodeURIComponent(address)}`;
     const res = await fetch(url, {
       headers: { "User-Agent": NOMINATIM_USER_AGENT, Accept: "application/json" },
       signal: AbortSignal.timeout(6000),
     });
-    if (!res.ok) return { lat: null, lng: null, note: `nominatim_http_${res.status}` };
-    const rows = (await res.json()) as Array<{ lat?: string; lon?: string; display_name?: string }>;
+    if (!res.ok) return none(`nominatim_http_${res.status}`);
+    const rows = (await res.json()) as Array<{ lat?: string; lon?: string; address?: Record<string, string> }>;
     const first = rows[0];
     const lat = first?.lat ? Number(first.lat) : NaN;
     const lng = first?.lon ? Number(first.lon) : NaN;
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { lat: null, lng: null, note: "nominatim_no_result" };
-    return { lat, lng, note: "nominatim_ok" };
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return none("nominatim_no_result");
+    const a = first.address ?? {};
+    const iso = a["ISO3166-2-lvl4"] ?? "";
+    const region = /^US-[A-Z]{2}$/.test(iso) ? iso.slice(3) : null;
+    const city = a.city ?? a.town ?? a.village ?? a.hamlet ?? a.suburb ?? null;
+    return { lat, lng, city, region, note: "nominatim_ok" };
   } catch {
-    return { lat: null, lng: null, note: "nominatim_error" };
+    return none("nominatim_error");
   }
 }
+
+/** Agave keys a form may send: the deck's species slugs, espadín never counts. */
+async function deckSlugs(supabase: SupabaseClient): Promise<Set<string>> {
+  const { data } = await supabase.from("species").select("slug, common_name");
+  const out = new Set<string>();
+  for (const row of data ?? []) {
+    const s = speciesDirectorySlug(row as { slug: string | null; common_name: string });
+    if (s && s !== "espadin") out.add(s);
+  }
+  return out;
+}
+
+const text = (form: FormData, key: string) => {
+  const v = form.get(key);
+  return typeof v === "string" ? v.trim() : "";
+};
 
 export async function POST(request: Request) {
   try {
@@ -118,16 +140,18 @@ export async function POST(request: Request) {
     const supabaseUrl = (envValue("SUPABASE_URL") || envValue("NEXT_PUBLIC_SUPABASE_URL"))!;
     const serviceKey = envValue("SUPABASE_SERVICE_ROLE_KEY")!;
 
-    const data = (await request.json()) as SubmitBody;
-
-    // Honeypot: pretend success so bots learn nothing.
-    if (typeof data.company === "string" && data.company.trim() !== "") {
-      return NextResponse.json({ ok: true });
+    let form: FormData;
+    try {
+      form = await request.formData();
+    } catch {
+      return jsonError("The form could not be read. Please try again.", 400);
     }
 
-    const token = typeof data.token === "string" ? data.token : "";
-    if (!token) return jsonError("Verification failed. Please try again.", 400);
+    // Honeypot: pretend success so bots learn nothing.
+    if (text(form, "company")) return NextResponse.json({ ok: true });
 
+    const token = text(form, "token");
+    if (!token) return jsonError("Verification failed. Please try again.", 400);
     const turnstile = await verifyTurnstile(turnstileSecret, token);
     if (!turnstile.ok) {
       console.error("[venues/submit] Turnstile siteverify failed:", turnstile.errorCodes);
@@ -137,24 +161,48 @@ export async function POST(request: Request) {
       return jsonError("Verification failed. Please try again.", 400);
     }
 
-    const name = typeof data.name === "string" ? data.name.trim() : "";
-    const address = typeof data.address === "string" ? data.address.trim() : "";
-    const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
-    const message = typeof data.message === "string" ? data.message.trim() : "";
-    const websiteRaw = typeof data.website === "string" ? data.website.trim() : "";
+    const kind = text(form, "kind") === "venue" ? "venue" : "drinker";
+    const name = text(form, "name");
+    const address = text(form, "address");
+    const email = text(form, "email").toLowerCase();
+    const message = text(form, "message");
+    const role = text(form, "role");
+    const venueSlug = text(form, "venue");
+    const type = text(form, "type");
+    const websiteRaw = text(form, "website");
+    const menuRaw = text(form, "menu_url");
+    const agaves = [...new Set(form.getAll("agaves").filter((v): v is string => typeof v === "string").map((v) => v.trim()))];
+    const photo = form.get("photo");
+    const hasPhoto = photo instanceof File && photo.size > 0;
 
-    if (!name || !address || !email) return jsonError("Bar name, address and email are required", 400);
-    if (data.consent !== true) return jsonError("Please tick the consent box so we can contact you", 400);
-    if (name.length > 200 || address.length > 300 || email.length > 200 || message.length > 3000 || websiteRaw.length > 300) {
+    if (!name || !address) return jsonError("Please add the place's name and address", 400);
+    if (!TYPES.includes(type as (typeof TYPES)[number])) return jsonError("Please pick bar, restaurant or shop", 400);
+    if (kind === "venue" && !email) return jsonError("Please add an email so we can confirm the listing with you", 400);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonError("Invalid email address", 400);
+    if ((kind === "venue" || email) && form.get("consent") !== "yes") {
+      return jsonError("Please tick the box so we can contact you about this place", 400);
+    }
+    if (name.length > 200 || address.length > 300 || email.length > 200 || message.length > 2000 || websiteRaw.length > 300 ||
+      menuRaw.length > 500 || role.length > 100 || venueSlug.length > 200 || agaves.length > 60) {
       return jsonError("One or more fields are too long", 400);
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonError("Invalid email address", 400);
     const website = cleanUrl(websiteRaw);
     if (website === null) return jsonError("That website address does not look right", 400);
+    const menuUrl = cleanUrl(menuRaw);
+    if (menuUrl === null) return jsonError("That menu link does not look right", 400);
+    if (kind === "venue" && !menuUrl && !hasPhoto) return jsonError("Please add a link to your menu or shop, or a photo of it", 400);
+    if (hasPhoto) {
+      if (!PHOTO_TYPES[photo.type]) return jsonError("The photo must be a JPEG, PNG or WebP image", 400);
+      if (photo.size > MAX_PHOTO_BYTES) return jsonError("The photo is too large (5 MB at most)", 400);
+    }
 
     const supabase = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+
+    const allowed = await deckSlugs(supabase);
+    const picked = agaves.filter((a) => allowed.has(a));
+    if (picked.length < 2) return jsonError("Please tick at least two agaves other than espadín", 400);
 
     // Rate limits, counted from the table itself (no extra service needed).
     const ipHash = hashIp(request);
@@ -170,27 +218,56 @@ export async function POST(request: Request) {
         return jsonError("Too many submissions from your connection. Please try again later.", 429);
       }
     }
-    const { count: emailCount } = await supabase
-      .from("venue_submissions")
-      .select("id", { count: "exact", head: true })
-      .eq("email", email)
-      .gte("created_at", dayAgo);
-    if ((emailCount ?? 0) >= MAX_PER_EMAIL_PER_DAY) {
-      return jsonError("Too many submissions from this email today. Please try again tomorrow.", 429);
+    if (email) {
+      const { count: emailCount } = await supabase
+        .from("venue_submissions")
+        .select("id", { count: "exact", head: true })
+        .eq("email", email)
+        .gte("created_at", dayAgo);
+      if ((emailCount ?? 0) >= MAX_PER_EMAIL_PER_DAY) {
+        return jsonError("Too many submissions from this email today. Please try again tomorrow.", 429);
+      }
+    }
+
+    // An update to a place already listed (from its "Own this place?" or "Add agaves" link).
+    let venueId: string | null = null;
+    if (venueSlug) {
+      const { data: existing } = await supabase.from("venues").select("id").eq("slug", venueSlug).maybeSingle();
+      venueId = existing?.id ?? null;
     }
 
     const geo = await geocodeOnce(address);
 
+    let photoPath: string | null = null;
+    if (hasPhoto) {
+      const path = `${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${PHOTO_TYPES[photo.type]}`;
+      const { error: upErr } = await supabase.storage.from(BUCKET).upload(path, photo, { contentType: photo.type, upsert: false });
+      if (upErr) {
+        console.error("[venues/submit] photo upload failed:", upErr.message);
+        return jsonError("The photo could not be saved. Please try again, or send it without the photo.", 500);
+      }
+      photoPath = path;
+    }
+
     const { data: row, error: insertError } = await supabase
       .from("venue_submissions")
       .insert({
+        kind,
         name,
         address,
         website: website || null,
-        email,
+        menu_url: menuUrl || null,
+        email: email || null,
+        role: role || null,
         message: message || null,
+        venue_type: type,
+        agaves: picked,
+        photo_path: photoPath,
+        venue_id: venueId,
         lat: geo.lat,
         lng: geo.lng,
+        city: geo.city,
+        region: geo.region,
         geocode_note: geo.note,
         verification_state: "unverified",
         consent_at: new Date().toISOString(),
@@ -204,26 +281,31 @@ export async function POST(request: Request) {
       return jsonError("Could not save your submission. Please try again.", 500);
     }
 
-    // Notify hola@ only. Reply-to is the submitter, so the human reply from hola@ is the verification step.
+    // Notify hola@ only. Reply-to is the submitter (when given), so a human reply from hola@ is the verification step.
     try {
       const mailRes = await fetch(appsScriptUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: `Venue submission: ${name}`,
-          email,
+          name: `${kind === "venue" ? "Venue" : "Drinker"} add: ${name}`,
+          email: email || "hola@mezcalomano.com",
           message: [
-            "VERIFICATION STATE: unverified (an email domain match is not verification).",
-            "To verify, reply from hola@ and ask the sender to answer from the venue's own mailbox.",
+            `Waiting for one tap: https://admin.mezcalomano.com/venues/review#submissions`,
+            kind === "venue" ? "From the place itself (unverified: an email domain match is not verification)." : "Spotted by a drinker.",
             "",
-            `Bar: ${name}`,
+            `Place: ${name} (${type})`,
             `Address: ${address}`,
+            `Agaves: ${picked.join(", ")}`,
             `Website: ${website || "(none given)"}`,
+            `Menu: ${menuUrl || "(none given)"}`,
+            `Photo: ${photoPath ? "yes" : "no"}`,
+            role ? `Role: ${role}` : "",
+            venueId ? `Updates the listed place: ${venueSlug}` : "",
             `Geocode: ${geo.note}${geo.lat !== null ? ` (${geo.lat}, ${geo.lng})` : ""}`,
             `Submission id: ${row.id}`,
             "",
             message || "(no message)",
-          ].join("\n"),
+          ].filter((l, i, all) => l !== "" || all[i - 1] !== "").join("\n"),
           secret: appsScriptToken,
         }),
         redirect: "follow",

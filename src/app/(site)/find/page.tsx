@@ -63,6 +63,10 @@ export default async function FindPage({ searchParams }: PageProps) {
               place against public records where the state publishes them.
             </p>
             <p>
+              Drinkers and the places themselves add to it too. Each add is checked by hand before it goes on the map,
+              and its card says the day it was submitted.
+            </p>
+            <p>
               Menus and shelves change, so each card says when we last looked. Call ahead before you make a trip. If
               something is wrong, use Report a problem on the card and we will fix it.
             </p>

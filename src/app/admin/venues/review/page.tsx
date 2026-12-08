@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/auth";
-import { reviewQueue, venuesDb } from "@/lib/venues-admin";
+import { reviewQueue, submissionsQueue, venuesDb, type SubmissionItem } from "@/lib/venues-admin";
 import ReviewList, { type Item } from "./ReviewList";
+import SubmissionList from "./SubmissionList";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -12,10 +13,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const sp = await searchParams;
   const db = venuesDb();
   let items: Awaited<ReturnType<typeof reviewQueue>> = [];
+  let adds: SubmissionItem[] = [];
   let error: string | null = db ? null : "Database not configured.";
   if (db) {
     try {
-      items = await reviewQueue(db);
+      [items, adds] = await Promise.all([reviewQueue(db), submissionsQueue(db)]);
     } catch (err) {
       error = String((err as Error)?.message ?? err).slice(0, 200);
     }
@@ -37,7 +39,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
           <strong>The review queue could not load.</strong> {error}
         </div>
       ) : (
-        <ReviewList items={items as Item[]} focus={sp.venue ?? null} />
+        <>
+          <SubmissionList items={adds} />
+          <ReviewList items={items as Item[]} focus={sp.venue ?? null} />
+        </>
       )}
     </div>
   );

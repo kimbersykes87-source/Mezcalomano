@@ -20,8 +20,10 @@ export interface PublicVenue {
   region: string | null;
   type: VenueType;
   chain: "independent" | "chain" | "unknown";
-  /** "licence": a state licence list confirms the venue; "website": its own website is the only source. */
-  tier: "licence" | "website";
+  /** "licence": a state licence list confirms the venue; "website": its own website is the only source;
+   *  "submitted": a drinker or the venue sent it and we approved it (DECISIONS 2026-12-08);
+   *  "sales": state sales data shows the store bought the agaves (DECISIONS 2026-12-07). */
+  tier: "licence" | "website" | "submitted" | "sales";
   lat: number;
   lng: number;
   website: string | null;
@@ -76,7 +78,7 @@ async function readAll<T>(query: (from: number, to: number) => PromiseLike<{ dat
 type VenueRow = {
   id: string; slug: string; name: string; address: string | null; city: string | null; region: string | null;
   lat: number | null; lng: number | null; website: string | null; venue_type: string | null; chain_status: string | null;
-  verification_tier: string | null; last_checked_at: string | null;
+  verification_tier: string | null; last_checked_at: string | null; first_seen_at: string | null;
 };
 type ClaimRow = { venue_id: string; species_slug: string | null; species_group: string | null; snapshot_id: string | null; line_text: string | null; source_kind: string | null };
 type SnapshotRow = { id: string; venue_id: string; url: string; fetched_at: string };
@@ -94,7 +96,7 @@ async function load(): Promise<PublicVenueData> {
   const now = new Date().toISOString();
 
   const venues = await readAll<VenueRow>((a, b) => db.from("venues")
-    .select("id, slug, name, address, city, region, lat, lng, website, venue_type, chain_status, verification_tier, last_checked_at")
+    .select("id, slug, name, address, city, region, lat, lng, website, venue_type, chain_status, verification_tier, last_checked_at, first_seen_at")
     .eq("status", "published").eq("country_code", "US").order("id").range(a, b));
   const claims = await readAll<ClaimRow>((a, b) => db.from("venue_claims")
     .select("venue_id, species_slug, species_group, snapshot_id, line_text, source_kind")
@@ -131,10 +133,15 @@ async function load(): Promise<PublicVenueData> {
     out.push({
       slug: v.slug, name: v.name, address: v.address, city: v.city, region: v.region, type,
       chain: v.chain_status === "chain" ? "chain" : v.chain_status === "independent" ? "independent" : "unknown",
-      tier: v.verification_tier === "licence" ? "licence" : "website",
+      tier: v.verification_tier === "licence" ? "licence" : v.verification_tier === "submitted" ? "submitted"
+        : v.verification_tier === "sales_data" ? "sales" : "website",
       lat: v.lat, lng: v.lng, website: v.website?.startsWith("http") ? v.website : null,
       menuUrl: menu?.url?.startsWith("http") ? menu.url : null,
-      checked: (snaps[0]?.fetched_at ?? v.last_checked_at)?.slice(0, 10) ?? null,
+      // A submitted place shows the day it was sent ("Submitted on [date]"), never a later re-read. A sales data
+      // store shows its latest qualifying purchase (kept in last_checked_at by the import).
+      checked: (v.verification_tier === "submitted" ? v.first_seen_at
+        : v.verification_tier === "sales_data" ? v.last_checked_at
+        : snaps[0]?.fetched_at ?? v.last_checked_at)?.slice(0, 10) ?? null,
       onlineShop: type === "store" && mine.some((c) => c.source_kind === "catalog_product"),
       species,
     });

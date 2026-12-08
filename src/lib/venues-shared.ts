@@ -48,10 +48,17 @@ export function directionsUrl(v: Pick<PublicVenue, "name" | "address" | "city" |
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function checkedLine(v: Pick<PublicVenue, "checked" | "type">): string | null {
+export function checkedLine(v: Pick<PublicVenue, "checked" | "type"> & { tier?: PublicVenue["tier"]; region?: string | null }): string | null {
   if (!v.checked) return null;
   const dt = new Date(`${v.checked}T12:00:00Z`);
   if (Number.isNaN(dt.getTime())) return null;
+  // DRAFT wording (Kimber 2026-12-08), pending Siona's sign-off.
+  if (v.tier === "sales") {
+    // DECISIONS 2026-12-07 wording; only Iowa publishes store-level sales so far.
+    const state = v.region === "IA" ? "Iowa" : "State";
+    return `Bought by this store in ${dt.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}, ${state} state sales data`;
+  }
+  if (v.tier === "submitted") return `Submitted on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
   return v.type === "store"
     ? `Listed on their website on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`
     : `Menu checked ${dt.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`;

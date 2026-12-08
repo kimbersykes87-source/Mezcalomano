@@ -329,3 +329,184 @@ export async function digest(db: SupabaseClient, now = new Date()) {
     },
   };
 }
+
+/* ---------------- Community adds (DECISIONS 2026-12-08) ---------------- */
+
+const SUBMISSION_BUCKET = "venue-submissions";
+
+export type SubmissionItem = {
+  id: string;
+  kind: "drinker" | "venue";
+  name: string;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  type: string | null;
+  agaves: string[];
+  website: string | null;
+  menu_url: string | null;
+  photo_url: string | null;
+  email: string | null;
+  role: string | null;
+  message: string | null;
+  lat: number | null;
+  lng: number | null;
+  geocode_note: string | null;
+  created_at: string;
+  /** The listed place it updates, when sent from a place's own link. */
+  updates: { slug: string; name: string } | null;
+  /** Listed places in the same state with a similar name: probably the same place. */
+  maybe_same: { slug: string; name: string; city: string | null }[];
+};
+
+const normName = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ")
+  .replace(/[^a-z0-9]+/g, " ").replace(/\b(the|bar|restaurant|cantina|mezcaleria)\b/g, " ").replace(/\s+/g, " ").trim();
+
+/** Open community adds, oldest first, each with a one-hour link to its photo. */
+export async function submissionsQueue(db: SupabaseClient): Promise<SubmissionItem[]> {
+  const { data, error } = await db.from("venue_submissions")
+    .select("id,kind,name,address,city,region,venue_type,agaves,website,menu_url,photo_path,email,role,message,lat,lng,geocode_note,created_at,venue:venues(slug,name)")
+    .eq("review_state", "open").order("created_at", { ascending: true }).limit(200);
+  if (error) {
+    // Before the 2026-12-08 migration the columns do not exist yet: show no adds rather than break the page.
+    if (/column .* does not exist/i.test(error.message)) return [];
+    throw new Error(error.message);
+  }
+  const rows = data ?? [];
+  const paths = rows.map((r) => r.photo_path).filter((p): p is string => !!p);
+  const signed = new Map<string, string>();
+  if (paths.length) {
+    const { data: urls } = await db.storage.from(SUBMISSION_BUCKET).createSignedUrls(paths, 3600);
+    for (const u of urls ?? []) if (u.path && u.signedUrl) signed.set(u.path, u.signedUrl);
+  }
+  const regions = [...new Set(rows.map((r) => r.region).filter(Boolean))] as string[];
+  const nearby = regions.length
+    ? await readAll((from, to) => db.from("venues").select("slug,name,city,region").in("region", regions).neq("status", "closed").range(from, to))
+    : [];
+  return rows.map((r) => {
+    const venue = (Array.isArray(r.venue) ? r.venue[0] : r.venue) as Row | null;
+    const key = normName(r.name);
+    const maybe = key ? nearby.filter((v) => v.region === r.region && (normName(v.name) === key ||
+      (key.length >= 5 && (normName(v.name).includes(key) || key.includes(normName(v.name)))))) : [];
+    return {
+      id: r.id, kind: r.kind === "venue" ? "venue" : "drinker", name: r.name, address: r.address, city: r.city, state: r.region,
+      type: r.venue_type, agaves: r.agaves ?? [], website: r.website, menu_url: r.menu_url,
+      photo_url: r.photo_path ? signed.get(r.photo_path) ?? null : null, email: r.email, role: r.role, message: r.message,
+      lat: r.lat, lng: r.lng, geocode_note: r.geocode_note, created_at: r.created_at,
+      updates: venue?.slug ? { slug: venue.slug, name: venue.name } : null,
+      maybe_same: venue?.slug ? [] : maybe.slice(0, 5).map((v) => ({ slug: v.slug, name: v.name, city: v.city })),
+    };
+  });
+}
+
+const slugPart = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+async function freeSlug(db: SupabaseClient, base: string): Promise<string> {
+  for (let i = 1; i < 50; i++) {
+    const slug = i === 1 ? base : `${base}-${i}`;
+    const { data } = await db.from("venues").select("id").eq("slug", slug).maybeSingle();
+    if (!data) return slug;
+  }
+  return `${base}-${Date.now().toString(36)}`;
+}
+
+export type SubmissionDecision = {
+  submission_id?: string;
+  action?: "approve" | "reject";
+  reason?: string;
+  /** Optional corrections from the review card. */
+  lat?: number;
+  lng?: number;
+  city?: string;
+  state?: string;
+  /** Approve into this listed place instead of making a new one (a likely duplicate). */
+  merge_into?: string;
+};
+
+/**
+ * One tap on a community add. Approve makes the place live with tier "submitted" ("Submitted on [date]", no expiry),
+ * or adds its agaves to the listed place it updates. Reject keeps the row on file with the reason. Either way the
+ * photo stays private.
+ */
+export async function decideSubmission(db: SupabaseClient, item: SubmissionDecision, caller: Caller): Promise<{ ok: boolean; error?: string; applied?: boolean; slug?: string }> {
+  const id = typeof item.submission_id === "string" ? item.submission_id.trim() : "";
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, error: "submission_id missing" };
+  const { data: sub, error } = await db.from("venue_submissions").select("*").eq("id", id).maybeSingle();
+  if (error || !sub) return { ok: false, error: "submission not found" };
+  if (sub.review_state !== "open") return { ok: false, error: `already ${sub.review_state}` };
+  const reviewedBy = caller.via === "sheet" ? `${REVIEWER} (sheet)` : REVIEWER;
+  const now = new Date().toISOString();
+
+  if (item.action === "reject") {
+    const reason = String(item.reason ?? "").trim().slice(0, 300);
+    if (!reason) return { ok: false, error: "a reject needs a reason" };
+    const { error: upd } = await db.from("venue_submissions")
+      .update({ review_state: "rejected", reviewed_by: reviewedBy, reviewed_at: now, reject_reason: reason }).eq("id", id).eq("review_state", "open");
+    return upd ? { ok: false, error: upd.message } : { ok: true, applied: false };
+  }
+  if (item.action !== "approve") return { ok: false, error: "action must be approve or reject" };
+
+  const agaves: string[] = (sub.agaves ?? []).filter((a: string) => a && a !== "espadin");
+  if (agaves.length < 2) return { ok: false, error: "needs at least two agaves" };
+  const claimKind = sub.kind === "venue" ? "owner_confirmed" : "community";
+  const sourceKind = sub.kind === "venue" ? "owner" : "community";
+
+  let venueId: string | null = sub.venue_id ?? null;
+  let slug: string | undefined;
+  if (!venueId && item.merge_into) {
+    const { data: target } = await db.from("venues").select("id,slug").eq("slug", item.merge_into).maybeSingle();
+    if (!target) return { ok: false, error: "the place to merge into was not found" };
+    venueId = target.id;
+  }
+
+  if (venueId) {
+    // An update to a listed place: its own tier and dates stay; the agaves are added (any already there stay too).
+    const { data: target } = await db.from("venues").select("id,slug,status").eq("id", venueId).maybeSingle();
+    if (!target) return { ok: false, error: "the listed place no longer exists" };
+    slug = target.slug;
+    if (target.status === "hidden" || target.status === "candidate" || target.status === "in_review") {
+      const { error: sErr } = await db.from("venues").update({ status: "published" }).eq("id", venueId);
+      if (sErr) return { ok: false, error: sErr.message };
+    }
+    if (sub.kind === "venue") await db.from("venues").update({ owner_confirmed_at: now }).eq("id", venueId);
+  } else {
+    const lat = typeof item.lat === "number" ? item.lat : sub.lat;
+    const lng = typeof item.lng === "number" ? item.lng : sub.lng;
+    if (!validPin(lat, lng)) return { ok: false, error: "no pin yet: paste the latitude and longitude, then approve" };
+    const region = (item.state ?? sub.region ?? "").toString().trim().toUpperCase().slice(0, 2) || null;
+    const city = (item.city ?? sub.city ?? "").toString().trim() || null;
+    if (!region || !city) return { ok: false, error: "add the city and state, then approve" };
+    slug = await freeSlug(db, [slugPart(sub.name), slugPart(city), region.toLowerCase()].filter(Boolean).join("-"));
+    let domain: string | null = null;
+    try { domain = sub.website ? new URL(sub.website).hostname.replace(/^www\./, "").toLowerCase() : null; } catch { domain = null; }
+    const pLat = Math.round(lat * 1e6) / 1e6, pLng = Math.round(lng * 1e6) / 1e6;
+    const { data: made, error: vErr } = await db.from("venues").insert({
+      slug, name: sub.name, name_normalized: slugPart(sub.name).replace(/-/g, " ") || sub.name.toLowerCase(), address: sub.address, city, region,
+      country_code: "US", lat: pLat, lng: pLng, geom: `SRID=4326;POINT(${pLng} ${pLat})`, geohash7: geohash7(pLat, pLng),
+      website: sub.website, website_domain: domain, status: "published", venue_type: sub.venue_type ?? "bar",
+      chain_status: "unknown", verification_tier: "submitted", first_seen_at: sub.created_at, last_checked_at: sub.created_at,
+      pin_verified_at: now, owner_confirmed_at: sub.kind === "venue" ? now : null,
+      notes: `Community add ${sub.id} (${sub.kind}), approved by ${reviewedBy} ${now.slice(0, 10)}`,
+    }).select("id").single();
+    if (vErr || !made) return { ok: false, error: vErr?.message ?? "could not make the place" };
+    venueId = made.id;
+    await db.from("venue_sources").insert({ venue_id: venueId, source: "submission", source_id: sub.id, raw: { kind: sub.kind, menu_url: sub.menu_url } });
+  }
+
+  const { data: have } = await db.from("venue_claims").select("species_slug").eq("venue_id", venueId).eq("state", "approved");
+  const already = new Set((have ?? []).map((c) => c.species_slug));
+  const claims = agaves.filter((a) => !already.has(a)).map((a) => ({
+    venue_id: venueId, kind: claimKind, source_kind: sourceKind, species_slug: a, state: "approved", confidence: "normal",
+    reviewed_by: reviewedBy, reviewed_at: now, created_at: sub.created_at,
+    line_text: `${sub.kind === "venue" ? "Sent by the venue" : "Spotted by a drinker"} on ${String(sub.created_at).slice(0, 10)}`,
+  }));
+  if (claims.length) {
+    const { error: cErr } = await db.from("venue_claims").insert(claims);
+    if (cErr) return { ok: false, error: `place saved, agaves not saved: ${cErr.message}` };
+  }
+  const { error: upd } = await db.from("venue_submissions")
+    .update({ review_state: "approved", reviewed_by: reviewedBy, reviewed_at: now, venue_id: venueId }).eq("id", id);
+  if (upd) return { ok: false, error: upd.message };
+  return { ok: true, applied: true, slug };
+}
