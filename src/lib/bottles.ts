@@ -1,5 +1,6 @@
 import bottlesFile from "../../data/bottles/bottles.json";
 import producersFile from "../../data/bottles/producers.json";
+import curatedFile from "../../data/bottles/curated.json";
 
 /** One shop's listing of a bottle, as the last harvest saw it. */
 export type BottleListing = {
@@ -23,8 +24,10 @@ export type Bottle = {
   blend: boolean;
   abv: number | null;
   maestro: string | null;
-  /** Producer image, shown only once cleared (data/bottles/images.json). */
+  /** Photo from the producer's own website (never a retailer's), per data/bottles/images.json. */
   image: string | null;
+  /** Shown under the photo: "Photo: <producer>". */
+  imageCredit?: string | null;
   listings: BottleListing[];
   inUs: boolean;
   usAvailable: boolean;
@@ -94,4 +97,14 @@ export function hostOf(url: string): string {
 export function seenDate(iso: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+/** A producer our own directory research lists for an agave, with the page we found. */
+export type CuratedProducer = { producer: string; url: string | null };
+const CURATED = ((curatedFile as { curated?: Record<string, CuratedProducer[]> }).curated ?? {}) as Record<string, CuratedProducer[]>;
+
+/** Producers from our research for this agave that the shop harvest did not find a bottle for. */
+export function curatedOnlyForAgave(slug: string, bottles: Bottle[]): CuratedProducer[] {
+  const have = new Set(bottles.map((b) => b.producer));
+  return (CURATED[slug] ?? []).filter((c) => !have.has(c.producer));
 }

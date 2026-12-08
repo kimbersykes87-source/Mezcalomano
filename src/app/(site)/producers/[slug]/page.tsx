@@ -78,7 +78,8 @@ export default async function ProducerPage({ params }: PageProps) {
                 <div className="bt-i">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {b.image ? <img src={b.image} alt={`${b.producer} ${b.name} bottle`} loading="lazy" /> : null}
-                </div>
+                  {b.image && b.imageCredit ? <span className="bt-cr">Photo: {b.imageCredit}</span> : null}
+              </div>
                 <div className="bt-t">
                   <p className="bt-p">
                     {b.agaves.map((a) => bySlug.get(a)?.common_name ?? a.replace(/^x_/, "")).join(", ") || "Agave not named"}

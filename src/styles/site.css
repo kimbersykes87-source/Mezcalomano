@@ -1130,3 +1130,9 @@ body:has(.f-root) .s-news{display:none}
 .pr-a a{display:grid;justify-items:center;gap:8px;width:120px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .pr-a img{width:120px;aspect-ratio:5/7;object-fit:contain;border-radius:12px;background:#2F322F;border:2px solid rgba(255,255,255,.16);padding:8px}
 @media (max-width:900px){.pr-h{font-size:36px}}
+.bt-i { position: relative; }
+.bt-cr { position: absolute; right: 4px; bottom: 2px; font-size: 10px; color: #84866D; background: rgba(212, 211, 203, 0.85); padding: 0 4px; border-radius: 2px; }
+.bt-k { margin-top: 24px; }
+.bt-k h3 { font-size: 1rem; margin: 0 0 4px; }
+.bt-k ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.bt-kl { font-size: 0.8rem; color: #84866D; }

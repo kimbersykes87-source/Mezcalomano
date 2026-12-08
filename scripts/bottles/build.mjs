@@ -25,6 +25,9 @@ const args = process.argv.slice(2);
 const RAW = args.includes("--raw") ? args[args.indexOf("--raw") + 1] : path.join(ROOT, ".bot", "bottles", "raw.json");
 const DATA = path.join(ROOT, "data", "bottles");
 const STALE_DAYS = 90;
+const IMAGES = JSON.parse(fs.readFileSync(path.join(DATA, "images.json"), "utf8"));
+/** Photo rule per producer: credited stopgap, cleared, our own, or removed (card art instead). */
+const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
 const ALGO = 2;
 
@@ -188,6 +191,9 @@ export function buildBottles(raw, table, previous = [], lex) {
   const now = Date.now();
   const out = [...bottles.values()].map((b) => {
     const us = b.listings.filter((l) => l.us);
+    const st = imageStatus(b.producer);
+    if (st === "removed") { b.image = null; b.imageSource = null; }
+    b.imageCredit = b.image ? (st === "own" ? "Mezcalómano" : IMAGES.producers?.[b.producer]?.credit ?? b.producer) : null;
     const days = (now - Date.parse(b.lastSeen)) / 864e5;
     return {
       ...b,
@@ -232,6 +238,20 @@ function main() {
   const csv = Papa.parse(fs.readFileSync(path.join(ROOT, "data", "Species_Final - Website.csv"), "utf8"), { header: true, skipEmptyLines: true }).data;
   const csvProducers = [...new Set(csv.flatMap((r) => String(r.producers ?? "").split(",").map((x) => x.trim()).filter(Boolean)))];
   const lex = buildLexicon({ raw, table, config, mezcalistasSlugs: MZ, csvProducers });
+  // Our own research: the producers and links on each agave card's directory page (species CSV).
+  const curated = {};
+  for (const r of csv) {
+    const names = String(r.producers ?? "").split(",").map((x) => x.replace(/\s*\((ensemble|ensamble)\)\s*/i, "").trim()).filter(Boolean);
+    const links = String(r.producer_links ?? "").split(",").map((x) => x.trim());
+    const slug = toSlug(r.common_name);
+    const seen = new Set();
+    curated[slug] = names.map((n, i) => {
+      const producer = lex.canonical(n);
+      let url = links[i] && /^https?:/.test(links[i]) ? links[i] : null;
+      if (url) { const u = new URL(url); for (const k of [...u.searchParams.keys()]) if (/^(srsltid|_pos|_sid|_ss|utm_)/.test(k)) u.searchParams.delete(k); url = u.toString(); }
+      return { producer, url };
+    }).filter((c) => !seen.has(c.producer) && seen.add(c.producer));
+  }
   const { bottles, unplaced } = buildBottles(raw, table, previous, lex);
   const producers = producersOf(bottles);
   const perAgave = {};
@@ -252,7 +272,8 @@ function main() {
     unplaced: unplaced.slice(0, 500),
   };
   fs.mkdirSync(path.join(ROOT, ".bot", "bottles"), { recursive: true });
-  fs.writeFileSync(path.join(DATA, "bottles.json"), JSON.stringify({ _about: "Built by scripts/bottles/build.mjs. Not live yet.", algo: ALGO, builtAt: report.builtAt, bottles }, null, 1));
+  fs.writeFileSync(path.join(DATA, "bottles.json"), JSON.stringify({ _about: "Built by scripts/bottles/build.mjs. Not live yet.", algo: ALGO, builtAt: report.builtAt, bottles }));
+  fs.writeFileSync(path.join(DATA, "curated.json"), JSON.stringify({ _about: "Producers per agave from our own directory research (species CSV producers and producer_links).", curated }, null, 1));
   fs.writeFileSync(path.join(DATA, "producers.json"), JSON.stringify({ _about: "Built by scripts/bottles/build.mjs.", producers }, null, 1));
   fs.writeFileSync(path.join(ROOT, ".bot", "bottles", "build-report.json"), JSON.stringify(report, null, 1));
   console.log(`${raw.length} products -> ${bottles.length} bottles, ${producers.length} producers, ${unplaced.length} unplaced, ${report.noAgaveNamed} with no agave named.`);

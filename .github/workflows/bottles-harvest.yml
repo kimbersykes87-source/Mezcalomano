@@ -70,7 +70,7 @@ jobs:
         if: always() && inputs.only == ''
         run: |
           mkdir -p /tmp/out && cp -r .bot/bottles/. /tmp/out/ 2>/dev/null || true
-          cp data/bottles/bottles.json data/bottles/producers.json /tmp/out/ 2>/dev/null || true
+          cp data/bottles/bottles.json data/bottles/producers.json data/bottles/curated.json /tmp/out/ 2>/dev/null || true
           cd /tmp/out && git init -q -b claude/bottles-data && git add -A
           git -c user.name="bottles-bot" -c user.email="hola@mezcalomano.com" commit -qm "Bottles harvest $(date -u +%F)" || exit 0
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" claude/bottles-data

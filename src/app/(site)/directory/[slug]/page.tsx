@@ -13,7 +13,7 @@ import { faqForSlug } from "@/lib/species-faq";
 import { publishedPosts } from "@/lib/small-pours";
 import type { PostBlock } from "@/lib/small-pours/types";
 import BottlesOfAgave from "@/components/BottlesOfAgave";
-import { bottlesForAgave, producerSlugFor, usPrice } from "@/lib/bottles";
+import { bottlesForAgave, curatedOnlyForAgave, producerSlugFor, usPrice } from "@/lib/bottles";
 
 function blockText(b: PostBlock): string {
   if (b.type === "p" || b.type === "h2") return b.text;
@@ -113,6 +113,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
       }
     : null;
 
+  const agaveBottles = bottlesForAgave(toSlug(species.common_name));
   return (
     <>
       <JsonLd data={breadcrumbLd} />
@@ -128,10 +129,14 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
             name={species.common_name}
             cardImage={image}
             agaveNames={Object.fromEntries(all.map((s) => [toSlug(s.common_name), s.common_name]))}
-            bottles={bottlesForAgave(toSlug(species.common_name)).map((b) => ({
+            bottles={agaveBottles.map((b) => ({
               ...b,
               producerSlug: producerSlugFor(b.producer),
               price: usPrice(b),
+            }))}
+            alsoKnown={curatedOnlyForAgave(toSlug(species.common_name), agaveBottles).map((c) => ({
+              ...c,
+              producerSlug: producerSlugFor(c.producer),
             }))}
           />
         }

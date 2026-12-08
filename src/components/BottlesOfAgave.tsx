@@ -28,10 +28,13 @@ export default function BottlesOfAgave({
   cardImage,
   bottles,
   agaveNames,
+  alsoKnown = [],
 }: {
   name: string;
   cardImage: string | null;
   bottles: Row[];
+  /** Producers from our own research with no bottle in the shop harvest yet. */
+  alsoKnown?: { producer: string; producerSlug: string | null; url: string | null }[];
   /** slug -> common name, for ensamble labels. */
   agaveNames: Record<string, string>;
 }) {
@@ -50,7 +53,7 @@ export default function BottlesOfAgave({
   const shown = bottles.filter(
     (b) => (filter === "all" || (filter === "us" ? b.inUs : !b.inUs)) && (blends || b.agaves.length === 1)
   );
-  if (bottles.length === 0) return null;
+  if (bottles.length === 0 && alsoKnown.length === 0) return null;
 
   return (
     <section className="d-sec bt" id="bottles" aria-labelledby="bottles-title">
@@ -88,6 +91,7 @@ export default function BottlesOfAgave({
               <div className="bt-i">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {b.image ? <img src={b.image} alt={`${b.producer} ${b.name} bottle`} loading="lazy" /> : cardImage ? <img className="card" src={cardImage} alt="" loading="lazy" /> : null}
+                {b.image && b.imageCredit ? <span className="bt-cr">Photo: {b.imageCredit}</span> : null}
               </div>
               <div className="bt-t">
                 <p className="bt-p">
@@ -119,7 +123,31 @@ export default function BottlesOfAgave({
           );
         })}
       </ul>
-      {shown.length === 0 ? <p className="sub">No bottles match these filters.</p> : null}
+      {shown.length === 0 && bottles.length ? <p className="sub">No bottles match these filters.</p> : null}
+      {alsoKnown.length ? (
+        <div className="bt-k">
+          <h3>Also made by</h3>
+          <p className="sub">
+            Producers we know bottle <span className="notranslate" translate="no">{name}</span>, not on the shop shelves we
+            check right now.
+          </p>
+          <ul>
+            {alsoKnown.map((k) => (
+              <li key={k.producer}>
+                {k.producerSlug ? <a href={`/producers/${k.producerSlug}`}>{k.producer}</a> : k.producer}
+                {k.url ? (
+                  <>
+                    {" "}
+                    <a className="bt-kl" href={k.url} target="_blank" rel="noopener noreferrer">
+                      {hostOf(k.url)}
+                    </a>
+                  </>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }
