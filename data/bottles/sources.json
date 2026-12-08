@@ -1,0 +1,669 @@
+{
+ "_about": "Where the bottles-per-agave harvest reads products (scripts/bottles/harvest.mjs). 'shops' are read through their public product JSON with images and descriptions; kind 'producer' images may be shown on the site once cleared, 'retailer' images never are. 'us' marks shops that sell to US customers in US dollars (data/us-shops.json). 'venueShops' are US stores on the venue map (published, with catalog claims, 2026-12-08), read for titles, prices and availability only.",
+ "shops": [
+  {
+   "host": "gomadreshop.com",
+   "kind": "retailer",
+   "collections": null,
+   "us": true
+  },
+  {
+   "host": "shop.magueyspirits.com",
+   "kind": "retailer",
+   "collections": null,
+   "us": true
+  },
+  {
+   "host": "caskcartel.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal"
+   ],
+   "us": true
+  },
+  {
+   "host": "flaskfinewines.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal"
+   ],
+   "us": true
+  },
+  {
+   "host": "elcerritoliquor.com",
+   "kind": "retailer",
+   "collections": null,
+   "us": true
+  },
+  {
+   "host": "missionliquor.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal"
+   ],
+   "us": true
+  },
+  {
+   "host": "woodencork.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal"
+   ],
+   "us": true
+  },
+  {
+   "host": "theepicureantrader.com",
+   "kind": "retailer",
+   "collections": null,
+   "us": true
+  },
+  {
+   "host": "bittersandbottles.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal"
+   ],
+   "us": true
+  },
+  {
+   "host": "mashandgrape.com",
+   "kind": "retailer",
+   "collections": [
+    "mezcal",
+    "agave"
+   ],
+   "us": true
+  },
+  {
+   "host": "agavebymontiel.com",
+   "kind": "retailer",
+   "us": false
+  },
+  {
+   "host": "astorwines.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "blackwellswines.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "bswliquor.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "buen-mezcal.myshopify.com",
+   "kind": "retailer",
+   "us": false
+  },
+  {
+   "host": "canalponds.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "casacortes.mx",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "casadonramon.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "caskers.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "claseazul.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "craftcity.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "creadorspirits.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "delmaguey.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "dewinespot.co",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "drinqy.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "elbuhomezcal.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "eltinieblo.com.mx",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "erstwhilemezcal.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "espiritusmisticos.site",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "fermentandstill.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "finewinehouse.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "grulani.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "klwines.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "lagrimasdedolores.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "laleyenda.io",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "lalunamezcal.myshopify.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "laxwineandspirits.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "liquorama.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "lot001brands.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "magueymelate.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "mezcalamaras.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcalcarreno.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcalcolores.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcaldeleyendas.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcaldonmateo.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcalelcortijo.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcalkoch.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcalmillumbres.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "nestorliquor.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "netaspirits.com",
+   "kind": "retailer",
+   "us": false
+  },
+  {
+   "host": "oldtowntequila.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "paqueramezcal.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "realminero.com.mx",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "sacroimperio.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "shop.ilegalmezcal.com",
+   "kind": "retailer",
+   "us": false
+  },
+  {
+   "host": "sipsy.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "tedwardwines.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "thankgad.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "thewiseolddog.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "victoriosomezcal.com",
+   "kind": "producer",
+   "us": true
+  },
+  {
+   "host": "wainscottmain.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "wine.com",
+   "kind": "retailer",
+   "us": true
+  },
+  {
+   "host": "100pueblos.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "cuchillo.ca",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "drink5sentidos.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "entre-maguey.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "mezcallalocura.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "quiquiriquimezcal.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "sietemisterios.com",
+   "kind": "producer",
+   "us": false
+  },
+  {
+   "host": "skurnik.com",
+   "kind": "producer",
+   "us": false
+  }
+ ],
+ "venueShops": [
+  "120west58wine.com",
+  "538wineandspirits.com",
+  "608franklinwines.com",
+  "67wine.com",
+  "abcwinecompany.com",
+  "acebevdc.com",
+  "alamedaliquor.com",
+  "albatrosswineco.com",
+  "amherstwine.com",
+  "amsterwine.com",
+  "angelsharemd.com",
+  "angkorwine.com",
+  "argonautliquor.com",
+  "aszuwines.com",
+  "badgerliquor.com",
+  "baileysboulder.com",
+  "barkeepersilverlake.com",
+  "barmywines.com",
+  "barrelshoppe.com",
+  "barreltown.com",
+  "bassins.com",
+  "bayshorewines.com",
+  "bethanydiscountliquor.com",
+  "beverageshoppe.com",
+  "beveragesuperstoreofgrayson.com",
+  "beveragewarehousemi.com",
+  "bighammerwines.com",
+  "bigliquorwestminster.com",
+  "bigtreebottles.com",
+  "binendswine.com",
+  "blackbearwines.net",
+  "blackcatwinesbk.com",
+  "bluestreakwine.com",
+  "bobarliquorii.com",
+  "bottleandsoul.com",
+  "bottlebarn.com",
+  "bottlegrove.com",
+  "bourbonwineandspirits.com",
+  "broadwayspirits.com",
+  "brooklinewineandspirits.com",
+  "broughtonliquor.com",
+  "bruceparkliquors.com",
+  "brwine.com",
+  "bubblesliquorworld.com",
+  "caddellwilliams.com",
+  "cambridgewinesnj.com",
+  "capitalwineandliquor.com",
+  "caskstore.com",
+  "castlewinect.com",
+  "cellardoorwinesny.com",
+  "cellary.com",
+  "centralparkliquorsteamboat.com",
+  "chelmsfordwines.com",
+  "chipsliquor.com",
+  "cjsliquor.com",
+  "cocktailcourier.com",
+  "collectivewinesupply.com",
+  "collingtonwineandspirits.com",
+  "colonialspirits.com",
+  "communitywineandspirits.com",
+  "compasswines.com",
+  "coolvines.com",
+  "corkedbixby.com",
+  "corkrunner.com",
+  "countrysips.com",
+  "crushwineco.com",
+  "cubanliquor.com",
+  "cummingbeveragemart.com",
+  "cwspirits.com",
+  "dandm.com",
+  "daveco-liquors.com",
+  "davidsonsliquors.com",
+  "deerparkwines.com",
+  "delanceywine.com",
+  "delmesaliquor.com",
+  "dennysliquor.com",
+  "denverwinemerchant.com",
+  "destinationwineandliquor.com",
+  "discoverywines.com",
+  "dogwoodwineandspirits.com",
+  "donsliquorsandwine.com",
+  "drinkplg.com",
+  "du-vin.net",
+  "dukesliquorbox.com",
+  "elementalspirits.co",
+  "elevatedbws.com",
+  "emiliosbev.com",
+  "enotria.com",
+  "epicwineandspirits.com",
+  "esbatlanta.com",
+  "fatdogbeverages.com",
+  "fiascobk.com",
+  "finespirits.net",
+  "flagstaffliquor.com",
+  "flaskandfield.com",
+  "france44.com",
+  "freedomliquorco.com",
+  "frootbat.com",
+  "gacraftspirits.com",
+  "garfieldsbeverage.com",
+  "garyswineandmore.com",
+  "geminibottlesf.com",
+  "gnarlyvines.com",
+  "goodpour.com",
+  "gordonswine.com",
+  "gramercywine.com",
+  "grandekrewe.com",
+  "grapeandstill.com",
+  "grapesandgrainswine.com",
+  "grapesthewineco.com",
+  "habershampackage.com",
+  "handyliquor.com",
+  "happysliquor.com",
+  "harvestwinemarket.com",
+  "healthyspirits.com",
+  "hfbottleshop.com",
+  "highlandparkwine.com",
+  "highspiritsliquor.com",
+  "hillsws.com",
+  "hilltopbev.com",
+  "hiproof.com",
+  "hitimewine.net",
+  "hoboken.coolvines.com",
+  "holidayhouseliquor.com",
+  "holidaywinecellar.com",
+  "housebar.com",
+  "houseofambrose.com",
+  "houseofwine.com",
+  "houstonliquorstore.com",
+  "hstliquors.com",
+  "hudsonwinemerchants.com",
+  "independentspiritsinc.com",
+  "internetwines.com",
+  "jensensliquors.com",
+  "johnnyliquorstore.com",
+  "kegnbottle.com",
+  "kentavewines.com",
+  "kingscountywines.com",
+  "kingstonwine.com",
+  "kingswineandspirits.com",
+  "lakesidebeverages.com",
+  "lavidnyc.com",
+  "lawlersliquorsonline.com",
+  "leonandsonwine.com",
+  "liquorcave.com",
+  "liquordepot.us",
+  "liquorjunction.com",
+  "liquorlineup.com",
+  "liquorsinc.com",
+  "liquorverse.com",
+  "lisasliquorbarn.com",
+  "localvinestore.com",
+  "lukesliquors.com",
+  "lumscellars.com",
+  "mainstreetliquor.com",
+  "maisonmura.wine",
+  "majesticmarketplaceaz.com",
+  "manhattanfinewines.com",
+  "mcf-rarewine.com",
+  "mcfarlandws.com",
+  "mcscrooges.com",
+  "mdpliquorfl.com",
+  "millswine.com",
+  "missiontrailswineandspirits.com",
+  "mmwineliquor.com",
+  "modernliquors.com",
+  "mrbswineandspirits.com",
+  "mwcwine.com",
+  "myfeldmans.com",
+  "neighborswineshop.com",
+  "newark.coolvines.com",
+  "nickandmoesliquor.com",
+  "noevalleywineandspirits.com",
+  "oaknbarrelnewton.com",
+  "oaksliquors.com",
+  "ocean9liquor.com",
+  "offpremisechicago.com",
+  "ostliquorstore.com",
+  "pearlwinecompany.com",
+  "pearsonswine.com",
+  "permanwine.com",
+  "pjliquors.com",
+  "pjwine.com",
+  "plumpjackwines.com",
+  "pogoswine.com",
+  "preetliquor.com",
+  "premierwines.com",
+  "primoliquors.com",
+  "provisionswine.com",
+  "ramirezliquor.com",
+  "rancholiquoronline.com",
+  "reedstreetbottleshop.com",
+  "remedyliquor.com",
+  "richardsliquors.com",
+  "ridgewalkbottleshop.com",
+  "roadrunner.la",
+  "robertburnswines.com",
+  "rocospirits.com",
+  "romawinesnyc.com",
+  "royalwinemerchants.com",
+  "samliquor.com",
+  "savriteliquors.com",
+  "sbspirit.com",
+  "scarsdalewinemerchants.com",
+  "sf.flatiron-wines.com",
+  "sftequilashop.com",
+  "shawnfinewine.com",
+  "sheridandiscountliquor.com",
+  "shopbuzzed.com",
+  "shopcorked.com",
+  "shopdlg.com",
+  "shoresliquor.com",
+  "sigmanbottle.com",
+  "silverlakewine.com",
+  "sipnyc.com",
+  "skipsliquor.com",
+  "socalws.com",
+  "sovereigntywines.com",
+  "spirited-wines.com",
+  "spirithub.com",
+  "spiritsatlanta.com",
+  "spiritscellars.com",
+  "sportsarenaliquor.com",
+  "srqliquorlocker.com",
+  "stellasjuicebox.com",
+  "strangerwinesnyc.com",
+  "sudsandspirits.com",
+  "sweetbottleshop.com",
+  "tahonamercado.com",
+  "tallacliquors.com",
+  "tasteselectrepeat.com",
+  "telluridebottleworks.com",
+  "thatsitbooze.com",
+  "thebarreltap.com",
+  "thebourbonconcierge.com",
+  "thecellardor.com",
+  "thegrapeexchange.shop",
+  "theliquorbros.com",
+  "theliquorstore.com",
+  "theliquorstore5.com",
+  "theparkwayliquor.com",
+  "therinogrogshop.com",
+  "thespiritshop.org",
+  "thetowncellar.com",
+  "thewinecountry.com",
+  "thewinehutnyc.com",
+  "thewinestoremarlboro.com",
+  "tillosliquorstore.com",
+  "toastwines.com",
+  "transpirits.com",
+  "tustinwineandspirits.com",
+  "unclefossil.com",
+  "uptownspirits.com",
+  "urbanwinesnyc.com",
+  "uvawines.com",
+  "varmax.com",
+  "vinninliquors.com",
+  "vinosite.com",
+  "vinowarehouse.com",
+  "vintagemattituck.com",
+  "vintagewinemerchants.com",
+  "vintagewines.biz",
+  "vintagewinessd.com",
+  "vinylwineshop.com",
+  "wallywine.com",
+  "wangsliquors.com",
+  "websterwineandspirits.com",
+  "wespeakwine.com",
+  "wheatleywineandspirits.com",
+  "wilibees.com",
+  "wineandcheeseplace.com",
+  "winechateau.com",
+  "winedispensary.com",
+  "wineonlinedelivery.com",
+  "wineonpiedmont.com",
+  "wines4today.com",
+  "winestogo.com",
+  "winetherapynyc.com",
+  "wineyneighbor.com",
+  "winklerandsamuels.com",
+  "wiseguysliquors.com",
+  "wjwine.org",
+  "woodlandwinemerchant.com",
+  "woodswholesalewine.com",
+  "xoliquorok.com",
+  "yorkcellars.com",
+  "yorkshirewines.com",
+  "youbooze.com",
+  "zachys.com"
+ ]
+}

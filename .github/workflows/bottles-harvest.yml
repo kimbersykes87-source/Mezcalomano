@@ -1,0 +1,48 @@
+name: Bottles harvest (build branch)
+
+# Bottles per agave, not live yet (Kimber, 2026-12-08: build it all before it goes live).
+# Reads every mezcal product from data/bottles/sources.json and builds the bottle list.
+# Runs on pushes to the build branch only and uploads the results as a workflow artifact.
+# It writes nothing to main, Supabase or the live site.
+
+on:
+  push:
+    branches: [claude/bottles-per-agave]
+    paths:
+      - "scripts/bottles/**"
+      - "data/bottles/sources.json"
+      - ".github/workflows/bottles-harvest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bottles-harvest
+  cancel-in-progress: true
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Harvest products
+        run: node scripts/bottles/harvest.mjs --concurrency 10
+      - name: Build bottles
+        if: always()
+        run: |
+          if [ -f scripts/bottles/build.mjs ] && [ -f .bot/bottles/raw.json ]; then node scripts/bottles/build.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bottles-harvest
+          path: |
+            .bot/bottles/
+            data/bottles/*.json
+          retention-days: 30
