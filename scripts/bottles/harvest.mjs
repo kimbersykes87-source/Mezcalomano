@@ -103,7 +103,7 @@ async function readShop(shop) {
   }
   if (!rows.length) {
     // Still nothing: the sitemap and each product page's schema.org data (what search engines read).
-    const sm = await readSitemapShop(origin, politeGet);
+    const sm = await readSitemapShop(origin, politeGet, { producerSite: shop.kind === "producer" });
     if (sm.rows?.length) { rows = sm.rows; platform = "sitemap"; failure = null; } else failure = { ...failure, sitemap: `${sm.reason}: ${sm.error ?? ""}` };
   }
   const kept = rows.filter(looksLikeMezcal);

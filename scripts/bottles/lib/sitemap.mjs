@@ -62,10 +62,11 @@ export function ogRow(html, url) {
 
 /**
  * A page on a product path with neither schema.org nor Open Graph product tags: its heading and main image.
- * Only for URLs that are plainly product pages, so blog posts and category pages stay out.
+ * Only for URLs that are plainly product pages, so blog posts and category pages stay out. A producer's own site
+ * is the exception (anyPath): its page for an agave or a release is the bottle, even with nothing for sale.
  */
-export function plainRow(html, url) {
-  if (!/\/(products?|producto|productos|tienda|shop|store|mezcal(es)?|expresiones|botellas?|p)\//i.test(new URL(url).pathname)) return null;
+export function plainRow(html, url, anyPath = false) {
+  if (!anyPath && !/\/(products?|producto|productos|tienda|shop|store|mezcal(es)?|expresiones|botellas?|p)\//i.test(new URL(url).pathname)) return null;
   const h1 = strip(String(html).match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
   const title = h1 || strip(meta(html, "og:title") ?? "") || strip(String(html).match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").split(/\s[|–-]\s/)[0];
   if (!title || title.length > 120) return null;
@@ -78,7 +79,7 @@ export function plainRow(html, url) {
 }
 
 /** Product rows from the sitemap, or { ok:false, reason } when there is no usable sitemap. */
-export async function readSitemapShop(origin, politeGet) {
+export async function readSitemapShop(origin, politeGet, { producerSite = false } = {}) {
   const get = (u) => politeGet(u, { allowNoindex: /\.xml|\.php|robots\.txt/i.test(u) });
   const roots = [`${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`, `${origin}/xmlsitemap.php`];
   const robots = await get(`${origin}/robots.txt`);
@@ -116,7 +117,7 @@ export async function readSitemapShop(origin, politeGet) {
     if (!res.ok) { why[`${res.reason} ${res.status ?? ""}`.trim()] = url; if (res.botCheck) return { ok: rows.length > 0, rows, reason: "blocked" }; continue; }
     const html = textOf(res);
     const p = productsInPage(html)[0];
-    const row = p?.name ? jsonLdRow(p, url) : ogRow(html, url) ?? plainRow(html, url);
+    const row = p?.name ? jsonLdRow(p, url) : ogRow(html, url) ?? plainRow(html, url, producerSite);
     if (row) rows.push(row); else why.no_product_data = url;
   }
   return { ok: rows.length > 0, rows, reason: rows.length ? null : "sitemap_no_products", error: `${read} sitemaps, ${productUrls.size} mezcal URLs, ${rows.length} with product data${rows.length ? "" : ` ${JSON.stringify(why)}`}` };
