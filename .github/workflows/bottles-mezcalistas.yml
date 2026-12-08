@@ -1,9 +1,14 @@
 name: Bottles Mezcalistas cross-check
 
 # Reads each Mezcalistas brand page (robots.txt allows /brand/) for brand facts and image candidates.
-# Results go to branch claude/bottles-mz (never main). Dispatch only.
+# Results go to branch claude/bottles-mz (never main). Runs on pushes that touch the reader, or by dispatch.
 
 on:
+  push:
+    branches: [claude/bottles-per-agave]
+    paths:
+      - "scripts/bottles/mezcalistas.mjs"
+      - ".github/workflows/bottles-mezcalistas.yml"
   workflow_dispatch:
 
 permissions:
