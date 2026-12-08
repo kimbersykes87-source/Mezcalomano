@@ -69,7 +69,7 @@ export async function politeGet(url, { etag, lastModified } = {}) {
   try {
     res = await rawGet(url, cond);
   } catch (err) {
-    return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error" };
+    return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error", error: String(err?.cause?.code ?? err?.message ?? err).slice(0, 120) };
   }
   if (res.status === 304) return { ok: true, notModified: true, status: 304 };
   // A Cloudflare (or similar) bot check is a block: recorded and skipped, never worked around.

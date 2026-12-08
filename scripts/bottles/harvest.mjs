@@ -66,9 +66,9 @@ async function readJsonPages(urlFor, perPage, toRows) {
   const rows = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const res = await getWithBackoff(urlFor(page), politeGet);
-    if (!res.ok) return { rows, failure: page === 1 ? res : null };
+    if (!res.ok) return { rows, failure: page === 1 ? { ...res, url: urlFor(page) } : null };
     let j;
-    try { j = JSON.parse(res.text ?? res.body.toString("utf8")); } catch { return { rows, failure: page === 1 ? { reason: "parse_error" } : null }; }
+    try { j = JSON.parse(res.text ?? res.body.toString("utf8")); } catch { return { rows, failure: page === 1 ? { reason: "parse_error", status: res.status, error: `not JSON (${res.contentType})`, url: urlFor(page) } : null }; }
     const batch = toRows(j);
     if (!batch) return { rows, failure: page === 1 ? { reason: "parse_error" } : null };
     rows.push(...batch);
@@ -126,7 +126,8 @@ async function main() {
     const t0 = Date.now();
     let r;
     try { r = await readShop(shop); } catch (e) { r = { kept: [], read: 0, failure: { reason: String(e?.message ?? e).slice(0, 80) } }; }
-    log[shop.host] = { kind: shop.kind, platform: r.platform ?? null, read: r.read, kept: r.kept.length, failure: r.failure ? (r.failure.reason ?? "failed") : null, seconds: Math.round((Date.now() - t0) / 1000) };
+    log[shop.host] = { kind: shop.kind, platform: r.platform ?? null, read: r.read, kept: r.kept.length, failure: r.failure ? (r.failure.reason ?? "failed") : null,
+      ...(r.failure ? { status: r.failure.status ?? null, error: r.failure.error ?? null, url: r.failure.url ?? null } : {}), seconds: Math.round((Date.now() - t0) / 1000) };
     for (const row of r.kept) all.push({ host: shop.host, kind: shop.kind, us: shop.us ?? usHosts.has(shop.host), venue: !!shop.venue, seenAt, ...row });
     console.log(`${shop.host}: ${r.read} read, ${r.kept.length} mezcal${r.failure ? ` (${r.failure.reason ?? "failed"})` : ""}`);
   });
