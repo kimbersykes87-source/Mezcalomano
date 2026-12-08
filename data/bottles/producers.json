@@ -88,7 +88,7 @@
     "verde",
     "weber_azul"
    ],
-   "bottles": 122,
+   "bottles": 123,
    "website": "https://drink5sentidos.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/5-sentidos/"
   },
@@ -717,7 +717,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 33,
+   "bottles": 36,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/banhez/"
   },
@@ -1302,7 +1302,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 6,
+   "bottles": 7,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/casamigos/"
   },
@@ -1650,7 +1650,7 @@
     "verde",
     "weber_azul"
    ],
-   "bottles": 24,
+   "bottles": 25,
    "website": "https://claseazul.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/clase-azul/"
   },
@@ -1927,7 +1927,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 9,
+   "bottles": 10,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/cruz-de-fuego/"
   },
@@ -1983,7 +1983,7 @@
    "agaves": [
     "x_lechuguilla"
    ],
-   "bottles": 3,
+   "bottles": 4,
    "website": null,
    "mezcalistas": null
   },
@@ -2446,7 +2446,7 @@
     "manso_sahuayo",
     "papalote"
    ],
-   "bottles": 9,
+   "bottles": 10,
    "website": "https://mezcaldonmateo.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/don-mateo/"
   },
@@ -2460,7 +2460,7 @@
     "manso_sahuayo",
     "papalote"
    ],
-   "bottles": 11,
+   "bottles": 13,
    "website": null,
    "mezcalistas": null
   },
@@ -2724,7 +2724,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 2,
+   "bottles": 3,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/el-de-bateo/"
   },
@@ -2765,7 +2765,7 @@
     "espadin",
     "masparillo"
    ],
-   "bottles": 5,
+   "bottles": 4,
    "website": null,
    "mezcalistas": null
   },
@@ -4809,7 +4809,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 8,
+   "bottles": 9,
    "website": null,
    "mezcalistas": null
   },
@@ -5174,7 +5174,7 @@
     "verde",
     "weber_azul"
    ],
-   "bottles": 74,
+   "bottles": 77,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/mezcal-mal-bien/"
   },
@@ -5773,9 +5773,10 @@
     "cimarron",
     "espadin",
     "mexicano",
-    "papalote"
+    "papalote",
+    "verde"
    ],
-   "bottles": 19,
+   "bottles": 20,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/mezonte/"
   },
@@ -6511,7 +6512,7 @@
     "espadin",
     "tepextate"
    ],
-   "bottles": 4,
+   "bottles": 5,
    "website": null,
    "mezcalistas": null
   },
@@ -6870,9 +6871,12 @@
    "name": "Praedium",
    "agaves": [
     "espadin",
+    "jabali",
+    "tepextate",
+    "tobala",
     "tobaziche"
    ],
-   "bottles": 4,
+   "bottles": 5,
    "website": null,
    "mezcalistas": null
   },
@@ -7596,7 +7600,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 27,
+   "bottles": 28,
    "website": null,
    "mezcalistas": null
   },
@@ -8131,13 +8135,14 @@
    "name": "Tepanal",
    "agaves": [
     "arroqueno",
+    "barril",
     "coyote",
     "espadin",
     "mexicano",
     "sierra_negra",
     "tobala"
    ],
-   "bottles": 32,
+   "bottles": 33,
    "website": null,
    "mezcalistas": null
   },

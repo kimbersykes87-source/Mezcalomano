@@ -29,7 +29,7 @@ const IMAGES = JSON.parse(fs.readFileSync(path.join(DATA, "images.json"), "utf8"
 /** Photo rule per producer: credited stopgap, cleared, our own, or removed (card art instead). */
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 3;
+const ALGO = 4;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -70,7 +70,7 @@ export function isBottle(row, agaves) {
   const type = fold(row.type);
   const hay = `${t} ${type}`;
   // Blog posts and guides that a producer site lists beside its bottles.
-  if (/\b(how to|what is|guide|history|histories|tradition|traditions|recipe|recipes|vs|versus|story|stories|blog|news|difference|differences|best|why|toast to|top \d+)\b/.test(t) || t.split(" ").length > 16) return false;
+  if (/\b(how to|what is|guide|history|histories|tradition|traditions|recipe|recipes|vs|versus|story|stories|blog|news|difference|differences|best|why|toast to|top \d+)\b/.test(t)) return false;
   if (NOT_A_BOTTLE.test(t) || /\b(case of|caja de|12 pack|6 pack|6pk)\b/.test(t)) return false;
   if (/\btequila\b/.test(t) && !SPIRIT_WORD.test(t)) return false;
   if (/\btequila\b/.test(hay) && !SPIRIT_WORD.test(t) && !/mezcal/.test(type) && !agaves.length) return false;
