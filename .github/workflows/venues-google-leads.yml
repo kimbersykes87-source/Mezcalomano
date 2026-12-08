@@ -15,6 +15,15 @@ on:
       check:
         description: "Max Place Details calls this run"
         default: "25"
+      cities:
+        description: "Cities file (default US list; London: scripts/venues/seeds/london_areas.csv)"
+        default: ""
+      region:
+        description: "Text Search region code (US, GB)"
+        default: "US"
+      queries:
+        description: "Queries separated by | (blank = mezcal bar|mezcal liquor store)"
+        default: ""
 
 permissions:
   contents: read
@@ -39,4 +48,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test scripts/venues/test/google_leads.test.mjs
-      - run: node scripts/venues/google_leads.mjs --search=${{ inputs.search || '140' }} --check=${{ inputs.check || '25' }}
+      - name: Search and check leads
+        env:
+          IN_SEARCH: ${{ inputs.search || '140' }}
+          IN_CHECK: ${{ inputs.check || '25' }}
+          IN_CITIES: ${{ inputs.cities }}
+          IN_REGION: ${{ inputs.region || 'US' }}
+          IN_QUERIES: ${{ inputs.queries }}
+        run: |
+          args=(--search="$IN_SEARCH" --check="$IN_CHECK" --region="$IN_REGION")
+          [ -n "$IN_CITIES" ] && args+=(--cities="$IN_CITIES")
+          [ -n "$IN_QUERIES" ] && args+=(--queries="$IN_QUERIES")
+          node scripts/venues/google_leads.mjs "${args[@]}"
