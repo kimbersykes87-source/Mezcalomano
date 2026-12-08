@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// Google discovery, free tier only (Kimber 2026-12-08: "Never incur a cost").
+//
+//   node scripts/venues/google_leads.mjs [--search=140] [--check=25] [--dry-run]
+//
+// 1. search: Places API (New) Text Search with the field mask "places.id,nextPageToken" only. That is the
+//    Text Search Essentials (IDs Only) SKU, which Google does not charge for. Never add a field to SEARCH_MASK:
+//    any other field moves every call to a paid SKU. Cities come from seeds/us_cities.csv, two queries each.
+// 2. check: Place Details for at most --check leads a run (Google's free monthly allowance for that SKU is
+//    1,000; the project quota is capped at 30 a day as a second guard). Only the website is used, and only to
+//    read the place's own site; the evidence (agaves) always comes from that site, never from Google.
+//
+// Google terms: place IDs may be stored indefinitely; other Google content may not be cached. So venue_leads
+// keeps the place ID, the query, the outcome and the site's own domain (read from the site, not shown as
+// Google data). Names, addresses and pins for a new place come from its own website and Nominatim later.
+//
+// Needs GOOGLE_PLACES_KEY, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Table: venue_leads (migration
+// 20261208103508_venue_leads.sql).
+
+import fs from "node:fs";
+import { buildAliasTable } from "./lib/aliases.mjs";
+import { politeGet, pickMenuLinks } from "./lib/http.mjs";
+import { analyzeCatalog, fetchCatalog, storeQualifies } from "./lib/catalog.mjs";
+import { analyzeMenu } from "./lib/extract.mjs";
+import { fetchPage } from "./lib/menu_fetch.mjs";
+import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
+import { getClient, parseArgs } from "./lib/stage.mjs";
+
+export const SEARCH_MASK = "places.id,nextPageToken"; // IDs Only: the free SKU. Do not add fields.
+export const DETAILS_MASK = "websiteUri,types,businessStatus";
+export const QUERIES = ["mezcal bar", "mezcal liquor store"];
+const API = "https://places.googleapis.com/v1";
+
+export function queriesFor(cities) {
+  return cities.flatMap(({ city, state }) => QUERIES.map((q) => ({ key: `${q} in ${city}, ${state}`, city, state })));
+}
+
+export function readCities(file = "scripts/venues/seeds/us_cities.csv") {
+  return fs.readFileSync(file, "utf8").trim().split("\n").slice(1).map((l) => {
+    const [city, state] = l.split(",");
+    return { city: city.trim(), state: state.trim() };
+  });
+}
+
+/** Store when Google types it as a liquor store, otherwise a bar or restaurant menu. */
+export function leadType(types = []) {
+  return types.includes("liquor_store") ? "store" : types.includes("restaurant") && !types.includes("bar") ? "restaurant" : "bar";
+}
+
+async function searchText(key, textQuery, pageToken) {
+  const r = await fetch(`${API}/places:searchText`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": SEARCH_MASK },
+    body: JSON.stringify({ textQuery, regionCode: "US", pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
+  });
+  if (!r.ok) throw new Error(`searchText ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+
+async function details(key, id) {
+  const r = await fetch(`${API}/places/${encodeURIComponent(id)}`, { headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": DETAILS_MASK } });
+  if (!r.ok) throw new Error(`details ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+
+async function checkSite(url, type, table) {
+  if (type === "store") {
+    const c = await fetchCatalog(url, politeGet);
+    if (c.ok) { const r = analyzeCatalog(c.products, table); return { readable: true, species: r.distinctNonEspadin, qualifies: storeQualifies(r) }; }
+  }
+  const home = await politeGet(url);
+  if (!home.ok) return { readable: false, reason: home.reason, species: [] };
+  const pages = [{ html: home.text }];
+  for (const link of pickMenuLinks(home.text ?? "", url, 3)) {
+    const p = await fetchPage(link);
+    if (p.ok && (p.text || p.html)) pages.push({ html: p.html, text: p.format === "pdf" ? p.text : undefined, format: p.format });
+  }
+  const species = new Set();
+  for (const p of pages) for (const s of analyzeMenu({ html: p.html, text: p.text, format: p.format === "pdf" ? "pdf" : "html" }, table).distinctNonEspadin) species.add(s);
+  return { readable: true, species: [...species], qualifies: species.size >= 2 };
+}
+
+async function main() {
+  const args = parseArgs();
+  const maxSearch = Number(args.search ?? 140), maxCheck = Number(args.check ?? 25), dry = Boolean(args["dry-run"]);
+  const key = process.env.GOOGLE_PLACES_KEY;
+  if (!key) throw new Error("GOOGLE_PLACES_KEY is not set");
+  const db = getClient();
+
+  // 1. Search: next cities not searched in the last 90 days.
+  const { data: done, error: dErr } = await db.from("venue_lead_searches").select("query").gt("searched_at", new Date(Date.now() - 90 * 864e5).toISOString());
+  if (dErr) throw new Error(dErr.message);
+  const skip = new Set((done ?? []).map((d) => d.query));
+  const todo = queriesFor(readCities()).filter((q) => !skip.has(q.key));
+  let calls = 0, found = 0;
+  for (const q of todo) {
+    if (calls >= maxSearch) break;
+    const ids = [];
+    let token;
+    do {
+      const res = await searchText(key, q.key, token);
+      calls++;
+      for (const p of res.places ?? []) ids.push(p.id);
+      token = res.nextPageToken;
+      if (token) await new Promise((r) => setTimeout(r, 2000));
+    } while (token && calls < maxSearch);
+    found += ids.length;
+    if (dry) { console.log(q.key, ids.length); continue; }
+    if (ids.length) {
+      const { error } = await db.from("venue_leads").upsert(ids.map((id) => ({ place_id: id, query: q.key, city: q.city, region: q.state })), { onConflict: "place_id", ignoreDuplicates: true });
+      if (error) throw new Error(error.message);
+    }
+    await db.from("venue_lead_searches").upsert({ query: q.key, searched_at: new Date().toISOString(), results: ids.length });
+  }
+  console.log(`search: ${calls} calls, ${found} place ids`);
+
+  // 2. Check: a few unchecked leads read through their own website.
+  const { data: leads } = await db.from("venue_leads").select("place_id, region").is("checked_at", null).order("found_at").limit(maxCheck);
+  const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
+  const tally = {};
+  for (const l of leads ?? []) {
+    let outcome = "no_site", domain = null, venueId = null, species = [];
+    const d = await details(key, l.place_id);
+    if (d.businessStatus && d.businessStatus !== "OPERATIONAL") outcome = "closed";
+    else if (d.websiteUri) {
+      domain = websiteDomain(d.websiteUri);
+      if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
+      else {
+        const { data: v } = await db.from("venues").select("id").eq("website_domain", domain).limit(1);
+        if (v?.length) { outcome = "already_listed"; venueId = v[0].id; }
+        else {
+          const r = await checkSite(d.websiteUri, leadType(d.types), table);
+          species = r.species ?? [];
+          outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
+        }
+      }
+    }
+    tally[outcome] = (tally[outcome] ?? 0) + 1;
+    if (!dry) await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome, website_domain: domain, venue_id: venueId, species, lead_type: leadType(d.types) }).eq("place_id", l.place_id);
+  }
+  console.log("check:", JSON.stringify(tally));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e.message); process.exit(1); });

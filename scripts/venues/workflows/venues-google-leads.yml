@@ -1,0 +1,42 @@
+# Venues: Google leads (free tier only). SAVE BY HAND to .github/workflows/venues-google-leads.yml.
+# Secrets (names only): GOOGLE_PLACES_KEY, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+# Daily: up to 140 Text Search IDs Only calls (free SKU) and 25 Place Details calls (inside the 1,000 a month
+# free allowance; the Google project quota is capped at 30 a day as well). No artifacts: this repository is public.
+name: Venues Google leads
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      search:
+        description: "Max Text Search calls this run"
+        default: "140"
+      check:
+        description: "Max Place Details calls this run"
+        default: "25"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: venues-google-leads
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/venues/test/google_leads.test.mjs
+      - run: node scripts/venues/google_leads.mjs --search=${{ inputs.search || '140' }} --check=${{ inputs.check || '25' }}
