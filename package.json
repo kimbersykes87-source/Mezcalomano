@@ -27,6 +27,7 @@
     "directory:weekly": "node scripts/directory-weekly.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "test:venues": "node --test \"scripts/venues/test/*.test.mjs\"",
+    "test:bottles": "node --test \"scripts/bottles/test/*.test.mjs\"",
     "test:ai-check": "node scripts/ai-check/test.mjs",
     "ai-check": "node scripts/ai-check/run.mjs",
     "review:upload": "node scripts/social-review/upload-round.mjs"

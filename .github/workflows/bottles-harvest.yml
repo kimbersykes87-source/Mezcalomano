@@ -32,8 +32,24 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Previous results
+        run: |
+          mkdir -p /tmp/prev
+          if git fetch -q --depth 1 origin claude/bottles-data; then
+            git show FETCH_HEAD:bottles.json > data/bottles/bottles.json 2>/dev/null || git checkout data/bottles/bottles.json
+            git show FETCH_HEAD:raw.json > /tmp/prev/raw.json 2>/dev/null || rm -f /tmp/prev/raw.json
+          fi
       - name: Harvest products
-        run: node scripts/bottles/harvest.mjs --concurrency 10
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          # "[build-only]" in the commit message rebuilds from the last harvest instead of fetching every shop again.
+          if [[ "$MSG" == *"[build-only]"* && -s /tmp/prev/raw.json ]]; then
+            mkdir -p .bot/bottles && cp /tmp/prev/raw.json .bot/bottles/raw.json
+            echo "Rebuilding from the last harvest"
+          else
+            node scripts/bottles/harvest.mjs --concurrency 10
+          fi
       - name: Build bottles
         if: always()
         run: |

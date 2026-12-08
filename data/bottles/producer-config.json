@@ -18,7 +18,7 @@
   "mezcalamaras.com": "Amarás",
   "mezcalcarreno.com": "Carreño",
   "mezcalcolores.com": "Mezcal Colores",
-  "mezcaldeleyendas.com": "Mezcal de Leyendas",
+  "mezcaldeleyendas.com": "Mezcales de Leyenda",
   "mezcaldonmateo.com": "Don Mateo",
   "mezcalelcortijo.com": "Cortijo",
   "mezcalkoch.com": "Koch",
@@ -35,7 +35,7 @@
   "quiquiriquimezcal.com": "QuiQuiRiQui",
   "sietemisterios.com": "Siete Misterios",
   "netaspirits.com": "Neta",
-  "shop.ilegalmezcal.com": "Ilegal Mezcal",
+  "shop.ilegalmezcal.com": "Ilegal",
   "cuchillo.ca": "Cuchillo"
  },
  "aliases": {
@@ -59,16 +59,12 @@
    "GAD",
    "Thank GAD"
   ],
-  "Ilegal Mezcal": [
-   "Ilegal"
-  ],
   "Kilinga": [],
   "Lagrimas de Dolores": [],
   "Lamata": [],
   "Maguey Melate": [
    "Melate"
   ],
-  "Mezcal de Leyendas": [],
   "Mil Lumbres": [],
   "NETA": [],
   "Neta": [
@@ -90,8 +86,9 @@
   "Clase Azul": [],
   "Cuish": [],
   "Cumbrita de la Sierra (ensemble)": [],
-  "Dixeebe": [],
-  "Dixeebe Mezcal": [],
+  "Dixeebe": [
+   "Dixeebe Mezcal"
+  ],
   "Don Ramon": [],
   "El Buho": [
    "El Búho"
@@ -129,7 +126,12 @@
   "Mezcal Vago": [
    "Vago"
   ],
-  "Mezcales de Leyenda": [],
+  "Mezcales de Leyenda": [
+   "De Leyendas",
+   "Mezcal de Leyenda",
+   "Mezcal de Leyendas",
+   "Mezcales de Leyende"
+  ],
   "Mezcalosfera": [],
   "Mezonte": [],
   "Pal'alma": [],
@@ -162,28 +164,45 @@
   "Espíritus Místicos": [],
   "Lágrimas de Dolores": [],
   "Lot 001": [],
-  "Cuchillo": []
+  "Cuchillo": [],
+  "The Producer": [
+   "The Producer Mezcal",
+   "Producer Mezcal"
+  ],
+  "Ilegal": [
+   "Ilegal Mezcal"
+  ],
+  "Los Siete Misterios": [
+   "Siete Misterios"
+  ]
  },
  "notProducers": [
-  "Madre.Shop",
-  "Madre Shop",
-  "Maguey Spirits",
-  "Cask Cartel",
-  "Flask Fine Wine",
-  "El Cerrito Liquor",
-  "Mission Wine & Spirits",
-  "Wooden Cork",
-  "The Epicurean Trader",
   "Bitters & Bottles",
-  "Mash&Grape",
-  "Mash and Grape",
+  "Bonded Bev",
+  "Cask Cartel",
+  "CaskCartel.com",
+  "ConciergeUSA",
   "Default",
-  "Vendor",
-  "Spirits",
-  "Mezcal",
+  "El Cerrito Liquor",
+  "Flask Fine Wine",
   "Liquor",
+  "Madre Shop",
+  "Madre.Shop",
+  "Maguey Spirits",
+  "Mash and Grape",
+  "Mash&Grape",
+  "Mezcal",
+  "Mission Wine & Spirits",
+  "Not specified",
+  "SWS",
+  "Spirits",
+  "The Epicurean Trader",
+  "Unknown",
+  "Vendor",
+  "Vintegrity",
   "Wine",
-  "Unknown"
+  "Wooden Cork",
+  "vendor-unknown"
  ],
  "mezcalistas": {}
 }
