@@ -3,6 +3,9 @@ name: bottles-upload-r2
 # Needs repo secrets: CF_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (set by Kimber, never shared).
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/bottles-per-agave]
+    paths: ['.github/workflows/bottles-upload-r2.yml']
 jobs:
   upload:
     runs-on: ubuntu-latest
