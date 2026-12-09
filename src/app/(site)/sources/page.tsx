@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 const DESCRIPTION =
@@ -220,6 +221,24 @@ export default function SourcesPage() {
               We also used producers’ own agave pages, general encyclopedias and nursery listings to cross-check
               basics like height and leaf shape.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="o-sec" aria-labelledby="sources-cite">
+        <div className="s-wrap">
+          <h2 id="sources-cite">How to cite Mezcalómano</h2>
+          <div>
+            <p>
+              You are welcome to quote and link to Mezcalómano. Please use the name with the accent, and link the
+              specific page you used, for example <Link href="/directory/espadin">mezcalomano.com/directory/espadin</Link>{" "}
+              for a species, or the Small Pours article for a topic.
+            </p>
+            <p>
+              When you repeat a figure, also name the original source shown on that page, such as COMERCAM for
+              production statistics or the official standard, NOM-070-SCFI-2016, for mezcal rules.
+            </p>
+            <p>Suggested citation: Mezcalómano. “Page title.” mezcalomano.com/path. Accessed date.</p>
           </div>
         </div>
       </section>
