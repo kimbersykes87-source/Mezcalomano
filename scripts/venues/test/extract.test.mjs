@@ -234,3 +234,30 @@ test("Rayo Seco is a brand on menus too", () => {
   const t = (text) => analyzeMenu({ text, format: "html" }, table).distinctNonEspadin;
   assert.equal(t("## Mezcal\nRayo Seco, Sacatoro $12/ $19\nTepeztate $19\nTobala $20").includes("rayo"), false);
 });
+
+// London 2026-12-09: real menu shapes the matcher missed.
+test("price on the line under the bottle still counts (El Pastor King's Cross)", () => {
+  const text = ["Mezcales", "Fresh & Green", "Amaras Cupreata", "13 / 52 / 82",
+    "Roasted pumpkin seeds, leather and cocoa", "The Lost Explorer Salmiana", "26 / 104 / 164",
+    "Mezcales De Leyenda Durango", "14.50 / 58 / 91"].join("\n");
+  const r = analyzeMenu({ text }, table);
+  assert.deepEqual(slugs(r), ["cenizo", "papalote", "salmiana"]);
+});
+
+test("a short bottle line ending in a bare price counts (Seabird, Gunmakers)", () => {
+  const text = ["AGAVE", "LOST EXPLORER SALMIANA 44", "LOST EXPLORER TOBALA 40", "Koch Tepeztate Mezcal 9"].join("\n");
+  const r = analyzeMenu({ text }, table);
+  assert.deepEqual(slugs(r), ["salmiana", "tepextate", "tobala"]);
+});
+
+test("El Rayo is a tequila brand, never the Rayo agave", () => {
+  const text = ["Mezcal", "El Rayo Plata Tequila £9", "El Rayo Reposado mezcal style £10"].join("\n");
+  const r = analyzeMenu({ text }, table);
+  assert.ok(!r.distinctNonEspadin.includes("rayo"));
+});
+
+test("a price-only line never joins onto a cocktail and makes it count", () => {
+  const text = ["Cocktails", "Tobala Negroni with sweet vermouth", "14.50"].join("\n");
+  const r = analyzeMenu({ text }, table);
+  assert.equal(r.distinctNonEspadin.length, 0);
+});

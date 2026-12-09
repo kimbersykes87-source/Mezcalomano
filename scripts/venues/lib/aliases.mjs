@@ -28,7 +28,9 @@ const VARIANTS = {
   jabali: ["jabali", "agave convallis", "convallis"],
   cimarron: ["cimarron", "agave salmiana subsp crassispina"],
   salmiana: ["salmiana", "agave salmiana"],
-  cenizo: ["cenizo", "agave durangensis", "durangensis"],
+  // Bottles whose name gives no agave word: Mezcales de Leyenda Durango is Cenizo (its maker and Santo Remedio's
+  // menu say so; London 2026-12-09).
+  cenizo: ["cenizo", "agave durangensis", "durangensis", "leyenda durango"],
   henequen: ["henequen", "agave fourcroydes"],
   pacifica: ["pacifica", "agave angustifolia var pacifica"],
   cincoanero: ["cincoanero", "cinco anero", "agave cantala"],
