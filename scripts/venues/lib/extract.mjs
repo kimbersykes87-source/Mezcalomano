@@ -26,7 +26,22 @@ const PRICE_RES = [
   /\d\s?[$€£]/,
   /\b\d{1,4}(?:[.,]\d{1,2})?\s?(?:eur|usd|gbp|euros|dollars)\b/i,
   /(?:\.{2,}|\s[-|·•:]\s|\t|\s{2,})\s*\d{1,3}(?:[.,]\d{1,2})?\s*$/,
+  // A short bottle line that simply ends in its price, with no separator ("LOST EXPLORER SALMIANA 44",
+  // "Koch Tepeztate Mezcal 9"; London 2026-12-09). Short lines only, so prose with a number is not caught.
+  /^(?=.{3,90}$)(?=.*[A-Za-z]{3}).*\s\d{1,3}(?:[.,]\d{2})?\s*$/,
 ];
+
+// A line that is only a price or a price series ("13 / 52 / 82", "£12.50", "14.50"): many menus print the price
+// on the line under the bottle. It is joined onto the line above before matching (London 2026-12-09).
+const PRICE_ONLY_LINE_RE = /^(?=.*(?:[.,]\d{1,2}\b|[\/|]|[£$€]|^\s*\d{1,3}\s*$))[\s£$€]*\d{1,4}(?:[.,]\d{1,2})?(?:\s*[\/|-]\s*[£$€]?\d{1,4}(?:[.,]\d{1,2})?)*\s*$/;
+export function joinPriceLines(lines) {
+  const out = [];
+  for (const l of lines) {
+    if (out.length && PRICE_ONLY_LINE_RE.test(l)) out[out.length - 1] = `${out[out.length - 1]} | ${l.trim()}`;
+    else out.push(l);
+  }
+  return out;
+}
 const VOLUME_RE = /\b\d+(?:[.,]\d+)?\s?(?:ml|cl|oz|fl\.?\s?oz|ltr|litro|litros|l)\b/i;
 const ABV_RE = /(?:\b\d{2}(?:[.,]\d+)?\s?%|\b\d{2}(?:[.,]\d+)?\s?(?:abv|alc\.?|vol\.?)\b|\babv\b|\balc\/vol\b)/i;
 const ORIGIN_RE = /\b(san|santa|santo|santiago|villa|ejutla|matatlan|miahuatlan|sola de vega|tlacolula|yautepec|candelaria|ocotlan|mitla|lachigui|lachiguiri|oaxaca|durango|guerrero|michoacan|puebla|jalisco|zacatecas|san luis potosi|sonora|chihuahua|tamaulipas|veracruz|palenque|productor|producer|maestro mezcalero|mezcalero|destilador|destileria|distillery|distiller|hecho por|made by)\b|\bby\s+[A-Z][a-z]+/;
@@ -185,6 +200,8 @@ export const NEGATIVE_PHRASES = [
   /(?<!maguey\s|agave\s)\bverde\b/gi,
   // Brand names and food words seen in the Dallas sweep: Noble Coyote is a brand; chocolate mexicano is a dessert.
   /\bnob(le|ole|el)\s+coyote\b/gi, /\brayo\s+seco\b/gi,
+  // El Rayo is a tequila brand, not the Rayo agave (London 2026-12-09).
+  /\bel\s+rayo\b/gi,
   /\b(chocolate|caf[eé]|arroz|pan|estilo|plato|sabor|torta|desayuno|queso|caldo|frijoles?|combo|platillo)\s+mexicano\b/gi,
   // 30 Nov audit: El Mexicano is a tequila brand; "barriles" is also a dish name (Barriles Cheeseburger).
   /\bel\s+mexicano\b/gi, /\b(hotel|motel|inn|resort)\s+montana\b/gi, /\bbarril(es)?\b(?=[^|]{0,40}\b(\w*burger|cheese|fries|chips|nachos|wings|tacos?)\b)/gi,
@@ -237,7 +254,7 @@ export function analyzeMenu(input, table) {
   if (bare.length === 0) return { ...result, status: "parse_error", failureReason: "parse_error" };
 
   const keys = sortedAliasKeys(table);
-  const lines = text.split(/\r?\n/).map((l) => l.replace(/^\s*[-*•·]\s+/, "").trim()).filter(Boolean);
+  const lines = joinPriceLines(text.split(/\r?\n/).map((l) => l.replace(/^\s*[-*•·]\s+/, "").trim()).filter(Boolean));
   let heading = null, headingKind = "other";
   let sawMezcalWord = false;
   const seen = new Set();
