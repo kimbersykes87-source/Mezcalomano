@@ -1,0 +1,3499 @@
+{
+ "El Jolgorio": {
+  "website": "https://casacortes.mx",
+  "bare": "jolgorio",
+  "pages": []
+ },
+ "Casa Don Ramón": {
+  "website": "https://casadonramon.com",
+  "bare": "casa don ramon",
+  "pages": [
+   {
+    "url": "https://casadonramon.com/mezcal",
+    "title": "Mezcal Don Ramón Espadín",
+    "image": "https://www.casadonramon.com/assets/images/mezcal-espadin-casa-don-ramon.jpg"
+   },
+   {
+    "url": "https://casadonramon.com/mezcal/mezcal-espadin",
+    "title": "Mezcal Joven Espadín",
+    "image": "https://casadonramon.com/wp-content/uploads/2025/11/mezcal-img01.webp"
+   },
+   {
+    "url": "https://casadonramon.com/mezcal/mezcal-joven",
+    "title": "Mezcal Joven Salmiana: esencia y tradición en cada gota",
+    "image": "https://casadonramon.com/wp-content/uploads/2025/11/mezcal-img02.webp"
+   },
+   {
+    "url": "https://casadonramon.com/en/shop",
+    "title": "Shop Casa Don Ramón Tequila & Mezcal Online",
+    "image": "https://casadonramon.com/wp-content/uploads/2025/11/dark-img01.webp"
+   },
+   {
+    "url": "https://casadonramon.com/en/mezcal/mezcal-salmiana-46",
+    "title": "Mezcal Don Ramón Salmiana 46°",
+    "image": "https://casadonramon.com/wp-content/uploads/2025/11/mezcal-img01.webp"
+   },
+   {
+    "url": "https://casadonramon.com/en/mezcal/mezcal-salmiana-40",
+    "title": "Mezcal Don Ramón Salmiana 40°",
+    "image": "https://casadonramon.com/wp-content/uploads/2025/11/mezcal-img02.webp"
+   }
+  ]
+ },
+ "Clase Azul": {
+  "website": "https://claseazul.com",
+  "bare": "clase azul",
+  "pages": []
+ },
+ "Del Maguey": {
+  "website": "https://delmaguey.com",
+  "bare": "del maguey",
+  "pages": []
+ },
+ "El Buho": {
+  "website": "https://elbuhomezcal.com",
+  "bare": "buho",
+  "pages": [
+   {
+    "url": "https://elbuhomezcal.com/",
+    "title": "Home",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/cookie-policy/",
+    "title": "Cookie Policy",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/products/especial/",
+    "title": "EL BUHO ESPECIAL",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/santiago-matatlan-oaxaca/",
+    "title": "El Buho Circular 1st Edition: Agave Angustifolia, Maguey Espadin",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2020/12/Picture1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/shipping-policy/",
+    "title": "Shipping Policy",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/shop-2/",
+    "title": "Buy",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/products/",
+    "title": "Products",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/find/",
+    "title": "Find El Buho",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press-media/",
+    "title": "Press Media",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/bodega/",
+    "title": "Bodega",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/return-policy/",
+    "title": "Return Policy",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipes/",
+    "title": "En Proceso",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/behind-the-mezcal/",
+    "title": "DISTINCT BLEND OF TRADITION & CONTEMPORARY",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/shop/",
+    "title": "Shop",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/feather-hoodie-blk/",
+    "title": "Feather Hoodie - BLK",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/08/Feather-Hoodie-FRONT_BLK-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/100-agave-tshirt-teal/",
+    "title": "100% Agave Tshirt- TEAL",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/08/100-Agave-Ts-FRONT-Teal-1-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/six-generations-tshirt-blk/",
+    "title": "Six Generations Tshirt - BLK",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/08/Six-Generations-Ts-FRONT_-BLK-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/bandana-blk/",
+    "title": "Bandana - BLK",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/08/El-Buho-Bandana-Blk-1-1020x1024.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/bandana-wht/",
+    "title": "Bandana - WHT",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/07/El-Buho-Bandana-Wht.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/buhorita-tank-gry/",
+    "title": "Buhorita Tank - GRY",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/08/Buhorita-tanks-GRY-1-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/espadin-1l/",
+    "title": "Espadin - 1L",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2025/06/El-Buho-Mezcal-1000ml-Espadin-2022-white-and-badge-scaled.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/espadin-375ml/",
+    "title": "Espadin - 375ml",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2025/06/375-Flask-Bottle-1024x1024.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/mexicano/",
+    "title": "Mexicano",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2022/06/mexicano-thumbnail.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/mango-mezcal/",
+    "title": "Mango",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/mango-thumbnail.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/ensamble/",
+    "title": "Ensamble",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Bottle-Ensamble-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/cuishe/",
+    "title": "Cuishe",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Bottle-Cuishe.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/pulquero/",
+    "title": "Pulquero",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Bottle-Pulquero.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/capon/",
+    "title": "Espadin Puro Capón",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2020/09/capon-prod-page-single.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/arroqueno/",
+    "title": "Arroqueño",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2020/04/arroqueno-prod-page-single.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/tobala-espadin/",
+    "title": "Tobala-espadin",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Bottle-Tobala.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/anejo/",
+    "title": "Extra Añejo",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2022/10/anejo-thumbnail.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/espadin/",
+    "title": "Espadin",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2020/11/espadin-thumbnail.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/tepeztate/",
+    "title": "Tepeztate",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/tepeztate-thumbandfull.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/product/jabali/",
+    "title": "Jabali",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/jabali-thumbnail.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/rail-yard-margarita/",
+    "title": "Rail Yard Margarita",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Recipe-RailYard.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/orange-buho/",
+    "title": "Orange Buho",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-OrangeBuho.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/el-burro/",
+    "title": "El Burro ( The Mule )",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-NightOwl.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/el-paisano/",
+    "title": "El Paisano",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-ElPaisano.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/negroni/",
+    "title": "Negroni",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-Negroni.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/cafe-el-buho/",
+    "title": "Cafe El Buho",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-CafeElBuho.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/el-buhzi/",
+    "title": "El Buhzi",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Recipe-Campri.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/recipe/sangrita/",
+    "title": "Sangrita",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/Recipe-Sangrita.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/espadin-sell-sheet-4/",
+    "title": "CUISHE SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/CUISHE-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/espadin-sell-sheet-2/",
+    "title": "TOBALA-ESPADIN SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/TOBALA-ESPADIN-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/espadin-sell-sheet-3/",
+    "title": "TEPEZTATE SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2018/12/TEPEZTATE-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/pulquero-sell-sheet/",
+    "title": "PULQUERO SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/ESPECIAL-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/mango-sell-sheet/",
+    "title": "MANGO SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/ESPECIAL-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/ensamble-sell-sheet-2/",
+    "title": "JABALI SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/ESPECIAL-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/ensamble-sell-sheet/",
+    "title": "ENSAMBLE SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/ESPECIAL-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/espadin-sell-sheet-7/",
+    "title": "ESPADIN SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/Downloads-EspadinSellSheet.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/artesanal-capon-sell-sheet/",
+    "title": "ARTESANAL CAPON SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2023/02/ARTESANAL-CAPON-SELL-SHEET.jpg"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/artesanal-anejo-sell-sheet/",
+    "title": "ARTESANAL AÑEJO SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2023/02/Artesanal_Anejo-sell-sheet.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/artesanal-arroqueno-sell-sheet/",
+    "title": "ARTESANAL ARROQUENO SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2023/02/aa-sell-sheet.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/artesanal-mexicano-sell-sheet/",
+    "title": "ARTESANAL MEXICANO SELL SHEET",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2023/02/MEXICANO-SELL-SHEET.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/especial-flask-bottle/",
+    "title": "AGAVE A-Z",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/AGAVE-A-Z.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/mezcal-vs-tequila-2/",
+    "title": "Mezcal vs. Tequila",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/01/Mezcal-vs-Tequila.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/get-to-know-these-agave-species-jabali-mexicano-espadin-tepeztate/",
+    "title": "Get To Know These Agave Species: Jabali, Mexicano, Espadin, Tepeztate",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/01/Screenshot-2024-01-25-at-1.13.34-PM-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/discover-some-of-our-favs-and-follow-along-with-our-tasting-wheel/",
+    "title": "Tasting Wheel",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2024/01/Screenshot-2024-01-25-at-1.14.00-PM-1.png"
+   },
+   {
+    "url": "https://elbuhomezcal.com/press/16402/",
+    "title": "PRESS KIT",
+    "image": "https://elbuhomezcal.com/wp-content/uploads/2019/01/EL-BUHO-LOGO.png"
+   }
+  ]
+ },
+ "El Tinieblo": {
+  "website": "https://eltinieblo.com.mx",
+  "bare": "tinieblo",
+  "pages": [
+   {
+    "url": "https://eltinieblo.com.mx/",
+    "title": "LANDING - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/10/logo-cuernos.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/landing-2/",
+    "title": "landing 2 - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/10/logo-cuernos.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/cocteles/",
+    "title": "Cócteles - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/ScreenShot2021-03-22at12.19.46PM.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/nosotros/",
+    "title": "Quienes Somos - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/12/especial-02.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/private-event-0902/",
+    "title": "Private Event 0902 - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-17-at-2.20.13-PM.jpeg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/somos-mezcal-el-tinieblo/",
+    "title": "Somos Mezcal El Tinieblo - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/12/ferruko-908x1024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/experiencia-tinieblo/",
+    "title": "Experiencia Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/01-683x1024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/registro/",
+    "title": "Registro - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/09/et-logo-nuevo-negro.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/gracias/",
+    "title": "Gracias - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/09/ET-nuevo-B.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/navidad/",
+    "title": "Navidad con Mezcal El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/DESTACADA.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/safari-fotografico/",
+    "title": "Safari Fotográfico",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/01-683x1024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/hotelb2b/",
+    "title": "Hotel El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/01.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/demo-simplified-travel/",
+    "title": "Demo Simplified Travel - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2025/04/IMG_3666_1.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/hotel/",
+    "title": "Hotel - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/DSC09250-1.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/linktree/",
+    "title": "linktree - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/10/logo-cuernos.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/escapada-mezcalera/",
+    "title": "ESCAPADA MEZCALERA",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/10/LOGO-ET-350X100.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/mezcales/",
+    "title": "crianza en barrica",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/repo-negro_full-1024x1024.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/inicio/",
+    "title": "Nuestros mezcales",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/joven-negro_full.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/tienda/",
+    "title": "Tienda - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/repo-negro_full-1024x1024.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/donde-comprar/",
+    "title": "Dónde Comprar Mezcal El Tinieblo - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/09/et-logo-nuevo-negro.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-joven-3x2/",
+    "title": "El Tinieblo Joven 3 2",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/10/JOVEN-3X2-OCT-2024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-tradicion-y-so%ef%ac%81sticacion/",
+    "title": "Canasta Navideña Tradición y Sofisticación",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/Tradicion-y-so%EF%AC%81sticacion.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-elegancia-artesanal/",
+    "title": "Canasta Navideña Elegancia Artesanal",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/elegancia-artesanal.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-un-tributo-al-arte-y-sabor/",
+    "title": "Canasta Navideña Un tributo al arte y sabor",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/un-tributo-al-sabor.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-distincion-en-cada-elemento/",
+    "title": "Canasta Navideña Distinción en cada elemento",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/distincion-en-cada-elemento.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-tradicion-para-celebrar/",
+    "title": "Canasta Navideña Tradición para celebrar",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/tradicion-para-celebrar.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-tradicion-y-calidad/",
+    "title": "Canasta Navideña Tradición y calidad",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/tradicion-y-calidad.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-so%ef%ac%81sticacion-y-sabor/",
+    "title": "Canasta Navideña Soﬁsticación y sabor",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/SOFISTIFICACION-Y-SABOR.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-sencillez-con-caracter/",
+    "title": "Canasta Navideña Sencillez con carácter",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/sencillez-con-caracter.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/canasta-navidena-puro-sabor-mexicano/",
+    "title": "Canasta Navideña Puro sabor mexicano",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/12/puro-sabor-mexicano.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-reposado-3x2/",
+    "title": "El Tinieblo Reposado 3 2",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/10/REPOSADO-3X2-OCT-2024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/etsf2025/",
+    "title": "Experiencia Safari Fotográfico",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/02/safari-et.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/gorra-oficial-el-tinieblo-antlers-edition/",
+    "title": "Gorra Oficial El Tinieblo – Antlers Edition",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2025/06/muckup-gorra-tinieblo-1080-FONDO-GRIS.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-montana/",
+    "title": "El Tinieblo Montana",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/montana-negro_full.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-anejo-3x2/",
+    "title": "El Tinieblo Añejo 3 2",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2024/10/ANEJO-3X2-OCT-2024.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-joven/",
+    "title": "El Tinieblo Joven",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/joven-negro_full.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-joven-galon/",
+    "title": "LANDING - El Tinieblo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/10/logo-cuernos.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/distribuidor_yuliet/",
+    "title": "Distribuidor El Tinieblo Yuliet",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2023/09/DSC9877-1-scaled.jpg"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-reposado/",
+    "title": "El Tinieblo Reposado",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/repo-negro_full.png"
+   },
+   {
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-anejo/",
+    "title": "El Tinieblo Añejo",
+    "image": "https://eltinieblo.com.mx/wp-content/uploads/2022/11/anejo-negro_full.png"
+   }
+  ]
+ },
+ "Erstwhile": {
+  "website": "https://erstwhilemezcal.com",
+  "bare": "erstwhile",
+  "pages": [
+   {
+    "url": "https://www.erstwhilemezcal.com/",
+    "title": "Erstwhile Mezcal",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/Erick-Epifania-Josue%CC%81-Silverio-copy-1200x1200-1-optimized.jpeg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/online-ordering-coming-soon/",
+    "title": "Online Ordering coming soon!",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/cocktails/pilar/",
+    "title": "Pilar",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/cocktail-pilar-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/cocktails/erstwhile-watermelon-margarita/",
+    "title": "Watermelon Margarita",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/06/watermelon-margherita2-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/events/",
+    "title": "Erstwhile Mezcal",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2025/04/Erstwhile-Mezcal-in-North-Carolina-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros-2/",
+    "title": "Our Mezcaleros",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/cocktails/smoky-negroni/",
+    "title": "Smoky Negroni",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/09/SmokyNegroni-copy-scaled-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/cocktails/velociraptor/",
+    "title": "Velociraptor",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/06/ErsthwileVelociraptor2-e1599155209947-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/press/",
+    "title": "Press and Media",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/cocktails/",
+    "title": "Erstwhile Cocktails",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/abel-quiroz-agustin/",
+    "title": "Juan Abel Quiroz Agustín",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/locations/",
+    "title": "Find Erstwhile Near You",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/about-us/",
+    "title": "Erstwhile Mezcal",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/06/ErstwhileLineUp-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/thank-you/",
+    "title": "Thank You!",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/sitemap/",
+    "title": "Sitemap",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/hortensia-juan-hernandez/",
+    "title": "Hortensia Juan Hernández",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/06/JuanHernandez-fb-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/lucas-garcia-family/",
+    "title": "Lucas García Family",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/2021.06.26-_Jose%CC%81-Diego-Chano-Mario-optimized.jpg-copy-scaled.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/locations/online-retailers/",
+    "title": "Online Retail Partners",
+    "image": "https://cdn11.bigcommerce.com/s-u9ww3di/images/stencil/original/old_town_tequila_website_banner_logo_1704244593__72515.original.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/epifania-gomez-mejia-silverio-garcia-luis/",
+    "title": "Epifania Gómez Mejía Silverio García Luis",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/08/IMG_1545-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/zeferino-gomez-garcia/",
+    "title": "Zeferino Gómez García",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/2023.06.17-Zeferino_3-of-4-scaled-optimized.jpeg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/shipping-policies/",
+    "title": "Shipping Policies",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/mezcaleros/",
+    "title": "Our Mezcaleros",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/social-impact/",
+    "title": "We Put People First",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/10/IMG_1547-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/our-mezcals/",
+    "title": "The Erstwhile Mezcals",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/10/Classic-Espadin-with-Medals-and-Awards-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/locations/distributors/",
+    "title": "Distributors Brokers",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/04/logo-type-e1555023354336-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/events/mezcal-tastings/",
+    "title": "Corporate + Private",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2026/09/Erstwhile-Table-at-Golf-Course-optimized.jpeg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/espadin-capon/",
+    "title": "Espadín Capón (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Espadin-Capo%CC%81n-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/bacon-pechuga/",
+    "title": "Bacon Pechuga (2021 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/07/Bacon-Pechuga-2021-Limited-Edition-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tobala/",
+    "title": "Tobalá (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Tobala-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/cuishe/",
+    "title": "Cuishe (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Cuishe-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/arroqueno/",
+    "title": "Arroqueño (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Arroqueno-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/jabali-zeferino/",
+    "title": "Jabalí by Zeferino Gómez (2023 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Jabali-by-Zeferino-Gomez-2023-Ancestral-Limited-Edition-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/arroqueno-espadin-ensamble-ancestral/",
+    "title": "Arroqueño-Espadín Ensamble (2021 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/07/Arroquen%CC%83o-Espadin-Ensamble-2021-Ancestral-Limited-Edition-scaled-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/espadin-ancestral/",
+    "title": "Espadín (2021 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/07/Espadin-2021-Ancestral-Limited-Edition-scaled-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/jabali-silverio/",
+    "title": "Jabalí by Silverio García (2023 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Jabali-by-Silverio-Garcia-2023-Ancestral-Limited-Edition-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tepeztate-espadin-ensamble-special-release/",
+    "title": "Tepeztate–Espadín Ensamble Mezcal (Special Release)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2025/09/Tepeztate-Espadin-Ensamble-Mezcal-Special-Release-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/espadin/",
+    "title": "Espadín",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/10/Classic-Espadin-with-Medals-and-Awards-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tepeztate-tobala-ensamble/",
+    "title": "Tepeztate-Tobalá Ensamble (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Tepeztate_Tobala-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tobala-ancestral-2023/",
+    "title": "Tobalá (2023 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Tobala-2023-Ancestral-Limited-Edition-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/turkey-mole-pechuga/",
+    "title": "Turkey Mole Negro Pechuga (2023 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Thanksgiving-Turkey-Pechuga-2023-Limited-Edition-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tobala-ancestral/",
+    "title": "Tobalá (2021 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/07/Tobala%CC%81-2021-Ancestral-Limited-Edition-scaled-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/cucharillo/",
+    "title": "Cucharillo Sotol (2021 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/07/Cucharillo_Craft-Spirits-Berlin-Medal-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/madrecuishe-ancestral/",
+    "title": "Madrecuishe (2021 Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/Madrecuishe-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/tepeztate-ancestral/",
+    "title": "Tepeztate (Ancestral Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2024/05/Tepeztate-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/henequen/",
+    "title": "Henequén (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Henequen-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/gift-card/",
+    "title": "Erstwhile Gift Card",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2022/12/Gift-Card-cover-image-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/t-shirt/",
+    "title": "Erstwhile Unisex Tee",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/02/Tee-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/mug/",
+    "title": "Erstwhile Ceramic Mug",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/02/Red-1--optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/product/duck-pechuga/",
+    "title": "Five-Spice Duck Pechuga (2023 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Duck-1-optimized.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/",
+    "title": "Erstwhile Mezcal",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Tobala-2023-Ancestral-Limited-Edition-optimized.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/tobala/",
+    "title": "Tobalá",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/BN_Tobala.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/arroqueno/",
+    "title": "Arroqueño",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/BN_Arroqueno.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/espadin-capon/",
+    "title": "Espadín Capón",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/BN_Espadin_LTD.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/cuishe/",
+    "title": "Cuishe",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2021/06/BN_Cuishe.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/henequen/",
+    "title": "Henequén (2018 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2019/07/BN_Henequen.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/tepeztate-espadin-ensamble-special-release/",
+    "title": "Tepeztate–Espadín Ensamble Mezcal (Special Release)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2025/09/Tepeztate-Espadin-Ensamble-Mezcal-Special-Release.png"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/espadin/",
+    "title": "Espadín",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/10/Classic-Espadin-with-Medals-and-Awards.jpg"
+   },
+   {
+    "url": "https://www.erstwhilemezcal.com/upcp_product/duck-pechuga/",
+    "title": "Five-Spice Duck Pechuga (2023 Limited Edition)",
+    "image": "https://www.erstwhilemezcal.com/wp-content/uploads/2023/06/Duck-1.jpg"
+   }
+  ]
+ },
+ "Espíritus Místicos": {
+  "website": "https://espiritusmisticos.site",
+  "bare": "espiritus misticos",
+  "pages": [
+   {
+    "url": "https://espiritusmisticos.site",
+    "title": "Bienvenido",
+    "image": "https://espiritusmisticos.site/img/meta.jpg"
+   }
+  ]
+ },
+ "Grulani": {
+  "website": "https://grulani.com",
+  "bare": "grulani",
+  "pages": []
+ },
+ "Lágrimas de Dolores": {
+  "website": "https://lagrimasdedolores.com",
+  "bare": "lagrimas de dolores",
+  "pages": []
+ },
+ "La Leyenda": {
+  "website": "https://laleyenda.io",
+  "bare": "leyenda",
+  "pages": [
+   {
+    "url": "https://laleyenda.io/",
+    "title": "LA LEYENDA",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/faq/",
+    "title": "Frequently Asked Questions",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/the-mint/",
+    "title": "LEGENDS CLUB",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/where-to-buy/",
+    "title": "Legends Club Members Only",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/homepage-options/",
+    "title": "THE LEGENDS CLUB",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/extra-assets/",
+    "title": "NFT",
+    "image": "http://laleyenda.wpengine.com/wp-content/uploads/2022/10/ethereum-white.svg"
+   },
+   {
+    "url": "https://laleyenda.io/legends-club/",
+    "title": "Agave is Art!",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/the-membership/",
+    "title": "THE LEGENDS CLUB",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/home-old/",
+    "title": "LA LEYENDA",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/shop/",
+    "title": "Agave is Art!",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/member-shop/",
+    "title": "Member Shop - La Leyenda",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/La-Leyenda-Cover.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/register/the-legends-club/",
+    "title": "THE LEGENDS CLUB",
+    "image": "https://laleyenda.io/wp-content/uploads/2025/02/la-layenda-vertical-logo.png"
+   },
+   {
+    "url": "https://laleyenda.io/event/nft-2022-miami/",
+    "title": "NFT 2022 Miami - La Leyenda",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/web3summit-miami.jpg"
+   },
+   {
+    "url": "https://laleyenda.io/event/art-basel-miami-beach/",
+    "title": "Art Basel - Miami Beach - La Leyenda",
+    "image": "https://laleyenda.io/wp-content/uploads/2022/10/ab-miami.jpg"
+   }
+  ]
+ },
+ "La Luna": {
+  "website": "https://lalunamezcal.myshopify.com",
+  "bare": "luna",
+  "pages": [
+   {
+    "url": "https://lalunamezcal.myshopify.com/",
+    "title": "LA LUNA CUPREATA (ENSAMBLE) 200ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Agave_Cupreata_200ml-1.jpg?v=1748199504&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/espadincillo-destilado-con-platano-chile-seco-y-canela-cocktail-by-hawk-exclusive-batch",
+    "title": "LA LUNA Espadincillo destilado con Platano, Chile Seco y Canela (Cocktail By Hawk Exclusive Batch)",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/unnamed-1.jpg?v=1747448348&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/ensamble-bruto-manso-azul-lucas-assis-batch",
+    "title": "LA LUNA Ensamble Bruto + Manso + Azul (Lucas Assis Batch)",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/AGUA_1_b7997b0d-9c91-46ed-b425-1320fca5c38f.png?v=1747094947&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/ensamble-chino-azul",
+    "title": "LA LUNA Ensamble Chino + Azul",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/products/1._ensamble_chino_azul_bottles_banner_1000x1000_1_3.jpg?v=1747448220&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/ensamble-espadincillo-azul",
+    "title": "LA LUNA Ensamble Espadincillo + Azul",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/products/2._ensamble_espadincillo_azul_bottles_banner_1000x1000_5.jpg?v=1747009179&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/100-espadincillo-750ml",
+    "title": "LA LUNA 100% Espadincillo 750ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Screenshot_2025-05-11_184716.png?v=1747093972&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/ensamble-manso-chino-750ml",
+    "title": "LA LUNA Ensamble Manso + Chino 750ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/123-1452-9899946_EnsambleManso_Chino750ml.jpg?v=1747448104&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/100-chino-silvestre-750ml",
+    "title": "LA LUNA 100% Chino Silvestre 750ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Screenshot_2025-05-11_185948_c123e0f1-aceb-46df-91d0-5a5296c6d2a5.png?v=1747013030&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/100-manso-sahuayo-750ml",
+    "title": "LA LUNA 100% Manso Sahuayo 750ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Screenshot_2025-05-11_185535_f740c3cf-431c-4ee5-a1ce-e0c7350be5f6.png?v=1747014802&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/100-tequilana",
+    "title": "LA LUNA 100% Tequilana",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Screenshot_2025-05-11_184732.png?v=1747009496&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/cupreata-ensamble-200ml",
+    "title": "LA LUNA CUPREATA (ENSAMBLE) 200ml",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Agave_Cupreata_200ml-1.jpg?v=1748199504&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/bad-birdy-exclusive-batch",
+    "title": "LA LUNA Bad Birdy Exclusive Batch",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/unnamed-2.jpg?v=1747008745&width=1920"
+   },
+   {
+    "url": "https://lalunamezcal.myshopify.com/products/bundle-1",
+    "title": "La Luna Manso Sahuayo + La Luna Chino",
+    "image": "https://lalunamezcal.myshopify.com/cdn/shop/files/Screenshot2025-05-11193546.png?v=1747446685&width=1920"
+   }
+  ]
+ },
+ "Lot 001": {
+  "website": "https://lot001brands.com",
+  "bare": "lot 001",
+  "pages": [
+   {
+    "url": "https://lot001brands.com/",
+    "title": "Premium Mexican Spirits Importer",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/shop/",
+    "title": "Mi Casa",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/spbb-batch-pick/",
+    "title": "SPBB Batch Pick | Lot001 Brands",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/11/SPBBalt_Front_wSticker_Transparent-scaled-e1766089165557.png"
+   },
+   {
+    "url": "https://lot001brands.com/assets/",
+    "title": "Assets",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/test/",
+    "title": "Test | Lot001 Brands",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/brands/",
+    "title": "Brands",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/about/",
+    "title": "About",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/distributors/",
+    "title": "Distributors",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/lot001-alt-full-color.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/arrietassotolcedrosanum/",
+    "title": "Arrietas Sotol Cedrosanum",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/12/FA-CED-301x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/blanco/",
+    "title": "Blanco",
+    "image": "https://lot001brands.com/wp-content/uploads/2026/11/Blanco-angle-611x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/st-paul-the-broken-bones-batch-pick/",
+    "title": "SPBB Batch Pick | Lot001 Brands",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/11/SPBBalt_Front_wSticker_Transparent-scaled-e1766089165557.png"
+   },
+   {
+    "url": "https://lot001brands.com/collecion-parejo/03-raramuri/",
+    "title": "#03-Rarámuri",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/04/Coleccion-Raramuri-Front-661x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/juan-fernandez-cenizo/",
+    "title": "Juan Lechuguilla Cenizo",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/JF-CEN.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/juan-fernandez-ensamble/",
+    "title": "Juan Lechuguilla Ensamble",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/JF-ENS.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/juan-fernandez-wheeleri/",
+    "title": "Juan Sotol Wheeleri",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/JF-WHE.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/bienvenido-fernandez-maguey-de-cerro/",
+    "title": "Bienvenido Lechuguilla Maguey De Cerro",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/02/BF-MDC.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/bienvenido-fernandez-ensamble/",
+    "title": "Bienvenido Lechuguilla Ensamble",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/02/BF-ENS.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/bienvenido-fernandez-wheeleri/",
+    "title": "Bienvenido Sotol Wheeleri",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/BF-WHE.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/familia-arrieta-leiophyllum/",
+    "title": "Arrietas Sotol Leiophyllum",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/FA-LEI.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/reposado-vsb/",
+    "title": "Reposado",
+    "image": "https://lot001brands.com/wp-content/uploads/2026/11/ReposadoVSB-angle.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/anejo-vsb/",
+    "title": "Añejo",
+    "image": "https://lot001brands.com/wp-content/uploads/2026/11/AnejoVSB-angle.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/alto-grado/",
+    "title": "Alto Grado",
+    "image": "https://lot001brands.com/wp-content/uploads/2026/11/AltoGrado-angle.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/small-batch-9-year-extra-anejo/",
+    "title": "Small Batch 9 Year Extra Añejo",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/9yrXASmallBatch-angle.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/single-barrel/",
+    "title": "Single Barrel 9 Year Extra Añejo",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/9yrXASingleBarrel-angle.png"
+   },
+   {
+    "url": "https://lot001brands.com/maiz-nation/anejo-vsb/",
+    "title": "Añejo",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/03/Maiz-Nation-Anejo-Bottle-2-e1766089314628-280x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/maiz-nation/blanco/",
+    "title": "Blanco",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/03/Maiz-Nation-Blanco-Bottle-1-e1766089105792-301x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/maiz-nation/single-malt/",
+    "title": "Single Malt",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/04/Maiz-Nation-Single-Malt-658x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/maiz-nation/rye/",
+    "title": "Rye",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/08/Maiz-Nation-Rye-Bottle-2-e1766089396513-302x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/maiz-nation/seleccion-barbieri/",
+    "title": "Selección Barbieri",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/03/Maiz-Nation-seleccion-Barbieri-Bottle-3-e1766089353128-299x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/pelacanas/single-barrel/",
+    "title": "Single Barrel",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/05/Single-Barrel-Front-1-scaled-e1748363965716-273x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/pelacanas/llamarada/",
+    "title": "Llamarada",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/02/LLAMARADA-Bottle-No-Shadow-scaled-e1780591189499-302x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/pelacanas/blanco/",
+    "title": "Blanco",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/02/BLANCO-Bottle-No-Shadow-scaled-e1780591133265-321x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/pelacanas/solera/",
+    "title": "Solera",
+    "image": "https://lot001brands.com/wp-content/uploads/2026/06/Solera-Bottle-1-scaled-e1780526949424-376x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/parejo/bienvenido-fernandez-cedrosanum/",
+    "title": "Bienvenido Sotol Cedrosanum",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/Bienv-Cedro-Front-573x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/mi-casa/blanco-2011/",
+    "title": "Blanco (2011)",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/Mi-Casa-Blanco-e1766091594504.png"
+   },
+   {
+    "url": "https://lot001brands.com/collecion-parejo/04-fuertecito/",
+    "title": "#04-Fuertecito",
+    "image": "https://lot001brands.com/wp-content/uploads/2025/04/Coleccion-Fuertecito-Front-677x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/rancho-tepua/palmilla/",
+    "title": "Palmilla",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/11/Palmilla-frente-465x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/rancho-tepua/lechuguilla/",
+    "title": "Lechuguilla",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/Lechuguilla-frente-465x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/collecion-parejo/carney/",
+    "title": "#02-Carney",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/10/Coleccion-Carney-Bottle-541x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/collecion-parejo/aroma/",
+    "title": "#01-Aroma",
+    "image": "https://lot001brands.com/wp-content/uploads/2024/10/Coleccion-Aroma-Bottle-536x1024.png"
+   },
+   {
+    "url": "https://lot001brands.com/rancho-tepua/bacanora/",
+    "title": "Bacanora",
+    "image": "https://lot001brands.com/wp-content/uploads/2023/10/Bacanora-frente-465x1024.png"
+   }
+  ]
+ },
+ "Maguey Melate": {
+  "website": "https://magueymelate.com",
+  "bare": "maguey melate",
+  "pages": [
+   {
+    "url": "https://www.magueymelate.com/oaxacamezcaltours/",
+    "title": "Your Oaxaca Trip is Precious",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2020/03/DK-photo-standard.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/shop/",
+    "title": "Micro Batch Shop",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2026/10/tmp-shop-share-1200x628-1.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/mezcaleropedia/",
+    "title": "AN INDEX OF INDEPENDENT ARTISANAL PRODUCERS",
+    "image": "https://www.magueymelate.com/wp-content/uploads/mezcaleropedia/2019-05.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-2-full-bed-8-22/",
+    "title": "Room 2 Full bed 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-3-2.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-1-full-bed-8-22/",
+    "title": "Room 1 Full bed 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-2-1.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-3-queen-bed-8-22/",
+    "title": "Room 3 Queen bed 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-1-estancia.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-4-queen-bed-8-22/",
+    "title": "Room 4 Queen bed 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-4-1.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-7-king-bed-8-22/",
+    "title": "Room 7 King bed 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-7-1.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/room-5-2queen-bed-8-22/",
+    "title": "Room 5 Two Queen beds 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/room-5-1.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/08_2022_club_tour/",
+    "title": "Friday palenque tour club weekend 8/22",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2020/03/IMG_4848-1-1-scaled.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/fridaypalenquetour/",
+    "title": "Friday, September 27, 2024 palenque tour club weekend",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2020/03/IMG_4848-1-1-scaled.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/perros-y-palenques-book/",
+    "title": "perros y palenques book",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2024/12/WhatsApp-Image-2024-12-16-at-21.54.08.jpeg"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/criollo-375-ml-carmelo/",
+    "title": "Criollo – Carmelo Pedroza Álvarez",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2025/03/CRIOLLO_CARMELO_BOTTLE-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/lechuguilla-375-ml-dolores/",
+    "title": "Lechuguilla – Dolores González Torres",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2022/01/DOLORES_LECHUGUILLA-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/cupreata-2007-375ml-isaias/",
+    "title": "Cupreata 2007 – Isaías Olivares Guillermo",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2023/10/CUPREATA_ISAIAS-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/arroqueno-375-ml-semei-garcia-ramos/",
+    "title": "Arroqueño 2014 – Semei García Ramos",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2020/05/IMG_2064-1024x1024.jpg"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/amarilloixtero-375ml-ignacio/",
+    "title": "Amarillo Ixtero – Ignacio Juárez Flores",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2023/09/AMARILLOIXTERO_IGNACIO-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/lechuguilla-chicken-375-ml-dolores/",
+    "title": "Chicken Pechuga – Dolores González Torres",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2026/01/DOLORES_CHICKEN-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/mango-distillate-375-ml-reynaldo/",
+    "title": "Mango Distillate – Reynaldo Rodríguez Gallegos",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2024/01/REYNALDO_MANGO-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/jabali-375-ml-german/",
+    "title": "Jabalí – German Manzano Martínez",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2024/08/JABALI_GERMAN-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/candelillo-375-ml-noel/",
+    "title": "Candelillo – Noel Negrellos Ortega",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2026/01/NOEL_CANDELILLO-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/espadilla-375-ml-noel/",
+    "title": "Espadilla – Noel Negrellos Ortega",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2026/01/NOEL_ESPADILLA-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/jabali-375-ml-noel/",
+    "title": "Jabalí – Noel Negrellos Ortega",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2026/01/NOEL_JABALI-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/mango-375-ml-flavio/",
+    "title": "Mango Distillate – Flavio Cesar Rodríguez Rodríguez",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2024/05/MANGO_FLAVIO-1024x1024.png"
+   },
+   {
+    "url": "https://www.magueymelate.com/product/cuixe-tepex-375-ml-flavio/",
+    "title": "Tepextate & Cuixe – Flavio Cesar Rodríguez Rodríguez",
+    "image": "https://www.magueymelate.com/wp-content/uploads/2021/09/TEPEX_FLAVIO-1024x1024.png"
+   }
+  ]
+ },
+ "Amarás": {
+  "website": "https://mezcalamaras.com",
+  "bare": "amaras",
+  "pages": [
+   {
+    "url": "https://mezcalamaras.com/products/amaras-espadin-joven",
+    "title": "Espadín Joven",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Espadin_Mx-1_d6eae3c7-53bd-427a-bab9-f749921c4779.jpg?v=1762201591"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/amaras-espadin-reposado",
+    "title": "Espadín Reposado",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Lifestyle_Reposado01_750ml-37_ESP__HALO---aire.jpg?v=1744760594"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/amaras-americana",
+    "title": "Americana",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Americana_Horizontal2Artboard_1.jpg?v=1736558270"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/amaras-cupreata",
+    "title": "Cupreata",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Cupreata_Horizontal2Artboard_1.jpg?v=1736558232"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/logia-cenizo",
+    "title": "Cenizo",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Cenizo_RE_-_2.jpg?v=1746201507"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/logia-madrecuishe",
+    "title": "Madrecuishe",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Madrecuishe_Horizontal4Artboard_1.jpg?v=1736558405"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/sierrudo-reserva-especial",
+    "title": "Sierrudo",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Sierrudo-1-copia.png?v=1750121089"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/verde-amaras-2025",
+    "title": "Verde Amarás",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Screenshot_2025-04-15_at_6.47.11_p.m._6f4b74af-4da0-48e2-9ae0-16ac4ddfea37.png?v=1773452967"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/arroqueno",
+    "title": "Arroqueño",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Arroqueno-4.png?v=1750122115"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/curandero-reserva-especial",
+    "title": "Curandero",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Curandero-Ecomm-1.jpg?v=1758316438"
+   },
+   {
+    "url": "https://mezcalamaras.com/products/verde-amaras-2026",
+    "title": "Verde Amarás",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/files/Verde_2026_aire_cintillos_30acfc5a-4bb8-492d-90e4-a220c50501ba.jpg?v=1783365262"
+   },
+   {
+    "url": "https://mezcalamaras.com/collections/merch-verde-amaras",
+    "title": "Merch Verde Amarás",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/collections/Playeraverde1.jpg?v=1781808445"
+   },
+   {
+    "url": "https://mezcalamaras.com/collections/merch-amaras",
+    "title": "Merch Amarás",
+    "image": "https://cdn.shopify.com/s/files/1/0575/2917/2031/collections/Playera1_3329a054-b9bb-4684-949c-64b91746d99f.jpg?v=1782254958"
+   }
+  ]
+ },
+ "Carreño": {
+  "website": "https://mezcalcarreno.com",
+  "bare": "carreno",
+  "pages": [
+   {
+    "url": "https://mezcalcarreno.com/producto/ensamble-7/",
+    "title": "Ensamble de 7 agaves silvestres 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/10/ensamble-7-largev2.png"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/tobala/",
+    "title": "Tobalá Joven Artesanal 12 años 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/10/tobala-largev2.png"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/tobasiche/",
+    "title": "Tobasiche Joven Artesanal 15 años 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/10/tobasiche-largev2.png"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/tepeztate/",
+    "title": "Tepeztate Joven Artesanal 25 años 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/10/tepeztate-largev2.png"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/espadin/",
+    "title": "Espadín Joven Artesanal 8 años 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/10/espadin-largev2.png"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/cuishe/",
+    "title": "Cuishe Joven Artesanal 15 años 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2021/09/cuishe-mezcal-carreno-frente.jpg"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/bocanada/",
+    "title": "Bocanada Mezcal Artesanal Blend Cuishe y Espadín 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2022/02/bocanada-home-carreno-gray.jpg"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/mezcal-carreno-caja/",
+    "title": "Caja de 6 Botellas de Mezcal Artesanal de 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2023/03/botellas-caja-carreno-1.jpg"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/mezcal-naran-caja/",
+    "title": "Caja de 12 Botellas Mezcal Artesanal Naran para mixología 500 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2023/04/mezcal-naran-caja.jpg"
+   },
+   {
+    "url": "https://mezcalcarreno.com/producto/naran/",
+    "title": "Naran Espadín Joven Artesanal 8 años para mixología 750 ml | Mezcal Carreño",
+    "image": "https://mezcalcarreno.com/wp-content/uploads/2020/11/naran-large-v2.jpg"
+   }
+  ]
+ },
+ "Mezcal Colores": {
+  "website": "https://mezcalcolores.com",
+  "bare": "colores",
+  "pages": [
+   {
+    "url": "https://mezcalcolores.com/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-espadin/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-tepeztate/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-papalometl/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-jabali/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-cuishe/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-tobala/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-espadin-45/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-coyote/",
+    "title": "¿Eres mayor de edad en tu país?",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/tienda/",
+    "title": "Tienda - Mezcal Artesanal Colores De Oaxaca",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/nuestros-mezcales/",
+    "title": "Nuestros Mezcales",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/nosotros/",
+    "title": "Nuestra historia",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/puntos-de-venta/",
+    "title": "Puntos de venta",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/cocteles-colores/",
+    "title": "Cocteles Colores",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-ensamble-iii-aniversario/",
+    "title": "Mezcal Maguey Ensamble III Aniversario",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/mezcal-maguey-ensamble-ii-aniversario/",
+    "title": "Mezcal Maguey Ensamble II Aniversario",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-maguey-jabali/",
+    "title": "Mezcal Maguey Jabalí",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-Jabali-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-maguey-espadin/",
+    "title": "Mezcal Maguey Espadín",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-espadin-blanco-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-tepeztate/",
+    "title": "Mezcal Tepeztate",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-tepeztate-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-espadin-45/",
+    "title": "Mezcal Espadín 45",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-espadin-azul-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-coyote/",
+    "title": "Mezcal Coyote",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-coyote-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-tobala/",
+    "title": "Mezcal Tobalá",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-Tobala-522x780-1.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-maguey-papalometl/",
+    "title": "Mezcal Maguey Papalometl",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/img_quienes_somos.jpg"
+   },
+   {
+    "url": "https://mezcalcolores.com/producto/mezcal-cuishe/",
+    "title": "Mezcal Cuishe",
+    "image": "https://mezcalcolores.com/wp-content/uploads/2023/09/Mezcal-cuishe-522x780-1.jpg"
+   }
+  ]
+ },
+ "Mezcales de Leyenda": {
+  "website": "https://mezcaldeleyendas.com",
+  "bare": "de leyenda",
+  "pages": [
+   {
+    "url": "https://mezcaldeleyendas.com/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/untitled-96.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/our-story/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL_grafico_ok-300x151-1.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/cementerio-mezcalero/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL-Aprende-Agaves-1030x560-Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/mezcales-unicos/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL-Aprende-Agaves-1030x560-Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/grandes-leyendas/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL-Aprende-Agaves-1030x560-Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/reservas-de-la-biosfera/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL-Aprende-Agaves-1030x560-Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey-espadin-2/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/vinata-solar-2/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/Mezcal_de_Leyendas_Vinata_vta.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/home-2/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/untitled-96.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/home/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/untitled-96.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/vinata-solar-scheme/",
+    "title": "VINATA SOLAR SCHEME",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2021/03/Leyendas_Solar_Schemes.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/solar/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/Mezcal_de_Leyendas_Vinata_vta.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/espadin/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Espadin.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/verde-slp/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Verde_SLP.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/cenizo/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Cenizo.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/ancho/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Ancho.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/tobala/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Tobala.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/azul/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Azul.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/verde-dgo/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Verde.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/cuishe/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Cuishe.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/coyote/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/12/Mezcal_de_Leyendas_Agave_Coyote-fte.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/jabali/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Jabali.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/mexicano/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Mexicano.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/pichumel/",
+    "title": "SUSCRIBE TO OUR NEWSLETTER",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Botella_Pichumel.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/roadmap-to-netzero/",
+    "title": "NETZERO ROADMAP",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/08/MDL_grafico_ok-300x151-1.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/cenizo/",
+    "title": "Cenizo",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-cenizo.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/ancho/",
+    "title": "Ancho",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-ancho.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/tobala/",
+    "title": "Tobalá",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-tobala.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/azul/",
+    "title": "Azul",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-azul.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/verde/",
+    "title": "Verde",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-verde-dgo.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/cuishe/",
+    "title": "Cuishe",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-cuishe.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/pichumel/",
+    "title": "Pichumel",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-pichumel.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/verde-slp/",
+    "title": "Verde SLP",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-verdeslp.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/mexicano/",
+    "title": "Mexicano",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-mexicano.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/coyote/",
+    "title": "Coyote",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/12/Iconos_mapa-radar-coyote-OK-copy.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/espadin/",
+    "title": "Espadín",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-espadin.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maguey/jabali/",
+    "title": "Jabalí",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/10/Iconos_mapa-radar-jabali.png"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/el-guero-ortega-2/",
+    "title": "Don Francisco García León",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_mexicano-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/el-guero-ortega/",
+    "title": "El Güero Ortega",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_pichumel-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/tucho-hernandez/",
+    "title": "Tucho Hernández",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_jabali-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/don-catarino-hernandez/",
+    "title": "Don Catarino Hernández",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_cuishe-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/gil-robles/",
+    "title": "Gil Robles",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_verde-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/aaron-robles/",
+    "title": "Aarón Robles",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_Tobala-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/chicharo-obregon/",
+    "title": "Chícharo Obregón",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_ancho-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/che-hernandez/",
+    "title": "Che Hernández",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_manso-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/944/",
+    "title": "Leo Hernández",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_espadin-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/ventura-gallegos/",
+    "title": "Ventura Gallegos",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_cenizo-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/angel-cruz/",
+    "title": "Ángel Cruz",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/12/Mezcal_de_Leyendas_coyote-fte-cuadrada-300x300.jpg"
+   },
+   {
+    "url": "https://mezcaldeleyendas.com/maestro/don-lupe-perez/",
+    "title": "Don Lupe Pérez",
+    "image": "https://mezcaldeleyendas.com/wp-content/uploads/2020/09/Mezcal_de_Leyendas_azul-300x300.jpg"
+   }
+  ]
+ },
+ "Don Mateo": {
+  "website": "https://mezcaldonmateo.com",
+  "bare": "don mateo",
+  "pages": []
+ },
+ "Cortijo": {
+  "website": "https://mezcalelcortijo.com",
+  "bare": "cortijo",
+  "pages": [
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-gusano/",
+    "title": "Gusano Clásico",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/El-Cortijo-Gusano-Clasico-e1584672872273.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/agave-tepextate/",
+    "title": "Tepextate 30",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/El-Cortijo-Tepextate-30-e1584672696920.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/sal-de-gusano-mezcla-de-chiles/",
+    "title": "Sal de Gusano Mezcla de Chiles",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2020/04/2777b40b-6e9c-4dc9-bb08-2b98428615c6-e1594838874125.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/playera-el-mezcal-nos-une/",
+    "title": "Playera \"El Mezcal Nos Une\"",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2025/06/estampa-sarmiento.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/playera-el-mezcal-no-te-emborracha/",
+    "title": "Playera \"El Mezcal no te Emborracha\"",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2025/06/el-mezcal-no-te-emborracha-mujer.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-clasico/",
+    "title": "Joven Clásico",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/mezcal-joven-clasico.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/arroqueno/",
+    "title": "Arroqueño",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2021/10/Arroqueno.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-ensamble-arroqueno-sierra-negra/",
+    "title": "Ensamble Arroqueño y Sierra Negra",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/maestros-ensamble-arroqueno-sierra.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/manzanas-liofilizadas-con-mezcal-y-sal-de-gusanos/",
+    "title": "Manzanas Liofilizadas con Mezcal",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2023/02/Manzanas-Fruvethy-El-Cortijo.jpeg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/edicion-efedefroy/",
+    "title": "Edición Especial EfedeFroy",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2024/09/efedefrey-mezcal.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-barril/",
+    "title": "Barril",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2020/04/barril-el-cortijo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-cucharillo/",
+    "title": "Cucharillo",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2020/03/cucharillo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mexicano/",
+    "title": "Mexicano",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2020/03/mexicano-el-cortijo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-bicuixe/",
+    "title": "Bicuixe",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/bicuixe-cortijo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-de-maguey-azul-o-tequilana-dos-mundos-un-solo-agave/",
+    "title": "Tequilana",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2025/06/tequilana-el-cortijo-1.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-pulquero/",
+    "title": "Pulquero",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/pulquero-mezcal.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-madrecuixe/",
+    "title": "Madrecuixe",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/madrecuixe-oaxaca.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-ensamble-mexicano-madrecuixe-barril/",
+    "title": "Ensamble de Mexicano, Madrecuixe y Barril",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/ensamble3.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/visita-a-casa-cortijo/",
+    "title": "Visita a Casa Cortijo",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2025/06/gustavo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-espadin-especial/",
+    "title": "Espadín",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/mezcal-espadin.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-tobala/",
+    "title": "Tobalá",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/tobala-mezcal.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-pichumetl/",
+    "title": "Pichumetl",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2020/03/pichumetl.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-pechuga/",
+    "title": "Pechuga de Pollo",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/pechuga-espadin-cortijo.jpg"
+   },
+   {
+    "url": "https://mezcalelcortijo.com/producto/mezcal-espadin-capon/",
+    "title": "Espadín Capón",
+    "image": "https://mezcalelcortijo.com/wp-content/uploads/2018/12/espadin-capon.jpg"
+   }
+  ]
+ },
+ "Koch": {
+  "website": "https://mezcalkoch.com",
+  "bare": "koch",
+  "pages": [
+   {
+    "url": "https://mezcalkoch.com",
+    "title": "SOMOS EL GUARDIÁN QUE",
+    "image": "https://mezcalkoch.com/images/logo.svg"
+   }
+  ]
+ },
+ "Mil Lumbres": {
+  "website": "https://mezcalmillumbres.com",
+  "bare": "mil lumbres",
+  "pages": [
+   {
+    "url": "https://www.mezcalmillumbres.com/shopmezcal",
+    "title": "SHOP &mdash; Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/home",
+    "title": "Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/aboutus",
+    "title": "Our Story Mezca Mil Lumbres &mdash; Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/642f92588eb7023fac879cc5/1680839260709/homepage.jpg?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/mezcal",
+    "title": "“La Tapada”",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/3-bars-cacao",
+    "title": "3 Bars &mdash; Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/9-bars-cacao",
+    "title": "9 Bars &mdash; Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/single-bars-cacao",
+    "title": "Family",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   },
+   {
+    "url": "https://www.mezcalmillumbres.com/new-page",
+    "title": "Our spirits &mdash; Mezcal Mil Lumbres",
+    "image": "http://static1.squarespace.com/static/5942d837a5790a47277cfeaa/t/67074f37c41fe84130e24314/1728532279369/Instagram_logo_2016.svg.png?format=1500w"
+   }
+  ]
+ },
+ "Paquera": {
+  "website": "https://paqueramezcal.com",
+  "bare": "paquera",
+  "pages": [
+   {
+    "url": "https://paqueramezcal.com/",
+    "title": "Paquera Mezcal",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/espadin",
+    "title": "Paquera Mezcal Espadin",
+    "image": "https://paqueramezcal.com/cdn/shop/products/PaqueraEspadinMezcal.webp?v=1741905904&width=1400"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/ensamble-espadin-barril",
+    "title": "Paquera Mezcal Ensamble",
+    "image": "https://paqueramezcal.com/cdn/shop/products/Paquera_Mezcal_Ensemble.webp?v=1741906316&width=1400"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/barril",
+    "title": "Paquera Mezcal Barril",
+    "image": "https://paqueramezcal.com/cdn/shop/products/paquera_barril_750.webp?v=1741906083&width=1400"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/paquera-mezcal-barril-200ml",
+    "title": "Paquera Mezcal Barril 200ml",
+    "image": "https://paqueramezcal.com/cdn/shop/products/PaqueraMezcal200MLBarril.webp?v=1672096266&width=1200"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/paquera-mezcal-espadin-200ml",
+    "title": "Paquera Mezcal Espadin 200ml",
+    "image": "https://paqueramezcal.com/cdn/shop/products/PaqueraMezcal200MLEspadin.webp?v=1672096292&width=1200"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/paquera-mezcal-ensamble-espadin-barril-200ml",
+    "title": "Paquera Mezcal Ensamble 200ml",
+    "image": "https://paqueramezcal.com/cdn/shop/products/paquera_mezcal_ensemble_200mL.webp?v=1741902480&width=1042"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/de-flores-paquera-hoodie",
+    "title": "De Flores Paquera Hoodie",
+    "image": "https://paqueramezcal.com/cdn/shop/files/Paquera_Hoodie1.webp?v=1731527114&width=607"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/paquera-mango-espadin",
+    "title": "Paquera Mango Espadin",
+    "image": "https://paqueramezcal.com/cdn/shop/files/Paquera_Mango_Image1.webp?v=1722532176&width=1100"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/paquera-wagyu-ancestral",
+    "title": "Paquera Wagyu Ancestral",
+    "image": "https://paqueramezcal.com/cdn/shop/files/Paquera_Wagyu_Image1.webp?v=1722531432&width=1100"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/de-flores-fall-tee",
+    "title": "De Flores Fall Tee",
+    "image": "https://paqueramezcal.com/cdn/shop/files/Paquerra_Shirt3.webp?v=1731528250&width=720"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/ancestral-cuishe",
+    "title": "Paquera Cuishe Ancestral",
+    "image": "https://paqueramezcal.com/cdn/shop/files/paquera-mezcal-ancestral-cuishe-purple-label-bottle-square.webp?v=1743025542&width=1564"
+   },
+   {
+    "url": "https://paqueramezcal.com/products/arroqueno",
+    "title": "Paquera Arroqueño",
+    "image": "https://paqueramezcal.com/cdn/shop/files/paquera-mezcal-arroqueno-blue-label-bottle-styled-square.webp?v=1743025537&width=1563"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/paquera-mezcal-locator",
+    "title": "Paquera Mezcal Locator",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/process",
+    "title": "Your cart -",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/cocktails",
+    "title": "Your cart -",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/cooperative",
+    "title": "Your cart -",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/store",
+    "title": "De Flores Fall Tee",
+    "image": "https://paqueramezcal.com/pages/files/Paquerra_Shirt3.webp"
+   },
+   {
+    "url": "https://paqueramezcal.com/pages/ccpa-opt-out",
+    "title": "Do not sell my personal information",
+    "image": "http://paqueramezcal.com/cdn/shop/files/Paquera_logo_shopify.png?v=1744325660"
+   },
+   {
+    "url": "https://paqueramezcal.com/collections/mezcal-shop",
+    "title": "Mezcal Shop",
+    "image": "http://paqueramezcal.com/cdn/shop/collections/paquera-mezcal-collection-ancestral-cuishe-arroqueno-desktop.webp?v=1743008198"
+   }
+  ]
+ },
+ "Real Minero": {
+  "website": "https://realminero.com.mx",
+  "bare": "real minero",
+  "pages": [
+   {
+    "url": "https://realminero.com.mx/products/arroqueno-750ml",
+    "title": "Arroqueño 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_arroqueno_750_ml.jpg?v=1778623741&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/cuishe-750ml",
+    "title": "Cuishe 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_cuishe750ml.jpg?v=1778619587&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/largo-750ml",
+    "title": "Largo 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_largo_750ml.jpg?v=1778620772&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/espadin-750ml",
+    "title": "Espadín 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_espadin_750ml.jpg?v=1778541312&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/tobala-capon-375ml",
+    "title": "Tobalá capón 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/tobala_capon_real_minero_375ml.jpg?v=1775675311&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/cuishe-375ml",
+    "title": "Cuishe 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_cuishe_375ml.jpg?v=1778541079&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/marteno-750-ml",
+    "title": "Marteño 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_marteno750ml.jpg?v=1778541902&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/barril-750-ml",
+    "title": "Barril 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_barril_750ml.jpg?v=1778540933&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/espadin-con-largo-375-ml",
+    "title": "Espadín y largo 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_espadin_largo_375ml.jpg?v=1778541485&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/espadin-con-largo-750-ml",
+    "title": "Espadín y largo 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_espadin_largo_750ml.jpg?v=1778541415&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/barril-375-ml",
+    "title": "Barril 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_barril_375ml.jpg?v=1778541005&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/tobala-capon-750ml",
+    "title": "Tobalá capón 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_tobalacapon_750_ml.jpg?v=1778880565&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/espadin-375ml",
+    "title": "Espadín 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_espadin_375ml.jpg?v=1778541262&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/espadin-con-marteno-750-ml",
+    "title": "Espadín y marteño 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_espadin-marteno_750ml.jpg?v=1778541550&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/licorera-acero-inoxidable-de-bolsillo-200-ml-rm-negra",
+    "title": "Licorera Real Minero negra de bolsillo",
+    "image": "https://realminero.com.mx/cdn/shop/files/Licorera_RealMinero_pachita.jpg?v=1778880442&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/llavero-proyecto-lam-madera",
+    "title": "Llavero de madera Proyecto LAM",
+    "image": "https://realminero.com.mx/cdn/shop/files/MG_3819-scaled.jpg?v=1761928866&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/llavero-rm-metalico",
+    "title": "Llavero metálico Real Minero",
+    "image": "https://realminero.com.mx/cdn/shop/files/MG_3823-scaled.jpg?v=1761928880&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/pechuga-750-ml",
+    "title": "Pechuga 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_pechuga_750ml.jpg?v=1778619722&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/arroqueno-375-ml",
+    "title": "Arroqueño 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_arroqueno_375ml_b727ccaf-b779-4620-83e9-9bf67a649da2.jpg?v=1778627612&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/pechuga-375-ml",
+    "title": "Pechuga 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_pechuga_375ml.jpg?v=1778541813&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-romero-200-ml",
+    "title": "Infusión de romero 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_romero.jpg?v=1778540693&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-ruda-200-ml",
+    "title": "Infusión de ruda 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_ruda.jpg?v=1778540615&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-verbena-200-ml",
+    "title": "Infusión de verbena 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_verbena.jpg?v=1778540522&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-hierba-santa-200-ml",
+    "title": "Infusión de hierba santa 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_hierbasanta.jpg?v=1778540332&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-hierba-maestra-200-ml",
+    "title": "Infusión de hierba maestra 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_hierbamaestra.jpg?v=1778540229&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-vaporub-200-ml",
+    "title": "Infusión de vaporub 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_vaporub.jpg?v=1778282215&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/reservacion-para-la-casa-grande-cdmx",
+    "title": "Reservación para La Casa Grande CDMX",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero25-10.jpg?v=1772916534&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/edicion-xx-anos-el-corazon-de-la-tierra",
+    "title": "Edición Especial 2026- Agave El Espíritu de México",
+    "image": "https://realminero.com.mx/cdn/shop/files/Edicionespecial2.jpg?v=1785775757&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/largo-y-becuela-750-ml",
+    "title": "Largo y becuela 750 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_largo_becuela_750ml.jpg?v=1778541733&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/infusion-de-oregano-200-ml",
+    "title": "Infusión de orégano 200 ml La Mezcalillera",
+    "image": "https://realminero.com.mx/cdn/shop/files/LaMezcalillera_oregano.jpg?v=1778620529&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/jicarita-labrada-real-minero",
+    "title": "Jícara labrada",
+    "image": "https://realminero.com.mx/cdn/shop/files/JicaraLabrada_RealMinero.jpg?v=1778868258&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/taza",
+    "title": "Taza de acero inoxidable",
+    "image": "https://realminero.com.mx/cdn/shop/files/MG_2291.jpg?v=1775847567&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/termo-de-acero-inoxidable",
+    "title": "Termo de acero inoxidable",
+    "image": "https://realminero.com.mx/cdn/shop/files/Termo_RealMinero.jpg?v=1778867829&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/largo-375-ml",
+    "title": "Largo 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/real_minero_largo_375ml.jpg?v=1775862227&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/marteno-375-ml",
+    "title": "Marteño 375 ml",
+    "image": "https://realminero.com.mx/cdn/shop/files/RealMinero_marteno_375_ml.jpg?v=1778619842&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/kit-la-base-de-la-alimentacion-en-mexico-maiz-y-maguey",
+    "title": "Kit La base de la alimentación en México- maíz y maguey",
+    "image": "https://realminero.com.mx/cdn/shop/files/Kit_LaBaseAlimentacionMexico_RealMinero.jpg?v=1778867794&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/bolsa-mezzola",
+    "title": "Bolsa Mezzola",
+    "image": "https://realminero.com.mx/cdn/shop/files/bolsa_mezzola_real_minero.jpg?v=1777490392&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/products/lakeside-cabin",
+    "title": "Alojamiento en Santa Catarina Minas: hospédate entre magueyes",
+    "image": "https://realminero.com.mx/cdn/shop/files/MG_2326_e7b9df78-7786-411b-8cbb-09f1c3186687.jpg?v=1773415631&width=1920"
+   },
+   {
+    "url": "https://realminero.com.mx/pages/tours-mezcaleros-y-catas-de-mezcal",
+    "title": "Turismo sostenible y rural: tours mezcaleros y catas de mezcal",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/pages/la-casa-grande-catas-de-mezcal-venta-de-destilados-cdmx",
+    "title": "La Casa Grande: catas de mezcal en CDMX y venta de destilados de agave",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/pages/tienda",
+    "title": "Tienda",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/imported-products",
+    "title": "Colección: Imported Products",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/botellas",
+    "title": "Colección: Botellas",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/mezcal-joven-100-agave",
+    "title": "Colección: Mezcal Joven 100% Agave",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/barril",
+    "title": "Colección: Barril",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/tobala",
+    "title": "Colección: Tobalá",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/espadin-con-largo",
+    "title": "Colección: Espadín con Largo",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/arroqueno",
+    "title": "Colección: Arroqueño",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/mezcal-joven-100-agave-barril",
+    "title": "Colección: Mezcal Joven 100 % Agave Barril",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/mezcal",
+    "title": "Colección: MEZCAL",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/espadin-largo",
+    "title": "Colección: ESPADÍN / LARGO",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/barril-1",
+    "title": "Colección: BARRIL",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/cuishe",
+    "title": "Colección: Cuishe",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/tobala-1",
+    "title": "Colección: Tobalá",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   },
+   {
+    "url": "https://realminero.com.mx/collections/destilados-la-mezcalillera",
+    "title": "Colección: Destilados La Mezcalillera",
+    "image": "http://realminero.com.mx/cdn/shop/files/LOGO-RM-PEQUENOpng_Mesa-de-trabajo-1.png?height=628&pad_color=ffffff&v=1763680864&width=1200"
+   }
+  ]
+ },
+ "Sacro Imperio": {
+  "website": "https://sacroimperio.com",
+  "bare": "sacro imperio",
+  "pages": [
+   {
+    "url": "https://sacroimperio.com/",
+    "title": "mezcal artesanal personalizable​",
+    "image": "http://sacroimperio.com/wp-content/uploads/2023/01/Joven-750-2048x2048.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/nosotros/",
+    "title": "Nosotros",
+    "image": "http://sacroimperio.com/wp-content/uploads/2021/08/NosotrosPagina.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/suscrito/",
+    "title": "Registro Promoción",
+    "image": "http://sacroimperio.com/wp-content/uploads/2023/04/Descuento.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/cajas-personalizadas-lp/",
+    "title": "cajas-personalizadas-lp",
+    "image": "http://sacroimperio.com/wp-content/uploads/2023/09/01-Logo-Sacro-Imperio-Negro-72pp.png"
+   },
+   {
+    "url": "https://sacroimperio.com/jet-menu/elementor-mega-item-369/",
+    "title": "elementor-mega-item-369",
+    "image": "http://sacroimperio.com/wp-content/uploads/2021/07/MJC42-750-2-300x300.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/jet-menu/elementor-mega-item-28/",
+    "title": "Megamenu",
+    "image": "http://sacroimperio.com/wp-content/uploads/2021/08/KH01J-750-SOLO-CAJA-2.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sangrita-artesanal-de-pepino-1lt/",
+    "title": "Sangrita Artesanal de Pepino 1lt",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAP-1000.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sangrita-artesanal-de-mango-1lt/",
+    "title": "Sangrita Artesanal de Mango 1lt",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAM-1000.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/kit-personalizable-mezcal-joven-250ml/",
+    "title": "Kit Personalizable Mezcal Joven 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Kit-250.png"
+   },
+   {
+    "url": "https://sacroimperio.com/product/kit-personalizable-mezcal-alacran-250ml/",
+    "title": "Kit Personalizable Mezcal Joven con Alacrán 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Alacran-Kit-250-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/kit-personalizable-mezcal-reposado-250ml/",
+    "title": "Kit Personalizable Mezcal Reposado 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Reposado-Kit-250-scaled-e1675271272386.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/caja-personalizable-joven-250ml/",
+    "title": "Caja Personalizable Mezcal Joven 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-250-Vertical-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-joven-con-alacran-35ml/",
+    "title": "Mezcal Joven con Alacrán 35ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-50-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-joven-con-alacran-250ml/",
+    "title": "Mezcal Joven con Alacrán 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Alacran-250-scaled-e1675271575238.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-joven-250ml/",
+    "title": "Mezcal Joven 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-250-scaled-e1675271494802.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/caja-personalizable-mezcal-joven-con-alacran-250ml/",
+    "title": "Caja Personalizable Mezcal Joven con Alacrán 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Alacran-250-Vertical-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-joven-750ml/",
+    "title": "Mezcal Joven 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-750-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-reposado-250ml/",
+    "title": "Mezcal Reposado 250ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Reposado-250-scaled-e1675271376337.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sal-de-alacran-con-mango-30gr/",
+    "title": "Sal de Alacrán con Mango 30gr",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAM-030.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sal-de-alacran-con-naranja/",
+    "title": "Sal de Alacrán con Naranja 30gr",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAN-030.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sal-de-alacran-con-jamaica-30gr/",
+    "title": "Sal de Alacrán con Jamaica 30gr",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAJ-030.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/sal-con-cenizas-de-sotol-30gr/",
+    "title": "Sal con Cenizas de Sotol 30gr",
+    "image": "https://sacroimperio.com/wp-content/uploads/2021/08/SAS-030.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-reposado-750ml/",
+    "title": "Mezcal Reposado 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Reposado-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/mezcal-joven-con-alacran-750ml/",
+    "title": "Mezcal Joven con Alacrán 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Alacran-750-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/caja-personalizable-mezcal-joven-750ml/",
+    "title": "Caja Personalizable Mezcal Joven 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-750-Horizontal-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/caja-personalizable-mezcal-joven-con-alacran-750ml/",
+    "title": "Caja Personalizable Mezcal Joven con Alacrán 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Joven-Alacran-750-Horizontal-scaled.jpg"
+   },
+   {
+    "url": "https://sacroimperio.com/product/caja-personalizable-mezcal-reposado-750ml/",
+    "title": "Caja Personalizable Mezcal Reposado 750ml",
+    "image": "https://sacroimperio.com/wp-content/uploads/2023/01/Reposado-750-Horizontal-scaled.jpg"
+   }
+  ]
+ },
+ "Gracias a Dios": {
+  "website": "https://thankgad.com",
+  "bare": "gracias a dios",
+  "pages": [
+   {
+    "url": "https://thankgad.com",
+    "title": "Mezcal Gracias a Dios",
+    "image": "https://thankgad.com/img/ogimage.png"
+   }
+  ]
+ },
+ "Victorioso": {
+  "website": "https://victoriosomezcal.com",
+  "bare": "victorioso",
+  "pages": [
+   {
+    "url": "https://victoriosomezcal.com/",
+    "title": "Victorioso Mezcal",
+    "image": "https://victoriosomezcal.com/images/brand/hero-photo.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/mezcal",
+    "title": "The Collection",
+    "image": "https://victoriosomezcal.com/images/brand/all-bottles.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy",
+    "title": "A Legacy Rooted in Oaxaca",
+    "image": "https://victoriosomezcal.com/images/brand/hero-photo.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy/story",
+    "title": "Three Generations of Passion Resilience",
+    "image": "https://victoriosomezcal.com/images/brand/hero-photo.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy/heritage",
+    "title": "A Legacy of Warriors, A Tradition of Craftsmanship",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy/process",
+    "title": "Our Process | Victorioso Mezcal",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy/impact",
+    "title": "Our Impact: Rooted in Family. Growing Through Community.",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/legacy/letter",
+    "title": "A Note from Eugenio Sernas",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/signature-serves",
+    "title": "Crafted for Victorioso",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/find-victorioso",
+    "title": "Find Victorioso",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal",
+    "title": "The Journal",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/press",
+    "title": "What the World Is Saying",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/trade",
+    "title": "Trade Inquiries",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/awards",
+    "title": "Awards",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/events",
+    "title": "Events Tastings",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/music",
+    "title": "Victorioso",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/sms-signup",
+    "title": "Get Victorioso event texts",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/sms-terms",
+    "title": "SMS Terms",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/partner-program/venue-boost",
+    "title": "Venue Boost",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/partner-program/premium-local-partner",
+    "title": "Premium Local Partner",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/events/novikov-december-11",
+    "title": "A Holiday Evening with Victorioso at Novikov",
+    "image": "https://victoriosomezcal.com/opengraph.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/legacy-100-years-novikov",
+    "title": "100 Years of Sernas Family Mezcal Tradition at Novikov",
+    "image": "https://victoriosomezcal.com/images/events/novikov-bh-100-years.png"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/novikov-beverly-hills-night",
+    "title": "An Evening at Novikov — When Beverly Hills Discovered Mezcal",
+    "image": "https://victoriosomezcal.com/images/process/espadin-smoke.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/victorioso-the-song",
+    "title": "Victorioso — The Official Sound of the Brand",
+    "image": "https://victoriosomezcal.com/images/lifestyle/tobala-mezcalero.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/summer-mezcal-2026",
+    "title": "The Summer of Mezcal — Why 2026 Is the Season to Sip Slowly",
+    "image": "https://victoriosomezcal.com/images/process/agave-roasting.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/how-to-taste-mezcal",
+    "title": "How to Taste Mezcal Like a Maestro — A Five-Sense Guide",
+    "image": "https://victoriosomezcal.com/images/process/worker-tahona-tina.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/cinco-de-mayo",
+    "title": "Cinco de Mayo and Mezcal — Celebrating Mexico&#x27;s Resilience",
+    "image": "https://victoriosomezcal.com/images/lifestyle/oaxacan-tehuana.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/dia-de-los-muertos",
+    "title": "Día de los Muertos and Mezcal — The Sacred Spirit of Remembrance",
+    "image": "https://victoriosomezcal.com/images/journal/dia-de-los-muertos.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/clay-pot-distillation",
+    "title": "From Clay Pot to Copa — The Art of Traditional Mezcal Distillation",
+    "image": "https://victoriosomezcal.com/images/journal/clay-pot-distillation.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/decoding-agave",
+    "title": "Decoding Agave — A Master&#x27;s Guide to Espadín, Tobalá, Cuishe, and Wild Varieties",
+    "image": "https://victoriosomezcal.com/images/lifestyle/ensamble-field.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/smoky-soul-of-mexico",
+    "title": "The Smoky Soul of Mexico: Unraveling the Mystique of Mezcal",
+    "image": "https://victoriosomezcal.com/images/process/cooking-mezcal.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/award-winning-mezcal",
+    "title": "Crafting Excellence: The Art and Secrets Behind Victorioso&#x27;s Award-Winning Mezcal",
+    "image": "https://victoriosomezcal.com/images/journal/maestro-agave-field.jpg"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/traditional-techniques",
+    "title": "Unveiling the Art of Mezcal: The Traditional Techniques Behind Victorioso",
+    "image": "https://victoriosomezcal.com/images/journal/traditional-techniques.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/cultural-significance",
+    "title": "Embracing the Spirit of Oaxaca: The Rich History and Cultural Significance of Mezcal",
+    "image": "https://victoriosomezcal.com/images/journal/sernas-family.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/exploring-agave-flavors",
+    "title": "Exploring Agave Flavors: A Journey Through Victorioso Mezcal&#x27;s Unique Profiles",
+    "image": "https://victoriosomezcal.com/images/process/agave-harvest.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/artisanal-tasting-experience",
+    "title": "Why Artisanal Mezcal Offers a Richer Tasting Experience",
+    "image": "https://victoriosomezcal.com/images/heritage/heritage-2.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/victorioso-voyage",
+    "title": "Exploring the Depths of Mezcal: A Victorioso Voyage",
+    "image": "https://victoriosomezcal.com/images/journal/victorioso-voyage.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/oaxaca-mosaic",
+    "title": "Oaxaca: A Mosaic of Civilizations, Culture, and Mezcal",
+    "image": "https://victoriosomezcal.com/images/lifestyle/oaxacan-heritage-church.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/sernas-family",
+    "title": "The Sernas Family: Three Generations Defending Mezcal Authenticity",
+    "image": "https://victoriosomezcal.com/images/journal/sernas-family.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/1972-mezcalero-strike",
+    "title": "The 1972 Mezcalero Strike: A Legacy of Resilience and Tradition",
+    "image": "https://victoriosomezcal.com/images/heritage/heritage-1.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/journal/sip-through-centuries",
+    "title": "A Sip Through Centuries",
+    "image": "https://victoriosomezcal.com/images/three-generations-sernas.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/mezcal/espadin",
+    "title": "Victorioso Espadín",
+    "image": "https://victoriosomezcal.com/images/products/espadin/espadin-front.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/mezcal/tobala",
+    "title": "Victorioso Tobalá",
+    "image": "https://victoriosomezcal.com/images/products/tobala/tobala-front.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/mezcal/cuishe",
+    "title": "Victorioso Cuishe",
+    "image": "https://victoriosomezcal.com/images/products/cuishe/cuishe-front.webp"
+   },
+   {
+    "url": "https://victoriosomezcal.com/mezcal/ensamble",
+    "title": "Victorioso Ensamble",
+    "image": "https://victoriosomezcal.com/images/products/ensamble/ensamble-front.webp"
+   }
+  ]
+ },
+ "100 Pueblos": {
+  "website": "https://100pueblos.com",
+  "bare": "100 pueblos",
+  "pages": [
+   {
+    "url": "https://www.100pueblos.com/cocteleria",
+    "title": "Cocteleria | 100 Pueblos Bacanora",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png/v1/fit/w_2500,h_1330,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png"
+   },
+   {
+    "url": "https://www.100pueblos.com",
+    "title": "Bacanora, el Secreto de Mexico",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png/v1/fill/w_500,h_500,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png"
+   },
+   {
+    "url": "https://www.100pueblos.com/online-store",
+    "title": "Online Store | 100 Pueblos Bacanora",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png/v1/fit/w_2500,h_1330,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png"
+   },
+   {
+    "url": "https://www.100pueblos.com/restaurn",
+    "title": "Afiliate con nosotros si eres un Restaurante",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png/v1/fit/w_2500,h_1330,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d%7Emv2.png"
+   },
+   {
+    "url": "https://www.100pueblos.com/eventos",
+    "title": "Contacto",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png/v1/fill/w_500,h_500,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png"
+   },
+   {
+    "url": "https://www.100pueblos.com/tienda",
+    "title": "Bacanora 100 Pueblos 500 ml",
+    "image": "https://static.wixstatic.com/media/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png/v1/fill/w_500,h_500,al_c/573a3e_d31541a0b2a7451fbbd41be85f7c1b8d~mv2.png"
+   }
+  ]
+ },
+ "5 Sentidos": {
+  "website": "https://drink5sentidos.com",
+  "bare": "5 sentidos",
+  "pages": [
+   {
+    "url": "https://www.drink5sentidos.com/bienvenidos",
+    "title": "Cinco Sentidos",
+    "image": "http://static1.squarespace.com/static/598e18698419c29531f3be10/t/599244539f745648d6784c78/1502757972174/logotipo+5+sentidos+sin+fondo2.png?format=1500w"
+   },
+   {
+    "url": "https://www.drink5sentidos.com/la-coleccion-mixteca",
+    "title": "La Colección Mixteca &mdash; Cinco Sentidos",
+    "image": "http://static1.squarespace.com/static/598e18698419c29531f3be10/t/5e83a6b3a13346603e055c53/1747783101538/coleccion+mixteca+bottles.jpeg?format=1500w"
+   },
+   {
+    "url": "https://www.drink5sentidos.com/la-coleccin-mixteca-esp",
+    "title": "La Colección Mixteca Esp &mdash; Cinco Sentidos",
+    "image": "http://static1.squarespace.com/static/598e18698419c29531f3be10/t/682d0dbd5565797cb045043c/1585686198279/coleccion+mixteca+bottles.jpeg?format=1500w"
+   }
+  ]
+ },
+ "Entre Maguey": {
+  "website": "https://entre-maguey.com",
+  "bare": "entre maguey",
+  "pages": [
+   {
+    "url": "https://www.entre-maguey.com/age-verification",
+    "title": "ARE YOU OVER 21?",
+    "image": "http://static1.squarespace.com/static/6197ec39b6583141ffeaecab/t/61980805a2d559290fdfd339/1638143383654/Screen%2BShot%2B2021-11-19%2Bat%2B12.29.38%2BPM.jpg?format=1500w"
+   },
+   {
+    "url": "https://www.entre-maguey.com/products-foster/cold-pressed-vanilla-chai-xfjxg",
+    "title": "Cold-Pressed Vanilla Chai — entre maguey",
+    "image": "http://static1.squarespace.com/static/6197ec39b6583141ffeaecab/6823795f03e99a438a3838cd/6823795f03e99a438a3838cc/1475176961977/vanilla.jpg?format=1500w"
+   },
+   {
+    "url": "https://www.entre-maguey.com/products-foster/cold-pressed-carrot-juice-3zcf9",
+    "title": "Cold-Pressed Carrot Juice — entre maguey",
+    "image": "http://static1.squarespace.com/static/6197ec39b6583141ffeaecab/6823795f03e99a438a3838cd/6823795f03e99a438a3838d2/1475176937936/carrot.jpg?format=1500w"
+   },
+   {
+    "url": "https://www.entre-maguey.com/products-foster/cold-pressed-orange-juice-lsjby",
+    "title": "Cold-Pressed Orange Juice — entre maguey",
+    "image": "http://static1.squarespace.com/static/6197ec39b6583141ffeaecab/6823795f03e99a438a3838cd/6823795f03e99a438a3838d7/1475176906734/orange.jpg?format=1500w"
+   }
+  ]
+ },
+ "Lalocura": {
+  "website": "https://mezcallalocura.com",
+  "bare": "lalocura",
+  "pages": [
+   {
+    "url": "https://www.mezcallalocura.com/lalocura-cover",
+    "title": "#eternavidaalmezcal",
+    "image": "http://static1.squarespace.com/static/5ab64460cef372a1b79a075d/t/5abd46dbf950b7be8e1ab280/1794596426316/Lalocura+logo+large.png?format=1500w"
+   }
+  ]
+ },
+ "QuiQuiRiQui": {
+  "website": "https://quiquiriquimezcal.com",
+  "bare": "quiquiriqui",
+  "pages": []
+ },
+ "Siete Misterios": {
+  "website": "https://sietemisterios.com",
+  "bare": "siete misterios",
+  "pages": []
+ },
+ "Neta": {
+  "website": "https://netaspirits.com",
+  "bare": "neta",
+  "pages": [
+   {
+    "url": "https://netaspirits.com/press/2022/5/6/a-complete-guide-to-buying-and-drinking-mezcal-with-integrity",
+    "title": "A Complete Guide to Buying and Drinking Mezcal with Integrity",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/627595dbed8c4a0f819453ad/1772728174561/Inline1-Responsible-mezcal-brands-complete-guide-buying-drinking-1500x844.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2021/6/10/how-these-mezcal-makers-are-honoring-the-lands-and-traditions-of-mexico",
+    "title": "How These Mezcal Makers Are Honoring the Lands and Traditions of Mexico",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/60c2792eef5e8941495674e9/1772728169034/crop.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2020/5/8/business-insider-the-11-best-mezcal-brands-for-you-to-try-according-to-4-experts",
+    "title": "Business Insider: The 11 best mezcal brands for you to try, according to 4 experts",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5eb5648468a3fc5a90e94fcf/1772728171404/esapdinfront_web.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2020/2/13/the-tricky-business-of-ethical-mezcal",
+    "title": "PUNCH: The Tricky Business of Ethical Mezcal",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5e45a278e6e2e249f7d14f3e/1772728169941/Article-Niki-Nakazawa-Max-Rosenstock-Neta-Mezcal.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2019/6/10/mezcal-for-dummies-with-niki-nakazawa-the-oaxaca-based-co-founder-of-neta",
+    "title": "LA Times: Mezcal For Dummies with Niki Nakazawa, the Oaxaca-based co-founder of Neta",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5cfed810294dbb00013cb613/1772728175222/la-1559844970-8ngma6lgw8-snap-image.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2019/5/31/neta-bicuixe-wins-best-agave-spirit-at-cocktail-spirits-paris",
+    "title": "Neta Bicuixe wins Best Agave Spirit at Cocktail Spirits Paris",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5cf1b87171e32000019e16b0/1772728174524/ksfgfejsuky21.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2019/4/2/viva-agave-meet-niki-nakazawa-of-neta-mezcal",
+    "title": "Viva Agave! Meet Niki Nakazawa of Neta Mezcal",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5ca3efde0852294d3d7dd900/1772728174871/Oaxaca_2019_City_Neta_0053.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2018/11/8/noma-tulum-curating-mezcales",
+    "title": "Noma Tulum: Curating Mezcales",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5be4f9ad21c67cf1e728e1dc/1772728170857/Niki-Nakazawa-Chefsroll.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/press/2018/11/8/mezcalistas-rolling-through-oaxaca-with-neta-mezcal",
+    "title": "Mezcalistas: Rolling Through Oaxaca with Neta Mezcal",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5be4ef7d03ce646727682887/5be4f4c6562fa720935712ef/1772728170926/Rosenstock-Mezcalistas-Rolling-through-the-oaxacan-countryside.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2024/11/29/arroqueo-agave-americana-var",
+    "title": "Arroqueño (Agave Americana var.)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/674a2e2d6bb2aa0e9c05a92f/1772728171762/e_round+labels_arroquen%CC%83o.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2024/11/29/rayo-agave-americana-var",
+    "title": "Rayo (Agave Americana var.)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/674a2d96d616f449d065d6bc/1772728174479/e_round+labels_rayo.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/bicuixe-agave-karwinskii",
+    "title": "Bicuixe (Agave Karwinskii)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a6b20a0a1e63ddfc637bd/1772728176022/Neta-Bicuixe.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/madrecuixe-agave-karwinskii",
+    "title": "Madrecuixe (Agave Karwinskii)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a6aa96576621755154363/1772728172575/NETA-Madrecuixe.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/cuixe-verde-agave-karwinskii",
+    "title": "Cuixe Verde (Agave Karwinskii)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a6a154626794967a38305/1772728169982/NETA-Verde.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/tobaziche-agave-karwinskii",
+    "title": "Tobaziche (Agave Karwinskii)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a696f0e944437bc87e665/1772728171552/NETA-Tobasiche.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/coyote-agave-lyobaa",
+    "title": "Coyote (Agave lyobaa)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a68a8766f8c0c967bee6a/1772728170223/NETA-Coyote.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/tepextate-agave-marmorata",
+    "title": "Tepextate (Agave Marmorata)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a66a31caa082825f6e3e4/1772728176371/NETA-Tepextate.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/jabaln-agave-convallis",
+    "title": "Jabalín (Agave Convallis)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a65cd657662175514e4a7/1772728173870/NETA-Jabalin.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/tobal-agave-potatorum-or-agave-seemanniana",
+    "title": "Tobalá (Agave potatorum or Agave seemanniana)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a618eb735da15b13278f3/1772728172141/NETA-Tobala%CC%81.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/agave-americana",
+    "title": "Agave Americana",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a60f4bd7d5f4df50d2697/1772728170425/NETA-Ensample-Americana.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/tequilana-agave-tequilana-weber",
+    "title": "Tequilana (Agave tequilana Weber)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a5ff6459ade460aca881b/1772728174249/NETA-Tequilana.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/magueyes/2020/10/16/espadn-agave-angustifolia-var",
+    "title": "Espadín (Agave Angustifolia var)",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f84afeacb473c124dc8aa76/5f8a5e3be720c2779c3a4cc4/1772728175862/NETA-Espadin.gif?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/11/2/tepextate-celedonio-aquno-gutirrez-may-2026-tpxcla2605-485-abv-102-bottles-pm-spirits",
+    "title": "Tepextate | Celedonio Aquno Gutiérrez | May 2026 | TPXCLA2605 | 48.5% ABV | 102 Bottles | PM Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6ae8f9ec254e0d6b9cb09968/1793653473659/TPXCLA2605.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/11/2/cuixe-verde-tepextate-hugo-garca-maldonado-ennhgo2605-497-abv-66-bottles-ladins-liquor",
+    "title": "Cuixe verde + Tepextate | Hugo García Maldonado | ENNHGO2605 | 49.7% ABV | 66 Bottles | Ladin’s Liquor",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6ae8f907cd65b07ea0cc5b59/1793653208057/ENNHGO2605.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/11/2/espadn-capn-ramn-wilfrido-garca-snchez-february-2026-esptrs2602-50-abv-522-bottles-pm-spirits",
+    "title": "Espadín capón | Ramón + Wilfrido García Sánchez | February 2026 | ESPTRS2602 | 50% ABV | 522 Bottles | PM Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6ae8f67edccfcc3cd33bf156/1793652529171/ESPTRS2602.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/13/cuixe-verde-tepextate-toms-garca-cruz-november-2025-enntgc2511-511-abv-48-bottles-aman-hotelnbsp",
+    "title": "Cuixe Verde + Tepextate | Tomás García Cruz | November 2025 | ENNTGC2511 | 51.1% ABV | 48 Bottles | Aman Hotel",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7e02e436b9401c1de14f8e/1786643437790/ENNTGC2511.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/13/coyote-distilled-with-mandarin-mango-primitivo-vsquez-vsquez-february-2026-coypmv2602-47-abv-48-bottles-pm-wine-distribution",
+    "title": "Coyote distilled with Mandarin + Mango| Primitivo Vásquez Vásquez | FEBRUARY 2026 | COYPMV2602 | 47% ABV | 48 Bottles | PM Wine Distribution &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7e01fe946f1c58f3a4612a/1786643166393/COYPMV2602.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/13/quiote-de-espadn-toms-garca-cruz-january-2026-quitgc2601-542-abv-54-bottles-delilahs-chicago",
+    "title": "Quiote de Espadín | Tomás García Cruz | January 2026 | QUITGC2601 | 54.2% ABV | 54 Bottles | Delilah’s Chicago",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7e014c3203424998c8bd5b/1786642939457/QUITGC2601.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/13/jabaln-manuel-aquino-garca-april-2024-jblmaq2404-515-abv-102-bottles-pm-spirits",
+    "title": "Jabalín | Manuel Aquino García | April 2024 | JBLMAQ2404 | 51.5% ABV | 102 Bottles | PM Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7dfff4f76de25d3e62fb43/1786642587255/JBLMAQ2404.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/13/tepextate-aniceto-garca-january-2026-tpxani2601-517-abv-48-bottles-mrate-x-daisy",
+    "title": "Tepextate | Aniceto García | January 2026 | TPXANI2601 | 51.7% ABV | 48 Bottles | Mírate x Daisy",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7dfb2b0c0e225596a31236/1786641448066/TPXANI2601.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/12/coyote-tobal-florencia-y-guadalupe-aquino-garca-february-2026-ennfla2602-476-abv-30-bottles-bar-stano-estereo",
+    "title": "Coyote + Tobalá | Florencia y Guadalupe Aquino García| February 2026 | ENNFLA2602 | 47.6% ABV | 30 Bottles | Bar Sótano + Estereo &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7cf7e2fd3293271c27ac4e/1786645369036/ENNFLA2602.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/12/madrecuixe-coyote-guadalupe-aquino-garca-javier-vsquez-lucas-ennlag2504-479-alc-vol-42-bottles-ao-del-gallo-bottles-up",
+    "title": "Madrecuixe + Coyote | Guadalupe Aquino García + Javier Vásquez Lucas | ENNLAG2504 |47.9% Alc. Vol.| 42 Bottles| Año del Gallo + Bottles Up! &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7ceeeba87f632caf34ed0e/1786574814561/ENNHGO2511.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/12/coyote-tobal-pulquero-hugo-garca-maldonado-sesptember-2025-ennhgo2509-472-alc-36-bottles-madre",
+    "title": "Coyote, Tobalá, Pulquero | Hugo García Maldonado | Sesptember 2025 | ENNHGO2509 | 47.2% ALC | 36 Bottles | Madre!",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7ced677c19522ae5b5d690/1786572272902/ENNHGO2509.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/8/12/espadn-quiote-ramn-and-wilfrido-garca-snchez-march-2026-quitrs2603-518-alc-60-bottles-illinoisbc-merchants",
+    "title": "Espadín + Quiote | Ramón and Wilfrido García Sánchez | March 2026 | QUITRS2603 | 51.8% ALC | 60 Bottles | Illinois/BC Merc &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/6a7ce9160fe07c4fd2d06a2d/1786572129612/QUITRS2603.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/4/23/espadn-capn-with-yellow-plum-may-2025-manuel-aquino-garca-encmaq2505-summer-2026-release-102-bottles",
+    "title": "Espadín capón with yellow plum | May 2025 | Manuel Aquino García | ENCMAQ2505 | Summer 2026 release | 102 bottles",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/69ea8a0a8ed73f4eb3947eb6/1786571003816/ENCMAQ2505.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/4/23/espadn-capn-with-pomegranate-mango-cranberry-july-2025-primtivo-vsquez-vsquez-enfpmv2507b-summer-2026-release-108-bottles-chambers-amp-chambers-ca",
+    "title": "Espadín capón with pomegranate, mango + cranberry | July 2025 | Primtivo Vásquez Vásquez | ENFPMV2507B | Summer 2026 release | 108 bottles | Chambers Chambers CA &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/69ea8ab8e71106027edfd453/1786570986069/ESFPMV2507B.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/4/23/tepextate-pulquero-may-2025-toms-garca-cruz-enntgc2505a-spring-2026-release-36-bottles-pretty-decent-ky",
+    "title": "Tepextate + Pulquero | May 2025 | Tomás García Cruz | ENNTGC2505A | Spring 2026 release | 36 bottles | Pretty Decent KY",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/69ea89619dbdcb3b408e0507/1776978437052/ENNTGC2505A.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2026/2/24/coyote-capn-espadn-capn-july-2025-ramn-garca-snchez-ensrgs2507-winter-2026-release-48-bottles-prizefighter-bar-and-bottle-shop",
+    "title": "Coyote capón + Espadín capón | July 2025 | Ramón García Sánchez | ENSRGS2507 | Winter 2026 release | 48 bottles | Prizefighter Bar and Bottle Shop &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/699e3172a68cd600c7465912/1772728170139/ENSRGS2507.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-capn-february-2022-cndido-garca-cruz-espcan2202-792-bottles-fall-2025-release-pm-spirits-national-release",
+    "title": "Espadín capón | February 2022 | Cándido García Cruz | ESPCAN2202 | 792 bottles | Fall 2025 release | PM Spirits National release &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba2183bea78016555f6ec8/1772728170838/ESPCAN2202.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/arroqueo-sierra-negra-january-2023-nicols-garca-vsquez-ennngv2211-fall-2025-release-258-bottles-pm-national-release",
+    "title": "Arroqueño + Sierra Negra | January 2023 | Nicolás García Vásquez | ENNNGV2211 | Fall 2025 release | 258 bottles | PM Spirits National release &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba198a4c914e395164ff26/1772728174457/ENNNGV2211.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-aged-in-american-oak-march-2025-toms-garca-cruz-esrtgc2503-fall-2025-release-120-bottles-advintage-other-half-brewery",
+    "title": "Espadín aged in American Oak | March 2025 | Tomás García Cruz | ESRTGC2503 | Fall 2025 release | 120 bottles | Advintage + Other Half Brewery &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba17d1789fac73e8b50cd7/1772728172887/ESRTGC2503.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/tepextate-march-2025-hermgenes-vsquez-paula-aquino-tpxhmg2503-fall-2025-release-42-bottles-pm-wine-new-mexico",
+    "title": "Tepextate | March 2025 | Hermógenes Vásquez + Paula Aquino | TPXHMG2503 | Fall 2025 release | 42 bottles | PM Wine New Mexico &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba1753024bd120f1f9e1c2/1772728176231/TPXHMG2503.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/coyote-silvestre-january-2025-manuel-aquino-garca-coymaq2501-fall-2025-release-36-bottles-the-alchemist-geneva-bottles-up",
+    "title": "Coyote silvestre | January 2025 | Manuel Aquino García | COYMAQ2501 | Fall 2025 release | 36 bottles | The Alchemist Geneva + Bottles Up! &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba15c5b996233683ff58de/1772728174720/COYMAQ2501.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/tepextate-jabaln-bicuixe-february-2025-simitrio-aquino-garca-ennsag2502-fall-2025-release-48-bottles-nasa-liquors",
+    "title": "Tepextate, Jabalín, Bicuixe | February 2025 | Simitrio Aquino García | ENNSAG2502 | Fall 2025 release | 48 bottles | NASA Liquors &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba12a3e122347f25942c42/1772728175473/ENNSAG2502.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/cucharillo-jabaln-tronador-arroqueo-december-2024-manuel-aquino-garca-ennmaq2412-fall-2025-release-48-bottles-alamo-city",
+    "title": "Cucharillo, Jabalín, Tronador, Arroqueño | December 2024 | Manuel Aquino García | ENNMAQ2412 | Fall 2025 release | 48 bottles | Alamo City &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba1203789fac73e8b3bbeb/1772728172080/ENNMAQ2412.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/arroqueo-bicuixe-tobal-april-2024-manuel-aquino-garca-ennmaq2404a-fall-2025-release-54-bottles-the-austin-wine-merchant-la-mezca",
+    "title": "Arroqueño, Bicuixe, Tobalá | April 2024 | Manuel Aquino García | ENNMAQ2404A | Fall 2025 release | 54 bottles | The Austin Wine Merchant + La Mezca &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba114fd70d437ba31fbf64/1772728174100/ENNMAQ2404A.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-capn-jabaln-march-2024-primitivo-vsquez-vsquez-enspmv2403-fall-2025-release-36-bottles-bad-news-bar-houston",
+    "title": "Espadín capón + Jabalín | March 2024 | Primitivo Vásquez Vásquez | ENSPMV2403 | Fall 2025 release | 36 bottles | Bad News Bar Houston &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba10d65173d271c9a8896c/1772728171119/ENSPMV2503.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-capn-tobal-capn-march-2025-primitivo-vsquez-vsquez-enspmv2503-fall-2025-release-60-bottles-pm-wine-new-mexico",
+    "title": "Espadín capón + Tobalá capón | March 2025 | Primitivo Vásquez Vásquez | ENSPMV2503 | Fall 2025 release | 60 bottles | PM Wine New Mexico &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0ff58810f904fa5ad13c/1772728174916/ENSPMV2503.png?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-distilled-with-heirloom-tamala-squash-january-2025-primitivo-vsquez-vsquez-estpmv2501-fall-2025-release-48-bottles-pm-wine-new-mexico",
+    "title": "Espadín distilled with Heirloom Tamala Squash | January 2025 | Primitivo Vásquez Vásquez | ESTPMV2501 | Fall 2025 release | 48 bottles | PM Wine New Mexico &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0f56d1d92278166e9f6c/1772728171671/ESTPMV2501.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/tripn-with-quiote-de-tobal-february-2025-toms-garca-cruz-enntgc2502-fall-2025-release-tesuque-village-market",
+    "title": "Tripón with Quiote de Tobalá | February 2025 | Tomás García Cruz | ENNTGC2502 | Fall 2025 release | Tesuque Village Market &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0edd57f305251b221801/1772728172412/ENNTGC2502.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/puntas-de-coyote-january-2025-manuel-aquino-garca-punmaq2501-fall-2025-release-24-bottles-roc-barrel-pickers",
+    "title": "Puntas de Coyote | January 2025 | Manuel Aquino García | PUNMAQ2501 | Fall 2025 release | 24 bottles | ROC Barrel Pickers &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0e4cfc84d12f7b951da1/1772728170404/PUNMAQ2501.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/espadn-capn-madrecuixe-capn-april-2022-juan-garca-vsquez-ensjgv2204-fall-2025-release-60-bottles-quixote",
+    "title": "Espadín capón + Madrecuixe capón | April 2022 | Juan García Vásquez | ENSJGV2204 | Fall 2025 release | 60 bottles | Quixote &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0cf4be71c717c2643445/1772728172841/ENSJGJ2204.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/barril-a-angustifolia-may-2023-miguel-garca-ortz-515-fall-2025-release-138-bottles-aficionados",
+    "title": "Barril (A. angustifolia) | May 2023 | Miguel García Ortíz | Fall 2025 release | 138 bottles | Aficionados",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0c6d651f5f6a3fc199c6/1772728171741/BRLMGO2305.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2025/9/4/bicuixe-jabaln-espadn-october-2024-juan-garca-vsquez-498-54-bottles-fall-2025-release-viridian",
+    "title": "Bicuixe, Jabalín, Espadín | October 2024 | Juan García Vásquez | 54 bottles | Fall 2025 release | Viridian",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/68ba0ab5b996233683fd1946/1772728171651/ENSJGV2410.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/10/23/quiote-de-tobal-may-2024-nicols-garca-vsquez-quingv2405-fall-2024-release-42-bottles-spago",
+    "title": "Quiote de Tobalá | May 2024 | Nicolás García Vásquez | QUINGV2405 | Fall 2024 release | 42 bottles | Spago",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/67193e7366c1a254bc83783a/1772728173269/QUINGV2405.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/10/23/cucharillo-coyote-jabaln-april-2024-manuel-aquino-garca-ennmaq2404d-fall-2024-release-72-bottles-maverick-texas",
+    "title": "Cucharillo + Coyote + Jabalín | April 2024 | Manuel Aquino García | ENNMAQ2404D | Fall 2024 release | 72 bottles | Maverick Texas &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/67193aa8cbfe121ad98de720/1772728173173/ENNMAQ2404D.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/10/23/madrecuixe-tepextate-tobal-august-2023-miguel-osorio-gutirrez-ennmog2402-fall-2024-release-60-bottles-aficionados",
+    "title": "Madrecuixe + Tepextate + Tobalá | August 2023 | Miguel Osorio Gutiérrez | ENNMOG2402 | Fall 2024 release | 60 bottles | Aficionados &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/671939ec1a3d7e1fedc7d161/1772728170361/ENNMOG2402.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/10/23/espadn-jabaln-november-2023-ramn-garca-snchez-ensrgs2311b-fall-2024-release-36-bottles-pretty-decent",
+    "title": "Espadín + Jabalín | November 2023 | Ramón García Sánchez | ENSRGS2311B | Fall 2024 release | 36 bottles | Pretty Decent",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/671939330e4aa5501d349f87/1772728173046/ENSRGS2311B.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/10/23/coyote-tepextate-jabaln-january-2024-manuel-aquino-garca-ennmaq2401b-fall-2024-release-48-bottles-alchemist-bc-merchants",
+    "title": "Coyote + Tepextate + Jabalín | January 2024 | Manuel Aquino García | ENNMAQ2401B | Fall 2024 release | 48 bottles | Alchemist + Bar Sótano &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/671938b560b44c0a93a52f9c/1772728168843/ENNMAQ2401B.jpg?format=1500w"
+   },
+   {
+    "url": "https://netaspirits.com/united-states/2024/7/9/espadn-tepextate-november-2023-manuel-aquino-garca-ensmaq2311-summer-2023-release-54-bottles-atla-nyc-la",
+    "title": "Espadín + Tepextate | November 2023 | Manuel Aquino García | ENSMAQ2311 | Summer 2023 release | 54 bottles | ATLA NYC + Mírate Los Angeles &mdash; Neta - Exemplary Agave Spirits",
+    "image": "http://static1.squarespace.com/static/5baaf20caf4683107500771a/5f8a1d9d9ff1730d1145163b/668d7c0889efab71706fbec4/1772728175584/ENSMAQ2310.jpg?format=1500w"
+   }
+  ]
+ },
+ "Ilegal": {
+  "website": "https://shop.ilegalmezcal.com",
+  "bare": "ilegal",
+  "pages": [
+   {
+    "url": "https://shop.ilegalmezcal.com/",
+    "title": "Caribbean Cask Finish – 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalReposadoCaribbeanCaskFinish_Front1x1.jpg?v=1724782047&width=3600"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/joven-375ml",
+    "title": "Joven – 375ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalJoven375mlBottle.png?v=1683387686&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/reposado-375ml",
+    "title": "Reposado – 375ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalReposado375mlBottle.png?v=1683387732&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/anejo-375ml",
+    "title": "Añejo – 375ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalAnejo375mlBottle.png?v=1683387759&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-bandana",
+    "title": "Ilegal Bandana",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/BANDANA-scaled_489f01d4-dccd-48a8-87a1-e948f97a829a.jpg?v=1651776655"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/the-ilegal-collection",
+    "title": "The Ilegal Mezcal Collection",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Collection_-_Joven_Reposado_Anejo_Mezcals.jpg?v=1729187828&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-dice",
+    "title": "Ilegal Dice",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/products/Ilegal-Dice-scaled-e1585059021434_0d147a04-17e1-49c6-97ce-3ec8bdbc8da2.jpg?v=1651776973&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/joven-750",
+    "title": "Joven – 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalJoven750mlBottle.png?v=1683384313&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/reposado-750",
+    "title": "Reposado – 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalReposado750mlBottle.png?v=1683384450&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/anejo-750",
+    "title": "Añejo – 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalAnejo750mlBottle.png?v=1683385061&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/reposado-ice-tray-kit",
+    "title": "Reposado Ice Tray Kit",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/products/IlegalMezcalReposadoIceTrayKit_1.jpg?v=1657497631&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/only-thing-tote-bag",
+    "title": "Only Thing Tote Bag",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/Only-Thing-tote-front-scaled_a40da0ef-454a-42bc-99ba-b1445dbdc06c.jpg?v=1657801400"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/sin-prisa-sweatshirt",
+    "title": "Sin Prisa Sweatshirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/SP-crew_Flat-1-scaled_1f9e227b-8f49-49a1-9b8c-e4ae1a9d7fa6.jpg?v=1657801899"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-baseball-cap",
+    "title": "Ilegal Baseball Cap",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/HAT-FRONT-3-scaled_4afb4835-3d2b-46ef-9f33-6ef971871cb9.jpg?v=1657799323"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/sin-prisa-sweatpants-1",
+    "title": "Sin Prisa Sweatpants",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/SP-pant_Flat-1-1-scaled_105c0d25-3f55-4630-a11e-a221b3c3e6f7.jpg?v=1657801585"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-rabbit-champion-sweatshirt",
+    "title": "Rabbit Champion Sweatshirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/mens-champion-sweatshirt-black-front-62cf7ce8de529.jpg?v=1657765104"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-rabbit-hoodie",
+    "title": "Ilegal Rabbit Hoodie",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/Rabbit-hoodie_Flat-1-1-scaled_2449fdc9-86d6-45be-9d6b-4da291697581.jpg?v=1657800368"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-mezcal-champion-sweatshirt",
+    "title": "Ilegal Champion Sweatshirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/mens-champion-sweatshirt-black-front-62cf7dc2e4036.jpg?v=1657765319"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/love-your-neighbor-t-shirt",
+    "title": "Love Your Neighbor T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/LYN-tee_Flat-1-scaled_6b1bd224-ff43-4cef-8dbc-f938a71d151c.jpg?v=1665696398"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/white-rabbit-t-shirt-1",
+    "title": "Ilegal Rabbit T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/Wht-rabbit-tee_Flat-1-scaled_b2b3ddac-321a-42ed-893b-52319ff25410.jpg?v=1664487251"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-rabbit-t-shirt",
+    "title": "Ilegal Rabbit T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/Red-rabbit-tee_Flat-1-scaled_4d06912b-cfd0-4b3c-8cec-bbb90d42da1e.jpg?v=1664487953"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/sin-prisa-t-shirt-1",
+    "title": "Sin Prisa T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/SP-tee-nat_Flat-1-scaled_d38f187e-b4f6-4c79-8c5f-93e5de3449ed.jpg?v=1665697082"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/sin-prisa-t-shirt",
+    "title": "Sin Prisa T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/SP-tee-blk_Flat-2-scaled_1b270cae-28e1-4890-9ba4-3413310914e2.jpg?v=1665696922"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-t-shirt",
+    "title": "Ilegal T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/products/mens-classic-tee-black-front-632a0dd93a04a.jpg?v=1663700447"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/delivery-t-shirt",
+    "title": "Ice Cold Reposado Delivery T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/mens-garment-dyed-heavyweight-t-shirt-white-back-64d3be77ba09d.jpg?v=1691598483"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/joven-dice-kit",
+    "title": "Joven Dice Kit",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalJovenDiceKit1.jpg?v=1703266383&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-dice-club-t-shirt",
+    "title": "Ilegal Dice Club T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/unisex-garment-dyed-heavyweight-t-shirt-ivory-back-65674e6628f6e.jpg?v=1701269101"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/reposado-caribbean-cask-finish",
+    "title": "Caribbean Cask Finish – 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalReposadoCaribbeanCaskFinish_Front1x1.jpg?v=1724782047&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/caribbean-cask-finish-t-shirt",
+    "title": "Caribbean Cask Finish T-Shirt",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Caribbean_Cask_Finish_Mezcal_T-Shirt_-_back.jpg?v=1725470771"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/joven-reposado-bundle",
+    "title": "Joven & Reposado Bundle",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalJovenandReposado750mlBundle.png?v=1728590068&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/bundle-reposado-caribbean-cask-finish-750-ml",
+    "title": "Reposado Bundle",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/IlegalMezcalReposadoandCaribbeanCaskFinishBundle.png?v=1728590226&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-aged-mezcal-trio",
+    "title": "The Ilegal Aged Trio - 750ml",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Aged_Mezcal_Collection_-_Reposado_Caribbean_Cask_Finish_Anejo_Mezcals.jpg?v=1729187787&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-mezcal-beanie",
+    "title": "Ilegal Mezcal Beanie",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/cuffed-beanie-black-front-62d003e047f77.jpg?v=1736875643"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/products/ilegal-dice-copy",
+    "title": "Ilegal Mezcal Dice",
+    "image": "https://shop.ilegalmezcal.com/cdn/shop/products/Ilegal-Dice-scaled-e1585059021434_0d147a04-17e1-49c6-97ce-3ec8bdbc8da2.jpg?v=1651776973&width=1920"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/pages/find-ilegal-mezcal-near-me",
+    "title": "Find Ilegal Mezcal Near Me",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/pages/ilegal-mezcal-7-year-anejo",
+    "title": "Exceptionally smooth, especially rare.",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/pages/visit-us-in-oaxaca",
+    "title": "Visit Us in Oaxaca",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/pages/ilegal-mezcal-training",
+    "title": "Ilegal Mezcal Training with Gilbert Marquez",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/frontpage",
+    "title": "Collection: Home page",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/mezcal",
+    "title": "Collection: Mezcal",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/Ilegal_Mezcal_Shop_-_Mezcal_Hero.jpg?v=1657664226"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/other-products-for-cocktail-kits",
+    "title": "Collection: Other products for cocktail kits",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/other-products-for-merch",
+    "title": "Collection: Other products for merch",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/other-products-for-mezcal",
+    "title": "Collection: Other products for mezcal",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/uncategorized",
+    "title": "Collection: Uncategorized",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/merchandise",
+    "title": "Collection: Ilegal Merchandise",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/Ilegal_Mezcal_Shop_-_Merchandise_Hero.jpg?v=1658449409"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/mezcal-cocktail-kits",
+    "title": "Collection: Mezcal Gift Boxes",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/IMG_5949.jpg?v=1657495567"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/single-bottle",
+    "title": "Collection: Single Bottle",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/files/Ilegal_Mezcal_Shop_-_Mezcal_Joven_Reposado_Anejo.jpg?v=1655921805"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/t-shirts",
+    "title": "Collection: T-Shirts",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/Ilegal_Mezcal_Merchandise_-_T-shirts_Hero.jpg?v=1695407443"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/sweats-and-hoodies",
+    "title": "Collection: Sweats and Hoodies",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/Ilegal_Mezcal_Merchandies_-_Sweats_Hoodies_Hero.jpg?v=1659362356"
+   },
+   {
+    "url": "https://shop.ilegalmezcal.com/collections/accessories",
+    "title": "Collection: Accessories",
+    "image": "http://shop.ilegalmezcal.com/cdn/shop/collections/Ilegal_Mezcal_Merchandise_-_Accessories_Hero.jpg?v=1656433963"
+   }
+  ]
+ },
+ "Cuchillo": {
+  "website": "https://cuchillo.ca",
+  "bare": "cuchillo",
+  "pages": []
+ }
+}
