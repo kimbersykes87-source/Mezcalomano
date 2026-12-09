@@ -69,7 +69,9 @@ export function renderWeekly(s: Summary): { subject: string; html: string; text:
   const { from, to } = s.current;
   const subject = `Mezcalómano weekly: ${day(from)} to ${day(to)}`;
 
-  const rowsHtml = s.headlines
+  // TikTok rows stay out of the email until TikTok is connected.
+  const headlines = s.headlines.filter((h) => !(h.key.startsWith("tt_") && h.value === null));
+  const rowsHtml = headlines
     .map((h) => {
       const v = h.format === "money" ? fmtMoney(h.value) : fmtNumber(h.value);
       const c = headlineChange(h);
@@ -77,7 +79,7 @@ export function renderWeekly(s: Summary): { subject: string; html: string; text:
       return `<tr><td style="padding:7px 0;border-bottom:1px solid #e6e2d8">${esc(h.label)}</td><td style="padding:7px 0;border-bottom:1px solid #e6e2d8;text-align:right;font-weight:700;white-space:nowrap">${v}</td><td style="padding:7px 0 7px 12px;border-bottom:1px solid #e6e2d8;text-align:right;color:${color};white-space:nowrap;font-size:13px">${c ?? ""}</td></tr>`;
     })
     .join("");
-  const rowsText = s.headlines
+  const rowsText = headlines
     .map((h) => {
       const v = h.format === "money" ? fmtMoney(h.value) : fmtNumber(h.value);
       const c = headlineChange(h);

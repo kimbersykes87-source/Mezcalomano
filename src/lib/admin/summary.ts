@@ -165,6 +165,7 @@ export async function buildSummary(from: string, to: string, opts: { compare?: b
     level("ig_followers", "Instagram followers", "instagram", "followers"),
     flow("ig_profile_views", "Instagram profile views", "instagram", "profile_views"),
     level("tt_followers", "TikTok followers", "tiktok", "followers"),
+    level("tt_views", "TikTok video views (all time)", "tiktok", "total_video_views"),
     flow("producer_clicks", "Producer link clicks", "clicks", "clicks"),
     flow("contact", "Contact messages", "contact", "messages"),
   ];

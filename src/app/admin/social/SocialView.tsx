@@ -6,23 +6,30 @@ import PeriodSwitch from "../PeriodSwitch";
 
 export type Stat = { key: string; label: string; value: number | null; previous: number | null; kind: "level" | "flow"; help: string };
 
+export type SourceStatus = {
+  ok: boolean | null;
+  lastRun: string | null;
+  figuresDay: string | null;
+  tokenDays: number | null;
+  detail: string | null;
+};
+
 export type SocialData = {
   periodKey: string;
   rangeText: string;
-  instagram: {
-    ok: boolean | null;
-    lastRun: string | null;
-    figuresDay: string | null;
-    tokenDays: number | null;
-    detail: string | null;
-  };
+  instagram: SourceStatus;
   audience: Stat[];
   activity: Stat[];
   viewsChart: Series[];
   actionsChart: Series[];
   posts: PostCard[];
   socialVisits: { name: string; value: number }[];
-  tiktokFollowers: number | null;
+  tiktok: {
+    status: SourceStatus;
+    connected: boolean;
+    stats: Stat[];
+    videos: PostCard[];
+  };
 };
 
 function StatTile({ s }: { s: Stat }) {
@@ -47,31 +54,68 @@ function StatTile({ s }: { s: Stat }) {
   );
 }
 
-function Status({ d }: { d: SocialData["instagram"] }) {
+function Status({ d, name, tokenText, warnBelow }: { d: SourceStatus; name: string; tokenText: (days: number) => string; warnBelow: number }) {
   const state = d.ok === null ? "none" : d.ok ? "ok" : "bad";
-  const tokenLow = d.tokenDays !== null && d.tokenDays < 14;
+  const tokenLow = d.tokenDays !== null && d.tokenDays < warnBelow;
   return (
     <div className="adm-status" role="status">
       <div className={`adm-status-item adm-status-${state}`}>
         <span className="adm-dot" aria-hidden="true" />
         <span>
-          <strong>Instagram</strong>{" "}
+          <strong>{name}</strong>{" "}
           {state === "ok" ? "connected" : state === "bad" ? `needs attention: ${d.detail ?? "last pull failed"}` : "no pull yet"}
         </span>
       </div>
       {d.lastRun && <div className="adm-status-item adm-status-note">Last pull {d.lastRun}</div>}
       {d.tokenDays !== null && (
-        <div className={`adm-status-item adm-status-note${tokenLow ? " adm-err" : ""}`}>
-          Login renews itself, {Math.round(d.tokenDays)} days left
-        </div>
+        <div className={`adm-status-item adm-status-note${tokenLow ? " adm-err" : ""}`}>{tokenText(Math.round(d.tokenDays))}</div>
       )}
     </div>
   );
 }
 
-export default function SocialView({ data }: { data: SocialData }) {
-  const { posts } = data;
+function PostGrid({ posts, openText, empty }: { posts: PostCard[]; openText: string; empty: string }) {
+  if (posts.length === 0) return <p className="adm-empty">{empty}</p>;
   const maxViews = Math.max(1, ...posts.map((c) => c.views));
+  return (
+    <div className="adm-posts">
+      {posts.map((c) => {
+        const counts = [
+          c.likes === null ? null : `${fmtNumber(c.likes)} likes`,
+          c.comments === null ? null : `${fmtNumber(c.comments)} comments`,
+          c.shares === null ? null : `${fmtNumber(c.shares)} shares`,
+        ].filter(Boolean);
+        return (
+          <a className="adm-post" key={c.shortcode} href={c.url} target="_blank" rel="noopener noreferrer">
+            {c.thumb ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={c.thumb} alt={c.alt} loading="lazy" width={480} height={600} />
+            ) : (
+              <div className="adm-post-blank">{openText}</div>
+            )}
+            <div className="adm-post-body">
+              <div className="adm-post-title">{c.title}</div>
+              <div className="adm-post-big">
+                {fmtNumber(c.views)} <span>views</span>
+                {c.change ? <span className={c.change > 0 ? "adm-up" : "adm-down"}> {c.change > 0 ? "+" : ""}{c.change}</span> : null}
+              </div>
+              <div className="adm-post-bar">
+                <div style={{ width: `${Math.max(2, Math.round((c.views / maxViews) * 100))}%` }} />
+              </div>
+              <div className="adm-post-meta">
+                <span>{counts.join(", ")}</span>
+              </div>
+              {c.postedOn && <div className="adm-post-meta"><span>{longDay(c.postedOn)}</span></div>}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function SocialView({ data }: { data: SocialData }) {
+  const { posts, tiktok } = data;
   return (
     <div className="adm-wrap">
       <header className="adm-top">
@@ -87,11 +131,12 @@ export default function SocialView({ data }: { data: SocialData }) {
         <a href="#posts">Posts</a>
         <a href="#to-site">To the site</a>
         <a href="#tiktok">TikTok</a>
+        {tiktok.connected && <a href="#tiktok-videos">TikTok videos</a>}
       </nav>
 
       <section className="adm-section" id="instagram">
         <h2>Instagram @mezcalomano</h2>
-        <Status d={data.instagram} />
+        <Status d={data.instagram} name="Instagram" tokenText={(n) => `Login renews itself, ${n} days left`} warnBelow={14} />
 
         <h3 className="adm-h3">Audience</h3>
         <div className="adm-grid">
@@ -127,38 +172,7 @@ export default function SocialView({ data }: { data: SocialData }) {
 
       <section className="adm-section" id="posts">
         <h2>Posts, most viewed first ({posts.length})</h2>
-        {posts.length === 0 ? (
-          <p className="adm-empty">No posts recorded yet.</p>
-        ) : (
-          <div className="adm-posts">
-            {posts.map((c) => (
-              <a className="adm-post" key={c.shortcode} href={`https://www.instagram.com/p/${c.shortcode}/`} target="_blank" rel="noopener noreferrer">
-                {c.thumb ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.thumb} alt={c.alt} loading="lazy" width={480} height={600} />
-                ) : (
-                  <div className="adm-post-blank">Open on Instagram</div>
-                )}
-                <div className="adm-post-body">
-                  <div className="adm-post-title">{c.title}</div>
-                  <div className="adm-post-big">
-                    {fmtNumber(c.views)} <span>views</span>
-                    {c.change ? <span className={c.change > 0 ? "adm-up" : "adm-down"}> {c.change > 0 ? "+" : ""}{c.change}</span> : null}
-                  </div>
-                  <div className="adm-post-bar">
-                    <div style={{ width: `${Math.max(2, Math.round((c.views / maxViews) * 100))}%` }} />
-                  </div>
-                  <div className="adm-post-meta">
-                    <span>
-                      {c.likes === null && c.comments === null ? "" : `${fmtNumber(c.likes ?? 0)} likes, ${fmtNumber(c.comments ?? 0)} comments`}
-                    </span>
-                  </div>
-                  {c.postedOn && <div className="adm-post-meta"><span>{longDay(c.postedOn)}</span></div>}
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
+        <PostGrid posts={posts} openText="Open on Instagram" empty="No posts recorded yet." />
       </section>
 
       <section className="adm-section" id="to-site">
@@ -195,13 +209,41 @@ export default function SocialView({ data }: { data: SocialData }) {
       </section>
 
       <section className="adm-section" id="tiktok">
-        <h2>TikTok</h2>
-        {data.tiktokFollowers === null ? (
-          <p className="adm-empty">Not connected yet. When it is, followers, views and likes will show here in the same layout as Instagram.</p>
+        <h2>TikTok @mezcalomano</h2>
+        {!tiktok.connected ? (
+          <p className="adm-empty">
+            Not connected yet. Once the TikTok app is set up, someone logged in to @mezcalomano opens{" "}
+            <a href="/api/tiktok/connect">Connect TikTok</a> and taps Authorize. Figures arrive with the next nightly pull.
+          </p>
         ) : (
-          <div className="adm-grid">
-            <StatTile s={{ key: "tt", label: "TikTok followers", value: data.tiktokFollowers, previous: null, kind: "level", help: "People following the account" }} />
-          </div>
+          <>
+            <Status
+              d={tiktok.status}
+              name="TikTok"
+              tokenText={(n) => (n < 30 ? `Approval ends in ${n} days: tap Connect TikTok again` : `Approval lasts ${n} more days`)}
+              warnBelow={30}
+            />
+            {tiktok.status.tokenDays !== null && tiktok.status.tokenDays < 30 && (
+              <p className="adm-sub">
+                TikTok approvals last one year. <a href="/api/tiktok/connect">Connect TikTok</a> again while logged in to @mezcalomano.
+              </p>
+            )}
+            <div className="adm-grid">
+              {tiktok.stats.map((s) => (
+                <StatTile key={s.key} s={s} />
+              ))}
+            </div>
+            <h3 className="adm-h3" id="tiktok-videos">
+              Videos, most viewed first ({tiktok.videos.length})
+            </h3>
+            <PostGrid posts={tiktok.videos} openText="Open on TikTok" empty="No videos recorded yet." />
+            {tiktok.status.figuresDay && (
+              <p className="adm-sub adm-foot">
+                Pulled from TikTok every night. Newest figures are for {longDay(tiktok.status.figuresDay)}. The change next to views is since
+                the pull before.
+              </p>
+            )}
+          </>
         )}
       </section>
     </div>

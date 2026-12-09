@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
-  const dest = next === "/instagram" ? "/instagram" : "/";
-  if (await isLoggedIn()) redirect(dest === "/" ? "/admin" : "/admin/instagram");
+  // Only known pages: never redirect to an address taken from the link.
+  const dest = next === "/instagram" || next === "/api/tiktok/connect" ? next : "/";
+  if (await isLoggedIn()) redirect(dest === "/" ? "/admin" : dest === "/instagram" ? "/admin/instagram" : dest);
   return (
     <div className="adm-login">
       <p className="adm-brand" style={{ marginBottom: 16 }}>

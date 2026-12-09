@@ -119,6 +119,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const lastRun = runs.length ? new Date(Math.max(...runs.map((r) => new Date(r.ran_at).getTime()))) : null;
   const lastRunText = lastRun ? lastRun.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short" }) : "never";
   const tiktok = head("tt_followers");
+  const tiktokViews = head("tt_views");
   const tiles = KEY_TILES.map(head).filter((h): h is Headline => Boolean(h));
   const hasTikTok = tiktok && tiktok.value !== null;
   const igRows = ig
@@ -196,6 +197,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           <Tile key={h.key} h={h} />
         ))}
         {hasTikTok && tiktok && <Tile h={tiktok} />}
+        {hasTikTok && tiktokViews && tiktokViews.value !== null && <Tile h={tiktokViews} />}
       </section>
 
       <section className="adm-section" id="sales">
