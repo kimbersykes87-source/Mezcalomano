@@ -16,6 +16,7 @@ import sharp from "sharp";
 import { politeGet } from "../venues/lib/http.mjs";
 import { buildAliasTable } from "../venues/lib/aliases.mjs";
 import { agavesIn, fold } from "./build.mjs";
+import { pageInfo } from "./lib/sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
 const args = process.argv.slice(2);
@@ -23,6 +24,9 @@ const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] :
 const RAW = opt("--raw", path.join(ROOT, ".bot", "bottles", "raw.json"));
 const ONLY = opt("--only", "");
 const LIMIT = Number(opt("--limit", 0));
+// --retry: keep the pictures already in .bot/bottles/images, and for bottles without one also read each listing's own
+// page (some shops give no image in their feed) and accept wider shapes.
+const RETRY = args.includes("--retry");
 const OUT = path.join(ROOT, ".bot", "bottles", "images");
 const UA = "Mozilla/5.0 (compatible; MezcalomanoBottleBot/1.0; +https://mezcalomano.com)";
 const MAX_TRIES = 6;
@@ -91,21 +95,37 @@ async function download(cand) {
 }
 
 const hashes = new Map(); // picture hash -> producers using it (placeholders show up under many)
-async function prepare(buf) {
+async function prepare(buf, loose = false) {
   const meta = await sharp(buf).metadata();
   const w = meta.width ?? 0, h = meta.height ?? 0;
-  if (Math.max(w, h) < 400 || w / h > 1.35 || w / h < 0.2) return null;
+  if (loose ? Math.max(w, h) < 300 || w / h > 2 || w / h < 0.15 : Math.max(w, h) < 400 || w / h > 1.35 || w / h < 0.2) return null;
   const out = await sharp(buf).rotate().resize({ width: 640, height: 800, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
   return { out, w, h, hash: crypto.createHash("sha1").update(await sharp(out).resize(16, 16, { fit: "fill" }).grayscale().raw().toBuffer()).digest("hex").slice(0, 16) };
 }
 
+/** Retry only: the picture each listing page names (Open Graph or schema.org), best US listings first. */
+async function pageCandidates(b) {
+  const out = [];
+  for (const l of b.listings.slice(0, 3)) {
+    try {
+      const res = await politeGet(l.url);
+      if (!res.ok) continue;
+      const info = pageInfo(res.text ?? res.body.toString("utf8"), l.url);
+      if (info?.image) out.push({ tier: l.kind === "producer" ? "producer" : "retailer", url: new URL(info.image, l.url).toString(), page: l.url, why: `listing page at ${l.host}` });
+    } catch { /* next listing */ }
+  }
+  return out;
+}
+
 async function one(b, manifest) {
   const tried = [];
-  for (const cand of candidates(b).slice(0, MAX_TRIES)) {
+  let list = candidates(b).slice(0, MAX_TRIES);
+  if (RETRY) { const have = new Set(list.map((c) => c.url)); list = [...list, ...(await pageCandidates(b)).filter((c) => !have.has(c.url))]; }
+  for (const cand of list) {
     const buf = await download(cand);
     if (!buf) { tried.push(`${cand.tier}: no download`); continue; }
     let p;
-    try { p = await prepare(buf); } catch { p = null; }
+    try { p = await prepare(buf, RETRY); } catch { p = null; }
     if (!p) { tried.push(`${cand.tier}: unusable`); continue; }
     const users = hashes.get(p.hash) ?? new Set();
     users.add(b.producer);
@@ -123,7 +143,14 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   let list = bottles.filter((b) => !ONLY || b.producer === ONLY);
   if (LIMIT) list = list.slice(0, LIMIT);
-  const manifest = {};
+  let manifest = {};
+  if (RETRY) {
+    const prev = JSON.parse(fs.readFileSync(path.join(OUT, "manifest.json"), "utf8")).manifest;
+    manifest = prev;
+    list = list.filter((b) => !prev[b.id]?.file);
+    for (const m of Object.values(prev)) if (m.hash) hashes.set(m.hash, new Set([...(hashes.get(m.hash) ?? []), m.producer]));
+    console.log(`Retry: ${list.length} bottles without a picture`);
+  }
   let i = 0, done = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (i < list.length) {
@@ -136,7 +163,7 @@ async function main() {
   const tiers = {};
   for (const m of Object.values(manifest)) if (m.file) tiers[m.tier] = (tiers[m.tier] ?? 0) + 1;
   const have = Object.values(manifest).filter((m) => m.file).length;
-  const report = { builtAt: new Date().toISOString(), bottles: list.length, pictures: have, tiers, withoutPicture: list.length - have };
+  const report = { builtAt: new Date().toISOString(), bottles: bottles.length, pictures: have, tiers, withoutPicture: bottles.length - have };
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify({ report, manifest }, null, 1));
   console.log(JSON.stringify(report));
 }

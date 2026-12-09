@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { Bottle } from "@/lib/bottles";
 
 /** Only what the card shows, so a big agave page stays light: the best listing and how many shops list it. */
-export type Row = Pick<Bottle, "id" | "producer" | "name" | "agaves" | "abv" | "maestro" | "image" | "imageCredit" | "inUs" | "usAvailable" | "status" | "lastSeen"> & {
+export type Row = Pick<Bottle, "id" | "producer" | "name" | "agaves" | "abv" | "maestro" | "image" | "imageCredit" | "imageSource" | "inUs" | "usAvailable" | "status" | "lastSeen"> & {
   producerSlug: string | null;
   price: number | null;
   buy: { url: string } | null;
@@ -98,7 +98,16 @@ export default function BottlesOfAgave({
               <div className="bt-i">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {b.image ? <img src={b.image} alt={`${b.producer} ${b.name} bottle`} loading="lazy" /> : cardImage ? <img className="card" src={cardImage} alt="" loading="lazy" /> : null}
-                {b.image && b.imageCredit ? <span className="bt-cr">Photo: {b.imageCredit}</span> : null}
+                {b.image && b.imageCredit ? (
+                  <span className="bt-cr">
+                    Photo:{" "}
+                    {b.imageSource ? (
+                      <a href={b.imageSource} target="_blank" rel="noopener noreferrer">{b.imageCredit}</a>
+                    ) : (
+                      b.imageCredit
+                    )}
+                  </span>
+                ) : null}
               </div>
               <div className="bt-t">
                 <p className="bt-p">

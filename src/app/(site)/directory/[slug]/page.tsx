@@ -133,7 +133,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
               const buy = b.listings.find((l) => l.us && l.available) ?? b.listings.find((l) => l.us) ?? b.listings[0];
               return {
                 id: b.id, producer: b.producer, name: b.name, agaves: b.agaves, abv: b.abv, maestro: b.maestro,
-                image: b.image, imageCredit: b.imageCredit ?? null, inUs: b.inUs, usAvailable: b.usAvailable,
+                image: b.image, imageCredit: b.imageCredit ?? null, imageSource: b.imageSource ?? null, inUs: b.inUs, usAvailable: b.usAvailable,
                 status: b.status, lastSeen: b.lastSeen, producerSlug: producerSlugFor(b.producer), price: usPrice(b),
                 buy: buy ? { url: buy.url } : null, shops: b.listings.length,
               };

@@ -28,6 +28,8 @@ export type Bottle = {
   image: string | null;
   /** Shown under the photo: "Photo: <producer>". */
   imageCredit?: string | null;
+  /** The page the picture came from: the credit links here. */
+  imageSource?: string | null;
   listings: BottleListing[];
   inUs: boolean;
   usAvailable: boolean;

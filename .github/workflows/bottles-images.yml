@@ -12,6 +12,11 @@ on:
       - "scripts/bottles/mezcalistas.mjs"
       - ".github/workflows/bottles-images.yml"
   workflow_dispatch:
+    inputs:
+      retry:
+        description: "Retry bottles without a picture, keeping the ones already saved on claude/bottles-images"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -24,6 +29,9 @@ jobs:
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    env:
+      # A push retries the bottles without a picture; dispatch with retry=false for a full run from scratch.
+      RETRY: ${{ (github.event_name == 'push' || inputs.retry == 'true') && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,14 +44,22 @@ jobs:
           mkdir -p .bot/bottles
           git fetch -q --depth 1 origin claude/bottles-raw
           git show FETCH_HEAD:raw.json > .bot/bottles/raw.json
+      - name: Previous pictures (retry)
+        if: env.RETRY == 'true'
+        run: |
+          git fetch -q --depth 1 origin claude/bottles-images
+          mkdir -p .bot/bottles/images && git archive FETCH_HEAD | tar -x -C .bot/bottles/images
+          cp .bot/bottles/images/mezcalistas.json .bot/bottles/images/producer-pages.json .bot/bottles/ 2>/dev/null || true
       - name: Mezcalistas brand pages
+        if: env.RETRY != 'true'
         continue-on-error: true
         run: node scripts/bottles/mezcalistas.mjs
       - name: Producer sites
+        if: env.RETRY != 'true'
         continue-on-error: true
         run: node scripts/bottles/images_producers.mjs
       - name: Collect pictures
-        run: node scripts/bottles/images_collect.mjs --raw .bot/bottles/raw.json
+        run: node scripts/bottles/images_collect.mjs --raw .bot/bottles/raw.json ${{ env.RETRY == 'true' && '--retry' || '' }}
       - name: Save to claude/bottles-images
         if: always()
         run: |
