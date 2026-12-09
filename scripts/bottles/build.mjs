@@ -32,7 +32,7 @@ const MANIFEST = fs.existsSync(path.join(DATA, "image-manifest.json")) ? JSON.pa
 const hostName = (h) => String(h).replace(/^www\./, "").replace(/\.(com|net|org|co|io|mx)$/, "");
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 7;
+const ALGO = 8;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 

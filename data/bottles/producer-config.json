@@ -208,7 +208,7 @@
  ],
  "mezcalistas": {},
  "defaultAgaves": {
-  "_about": "Producers whose plain bottles (joven, reposado, anejo with no agave in the shop title or description) are always the same agave. From general knowledge on 2026-12-08, NOT yet checked against each producer: Kimber or Siona to confirm before go-live. Not applied to pechugas or titles that say ensamble unless the flagship itself is the blend. Kimber confirmed 2026-12-09: Xicala, Yola (1971 flagship is a blend; Jabali and Pechuga are separate), Agua Magica (Ensamble = espadin + tobala; Espadin Capon is a separate espadin bottle), Ojo de Tigre (espadin + tobala only), Madre (plain = espadin; Ensamble = 70% espadin, 30% cuishe). Bosscal removed: unconfirmed.",
+  "_about": "Producers whose plain bottles (joven, reposado, anejo with no agave in the shop title or description) are always the same agave. From general knowledge on 2026-12-08, NOT yet checked against each producer: Kimber or Siona to confirm before go-live. Not applied to pechugas or titles that say ensamble unless the flagship itself is the blend. Kimber confirmed 2026-12-09: Xicala, Yola (1971 flagship is a blend; Jabali and Pechuga are separate), Agua Magica (Ensamble = espadin + tobala; Espadin Capon is a separate espadin bottle), Ojo de Tigre (espadin + tobala only), Madre (plain = espadin; Ensamble = 70% espadin, 30% cuishe). Bosscal removed: unconfirmed. Bosscal confirmed by Kimber 2026-12-09: cenizo (Agave durangensis), restored.",
   "Ilegal": [
    "espadin"
   ],
@@ -259,6 +259,9 @@
   "Ojo de Tigre": [
    "espadin",
    "tobala"
+  ],
+  "Bosscal": [
+   "cenizo"
   ]
  },
  "ensambleAgaves": {
