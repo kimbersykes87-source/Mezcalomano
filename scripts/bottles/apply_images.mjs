@@ -20,7 +20,7 @@ let copied = 0;
 for (const [id, m] of Object.entries(manifest)) {
   if (!m.file) continue;
   pictures[id] = { tier: m.tier, src: m.src, page: m.page, host: m.host, w: m.w, h: m.h };
-  if (policy.tiers?.[m.tier]?.show) { fs.copyFileSync(path.join(src, m.file), path.join(pub, m.file)); copied++; }
+  if (!policy.baseUrl && policy.tiers?.[m.tier]?.show) { fs.copyFileSync(path.join(src, m.file), path.join(pub, m.file)); copied++; }
 }
 fs.writeFileSync(path.join(ROOT, "data", "bottles", "image-manifest.json"), JSON.stringify({ _about: "Written by apply_images.mjs from the claude/bottles-images branch.", report, pictures }));
 console.log(`${Object.keys(pictures).length} pictures collected (${JSON.stringify(report.tiers)}), ${copied} copied to public/bottles for the shown tiers.`);

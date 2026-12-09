@@ -43,6 +43,9 @@ export type Producer = {
   bottles: number;
   website: string | null;
   mezcalistas: string | null;
+  /** Listed on Mezcalistas but not seen on the shops we read yet. */
+  knownBrand?: boolean;
+  expressions?: string[];
 };
 
 const BOTTLES = ((bottlesFile as { bottles?: Bottle[] }).bottles ?? []) as Bottle[];

@@ -25,11 +25,18 @@ export default async function ProducerPage({ params }: PageProps) {
       <section className="d-sec">
         <p className="d-eyebrow">Producer</p>
         <h1 className="pr-h">{producer.name}</h1>
-        <p className="sub">
-          {bottles.length} {bottles.length === 1 ? "bottle" : "bottles"} from {agaves.length}{" "}
-          {agaves.length === 1 ? "agave" : "agaves"} in the deck.{" "}
-          {inUs === bottles.length ? "All sold in the US." : inUs === 0 ? "None sold in the US yet." : `${inUs} sold in the US.`}
-        </p>
+        {producer.knownBrand ? (
+          <p className="sub">
+            A mezcal brand we know of but have not yet seen on the shops we check, so it may not be sold in the US.
+            {producer.expressions?.length ? ` Listed bottlings: ${producer.expressions.join(", ")}.` : ""}
+          </p>
+        ) : (
+          <p className="sub">
+            {bottles.length} {bottles.length === 1 ? "bottle" : "bottles"} from {agaves.length}{" "}
+            {agaves.length === 1 ? "agave" : "agaves"} in the deck.{" "}
+            {inUs === bottles.length ? "All sold in the US." : inUs === 0 ? "None sold in the US yet." : `${inUs} sold in the US.`}
+          </p>
+        )}
         <p className="pr-l">
           {producer.website ? (
             <a href={producer.website} target="_blank" rel="noopener noreferrer">
@@ -68,7 +75,7 @@ export default async function ProducerPage({ params }: PageProps) {
       </section>
 
       <section className="d-sec bt">
-        <h2>Bottles</h2>
+        {bottles.length ? <h2>Bottles</h2> : null}
         <ul className="bt-g">
           {bottles.map((b) => {
             const buy = b.listings.find((l) => l.us && l.available) ?? b.listings.find((l) => l.us) ?? b.listings[0];

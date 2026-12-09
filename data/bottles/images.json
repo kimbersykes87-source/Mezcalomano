@@ -1,5 +1,5 @@
 {
- "_about": "Bottle photo clearance per producer (Kimber, 2026-12-08: the directory must show bottle images; never retailer photos). Only photos from the producer's own website are ever used. status: 'credited' = shown with 'Photo: <producer>' as a stopgap until we hear back; 'cleared' = producer said yes or sent a kit (note who and when); 'own' = our own photo in public/bottles/; 'removed' = producer asked us not to, show the agave card art instead. default applies to producers not listed. Permission emails wait until the US venue directory is live (email hold). tiers (2026-12-08 overnight collection): every bottle gets the best picture found, ranked producer, mezcalistas, retailer. 'show' says which tiers the site displays. Default shows producer only; retailer and Mezcalistas pictures are collected and held until Kimber decides (they belong to the shops, Mezcalistas or the brands). Flip show to true to use them; the credit is printed under the photo. Kimber chose 'Show all, with credit' on 2026-12-08 22:49: every tier is shown, credited under the photo. Takedown requests: set the producer to 'removed' in producers.",
+ "_about": "Bottle photo clearance per producer (Kimber, 2026-12-08: the directory must show bottle images; never retailer photos). Only photos from the producer's own website are ever used. status: 'credited' = shown with 'Photo: <producer>' as a stopgap until we hear back; 'cleared' = producer said yes or sent a kit (note who and when); 'own' = our own photo in public/bottles/; 'removed' = producer asked us not to, show the agave card art instead. default applies to producers not listed. Permission emails wait until the US venue directory is live (email hold). tiers (2026-12-08 overnight collection): every bottle gets the best picture found, ranked producer, mezcalistas, retailer. 'show' says which tiers the site displays. Default shows producer only; retailer and Mezcalistas pictures are collected and held until Kimber decides (they belong to the shops, Mezcalistas or the brands). Flip show to true to use them; the credit is printed under the photo. Kimber chose 'Show all, with credit' on 2026-12-08 22:49: every tier is shown, credited under the photo. Takedown requests: set the producer to 'removed' in producers. baseUrl (2026-12-09): for the preview the webp files are served from the claude/bottles-images branch; before go-live move them to our own storage (Vercel Blob or R2) and change baseUrl, because that branch is public and raw.githubusercontent.com is not a CDN for production.",
  "default": "credited",
  "producers": {},
  "tiers": {
@@ -15,5 +15,6 @@
    "show": true,
    "credit": "host"
   }
- }
+ },
+ "baseUrl": "https://raw.githubusercontent.com/kimbersykes87-source/Mezcalomano/claude/bottles-images"
 }

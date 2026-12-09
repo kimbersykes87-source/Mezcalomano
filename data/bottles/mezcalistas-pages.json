@@ -1,0 +1,6065 @@
+{
+ "readAt": "2026-12-08T22:52:35.526Z",
+ "brands": {
+  "3-pueblos": {
+   "slug": "3-pueblos",
+   "name": "3 Pueblos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/3-Pueblos-Mezcal-Reposado.jpg",
+     "alt": "Mezcal Reposado"
+    }
+   ],
+   "words": 2
+  },
+  "400-conejos": {
+   "slug": "400-conejos",
+   "name": "400 Conejos",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://400conejos.com/"
+   ],
+   "agaves": [
+    "espadín",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All 400 Conejos Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6753
+  },
+  "5-sentidos": {
+   "slug": "5-sentidos",
+   "name": "5 Sentidos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "bicuixe"
+   ],
+   "expressions": [
+    "5 Sentidos Bicuixe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/01/5sentidosbicuishe-e1661161136691.png",
+     "alt": "5 Sentidos Bicuixe"
+    }
+   ],
+   "words": 3
+  },
+  "8-viboras": {
+   "slug": "8-viboras",
+   "name": "8 Víboras",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Abocado con gusano"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Abocado-con-gusano.jpg",
+     "alt": "Abocado con gusano"
+    }
+   ],
+   "words": 3
+  },
+  "abasolo": {
+   "slug": "abasolo",
+   "name": "Abasolo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Abasolo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Abasolo.jpeg",
+     "alt": "Abasolo"
+    }
+   ],
+   "words": 1
+  },
+  "acre-mezcal": {
+   "slug": "acre-mezcal",
+   "name": "Acre Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepextate"
+   ],
+   "expressions": [
+    "Acre Mezcal Tepextate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/acre-mezcal-Tepextate.jpg",
+     "alt": "Acre Mezcal Tepextate"
+    }
+   ],
+   "words": 3
+  },
+  "agave-de-cortes": {
+   "slug": "agave-de-cortes",
+   "name": "Agave de Cortes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Agave de Cortes Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Joven2.png",
+     "alt": "Agave de Cortes Joven"
+    }
+   ],
+   "words": 4
+  },
+  "agua-del-sol": {
+   "slug": "agua-del-sol",
+   "name": "Agua del Sol",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Agua del Sol Tobasiche"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Agua-del-Sol-Tobasiche.jpg",
+     "alt": "Agua del Sol Tobasiche"
+    }
+   ],
+   "words": 4
+  },
+  "agua-magica": {
+   "slug": "agua-magica",
+   "name": "Agua Magica",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Agua Magica Ensemble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Agua-Mágica.jpeg",
+     "alt": "Agua Magica Ensemble"
+    }
+   ],
+   "words": 3
+  },
+  "aguas-mansas": {
+   "slug": "aguas-mansas",
+   "name": "Aguas Mansas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Aguas Mansas Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Aguas_Mansas_Mezcal_Tobala_f8bad25b-701a-4c45-b8fe-de5108d1b787_1296x.jpeg",
+     "alt": "Aguas Mansas Tobala"
+    }
+   ],
+   "words": 3
+  },
+  "aguerrido": {
+   "slug": "aguerrido",
+   "name": "Aguerrido",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://arte-cultura-y-mezcal.mx/articulos/mezcal-aguerrido-cooperativa-de-chilapa-de-alvarez-guerrero"
+   ],
+   "agaves": [
+    "papalote",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Aguerrido Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-1.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7030
+  },
+  "alacran": {
+   "slug": "alacran",
+   "name": "Alacran",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "A.M.A Huichol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/A.M.A-Huichol.png",
+     "alt": "A.M.A Huichol"
+    }
+   ],
+   "words": 2
+  },
+  "alipus": {
+   "slug": "alipus",
+   "name": "Alipus",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "San Andres Ensemble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/San-Andres-Ensemble.jpg",
+     "alt": "San Andres Ensemble"
+    }
+   ],
+   "words": 3
+  },
+  "almamezcalera": {
+   "slug": "almamezcalera",
+   "name": "Almamezcalera",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcalito Pal Alma Iguana"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcalito-Pal-Alma-Iguana.png",
+     "alt": "Mezcalito Pal Alma Iguana"
+    }
+   ],
+   "words": 4
+  },
+  "amaras": {
+   "slug": "amaras",
+   "name": "Amaras",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Verde Momento"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Mezcal-Verde-Momento.jpg",
+     "alt": "Mezcal Verde Momento"
+    }
+   ],
+   "words": 3
+  },
+  "amaras-logia-sierra": {
+   "slug": "amaras-logia-sierra",
+   "name": "Amarás Logia Sierra",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "mexicano"
+   ],
+   "expressions": [
+    "Amarás Logia Mexicano"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/04/Product-shoot-LogiaMexicano1-43o-700ml.png",
+     "alt": "Amarás Logia Mexicano"
+    }
+   ],
+   "words": 3
+  },
+  "amormata-nacion-de-las-verdes-matas": {
+   "slug": "amormata-nacion-de-las-verdes-matas",
+   "name": "Amormata/Nación de las Verdes Matas",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Amormata/Nación de las Verdes Matas Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Lamata-Familia-de-la-Cruz.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6915
+  },
+  "animas-mezcal": {
+   "slug": "animas-mezcal",
+   "name": "Ánimas Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Ánimas Papalometl"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Papalometl.png",
+     "alt": "Ánimas Papalometl"
+    }
+   ],
+   "words": 2
+  },
+  "aprendiz": {
+   "slug": "aprendiz",
+   "name": "Aprendiz",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Aprendiz Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Aprendiz-Espadin.jpg",
+     "alt": "Aprendiz Espadin"
+    }
+   ],
+   "words": 2
+  },
+  "aqara": {
+   "slug": "aqara",
+   "name": "Aqara",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Aqara Rito"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/02/AQARA-Rito.png",
+     "alt": "Aqara Rito"
+    }
+   ],
+   "words": 2
+  },
+  "bacanora-batuq": {
+   "slug": "bacanora-batuq",
+   "name": "Bacanora Batuq",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Batuq Blanco 2018"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Batuq-Blanco-2018.jpg",
+     "alt": "Batuq Blanco 2018"
+    }
+   ],
+   "words": 3
+  },
+  "balam": {
+   "slug": "balam",
+   "name": "Balam",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Balam Sierra del Tigre"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Balam-Sierra-del-Tigre.jpeg",
+     "alt": "Balam Sierra del Tigre"
+    }
+   ],
+   "words": 4
+  },
+  "balancan": {
+   "slug": "balancan",
+   "name": "Balancan",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Balancan Destilado Artesanal"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Balancan-Destilado-Artesanal.png",
+     "alt": "Balancan Destilado Artesanal"
+    }
+   ],
+   "words": 3
+  },
+  "banhez": {
+   "slug": "banhez",
+   "name": "Banhez",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Banhez Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/download.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6902
+  },
+  "bendicion": {
+   "slug": "bendicion",
+   "name": "Bendición",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "La Bendicion Espadin Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/La-Bendicion-Espadin-Joven.jpg",
+     "alt": "La Bendicion Espadin Joven"
+    }
+   ],
+   "words": 4
+  },
+  "benesin": {
+   "slug": "benesin",
+   "name": "Benesin",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Benesin Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Blanco-rotated.jpg",
+     "alt": "Benesin Blanco"
+    }
+   ],
+   "words": 2
+  },
+  "beneva": {
+   "slug": "beneva",
+   "name": "Beneva",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Beneva Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Beneva-Blanco.jpg",
+     "alt": "Beneva Blanco"
+    }
+   ],
+   "words": 2
+  },
+  "bonete": {
+   "slug": "bonete",
+   "name": "Bonete Raicilla",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://backroadsimporting.com/raiciha"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Bonete Raicilla Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-2.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6765
+  },
+  "borrosso": {
+   "slug": "borrosso",
+   "name": "Borrosso",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Artesenal Joven 42%"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Artesenal-Joven-42.jpg",
+     "alt": "Mezcal Artesenal Joven 42%"
+    }
+   ],
+   "words": 4
+  },
+  "bosscal": {
+   "slug": "bosscal",
+   "name": "Bosscal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Bosscal Damiana"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Bosscal-Damiana.png",
+     "alt": "Bosscal Damiana"
+    }
+   ],
+   "words": 2
+  },
+  "bozal": {
+   "slug": "bozal",
+   "name": "Bozal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Bozal Cenizo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/bozalcenizo.jpg",
+     "alt": "Bozal Cenizo"
+    }
+   ],
+   "words": 2
+  },
+  "bruja-de-agua": {
+   "slug": "bruja-de-agua",
+   "name": "Bruja de Agua",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Bruja de Agua Acento #01"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2020/12/BdeA-750-citrica-semiflat-1024.png",
+     "alt": "Bruja de Agua Acento #01"
+    }
+   ],
+   "words": 5
+  },
+  "bruxo": {
+   "slug": "bruxo",
+   "name": "Bruxo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Bruxo 5 Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Bruxo-No-5-Tobala-Mezcal-750ml-1.jpg",
+     "alt": "Bruxo 5 Tobala"
+    }
+   ],
+   "words": 3
+  },
+  "buenbicho": {
+   "slug": "buenbicho",
+   "name": "Buenbicho",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Buenbicho Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/beunbicho.png",
+     "alt": "Buenbicho Espadin"
+    }
+   ],
+   "words": 2
+  },
+  "camazotz": {
+   "slug": "camazotz",
+   "name": "Camazotz",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Camazotz Rum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/05/camazotz.jpeg",
+     "alt": "Camazotz Rum"
+    }
+   ],
+   "words": 2
+  },
+  "canada": {
+   "slug": "canada",
+   "name": "Cañada",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Cañada Rum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/cañadabottlecropped.jpeg",
+     "alt": "Cañada Rum"
+    }
+   ],
+   "words": 2
+  },
+  "casamigos": {
+   "slug": "casamigos",
+   "name": "Casamigos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Casamigos Mezcal"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Casamigos-Mezcal.jpg",
+     "alt": "Casamigos Mezcal"
+    }
+   ],
+   "words": 2
+  },
+  "casta-tribal": {
+   "slug": "casta-tribal",
+   "name": "Casta Tribal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://castatribal.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Casta Tribal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/casta-tribal.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6821
+  },
+  "catedral": {
+   "slug": "catedral",
+   "name": "Catedral de mi Padre",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.catedralmezcal.com/confirm"
+   ],
+   "agaves": [
+    "espadin",
+    "ensamble",
+    "mexicano",
+    "cuishe",
+    "tobala",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Catedral de mi Padre Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/10/download-1.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6879
+  },
+  "celebrante": {
+   "slug": "celebrante",
+   "name": "Celebrante",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "cenizo",
+    "verde",
+    "salmiana"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Celebrante Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/09/Design-e1726521022603.jpeg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6839
+  },
+  "chacolo": {
+   "slug": "chacolo",
+   "name": "Chacolo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Chacolo Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Chacolo-Blanco.jpg",
+     "alt": "Chacolo Blanco"
+    }
+   ],
+   "words": 2
+  },
+  "cielo-rojo": {
+   "slug": "cielo-rojo",
+   "name": "Cielo Rojo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Cielo Rojo Bacanora Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Cielo-Rojo-Bacanora-Blanco.jpg",
+     "alt": "Cielo Rojo Bacanora Blanco"
+    }
+   ],
+   "words": 4
+  },
+  "cinco-sentidos": {
+   "slug": "cinco-sentidos",
+   "name": "Cinco Sentidos",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Cinco Sentidos Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2017/10/IMG_0173.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6763
+  },
+  "clase-azul": {
+   "slug": "clase-azul",
+   "name": "Clase Azul",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Clase Azul"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Mezcal-Clase-Azul.jpg",
+     "alt": "Mezcal Clase Azul"
+    }
+   ],
+   "words": 3
+  },
+  "codigo-1530": {
+   "slug": "codigo-1530",
+   "name": "Código 1530",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Codigo 1530 Estate Still Strength"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/Still-Strength-Blanco-1.png",
+     "alt": "Codigo 1530 Estate Still Strength"
+    }
+   ],
+   "words": 5
+  },
+  "colores-de-oaxaca": {
+   "slug": "colores-de-oaxaca",
+   "name": "Colores de Oaxaca",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Colores de Oaxaca Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6675
+  },
+  "comunidad": {
+   "slug": "comunidad",
+   "name": "Comunidad",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "jabali"
+   ],
+   "expressions": [
+    "Comunidad #11 Wild Jabali"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/03/Comunidad_11StaCatarina.jpg",
+     "alt": "Comunidad #11 Wild Jabali"
+    }
+   ],
+   "words": 4
+  },
+  "convite": {
+   "slug": "convite",
+   "name": "Convite",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Convite Esencial"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/04/ConviteEssencial.jpg",
+     "alt": "Convite Esencial"
+    }
+   ],
+   "words": 2
+  },
+  "corte-vetusto": {
+   "slug": "corte-vetusto",
+   "name": "Corte Vetusto",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Corte Vetusto Ensemble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Corte-Vetusto-Ensemble.jpg",
+     "alt": "Corte Vetusto Ensemble"
+    }
+   ],
+   "words": 3
+  },
+  "creador": {
+   "slug": "creador",
+   "name": "Creador",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Creador Tobala Descansado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/01/Creador_Tobala_whitelo.png",
+     "alt": "Creador Tobala Descansado"
+    }
+   ],
+   "words": 3
+  },
+  "criollo-mezcal": {
+   "slug": "criollo-mezcal",
+   "name": "Criollo Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadín"
+   ],
+   "expressions": [
+    "Criollo Mezcal espadín joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2025/12/Criollo-Mezcal-Espadin-Joven-42-de-500-ml-.webp",
+     "alt": "Criollo Mezcal espadín joven"
+    }
+   ],
+   "words": 4
+  },
+  "cruz-de-fuego": {
+   "slug": "cruz-de-fuego",
+   "name": "Cruz de Fuego",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.cruzdefuegomezcal.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Cruz de Fuego Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-4.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7062
+  },
+  "cuanax-mezcal": {
+   "slug": "cuanax-mezcal",
+   "name": "Cuanax Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Abocado Cuanax"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Abocado-Cuanax.jpg",
+     "alt": "Mezcal Abocado Cuanax"
+    }
+   ],
+   "words": 3
+  },
+  "cuentacuentos": {
+   "slug": "cuentacuentos",
+   "name": "Cuentacuentos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "mexicano"
+   ],
+   "expressions": [
+    "Cuentacuentos Mexicano"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/Mexicano_Santos-scaled-1.jpg",
+     "alt": "Cuentacuentos Mexicano"
+    }
+   ],
+   "words": 2
+  },
+  "cuish": {
+   "slug": "cuish",
+   "name": "Cuish",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "madrecuishe"
+   ],
+   "expressions": [
+    "Cuish Madrecuishe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Cuish-Madrecuishe.jpg",
+     "alt": "Cuish Madrecuishe"
+    }
+   ],
+   "words": 2
+  },
+  "dakabend": {
+   "slug": "dakabend",
+   "name": "Dakabend Rum",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Dakabend Rum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2020/02/DAKABEND-POT-STILL-RUM-2-1.jpg",
+     "alt": "Dakabend Rum"
+    }
+   ],
+   "words": 2
+  },
+  "de-matachines": {
+   "slug": "de-matachines",
+   "name": "De Matachines",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "De Matachines Ahualulco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/04/Ahualulco.jpg",
+     "alt": "De Matachines Ahualulco"
+    }
+   ],
+   "words": 3
+  },
+  "del-maguey": {
+   "slug": "del-maguey",
+   "name": "Del Maguey",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Del Maguey Puebla"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/del-maguey-vida-puebla-mezcal.jpg",
+     "alt": "Del Maguey Puebla"
+    }
+   ],
+   "words": 3
+  },
+  "derrumbes": {
+   "slug": "derrumbes",
+   "name": "Derrumbes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Derrumbes Durango"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Durango-1.jpg",
+     "alt": "Derrumbes Durango"
+    }
+   ],
+   "words": 2
+  },
+  "desert-door-texas-sotol": {
+   "slug": "desert-door-texas-sotol",
+   "name": "Desert Door Texas Sotol",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Desert Door Texas Oak Aged Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Desert-Door-Texas-Oak-Aged-Sotol.jpg",
+     "alt": "Desert Door Texas Oak Aged Sotol"
+    }
+   ],
+   "words": 6
+  },
+  "desolas": {
+   "slug": "desolas",
+   "name": "Desolas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "salmiana"
+   ],
+   "expressions": [
+    "Desolas Agave Salmiana"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/desolas.jpg",
+     "alt": "Desolas Agave Salmiana"
+    }
+   ],
+   "words": 3
+  },
+  "destilado-de-agave-azul": {
+   "slug": "destilado-de-agave-azul",
+   "name": "Destilado de Agave Azul",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Destilado de Agave Azul"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Destilado-de-Agave-Azul.jpeg",
+     "alt": "Destilado de Agave Azul"
+    }
+   ],
+   "words": 4
+  },
+  "dia-noche": {
+   "slug": "dia-noche",
+   "name": "Dia Noche",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Dia Noche Gingerbread"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Dia-Noche-Gingerbread.jpg",
+     "alt": "Dia Noche Gingerbread"
+    }
+   ],
+   "words": 3
+  },
+  "dios-nino": {
+   "slug": "dios-nino",
+   "name": "Dios Niño",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "madrecuixe"
+   ],
+   "expressions": [
+    "Dios Niño Madrecuixe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Dios-Niño-Madrecuixe.png",
+     "alt": "Dios Niño Madrecuixe"
+    }
+   ],
+   "words": 3
+  },
+  "don-antonio-aguilar": {
+   "slug": "don-antonio-aguilar",
+   "name": "Don Antonio Aguilar",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Reposado Don Antonio Aguilar"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Reposado-Don-Antonio-Aguilar.jpg",
+     "alt": "Reposado Don Antonio Aguilar"
+    }
+   ],
+   "words": 4
+  },
+  "don-baltazar-cruz-gomez": {
+   "slug": "don-baltazar-cruz-gomez",
+   "name": "Don Baltazar Cruz Gómez",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Don Baltazar Cruz Gómez Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6682
+  },
+  "don-catrin": {
+   "slug": "don-catrin",
+   "name": "Don Catrin",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Don Catrin Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6668
+  },
+  "don-chuy": {
+   "slug": "don-chuy",
+   "name": "Don Chuy",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Don Chuy Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Reposado.jpg",
+     "alt": "Don Chuy Reposado"
+    }
+   ],
+   "words": 3
+  },
+  "don-cuco-sotol": {
+   "slug": "don-cuco-sotol",
+   "name": "Don Cuco Sotol",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Don Cuco Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/doncucosotol.jpg",
+     "alt": "Don Cuco Sotol"
+    }
+   ],
+   "words": 3
+  },
+  "don-mateo": {
+   "slug": "don-mateo",
+   "name": "Don Mateo de la Sierra",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Don Mateo de la Sierra Pechuga"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/kkdrlqdhiv9lerdivt4b.jpg",
+     "alt": "Don Mateo de la Sierra Pechuga"
+    }
+   ],
+   "words": 6
+  },
+  "dona-tules": {
+   "slug": "dona-tules",
+   "name": "Doña Tules",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Doña Tules 06"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/Dona-Tules-06.jpeg",
+     "alt": "Doña Tules 06"
+    }
+   ],
+   "words": 3
+  },
+  "dona-vega": {
+   "slug": "dona-vega",
+   "name": "Doña Vega",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://mezcaldonavega.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Doña Vega Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/download.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6912
+  },
+  "dos-boots": {
+   "slug": "dos-boots",
+   "name": "Dos Boots",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Dos Boots Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/06/dos_boots_mezcal_joven_750ml__93165.png",
+     "alt": "Dos Boots Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "dos-hombres": {
+   "slug": "dos-hombres",
+   "name": "Dos Hombres",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Dos Hombres Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Dos-Hombres-Joven.jpg",
+     "alt": "Dos Hombres Joven"
+    }
+   ],
+   "words": 3
+  },
+  "dos-jaimes": {
+   "slug": "dos-jaimes",
+   "name": "Dos Jaimes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Dos Jaimes Mezcal Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Dos-Jaimes-Mezcal-Joven.jpg",
+     "alt": "Dos Jaimes Mezcal Joven"
+    }
+   ],
+   "words": 4
+  },
+  "dos-pasiones": {
+   "slug": "dos-pasiones",
+   "name": "Dos Pasiones",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "Dos Pasiones Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/dos-pasiones-tepextate.jpeg",
+     "alt": "Dos Pasiones Tepeztate"
+    }
+   ],
+   "words": 3
+  },
+  "dos-volcanes": {
+   "slug": "dos-volcanes",
+   "name": "Dos Volcanes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Dos Volcanes Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Dos-Volcanes-Blanco.jpg",
+     "alt": "Dos Volcanes Blanco"
+    }
+   ],
+   "words": 3
+  },
+  "el-buho-mezcal": {
+   "slug": "el-buho-mezcal",
+   "name": "El Buho Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "arroqueno"
+   ],
+   "expressions": [
+    "El Buho Arroqueno"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/El-Buho-Arroqueno.jpg",
+     "alt": "El Buho Arroqueno"
+    }
+   ],
+   "words": 3
+  },
+  "el-de-bateo": {
+   "slug": "el-de-bateo",
+   "name": "El de Bateo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "El de Bateo Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/El-de-Bateo-Espadin.jpg",
+     "alt": "El de Bateo Espadin"
+    }
+   ],
+   "words": 4
+  },
+  "el-ejuteco": {
+   "slug": "el-ejuteco",
+   "name": "El Ejuteco",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "El Ejuteco Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/El-Ejuteco.jpg",
+     "alt": "El Ejuteco Tepeztate"
+    }
+   ],
+   "words": 3
+  },
+  "el-jolgorio": {
+   "slug": "el-jolgorio",
+   "name": "El Jolgorio",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "Cortés",
+    "El Jolgorio",
+    "All El Jolgorio Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/eljolgorio-e1655253789947.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6996
+  },
+  "el-malpais": {
+   "slug": "el-malpais",
+   "name": "El Malpais",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Malpais"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/elmalpais.jpg",
+     "alt": "Malpais"
+    }
+   ],
+   "words": 1
+  },
+  "el-refugio-mezcal": {
+   "slug": "el-refugio-mezcal",
+   "name": "El Refugio Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "papalote"
+   ],
+   "expressions": [
+    "Papalote Fabián"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Papalote-Fabián.jpg",
+     "alt": "Papalote Fabián"
+    }
+   ],
+   "words": 2
+  },
+  "el-rey-zapoteco": {
+   "slug": "el-rey-zapoteco",
+   "name": "El Rey Zapoteco",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "El Rey Zapoteco Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/04/tobala-transparencia-web.png",
+     "alt": "El Rey Zapoteco Tobala"
+    }
+   ],
+   "words": 4
+  },
+  "el-samaritano": {
+   "slug": "el-samaritano",
+   "name": "El Samaritano",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.samaritanomezcal.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All El Samaritano Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-7.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6860
+  },
+  "el-silencio": {
+   "slug": "el-silencio",
+   "name": "El Silencio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "El Silencio Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/El-Silencio-Espadin.jpg",
+     "alt": "El Silencio Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "el-tequileno": {
+   "slug": "el-tequileno",
+   "name": "El Tequileño",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "El Tequileño Platinum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/04/2020-Blanco-no-Reflection.avif",
+     "alt": "El Tequileño Platinum"
+    }
+   ],
+   "words": 3
+  },
+  "encantado": {
+   "slug": "encantado",
+   "name": "Encantado",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Encantado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/encantado.jpg",
+     "alt": "Encantado"
+    }
+   ],
+   "words": 1
+  },
+  "entre-maguey": {
+   "slug": "entre-maguey",
+   "name": "Entre Maguey",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Entre Maguey Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/02/Tobala700ml_update_render.jpg",
+     "alt": "Entre Maguey Tobala"
+    }
+   ],
+   "words": 3
+  },
+  "erstwhile-mezcal": {
+   "slug": "erstwhile-mezcal",
+   "name": "Erstwhile Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Erstwhile Mezcal Hennequen"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Erstwhile-Mezcal-Hennequen.jpg",
+     "alt": "Erstwhile Mezcal Hennequen"
+    }
+   ],
+   "words": 3
+  },
+  "esfuerzo": {
+   "slug": "esfuerzo",
+   "name": "Esfuerzo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobalá"
+   ],
+   "expressions": [
+    "Esfuerzo Tobalá"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Esfuerzo-Tobalá.png",
+     "alt": "Esfuerzo Tobalá"
+    }
+   ],
+   "words": 2
+  },
+  "espiritu-lauro": {
+   "slug": "espiritu-lauro",
+   "name": "Espiritu Lauro",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Espirtu Lauro"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Espirtu-Lauro.jpg",
+     "alt": "Espirtu Lauro"
+    }
+   ],
+   "words": 2
+  },
+  "estancia": {
+   "slug": "estancia",
+   "name": "Estancia",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Estancia Raicilla"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Estancia-Raicilla.png",
+     "alt": "Estancia Raicilla"
+    }
+   ],
+   "words": 2
+  },
+  "estate-still-strength": {
+   "slug": "estate-still-strength",
+   "name": "Estate Still Strength",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Estate Still Strength Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6661
+  },
+  "fabriquero-sotol": {
+   "slug": "fabriquero-sotol",
+   "name": "Fabriquero Sotol",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Fabriquero Sotol Durango"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Fabriquero-Sotol-Durango.jpg",
+     "alt": "Fabriquero Sotol Durango"
+    }
+   ],
+   "words": 3
+  },
+  "fanekantsini": {
+   "slug": "fanekantsini",
+   "name": "FaneKantsini",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.fanekantsini.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All FaneKantsini Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-6.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6945
+  },
+  "fidencio": {
+   "slug": "fidencio",
+   "name": "Fidencio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Fidencio Único"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/fidencio-unico.jpg",
+     "alt": "Fidencio Único"
+    }
+   ],
+   "words": 2
+  },
+  "firme": {
+   "slug": "firme",
+   "name": "Firme Mezcal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.firmemezcal.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Firme Mezcal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-8.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6938
+  },
+  "flor-del-desierto": {
+   "slug": "flor-del-desierto",
+   "name": "Flor del Desierto",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.laikaspirits.com/flor-del-desierto"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Flor del Desierto Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-9.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6805
+  },
+  "gem-and-bolt": {
+   "slug": "gem-and-bolt",
+   "name": "Gem & Bolt",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.gemandbolt.com/"
+   ],
+   "agaves": [
+    "espadin",
+    "espadín",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Gem & Bolt Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-11.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6938
+  },
+  "gente-de-mezcal": {
+   "slug": "gente-de-mezcal",
+   "name": "Gente de Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Gente de Mezcal Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Gente-de-Mezcal-Espadin.jpeg",
+     "alt": "Gente de Mezcal Espadin"
+    }
+   ],
+   "words": 4
+  },
+  "geu-beez": {
+   "slug": "geu-beez",
+   "name": "Geu Beez",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Geu Beez Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Gente-de-Mezcal-Espadín.jpeg",
+     "alt": "Geu Beez Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "gracias-a-dios": {
+   "slug": "gracias-a-dios",
+   "name": "Gracias a Dios",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "DEL CURA"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Gracias-a-Dios-Del-Cura.jpg",
+     "alt": "DEL CURA"
+    }
+   ],
+   "words": 2
+  },
+  "grulani": {
+   "slug": "grulani",
+   "name": "Grulani",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "arroqueño"
+   ],
+   "expressions": [
+    "Grulani Arroqueño"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/grulani-mezcal-arroqueno.jpg",
+     "alt": "Grulani Arroqueño"
+    }
+   ],
+   "words": 2
+  },
+  "guerra-seca": {
+   "slug": "guerra-seca",
+   "name": "Guerra Seca",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Guerra Seca Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/04/GuerraSeca.png",
+     "alt": "Guerra Seca Sotol"
+    }
+   ],
+   "words": 3
+  },
+  "gusto-historico": {
+   "slug": "gusto-historico",
+   "name": "Gusto Historico",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.skurnik.com/producer/gusto-historico/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Gusto Historico Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-14.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6812
+  },
+  "hacienda-banuelos": {
+   "slug": "hacienda-banuelos",
+   "name": "Hacienda Bañuelos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Hacienda Bañuelos"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Hacienda-Bañuelos.jpg",
+     "alt": "Hacienda Bañuelos"
+    }
+   ],
+   "words": 2
+  },
+  "hacienda-oponguio": {
+   "slug": "hacienda-oponguio",
+   "name": "Hacienda Oponguio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "ensamble"
+   ],
+   "expressions": [
+    "Hacienda Oponguio Ensamble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/hacienda-oponguio-ensamble.jpg",
+     "alt": "Hacienda Oponguio Ensamble"
+    }
+   ],
+   "words": 3
+  },
+  "herencia-del-mezcalero": {
+   "slug": "herencia-del-mezcalero",
+   "name": "Herencia del Mezcalero",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Herencia del Mezcalero Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6661
+  },
+  "hop-mez": {
+   "slug": "hop-mez",
+   "name": "Hop Mez",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Hop Mez"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/Hop-Mez.-Anna-Bruce.-2022Anna-Bruce-pal-sur-paquera-edit-2022-15-of-33Hop-Mez.-Anna-Bruce.-2022-scaled-e1660683956781.jpg",
+     "alt": "Hop Mez"
+    }
+   ],
+   "words": 2
+  },
+  "hope-on-hopkins": {
+   "slug": "hope-on-hopkins",
+   "name": "Hope on Hopkins",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Esperanza Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Esperanza-Reposado.jpg",
+     "alt": "Esperanza Reposado"
+    }
+   ],
+   "words": 2
+  },
+  "hormiga-brava": {
+   "slug": "hormiga-brava",
+   "name": "Hormiga Brava",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Hormiga Brava"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Hormiga-Brava.jpg",
+     "alt": "Hormiga Brava"
+    }
+   ],
+   "words": 2
+  },
+  "huxal": {
+   "slug": "huxal",
+   "name": "Huxal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadín"
+   ],
+   "expressions": [
+    "Huxal Espadín"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/01/Espadin.jpg",
+     "alt": "Huxal Espadín"
+    }
+   ],
+   "words": 2
+  },
+  "ilegal": {
+   "slug": "ilegal",
+   "name": "Ilegal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Añejo Special Edition"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Añejo-Special-Edition.jpg",
+     "alt": "Mezcal Añejo Special Edition"
+    }
+   ],
+   "words": 4
+  },
+  "ionico": {
+   "slug": "ionico",
+   "name": "Ionico",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Ionico Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/01/Agave_Angustifolia_V2-PNG-website.png",
+     "alt": "Ionico Espadin"
+    }
+   ],
+   "words": 2
+  },
+  "izo-mezcal": {
+   "slug": "izo-mezcal",
+   "name": "Izo Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Izo Mezcal Cenizo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/10/Joven-42.png",
+     "alt": "Izo Mezcal Cenizo"
+    }
+   ],
+   "words": 3
+  },
+  "izo-spirits": {
+   "slug": "izo-spirits",
+   "name": "Izo Spirits",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Izo Spirits Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/download-2.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6739
+  },
+  "jano-spirits": {
+   "slug": "jano-spirits",
+   "name": "Jano Spirits",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Jano Spirits #2"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/02/DSCF3022.jpg",
+     "alt": "Jano Spirits #2"
+    }
+   ],
+   "words": 3
+  },
+  "juerte": {
+   "slug": "juerte",
+   "name": "Juerte",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Juerte"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Juerte.png",
+     "alt": "Juerte"
+    }
+   ],
+   "words": 1
+  },
+  "bacanora-kilinga": {
+   "slug": "bacanora-kilinga",
+   "name": "Kilinga",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Kilinga Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/download-1.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7022
+  },
+  "kilinga-bacanora": {
+   "slug": "kilinga-bacanora",
+   "name": "Kilinga Bacanora",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Kilinga Bacanora Silvestre"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/03/Kilinga-Silvestre-No-BG.png",
+     "alt": "Kilinga Bacanora Silvestre"
+    }
+   ],
+   "words": 3
+  },
+  "kimo-sabe": {
+   "slug": "kimo-sabe",
+   "name": "Kimo Sabe",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Kimo Sabe Añejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Kimo-Sabe-Añejo.jpg",
+     "alt": "Kimo Sabe Añejo"
+    }
+   ],
+   "words": 3
+  },
+  "koch": {
+   "slug": "koch",
+   "name": "Koch",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Tobasiche"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Koch-Tobasiche.jpg",
+     "alt": "Tobasiche"
+    }
+   ],
+   "words": 1
+  },
+  "kurhikua": {
+   "slug": "kurhikua",
+   "name": "Kurhikua",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Kurhikua Mezcal Joven Cupreata"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Kurhikua-Mezcal-Joven-Cupreata.jpg",
+     "alt": "Kurhikua Mezcal Joven Cupreata"
+    }
+   ],
+   "words": 4
+  },
+  "la-canada": {
+   "slug": "la-canada",
+   "name": "La Cañada Cloud Forest Rum",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All La Cañada Cloud Forest Rum Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/05/83934008_2652420134871640_9055381945919209472_n.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7016
+  },
+  "la-higuera-sotol": {
+   "slug": "la-higuera-sotol",
+   "name": "La Higuera Sotol",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Sotol La Higuera Leiophyllum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Sotol-La-Higuera-Leiophyllum.jpg",
+     "alt": "Sotol La Higuera Leiophyllum"
+    }
+   ],
+   "words": 4
+  },
+  "la-jicarita": {
+   "slug": "la-jicarita",
+   "name": "La Jicarita",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "La Jicarita Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/La-Jicarita-Tepeztate.jpg",
+     "alt": "La Jicarita Tepeztate"
+    }
+   ],
+   "words": 3
+  },
+  "la-leyendas": {
+   "slug": "la-leyendas",
+   "name": "La Leyendas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Leyendas Tequilina Weber"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/03/IMG_9119.jpeg",
+     "alt": "La Leyendas Tequilina Weber"
+    }
+   ],
+   "words": 4
+  },
+  "la-luna-mezcal": {
+   "slug": "la-luna-mezcal",
+   "name": "La Luna Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Luna Chino"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/La-Luna-Chino.jpg",
+     "alt": "La Luna Chino"
+    }
+   ],
+   "words": 3
+  },
+  "la-majadera": {
+   "slug": "la-majadera",
+   "name": "La Majadera",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Majadera Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/08/Screen-Shot-2021-08-16-at-10.38.32-AM.png",
+     "alt": "La Majadera Blanco"
+    }
+   ],
+   "words": 3
+  },
+  "la-medida": {
+   "slug": "la-medida",
+   "name": "La Medida",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadín"
+   ],
+   "expressions": [
+    "La Medida Espadín"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/La-Medida-Espadín.jpg",
+     "alt": "La Medida Espadín"
+    }
+   ],
+   "words": 3
+  },
+  "la-mezcacleta": {
+   "slug": "la-mezcacleta",
+   "name": "La Mezcacleta",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Crápula Ensemble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/La-Mezcacleta-Coyote.jpg",
+     "alt": "Crápula Ensemble"
+    }
+   ],
+   "words": 2
+  },
+  "la-nina-del-mezcal-bacanora": {
+   "slug": "la-nina-del-mezcal-bacanora",
+   "name": "La Niña del Mezcal Bacanora",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Niña del Mezcal Bacanora"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/La-Niña-del-Mezcal-Bacanora.jpg",
+     "alt": "La Niña del Mezcal Bacanora"
+    }
+   ],
+   "words": 5
+  },
+  "la-reina-de-atenguillo": {
+   "slug": "la-reina-de-atenguillo",
+   "name": "La Reina de Atenguillo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Reina de Atenguillo Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/03/lareina.jpg",
+     "alt": "La Reina de Atenguillo Blanco"
+    }
+   ],
+   "words": 5
+  },
+  "la-remilgosa": {
+   "slug": "la-remilgosa",
+   "name": "La Remilgosa",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "La Remilgosa Durango Verde"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/06/VERDE.png",
+     "alt": "La Remilgosa Durango Verde"
+    }
+   ],
+   "words": 4
+  },
+  "la-venenosa": {
+   "slug": "la-venenosa",
+   "name": "La Venenosa",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Venenosa Costa"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Raicilla-Venenosa.jpg",
+     "alt": "La Venenosa Costa"
+    }
+   ],
+   "words": 3
+  },
+  "la-venia": {
+   "slug": "la-venia",
+   "name": "La Venia Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cuishe"
+   ],
+   "expressions": [
+    "La Venia Cuishe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/4a5f852c-b5bf-4a4e-a6d6-f26f471db259.jpg",
+     "alt": "La Venia Cuishe"
+    }
+   ],
+   "words": 3
+  },
+  "lagrimas-de-dolores": {
+   "slug": "lagrimas-de-dolores",
+   "name": "Lágrimas de Dolores",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Cenizo Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Lágrimas-de-Dolores.jpg",
+     "alt": "Cenizo Joven"
+    }
+   ],
+   "words": 2
+  },
+  "lalo-tequila": {
+   "slug": "lalo-tequila",
+   "name": "LALO Tequila",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Lalo Tequila High Proof"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/06/lalo-tequila-high-proof-1.jpg",
+     "alt": "Lalo Tequila High Proof"
+    }
+   ],
+   "words": 4
+  },
+  "lalocura": {
+   "slug": "lalocura",
+   "name": "Lalocura",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cuishe"
+   ],
+   "expressions": [
+    "Lalocura Cuishe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/locura-Cuishe.jpg",
+     "alt": "Lalocura Cuishe"
+    }
+   ],
+   "words": 2
+  },
+  "lamata-spirits": {
+   "slug": "lamata-spirits",
+   "name": "Lamata Spirits",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Familia Torres"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Familia-Torres.jpeg",
+     "alt": "Familia Torres"
+    }
+   ],
+   "words": 2
+  },
+  "las-perlas-de-jalisco": {
+   "slug": "las-perlas-de-jalisco",
+   "name": "Las Perlas de Jalisco",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Las Perlas de Jalisco Raicilla de Costa"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Las-Perlas-de-Jalisco-Raicilla-de-Costa.jpg",
+     "alt": "Las Perlas de Jalisco Raicilla de Costa"
+    }
+   ],
+   "words": 7
+  },
+  "legendario-domingo": {
+   "slug": "legendario-domingo",
+   "name": "Legendario Domingo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Legendario Domingo San Luis Potosi"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/02/domingo-mezcal-san-luis-potosi-1.png",
+     "alt": "Legendario Domingo San Luis Potosi"
+    }
+   ],
+   "words": 5
+  },
+  "leonista": {
+   "slug": "leonista",
+   "name": "Leonista",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Leonista Honey Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Leonista-Reposado-1.jpg",
+     "alt": "Leonista Honey Reposado"
+    }
+   ],
+   "words": 3
+  },
+  "lobos-1707": {
+   "slug": "lobos-1707",
+   "name": "Lobos 1707",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Lobos 1707 Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/lobos-1707-mezcal.jpg",
+     "alt": "Lobos 1707 Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "los-amantes": {
+   "slug": "los-amantes",
+   "name": "Los Amantes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Los Amantes Anejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Los-Amantes-Anejo.jpg",
+     "alt": "Los Amantes Anejo"
+    }
+   ],
+   "words": 3
+  },
+  "los-cuerudos": {
+   "slug": "los-cuerudos",
+   "name": "Los Cuerudos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Los Cuerudos Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Los-Cuerudos-Reposado.jpg",
+     "alt": "Los Cuerudos Reposado"
+    }
+   ],
+   "words": 3
+  },
+  "los-magos": {
+   "slug": "los-magos",
+   "name": "Los Magos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Los Magos Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Los-Magos-Blanco-Sotol.jpg",
+     "alt": "Los Magos Sotol"
+    }
+   ],
+   "words": 3
+  },
+  "los-nahuales": {
+   "slug": "los-nahuales",
+   "name": "Los Nahuales",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Los Nahuales Metodo Antiguo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/09/MetodoProdShot.jpg",
+     "alt": "Los Nahuales Metodo Antiguo"
+    }
+   ],
+   "words": 4
+  },
+  "los-ocotales": {
+   "slug": "los-ocotales",
+   "name": "Los Ocotales",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://selectmyspirits.com/"
+   ],
+   "agaves": [
+    "espadin",
+    "tobala",
+    "ensamble",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Los Ocotales Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/10/download.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6793
+  },
+  "los-vecinos": {
+   "slug": "los-vecinos",
+   "name": "Los Vecinos del Campo",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Los Vecinos del Campo Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/01/IMG_2628.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6737
+  },
+  "lula": {
+   "slug": "lula",
+   "name": "Lula",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Lula Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6661
+  },
+  "machetazo": {
+   "slug": "machetazo",
+   "name": "Machetazo",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Machetazo Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/cetazo-Mezcal-Joven.png",
+     "alt": "Machetazo Joven"
+    }
+   ],
+   "words": 2
+  },
+  "macurichos": {
+   "slug": "macurichos",
+   "name": "Macurichos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Macurichos Espadin Conejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2020/12/00-espadin-conejo.jpg",
+     "alt": "Macurichos Espadin Conejo"
+    }
+   ],
+   "words": 3
+  },
+  "madre-mezcal": {
+   "slug": "madre-mezcal",
+   "name": "Madre Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Madre Mezcal Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Madre-Mezcal-Espadin.jpeg",
+     "alt": "Madre Mezcal Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "maguey-melate": {
+   "slug": "maguey-melate",
+   "name": "Maguey Melate",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobaziche"
+   ],
+   "expressions": [
+    "Melate Lote 1 Tobaziche"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Melate-Lote-1-Tobaziche.jpg",
+     "alt": "Melate Lote 1 Tobaziche"
+    }
+   ],
+   "words": 4
+  },
+  "mal-de-amor": {
+   "slug": "mal-de-amor",
+   "name": "Mal de Amor",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cuishe",
+    "tepeztate"
+   ],
+   "expressions": [
+    "Mal de Amor Cuishe/Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/06/maldeamorcuishetepeztate.jpeg",
+     "alt": "Mal de Amor Cuishe/Tepeztate"
+    }
+   ],
+   "words": 4
+  },
+  "mayalen": {
+   "slug": "mayalen",
+   "name": "Mayalen",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mayalen Borrego"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mayalen-Borrego.jpg",
+     "alt": "Mayalen Borrego"
+    }
+   ],
+   "words": 2
+  },
+  "mazot": {
+   "slug": "mazot",
+   "name": "Mazot",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mazot Bacanora Anisado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/mazot-bacanora-anisado.jpg",
+     "alt": "Mazot Bacanora Anisado"
+    }
+   ],
+   "words": 3
+  },
+  "metl": {
+   "slug": "metl",
+   "name": "Metl",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Blanco Métl Mezcal"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Blanco-Métl-Mezcal.png",
+     "alt": "Blanco Métl Mezcal"
+    }
+   ],
+   "words": 3
+  },
+  "mexcal-amanecer": {
+   "slug": "mexcal-amanecer",
+   "name": "Mexcal Amanecer",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "jabali"
+   ],
+   "expressions": [
+    "Mexcal Amanecer Jabali"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/02/Jabali.jpg",
+     "alt": "Mexcal Amanecer Jabali"
+    }
+   ],
+   "words": 3
+  },
+  "mexicat": {
+   "slug": "mexicat",
+   "name": "Mexicat",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mexicat Ancestral"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/08/Ancestral2.jpg",
+     "alt": "Mexicat Ancestral"
+    }
+   ],
+   "words": 2
+  },
+  "mezcal-buen-viaje": {
+   "slug": "mezcal-buen-viaje",
+   "name": "Mezcal Buen Viaje",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "arroqueño"
+   ],
+   "expressions": [
+    "Mezcal Buen Viaje Arroqueño"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Buen-Viaje-Bicuixe-Espadín.png",
+     "alt": "Mezcal Buen Viaje Arroqueño"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-burrito-fiestero": {
+   "slug": "mezcal-burrito-fiestero",
+   "name": "Mezcal Burrito Fiestero",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Burrito Fiestero Durango"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Burrito-Fiestero-Durango.png",
+     "alt": "Burrito Fiestero Durango"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-carreno": {
+   "slug": "mezcal-carreno",
+   "name": "Mezcal Carreño",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Carreño Ensemble 7"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Mezcal-Carreño-Ensamble-7.jpg",
+     "alt": "Mezcal Carreño Ensemble 7"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-chulele": {
+   "slug": "mezcal-chulele",
+   "name": "Mezcal Chulele",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://canalonce.mx/programas/las-joyas-de-oaxaca"
+   ],
+   "agaves": [
+    "espadin",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Mezcal Chulele Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2025/03/Chulele.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7043
+  },
+  "mezcal-complice": {
+   "slug": "mezcal-complice",
+   "name": "Mezcal Complice",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "ensamble"
+   ],
+   "expressions": [
+    "Mezcal Complice Ensamble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Mezcal-Complice-Ensamble.jpeg",
+     "alt": "Mezcal Complice Ensamble"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-de-leyendas": {
+   "slug": "mezcal-de-leyendas",
+   "name": "Mezcal de Leyendas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal de Leyendas Solar"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/MDL_VINATA_SOLAR-scaled-e1661441468630.jpg",
+     "alt": "Mezcal de Leyendas Solar"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-dixeebe": {
+   "slug": "mezcal-dixeebe",
+   "name": "Mezcal Dixeebe",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Tobala First Edition"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Tobala-First-Edition.jpg",
+     "alt": "Tobala First Edition"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-don-amado": {
+   "slug": "mezcal-don-amado",
+   "name": "Mezcal Don Amado",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cuishe"
+   ],
+   "expressions": [
+    "Mezcal Don Amado Tripón, Barríl &#038; Bicuishe"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Don-Amado-Ensamble-Tripon-Barril-Bicuishe-498x1024-1.png",
+     "alt": "Mezcal Don Amado Tripón, Barríl &#038; Bicuishe"
+    }
+   ],
+   "words": 7
+  },
+  "mezcal-guey": {
+   "slug": "mezcal-guey",
+   "name": "Mezcal Güey",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Güey"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2025/04/guey-product.jpg",
+     "alt": "Mezcal Güey"
+    }
+   ],
+   "words": 2
+  },
+  "mezcal-iba": {
+   "slug": "mezcal-iba",
+   "name": "Mezcal IBA",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Mezcal IBA Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6668
+  },
+  "mezcal-local": {
+   "slug": "mezcal-local",
+   "name": "Mezcal Local",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Local Corazon de Agave"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Local-Corazon-de-Agave.png",
+     "alt": "Local Corazon de Agave"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-los-javis": {
+   "slug": "mezcal-los-javis",
+   "name": "Mezcal Los Javis",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Los Javis Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Los-Javis.jpg",
+     "alt": "Mezcal Los Javis Joven"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-magia-pura": {
+   "slug": "mezcal-magia-pura",
+   "name": "Mezcal Magia Pura",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Magia Sacatoro"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/Magia-Sacatoro-48.jpg",
+     "alt": "Magia Sacatoro"
+    }
+   ],
+   "words": 2
+  },
+  "mezcal-mal-bien": {
+   "slug": "mezcal-mal-bien",
+   "name": "Mezcal Mal Bien",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mal Bien Zacate Limón"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/mal-bien-zacate-limon.jpg",
+     "alt": "Mal Bien Zacate Limón"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-marcavidas": {
+   "slug": "mezcal-marcavidas",
+   "name": "Mezcal Marcavidas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Marcavidas Aphrodisiac"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Marcavidas-Aphrodisiac.jpg",
+     "alt": "Mezcal Marcavidas Aphrodisiac"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-marques-de-jaral-de-berrio": {
+   "slug": "mezcal-marques-de-jaral-de-berrio",
+   "name": "Mezcal Marques de Jaral de Berrio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Jaral de Berrio"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Jaral-de-Berrio.jpg",
+     "alt": "Mezcal Jaral de Berrio"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-meteoro": {
+   "slug": "mezcal-meteoro",
+   "name": "Mezcal Meteoro",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "El Meteoro Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/El-Meteoro-Espadin.jpg",
+     "alt": "El Meteoro Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-mina-real": {
+   "slug": "mezcal-mina-real",
+   "name": "Mezcal Mina Real",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mina Real Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mina-Real-Blanco-e1661441161856.png",
+     "alt": "Mina Real Blanco"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-nacional": {
+   "slug": "mezcal-nacional",
+   "name": "Mezcal Nacional",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Nacional Cupreata"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/01/1943-Cupreata_V2-PNG-website-e1661439436751.png",
+     "alt": "Mezcal Nacional Cupreata"
+    }
+   ],
+   "words": 3
+  },
+  "nuestra-soledad": {
+   "slug": "nuestra-soledad",
+   "name": "Mezcal Nuestra Soledad",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Nuestra Soledad Matatlan"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/01/matatlan-mezcal-nuestra-soledad-ct-2-185x600-1.jpg",
+     "alt": "Nuestra Soledad Matatlan"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-real-de-jalpa": {
+   "slug": "mezcal-real-de-jalpa",
+   "name": "Mezcal Real de Jalpa",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Aztecali Añejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Aztecali-Añejo.jpg",
+     "alt": "Aztecali Añejo"
+    }
+   ],
+   "words": 2
+  },
+  "mezcal-sacrificio": {
+   "slug": "mezcal-sacrificio",
+   "name": "Mezcal Sacrificio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Sacrificio Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/02/mezcal-sacrificio-reposado.jpg",
+     "alt": "Mezcal Sacrificio Reposado"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-torres-mochas": {
+   "slug": "mezcal-torres-mochas",
+   "name": "Mezcal Torres Mochas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Artesanal Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Artesanal-Blanco.jpg",
+     "alt": "Mezcal Artesanal Blanco"
+    }
+   ],
+   "words": 3
+  },
+  "mezcal-tribal": {
+   "slug": "mezcal-tribal",
+   "name": "Mezcal Tribal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Mezcal Tribal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6654
+  },
+  "mezcal-viejo-indecente": {
+   "slug": "mezcal-viejo-indecente",
+   "name": "Mezcal Viejo Indecente",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "Mezcal Viejo Indecente Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Viejo-Indecente-Tepeztate.jpg",
+     "alt": "Mezcal Viejo Indecente Tepeztate"
+    }
+   ],
+   "words": 4
+  },
+  "mezcal-villasuso": {
+   "slug": "mezcal-villasuso",
+   "name": "Mezcal Villasuso",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Villasuso Mezcal Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Villasuso-Mezcal-Joven.jpg",
+     "alt": "Villasuso Mezcal Joven"
+    }
+   ],
+   "words": 3
+  },
+  "mezcalero": {
+   "slug": "mezcalero",
+   "name": "Mezcalero",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "ensamble"
+   ],
+   "expressions": [
+    "San Andres Ensamble"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/San-Andres-Ensamble.jpg",
+     "alt": "San Andres Ensamble"
+    }
+   ],
+   "words": 3
+  },
+  "mezcalosfera": {
+   "slug": "mezcalosfera",
+   "name": "Mezcalosfera",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.mezcaloteca.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Mezcalosfera Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-18.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6959
+  },
+  "mezonte": {
+   "slug": "mezonte",
+   "name": "Mezonte",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "http://www.suroimports.com/mezonte/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Mezonte Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2018/03/IMG_3277.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6763
+  },
+  "miel-de-tierra": {
+   "slug": "miel-de-tierra",
+   "name": "Miel de Tierra",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Miel de Tierra joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/https-www.oldtowntequila.com-miel-de-tierra-joven-mezcal.jpg",
+     "alt": "Miel de Tierra joven"
+    }
+   ],
+   "words": 4
+  },
+  "mijes": {
+   "slug": "mijes",
+   "name": "Mijes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mijes Reposado"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mijes-Reposado-1.jpg",
+     "alt": "Mijes Reposado"
+    }
+   ],
+   "words": 2
+  },
+  "mil-lumbres": {
+   "slug": "mil-lumbres",
+   "name": "Mil Lumbres",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mil Lumbres Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2025/08/89a555a5-cceb-4a06-9533-fb46da453379.jpg",
+     "alt": "Mil Lumbres Sotol"
+    }
+   ],
+   "words": 3
+  },
+  "minamonte": {
+   "slug": "minamonte",
+   "name": "Minamonte Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Minamonte Inaequidens"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Minamonte-Inaequidens.jpg",
+     "alt": "Minamonte Inaequidens"
+    }
+   ],
+   "words": 2
+  },
+  "modestia-aparte": {
+   "slug": "modestia-aparte",
+   "name": "Modestia Aparte",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Modestia Aparte Mezcal"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Modestia-Aparte-Mezcal.png",
+     "alt": "Modestia Aparte Mezcal"
+    }
+   ],
+   "words": 3
+  },
+  "montelobos": {
+   "slug": "montelobos",
+   "name": "Montelobos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Montelobos Mezcal Pechuga"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Montelobos-Mezcal-Pechuga.jpg",
+     "alt": "Montelobos Mezcal Pechuga"
+    }
+   ],
+   "words": 3
+  },
+  "morro-mezcal": {
+   "slug": "morro-mezcal",
+   "name": "Morro Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Morro Mezcal"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Morro-Mezcal.jpg",
+     "alt": "Morro Mezcal"
+    }
+   ],
+   "words": 2
+  },
+  "neta": {
+   "slug": "neta",
+   "name": "Neta Spirits",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepextate"
+   ],
+   "expressions": [
+    "Neta Spirits Tepextate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/01/1-3.jpg",
+     "alt": "Neta Spirits Tepextate"
+    }
+   ],
+   "words": 3
+  },
+  "nixta": {
+   "slug": "nixta",
+   "name": "Nixta",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Nixta Licor de Elote"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Nixta-Licor-de-Elote.jpg",
+     "alt": "Nixta Licor de Elote"
+    }
+   ],
+   "words": 4
+  },
+  "oax-original": {
+   "slug": "oax-original",
+   "name": "OAX Original",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "OAX Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/OAX-Tepeztate.jpg",
+     "alt": "OAX Tepeztate"
+    }
+   ],
+   "words": 2
+  },
+  "ojo-de-tigre": {
+   "slug": "ojo-de-tigre",
+   "name": "Ojo de Tigre",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "espadin",
+    "tobala",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Ojo de Tigre Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/download-1.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6793
+  },
+  "ome": {
+   "slug": "ome",
+   "name": "OME",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Ome Norte"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Ome-Norte.png",
+     "alt": "Ome Norte"
+    }
+   ],
+   "words": 2
+  },
+  "opuntia": {
+   "slug": "opuntia",
+   "name": "Opuntia",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Opuntia Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6661
+  },
+  "origen-raiz": {
+   "slug": "origen-raiz",
+   "name": "Origen Raiz",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://mezcalorigenraiz.com/en/home"
+   ],
+   "agaves": [
+    "cenizo",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Origen Raiz Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-20.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6850
+  },
+  "other": {
+   "slug": "other",
+   "name": "other",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All other Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6647
+  },
+  "pal-alma-mezcal": {
+   "slug": "pal-alma-mezcal",
+   "name": "Pal'alma",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Pal'alma Tobaxiche"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Palalma-Tobaxiche.jpg",
+     "alt": "Pal'alma Tobaxiche"
+    }
+   ],
+   "words": 2
+  },
+  "palomas-mensajeras": {
+   "slug": "palomas-mensajeras",
+   "name": "Palomas Mensajeras",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.mezcalpalomasmensajeras.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Palomas Mensajeras Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/images-1.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6685
+  },
+  "paquera": {
+   "slug": "paquera",
+   "name": "Paquera",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "barril"
+   ],
+   "expressions": [
+    "Paquera Barril"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/01/Barril001.png",
+     "alt": "Paquera Barril"
+    }
+   ],
+   "words": 2
+  },
+  "paranubes": {
+   "slug": "paranubes",
+   "name": "Paranubes",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Paranubes Rum"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2017/07/IMG_6236.jpg",
+     "alt": "Paranubes Rum"
+    }
+   ],
+   "words": 2
+  },
+  "patron": {
+   "slug": "patron",
+   "name": "Patron",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Patron 100"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/06/pdp_patron-100.png",
+     "alt": "Patron 100"
+    }
+   ],
+   "words": 2
+  },
+  "peloton-de-la-muerte": {
+   "slug": "peloton-de-la-muerte",
+   "name": "Peloton de la Muerte",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Peloton de la Muerte Vegan Pechuga"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/01/PDM-Pechuga.jpg",
+     "alt": "Peloton de la Muerte Vegan Pechuga"
+    }
+   ],
+   "words": 6
+  },
+  "pescador-de-suenos": {
+   "slug": "pescador-de-suenos",
+   "name": "Pescador de Sueños",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Pescador de Sueños Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/pescadores_de_suenos_the_claw_mezcal__52211.1588103908.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6920
+  },
+  "pierde-almas": {
+   "slug": "pierde-almas",
+   "name": "Pierde Almas",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Tequilana Weber"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Pierde-Almas-Tequilina-Weber-.jpg",
+     "alt": "Tequilana Weber"
+    }
+   ],
+   "words": 2
+  },
+  "pluma-negra": {
+   "slug": "pluma-negra",
+   "name": "Pluma Negra Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Pluma Negra Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/05/plumanegratobala.png",
+     "alt": "Pluma Negra Tobala"
+    }
+   ],
+   "words": 3
+  },
+  "prolijo-mezcal": {
+   "slug": "prolijo-mezcal",
+   "name": "Prolijo Mezcal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "espadin",
+    "tobala",
+    "tepeztate",
+    "madrecuishe",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Prolijo Mezcal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/04/1-1_orig.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6763
+  },
+  "puntagave": {
+   "slug": "puntagave",
+   "name": "Puntagave",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Puntagave Sotol"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Puntagave-Sotol.jpeg",
+     "alt": "Puntagave Sotol"
+    }
+   ],
+   "words": 2
+  },
+  "quiereme-mucho": {
+   "slug": "quiereme-mucho",
+   "name": "Quiereme Mucho",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Quiereme Mucho Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/download-2.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6716
+  },
+  "quiquiriqui": {
+   "slug": "quiquiriqui",
+   "name": "Quiquiriqui Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "mexicano"
+   ],
+   "expressions": [
+    "Quiquiriqui Mexicano"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/mexicano.png",
+     "alt": "Quiquiriqui Mexicano"
+    }
+   ],
+   "words": 2
+  },
+  "raicilla-venenosa": {
+   "slug": "raicilla-venenosa",
+   "name": "Raicilla Venenosa",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "La Venenosa Tabernas Edición I"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/La-Venenosa-Tabernas-Edición-I.jpg",
+     "alt": "La Venenosa Tabernas Edición I"
+    }
+   ],
+   "words": 5
+  },
+  "rancho-tepua": {
+   "slug": "rancho-tepua",
+   "name": "Rancho Tepua",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.pacificedgesales.com/california/our-brands/rancho-tepua-bacanora-blanco/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Rancho Tepua Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/rancho-tepua.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6804
+  },
+  "rayo-seco": {
+   "slug": "rayo-seco",
+   "name": "Rayo Seco",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Rayo Seco Cenizo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/rayo-seco-cenizo.jpg",
+     "alt": "Rayo Seco Cenizo"
+    }
+   ],
+   "words": 3
+  },
+  "real-minero": {
+   "slug": "real-minero",
+   "name": "Real Minero",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadín"
+   ],
+   "expressions": [
+    "Real Minero Espadín"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Real-Minero-Espadin.jpg",
+     "alt": "Real Minero Espadín"
+    }
+   ],
+   "words": 3
+  },
+  "revel": {
+   "slug": "revel",
+   "name": "Revel",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Revel Avila Añejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Revel-Avila-Añejo.jpg",
+     "alt": "Revel Avila Añejo"
+    }
+   ],
+   "words": 3
+  },
+  "rey-campero": {
+   "slug": "rey-campero",
+   "name": "Rey Campero",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "jabali"
+   ],
+   "expressions": [
+    "Rey Campero Jabali"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2020/09/unnamed-1.jpg",
+     "alt": "Rey Campero Jabali"
+    }
+   ],
+   "words": 3
+  },
+  "rezpiral": {
+   "slug": "rezpiral",
+   "name": "Rezpiral",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Rezpiral Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/rezpirallogo.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6834
+  },
+  "rio-revuelto": {
+   "slug": "rio-revuelto",
+   "name": "Río Revuelto",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Rio Revuelto Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Rio-Revuelto-Espadin.jpg",
+     "alt": "Rio Revuelto Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "royal-vallet": {
+   "slug": "royal-vallet",
+   "name": "Royal Vallet",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Granada-Vallet"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Granada-Vallet.png",
+     "alt": "Granada-Vallet"
+    }
+   ],
+   "words": 1
+  },
+  "sabios-de-lua": {
+   "slug": "sabios-de-lua",
+   "name": "Sabios de Luá",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "mexicano"
+   ],
+   "expressions": [
+    "Sabios de Lua Mexicano Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Sabios-de-Lua-Mexicano-Joven.png",
+     "alt": "Sabios de Lua Mexicano Joven"
+    }
+   ],
+   "words": 5
+  },
+  "sacro-imperio": {
+   "slug": "sacro-imperio",
+   "name": "Sacro Imperio",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Sacro Imperio Mezcal Durangensis (Cenizo)"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Sacro-Imperio-Mezcal-Durangensis-Cenizo.jpg",
+     "alt": "Sacro Imperio Mezcal Durangensis (Cenizo)"
+    }
+   ],
+   "words": 5
+  },
+  "salvadores-70-400": {
+   "slug": "salvadores-70-400",
+   "name": "Salvadores 70 400",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Salvadores Espadin Destilado con Cempasúchil"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Salvadores-Espadín.jpeg",
+     "alt": "Salvadores Espadin Destilado con Cempasúchil"
+    }
+   ],
+   "words": 5
+  },
+  "sangremal": {
+   "slug": "sangremal",
+   "name": "Sangremal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Sangremal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6661
+  },
+  "santa-pedrera": {
+   "slug": "santa-pedrera",
+   "name": "Santa Pedrera",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Mezcal Santa Pedrera"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Mezcal-Santa-Pedrera.jpg",
+     "alt": "Mezcal Santa Pedrera"
+    }
+   ],
+   "words": 3
+  },
+  "santo-cuviso": {
+   "slug": "santo-cuviso",
+   "name": "Santo Cuviso",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Santo Cuviso Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/10/Santo-Cuviso-Blanco.png",
+     "alt": "Santo Cuviso Blanco"
+    }
+   ],
+   "words": 3
+  },
+  "santo-pecado": {
+   "slug": "santo-pecado",
+   "name": "Santo Pecado",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Santo Pecado A. Pacifica"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Santo-Pecado-A.-Pacifica.png",
+     "alt": "Santo Pecado A. Pacifica"
+    }
+   ],
+   "words": 4
+  },
+  "scorpion": {
+   "slug": "scorpion",
+   "name": "Scorpion",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Scorpion Espadin Agave Silver"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Espadin-Agave-Silver.jpg",
+     "alt": "Scorpion Espadin Agave Silver"
+    }
+   ],
+   "words": 4
+  },
+  "se-busca": {
+   "slug": "se-busca",
+   "name": "Se Busca",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Se Busca Anejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Se-Busca-Anejo.jpg",
+     "alt": "Se Busca Anejo"
+    }
+   ],
+   "words": 3
+  },
+  "siembra-metl": {
+   "slug": "siembra-metl",
+   "name": "Siembra Metl",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.siembraspirits.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "help show consumers the power of small batch agave spirits",
+    "All Siembra Metl Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/07/images-e1656711883146.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6799
+  },
+  "sierra-norte-whiskey": {
+   "slug": "sierra-norte-whiskey",
+   "name": "Sierra Norte Whiskey",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Sierra Norte White Corn Whiskey"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Sierra-Norte-White-Corn-Whiskey.png",
+     "alt": "Sierra Norte White Corn Whiskey"
+    }
+   ],
+   "words": 5
+  },
+  "sierra-sonora": {
+   "slug": "sierra-sonora",
+   "name": "Sierra Sonora",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Sierra Sonora Prickly Pear"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2023/06/Sierra-Sonora.jpg",
+     "alt": "Sierra Sonora Prickly Pear"
+    }
+   ],
+   "words": 4
+  },
+  "siete-misterios": {
+   "slug": "siete-misterios",
+   "name": "Siete Misterios",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tobala"
+   ],
+   "expressions": [
+    "Siete Misterios Tobala"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Siete-Misterios-Tobala.jpeg",
+     "alt": "Siete Misterios Tobala"
+    }
+   ],
+   "words": 3
+  },
+  "sombra": {
+   "slug": "sombra",
+   "name": "Sombra",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Sombra Blanco"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Sombra-Blanco.jpg",
+     "alt": "Sombra Blanco"
+    }
+   ],
+   "words": 2
+  },
+  "sotol-coyote": {
+   "slug": "sotol-coyote",
+   "name": "Sotol Coyote",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "coyote"
+   ],
+   "expressions": [
+    "Sotol Coyote Durango"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Sotol-Coyote-Durango.jpg",
+     "alt": "Sotol Coyote Durango"
+    }
+   ],
+   "words": 3
+  },
+  "sotol-hacienda-de-chihuahua": {
+   "slug": "sotol-hacienda-de-chihuahua",
+   "name": "Sotol Hacienda de Chihuahua",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Hacienda de Chihuahua Plata"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Hacienda-de-Chihuahua-Plata.jpg",
+     "alt": "Hacienda de Chihuahua Plata"
+    }
+   ],
+   "words": 4
+  },
+  "sotoleros": {
+   "slug": "sotoleros",
+   "name": "Sotoleros",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "lechuguilla",
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "Sotoleros",
+    "All Sotoleros Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/download.jpg",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6814
+  },
+  "susto": {
+   "slug": "susto",
+   "name": "SUSTO",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Susto Joven Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/02/SUSTO-Bottle-Front1.jpg",
+     "alt": "Susto Joven Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "tepozan": {
+   "slug": "tepozan",
+   "name": "Tepozán",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Tepozán Anejo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/02/Anejo-Front-1_IG.jpg",
+     "alt": "Tepozán Anejo"
+    }
+   ],
+   "words": 2
+  },
+  "tequila-ocho": {
+   "slug": "tequila-ocho",
+   "name": "Tequila Ocho",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Tequila Ocho Plata"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/03/2.png",
+     "alt": "Tequila Ocho Plata"
+    }
+   ],
+   "words": 3
+  },
+  "the-lost-explorer-mezcal": {
+   "slug": "the-lost-explorer-mezcal",
+   "name": "The Lost Explorer Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "salmiana"
+   ],
+   "expressions": [
+    "The Lost Explorer Salmiana"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/The-Lost-Explorer-Salmiana.jpeg",
+     "alt": "The Lost Explorer Salmiana"
+    }
+   ],
+   "words": 4
+  },
+  "the-producer": {
+   "slug": "the-producer",
+   "name": "The Producer",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "The Producer Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/The-Producer-Tepeztate.webp",
+     "alt": "The Producer Tepeztate"
+    }
+   ],
+   "words": 3
+  },
+  "tileno-mezcal": {
+   "slug": "tileno-mezcal",
+   "name": "Tileño Mezcal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepextate"
+   ],
+   "expressions": [
+    "Tileno Mezcal - Tepextate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/01/Tepextate-Front.png",
+     "alt": "Tileno Mezcal - Tepextate"
+    }
+   ],
+   "words": 4
+  },
+  "tio-pesca": {
+   "slug": "tio-pesca",
+   "name": "Tio Pesca",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "coyote"
+   ],
+   "expressions": [
+    "Tio Pesca Coyote"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Tio-Pesca-Coyote-scaled.jpg",
+     "alt": "Tio Pesca Coyote"
+    }
+   ],
+   "words": 3
+  },
+  "tlamati-spirits": {
+   "slug": "tlamati-spirits",
+   "name": "Tlamati Spirits",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Tlamati Papalometl"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/09/papalometl-tlamati-2-scaled-1.jpg",
+     "alt": "Tlamati Papalometl"
+    }
+   ],
+   "words": 2
+  },
+  "tomas-artesanal": {
+   "slug": "tomas-artesanal",
+   "name": "Tomas Artesanal",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "espadin"
+   ],
+   "expressions": [
+    "Tomas Artesanal Espadin"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2025/02/MILDLY-SMOKY-MEZCAL.png",
+     "alt": "Tomas Artesanal Espadin"
+    }
+   ],
+   "words": 3
+  },
+  "tosba": {
+   "slug": "tosba",
+   "name": "Tosba",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cenizo"
+   ],
+   "expressions": [
+    "Tosba Cenizo"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Tosba-Cenizo.jpg",
+     "alt": "Tosba Cenizo"
+    }
+   ],
+   "words": 2
+  },
+  "tr3s-tiempos": {
+   "slug": "tr3s-tiempos",
+   "name": "Tr3s Tiempos",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "tepeztate"
+   ],
+   "expressions": [
+    "Tr3s Tiempos Tepeztate"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2024/07/tr3s-tiempo-tepeztate.jpg",
+     "alt": "Tr3s Tiempos Tepeztate"
+    }
+   ],
+   "words": 3
+  },
+  "tradicion-chagoya": {
+   "slug": "tradicion-chagoya",
+   "name": "Tradicion Chagoya",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Donají Joven Olla de Barro"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Donají-Joven-Olla-de-Barro.jpg",
+     "alt": "Donají Joven Olla de Barro"
+    }
+   ],
+   "words": 5
+  },
+  "tres-tiempos": {
+   "slug": "tres-tiempos",
+   "name": "Tres Tiempos",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/welcome-oaxacalifornia"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Tres Tiempos Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/06/Brand-Logos-22.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 7134
+  },
+  "vago": {
+   "slug": "vago",
+   "name": "Vago",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [
+    "cuishe"
+   ],
+   "expressions": [
+    "Cuishe Hijos de Aquilino"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Cuishe-Hijos-de-Aquilino.png",
+     "alt": "Cuishe Hijos de Aquilino"
+    }
+   ],
+   "words": 4
+  },
+  "valle-oaxaca": {
+   "slug": "valle-oaxaca",
+   "name": "Valle Oaxaca",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Valle Oaxaca Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6654
+  },
+  "ventura-spirits": {
+   "slug": "ventura-spirits",
+   "name": "Ventura Spirits",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Ventura Spirits A. Tequilana"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2022/08/Yolo_Launch2_1080x.jpeg",
+     "alt": "Ventura Spirits A. Tequilana"
+    }
+   ],
+   "words": 4
+  },
+  "versus": {
+   "slug": "versus",
+   "name": "Versus",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Versus Chiles y Mieles"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2020/09/Captura-de-pantalla-2020-09-23-a-las-13.43.59.png",
+     "alt": "Versus Chiles y Mieles"
+    }
+   ],
+   "words": 4
+  },
+  "vicio": {
+   "slug": "vicio",
+   "name": "Vicio",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "https://www.canva.com/design/DAF6KIh-vdY/jt8Mv6iHJgXWp5nWmEyw8w/view?utm_content=DAF6KIh-vdY&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=editor"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Vicio Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6647
+  },
+  "wahaka": {
+   "slug": "wahaka",
+   "name": "Wahaka",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Wahaka Ensemble en Barro"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Wahaka-Ensemble-en-Barro.png",
+     "alt": "Wahaka Ensemble en Barro"
+    }
+   ],
+   "words": 4
+  },
+  "xicala": {
+   "slug": "xicala",
+   "name": "Xicala",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Xicala Joven"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Xicala-Joven.png",
+     "alt": "Xicala Joven"
+    }
+   ],
+   "words": 2
+  },
+  "yola": {
+   "slug": "yola",
+   "name": "Yola",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "Yola Mezcal 1971"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/Yola-Mezcal-1971.png",
+     "alt": "Yola Mezcal 1971"
+    }
+   ],
+   "words": 3
+  },
+  "yoowe": {
+   "slug": "yoowe",
+   "name": "YooWe",
+   "website": null,
+   "otherLinks": [],
+   "agaves": [],
+   "expressions": [
+    "YooWe Bacanora"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/YooWe-Bacanora.jpg",
+     "alt": "YooWe Bacanora"
+    }
+   ],
+   "words": 2
+  },
+  "yuu-baal": {
+   "slug": "yuu-baal",
+   "name": "Yuu Baal",
+   "website": "https://mezcalistas.shop/",
+   "otherLinks": [
+    "https://mezcalistas.shop/",
+    "https://mezcalistas.shop/",
+    "http://www.mezcalyuubaal.com/"
+   ],
+   "agaves": [
+    "verde"
+   ],
+   "expressions": [
+    "Mezcal Math",
+    "Mezcal Math",
+    "Mezcal Math",
+    "All Yuu Baal Brand Mezcals",
+    "Join the Newsletter",
+    "Footer",
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "images": [
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2019/02/1-B_W-WEB-MEDIA-RESOLUTION-e1549142190588.jpg",
+     "alt": "Mezcalistas"
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2021/11/yuubaal-e1655252771583.png",
+     "alt": ""
+    },
+    {
+     "src": "https://www.mezcalistas.com/wp-content/uploads/2026/02/Donate-pop-up-image.png",
+     "alt": ""
+    }
+   ],
+   "words": 6802
+  }
+ }
+}

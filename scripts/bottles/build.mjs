@@ -286,8 +286,8 @@ export function buildBottles(raw, table, previous = [], lex) {
     const pic = MANIFEST[b.id];
     const rule = pic && IMAGES.tiers?.[pic.tier];
     if (rule?.show) {
-      b.image = `/bottles/${b.id}.webp`; b.imageSource = pic.page ?? pic.src; b.imageTier = pic.tier;
-      b.imageCreditOverride = rule.credit === "producer" ? b.producer : rule.credit === "host" ? hostName(pic.host) : rule.credit;
+      b.image = `${IMAGES.baseUrl ?? "/bottles"}/${b.id}.webp`; b.imageSource = pic.page ?? pic.src; b.imageTier = pic.tier;
+      b.imageCreditOverride = rule.credit === "producer" ? b.producer : rule.credit === "host" ? hostName((() => { try { return new URL(pic.page).host; } catch { return pic.host; } })()) : rule.credit;
     }
     if (st === "removed") { b.image = null; b.imageSource = null; }
     b.imageCredit = b.image ? (st === "own" ? "Mezcalómano" : IMAGES.producers?.[b.producer]?.credit ?? b.imageCreditOverride ?? b.producer) : null;
@@ -312,6 +312,35 @@ export function mezcalistasFor(name) {
   const want = bare(name);
   const hit = MZ.find((s) => bare(s.replace(/-/g, " ")) === want);
   return hit ? `https://www.mezcalistas.com/brand/${hit}/` : null;
+}
+
+const MZ_PAGES = fs.existsSync(path.join(DATA, "mezcalistas-pages.json")) ? JSON.parse(fs.readFileSync(path.join(DATA, "mezcalistas-pages.json"), "utf8")).brands : {};
+const JUNK = /mezcal math|newsletter|footer|brand mezcals|^all |shop|cart|menu|search|subscribe|related|share|comment|leave a/i;
+const SOCIAL_SITE = /mezcalistas\.shop|facebook|instagram/i;
+const squash = (n) => bare(n).replace(/ /g, "");
+const NUM = { "5": "cinco", "3": "tres", "8": "ocho", "7": "siete", "400": "cuatrocientos" };
+
+/** Mezcalistas brands none of our shop listings matched: known to the community, not on the shelves we read. */
+export function knownBrands(producers) {
+  const numWords = (x) => x.replace(/^(\d+)/, (d) => NUM[d] ?? d);
+  const have = producers.flatMap((p) => [squash(p.name), numWords(squash(p.name))]);
+  const linked = new Set(producers.map((p) => p.mezcalistas?.match(/brand\/([^/]+)/)?.[1]).filter(Boolean));
+  const out = [];
+  for (const [slug, b] of Object.entries(MZ_PAGES)) {
+    if (b.failure || linked.has(slug)) continue;
+    // Not agave spirits: rum, whiskey, tequila and sotol (a different plant), and Mezcalistas' catch-all page.
+    if (/\b(rum|whiskey|tequila|sotol|other)\b/i.test(`${b.name} ${slug.replace(/-/g, " ")}`)) continue;
+    const n = squash(slug.replace(/^mezcal-|-mezcal$/g, "").replace(/-/g, " "));
+    const alt = n.replace(/^(\d+)/, (d) => NUM[d] ?? d);
+    if (have.some((h) => h === n || h === alt || (n.length >= 6 && (h.includes(n) || n.includes(h)) && Math.min(h.length, n.length) >= 6))) continue;
+    out.push({
+      slug: toSlug(b.name).replace(/_/g, "-"), name: b.name, agaves: [], bottles: 0, knownBrand: true,
+      website: b.website && !SOCIAL_SITE.test(b.website) ? b.website : null,
+      expressions: [...new Set(b.expressions.filter((e) => e && !JUNK.test(e) && e.length < 70))].slice(0, 12),
+      mezcalistas: `https://www.mezcalistas.com/brand/${slug}/`,
+    });
+  }
+  return out;
 }
 
 export function producersOf(bottles) {
@@ -351,7 +380,8 @@ function main() {
     }).filter((c) => !seen.has(c.producer) && seen.add(c.producer));
   }
   const { bottles, unplaced, skipped, skippedSample } = buildBottles(raw, table, previous, lex);
-  const producers = producersOf(bottles);
+  const sold = producersOf(bottles);
+  const producers = [...sold, ...knownBrands(sold)].sort((a, c) => a.name.localeCompare(c.name));
   const perAgave = {};
   for (const s of table.species) perAgave[s.slug] = { bottles: 0, producers: new Set(), inUs: 0, notInUs: 0 };
   for (const b of bottles) for (const a of b.agaves) {
