@@ -121,10 +121,15 @@ export type LatestInstagram = {
 
 /** The newest Instagram snapshot (whatever its date) and the one before it, for the dashboard panel. */
 export async function latestInstagram(): Promise<LatestInstagram | null> {
+  return latestSnapshot("instagram");
+}
+
+/** The newest account level snapshot of a social source and the one before it. */
+export async function latestSnapshot(source: string): Promise<LatestInstagram | null> {
   const { data } = await serviceClient()
     .from("metrics_daily")
     .select("day, metric, value")
-    .eq("source", "instagram")
+    .eq("source", source)
     .eq("dimension", "")
     .order("day", { ascending: false })
     .limit(200);
@@ -137,6 +142,7 @@ export async function latestInstagram(): Promise<LatestInstagram | null> {
 
 export type PostCard = {
   shortcode: string;
+  url: string;
   title: string;
   alt: string;
   thumb: string | null;
@@ -145,26 +151,26 @@ export type PostCard = {
   change: number | null;
   likes: number | null;
   comments: number | null;
+  shares: number | null;
 };
 
-/** Every known post with its newest view count (and the change since the snapshot before), most viewed first. */
-export async function postCards(): Promise<{ day: string | null; cards: PostCard[] }> {
+type PostMeta = { title: string | null; alt: string | null; thumb: string | null; postedOn: string | null; url: string | null };
+
+/** Newest per post figures for a source, with the view change since the snapshot before, most viewed first. */
+async function cardsFor(
+  source: string,
+  meta: Map<string, PostMeta>,
+  fallback: { title: string; alt: string; url: (id: string) => string }
+): Promise<{ day: string | null; cards: PostCard[] }> {
   const db = serviceClient();
-  const likeQuery = (metric: string) =>
-    db.from("metrics_daily").select("dimension, value").eq("source", "instagram").eq("metric", metric).order("day", { ascending: false }).limit(600);
-  const [posts, views, likesRes, commentsRes] = await Promise.all([
-    db.from("instagram_posts").select("shortcode, title, alt, thumb, posted_on"),
-    db
-      .from("metrics_daily")
-      .select("day, dimension, value")
-      .eq("source", "instagram")
-      .eq("metric", "post_views")
-      .order("day", { ascending: false })
-      .limit(600),
-    likeQuery("post_likes"),
-    likeQuery("post_comments"),
+  const metricQuery = (metric: string) =>
+    db.from("metrics_daily").select("day, dimension, value").eq("source", source).eq("metric", metric).order("day", { ascending: false }).limit(1000);
+  const [views, likesRes, commentsRes, sharesRes] = await Promise.all([
+    metricQuery("post_views"),
+    metricQuery("post_likes"),
+    metricQuery("post_comments"),
+    metricQuery("post_shares"),
   ]);
-  const meta = new Map((posts.data ?? []).map((p) => [p.shortcode as string, p]));
   const latest = new Map<string, { day: string; value: number }>();
   const before = new Map<string, number>();
   for (const r of (views.data ?? []) as { day: string; dimension: string; value: number }[]) {
@@ -179,23 +185,50 @@ export async function postCards(): Promise<{ day: string | null; cards: PostCard
   };
   const likes = newest(likesRes.data as { dimension: string; value: number }[] | null);
   const comments = newest(commentsRes.data as { dimension: string; value: number }[] | null);
+  const shares = newest(sharesRes.data as { dimension: string; value: number }[] | null);
   const keys = new Set([...meta.keys(), ...latest.keys()]);
   const cards = [...keys].map((k) => {
     const m = meta.get(k);
     const v = latest.get(k);
     return {
       shortcode: k,
-      title: (m?.title as string) || "New post",
-      alt: (m?.alt as string) || "Instagram post",
-      thumb: (m?.thumb as string) ?? null,
-      postedOn: (m?.posted_on as string) ?? null,
+      url: m?.url || fallback.url(k),
+      title: m?.title || fallback.title,
+      alt: m?.alt || m?.title || fallback.alt,
+      thumb: m?.thumb ?? null,
+      postedOn: m?.postedOn ?? null,
       views: v?.value ?? 0,
       change: v && before.has(k) ? v.value - (before.get(k) as number) : null,
       likes: likes.get(k) ?? null,
       comments: comments.get(k) ?? null,
+      shares: shares.get(k) ?? null,
     };
   });
   cards.sort((a, b) => b.views - a.views);
   const day = [...latest.values()].map((x) => x.day).sort().pop() ?? null;
   return { day, cards };
+}
+
+/** Every known Instagram post with its newest figures, most viewed first. */
+export async function postCards(): Promise<{ day: string | null; cards: PostCard[] }> {
+  const { data } = await serviceClient().from("instagram_posts").select("shortcode, title, alt, thumb, posted_on");
+  const meta = new Map<string, PostMeta>(
+    (data ?? []).map((p) => [
+      p.shortcode as string,
+      { title: p.title as string, alt: p.alt as string, thumb: p.thumb as string, postedOn: p.posted_on as string, url: null },
+    ])
+  );
+  return cardsFor("instagram", meta, { title: "New post", alt: "Instagram post", url: (k) => `https://www.instagram.com/p/${k}/` });
+}
+
+/** Every known TikTok video with its newest figures, most viewed first. */
+export async function tiktokCards(): Promise<{ day: string | null; cards: PostCard[] }> {
+  const { data } = await serviceClient().from("tiktok_videos").select("id, title, thumb, posted_on, share_url");
+  const meta = new Map<string, PostMeta>(
+    (data ?? []).map((v) => [
+      v.id as string,
+      { title: v.title as string, alt: null, thumb: v.thumb as string, postedOn: v.posted_on as string, url: v.share_url as string },
+    ])
+  );
+  return cardsFor("tiktok", meta, { title: "TikTok video", alt: "TikTok video cover", url: (k) => `https://www.tiktok.com/@mezcalomano/video/${k}` });
 }

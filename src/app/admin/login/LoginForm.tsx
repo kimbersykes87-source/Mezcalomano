@@ -48,7 +48,7 @@ export default function LoginForm({ siteKey, next = "/" }: { siteKey: string; ne
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (data.ok) {
-        window.location.href = next === "/instagram" ? "/admin/instagram" : "/admin";
+        window.location.href = next === "/instagram" ? "/admin/instagram" : next === "/api/tiktok/connect" ? "/api/tiktok/connect" : "/admin";
         return;
       }
       setMsg(data.error ?? "Could not log in.");

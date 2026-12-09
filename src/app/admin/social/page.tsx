@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { buildSummary, latestRuns, SITE, type Period } from "@/lib/admin/summary";
-import { latestInstagram, postCards } from "@/lib/admin/instagram-manual";
+import { latestInstagram, latestSnapshot, postCards, tiktokCards } from "@/lib/admin/instagram-manual";
 import { isCumulative, periodKey as readPeriod, periodRange, longDay } from "@/lib/admin/period";
 import SocialView, { type SocialData, type Stat } from "./SocialView";
 
@@ -10,29 +10,42 @@ export const metadata = { title: "Social Media" };
 
 const LEVELS = new Set(["followers", "following", "posts"]);
 
-function stat(cur: Period, prev: Period, key: string, label: string, help: string, metrics: string[]): Stat {
-  const metric = metrics.find((m) => cur.value("instagram", m) !== null) ?? metrics[0];
+const TT_LEVELS = new Set(["followers", "following", "likes_total", "videos", "total_video_views"]);
+
+function stat(cur: Period, prev: Period, key: string, label: string, help: string, metrics: string[], source = "instagram"): Stat {
+  const metric = metrics.find((m) => cur.value(source, m) !== null) ?? metrics[0];
+  const levels = source === "tiktok" ? TT_LEVELS : LEVELS;
   return {
     key,
     label,
-    value: cur.value("instagram", metric),
-    previous: prev.value("instagram", metric),
-    kind: (LEVELS.has(metric) ? "level" : "flow") as Stat["kind"],
+    value: cur.value(source, metric),
+    previous: prev.value(source, metric),
+    kind: (levels.has(metric) ? "level" : "flow") as Stat["kind"],
     help,
   };
 }
+
+const londonTime = (iso: string) => new Date(iso).toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short" });
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   await requireAdmin("/social");
   const { p } = await searchParams;
   const key = readPeriod(p);
   const { from, to } = periodRange(key);
-  const [summary, runs, ig, posts] = await Promise.all([buildSummary(from, to, { compare: !isCumulative(key) }), latestRuns(), latestInstagram(), postCards()]);
+  const [summary, runs, ig, posts, tt, videos] = await Promise.all([
+    buildSummary(from, to, { compare: !isCumulative(key) }),
+    latestRuns(),
+    latestInstagram(),
+    postCards(),
+    latestSnapshot("tiktok"),
+    tiktokCards(),
+  ]);
   const cur = summary.current;
   const prev = summary.previous;
   const run = runs.find((r) => r.source === "instagram");
   const followers = summary.headlines.find((h) => h.key === "ig_followers");
-  const tiktok = summary.headlines.find((h) => h.key === "tt_followers");
+  const ttRun = runs.find((r) => r.source === "tiktok");
+  const ttNotConnected = !tt && (!ttRun || /not connected yet/i.test(ttRun.detail ?? ""));
 
   const audience: Stat[] = [
     {
@@ -67,7 +80,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     rangeText: `${longDay(from)} to ${longDay(to)} (London time).${key === "week" ? "" : " Includes today so far."}`,
     instagram: {
       ok: run ? run.ok : ig ? true : null,
-      lastRun: run ? new Date(run.ran_at).toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "medium", timeStyle: "short" }) : null,
+      lastRun: run ? londonTime(run.ran_at) : null,
       figuresDay: ig?.day ?? null,
       tokenDays: ig?.values.token_days_left ?? null,
       detail: run?.detail ?? null,
@@ -84,7 +97,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     ],
     posts: posts.cards,
     socialVisits,
-    tiktokFollowers: tiktok?.value ?? null,
+    tiktok: {
+      status: {
+        ok: ttNotConnected ? null : ttRun ? ttRun.ok : tt ? true : null,
+        lastRun: ttRun && !ttNotConnected ? londonTime(ttRun.ran_at) : null,
+        figuresDay: tt?.day ?? null,
+        tokenDays: tt?.values.token_days_left ?? null,
+        detail: ttRun?.detail ?? null,
+      },
+      connected: !ttNotConnected,
+      stats: [
+        stat(cur, prev, "tt_followers", "Followers", "People following @mezcalomano", ["followers"], "tiktok"),
+        stat(cur, prev, "tt_views", "Video views", "All views of the latest 100 videos", ["total_video_views"], "tiktok"),
+        stat(cur, prev, "tt_likes", "Likes", "All likes on the account", ["likes_total"], "tiktok"),
+        stat(cur, prev, "tt_videos", "Videos", "Videos on the profile", ["videos"], "tiktok"),
+        stat(cur, prev, "tt_following", "Following", "Accounts we follow", ["following"], "tiktok"),
+      ].filter((s) => s.value !== null),
+      videos: videos.cards,
+    },
   };
 
   return <SocialView data={data} />;

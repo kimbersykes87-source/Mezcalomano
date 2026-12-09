@@ -1,11 +1,13 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
+import { isLoggedIn } from "@/lib/admin/auth";
 import { TT_REDIRECT_PATH, TT_SCOPES } from "@/lib/metrics/tiktok";
 
-/** One-time (and re-connect) link: sends the account owner to TikTok's consent screen. */
+/** One-time (and yearly re-connect) link: sends the account owner to TikTok's consent screen. Logged-in admin only. */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  if (!(await isLoggedIn())) return NextResponse.redirect(new URL("/admin/login?next=/api/tiktok/connect", request.url));
   const key = process.env.TIKTOK_CLIENT_KEY?.trim();
   if (!key) return new NextResponse("TikTok is not configured (TIKTOK_CLIENT_KEY missing).", { status: 500 });
 
