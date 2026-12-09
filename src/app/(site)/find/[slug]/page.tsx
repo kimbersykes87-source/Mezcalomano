@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fetchAllSpecies } from "@/lib/species-list-server";
-import { speciesDirectorySlug } from "@/lib/slug";
+import { agaveInfo } from "@/lib/agave-info-server";
+import { AgaveChips } from "@/components/AgaveCard";
 import { SITE_URL } from "@/lib/site-seo";
-import { SPECIES_GROUPS, getPublicVenues, venuesLayerOn, type PublicVenue } from "@/lib/venues-public";
+import { getPublicVenues, venuesLayerOn, type PublicVenue } from "@/lib/venues-public";
 import {
   chainKey, checkedLine, cityKey, fmtMiles, hasOnlineShop, hostOf, miles, placeLine, typeLabel,
 } from "@/lib/venues-shared";
@@ -31,10 +31,10 @@ async function resolve(slug: string): Promise<Found | null> {
   return null;
 }
 
-async function agaveNames(): Promise<Record<string, { name: string; page: boolean }>> {
-  const out: Record<string, { name: string; page: boolean }> = {};
-  for (const s of await fetchAllSpecies()) out[speciesDirectorySlug(s)] = { name: s.common_name, page: true };
-  for (const [k, g] of Object.entries(SPECIES_GROUPS)) out[k] = { name: g.name, page: false };
+/** How many places in the whole list name each agave (the agave card's "At N places"). */
+function countAll(all: PublicVenue[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const v of all) for (const s of v.species) out[s] = (out[s] ?? 0) + 1;
   return out;
 }
 
@@ -66,13 +66,10 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
   if (!venuesLayerOn() && !preview) notFound();
   const f = await resolve(slug);
   if (!f) notFound();
-  const names = await agaveNames();
+  const names = await agaveInfo();
+  const counts = countAll(f.all);
   const q = preview ? "preview=venues" : "";
   const withQ = (path: string, extra = "") => { const s = [extra, q].filter(Boolean).join("&"); return s ? `${path}?${s}` : path; };
-  const chip = (s: string) => {
-    const n = names[s]?.name ?? s.replace(/_/g, " ");
-    return <li key={s}>{names[s]?.page ? <Link className="f-sp" href={`/directory/${s}`}>{n}</Link> : <span className="f-sp">{n}</span>}</li>;
-  };
 
   if (f.kind === "place") {
     const v = f.venue;
@@ -98,7 +95,7 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
             <Link className="fp-btn" href={withQ("/find", `venue=${encodeURIComponent(v.slug)}`)}>See it on the map</Link>
           </div>
           <h2 className="f-dh">Agaves on their {v.type === "store" ? "shelf" : "menu"}</h2>
-          <ul className="f-species">{v.species.map(chip)}</ul>
+          <AgaveChips species={v.species} info={names} counts={counts} preview={preview} />
           <p className="f-checked">{checkedLine(v)}</p>
           {v.tier === "website" ? <p className="f-tier">Confirmed from their own website.</p> : null}
           {hasOnlineShop(v) ? <p className="f-onlineshop"><ParcelIcon size={14} /> Takes orders on their website. Ask them about delivery to your state.</p> : null}
@@ -142,9 +139,7 @@ export default async function FindSlugPage({ params, searchParams }: Params) {
         <p className="fp-meta">{f.venues.length} {f.venues.length === 1 ? "place lists" : "bars, restaurants and shops list"} agaves other than espadín on their own menu or shelf.</p>
         <div className="fp-actions"><Link className="f-directions" href={withQ("/find", `in=${encodeURIComponent(f.key)}`)}>Open the map</Link></div>
         <h2 className="f-dh">Most listed here</h2>
-        <ul className="f-species">{top.map(([s, n]) => (
-          <li key={s}>{names[s]?.page ? <Link className="f-sp" href={`/directory/${s}`}>{names[s].name} <b className="f-spn">{n}</b></Link> : <span className="f-sp">{names[s]?.name ?? s} <b className="f-spn">{n}</b></span>}</li>
-        ))}</ul>
+        <AgaveChips species={top.map(([s]) => s)} info={names} counts={counts} preview={preview} showCounts={Object.fromEntries(top)} />
         <h2 className="f-dh">Places</h2>
         <ul className="fp-list fp-cards">
           {sorted.map((v) => (

@@ -68,7 +68,8 @@ export function checkedLine(v: Pick<PublicVenue, "checked" | "type"> & { tier?: 
 export const hasOnlineShop = (v: Pick<PublicVenue, "type" | "onlineShop">) => v.type === "store" && v.onlineShop !== false;
 
 /** An agave as Find it near you shows it: its deck name, card image and one line about it. */
-export type AgaveInfo = { name: string; img: string | null; line: string | null; page: boolean };
+/** What the map and place pages show for an agave: deck name, card image, nickname and the deck's three tasting words. */
+export type AgaveInfo = { name: string; img: string | null; nickname: string | null; taste: string[]; page: boolean };
 
 /** Saved places: kept in this browser only (localStorage), shared by the map and the place pages. */
 export const SAVED_KEY = "mz-find-saved";

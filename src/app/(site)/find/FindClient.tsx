@@ -11,6 +11,7 @@ import {
   placeLine, typeLabel, hasOnlineShop, readSaved, writeSaved, type AgaveInfo, type Point,
 } from "@/lib/venues-shared";
 import { ParcelIcon } from "@/components/VisitOrderIcons";
+import { AgaveCard } from "@/components/AgaveCard";
 
 /*
  * "Find it near you", map first.
@@ -33,6 +34,29 @@ const OLIVE = "#84866D";
 const DARK = "#272926";
 const PAGE = 40;
 const NEAR_MI = 10;
+/** Map pins: the logomark in a disc, yellow for bars and restaurants, charcoal ringed in yellow for shops. The key and
+ * the list use the same two files, so all three always match. */
+const PIN = { bar: "/assets/find/pin-bar.svg", shop: "/assets/find/pin-shop.svg" };
+const PIN_PX = 28;
+/** Phones: height of a place card reduced to its title, so the map shows above it. */
+const CARD_MIN = 168;
+
+/** Draw an SVG pin into pixels the map can use (some browsers cannot hand SVG to the map directly). */
+function rasterPin(src: string, px: number, ratio: number): Promise<ImageData> {
+  return new Promise((resolve, reject) => {
+    const img = new Image(px * ratio, px * ratio);
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = px * ratio;
+      const ctx = c.getContext("2d");
+      if (!ctx) { reject(new Error("no canvas")); return; }
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      resolve(ctx.getImageData(0, 0, c.width, c.height));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
 
 const inBox = (b: Box, p: Point) => p.lat >= b.s && p.lat <= b.n && p.lng >= b.w && p.lng <= b.e;
 const boxOf = (pts: Point[], padMi = 1): Box => {
@@ -76,6 +100,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   const [mapReady, setMapReady] = useState(false);
   const [apple, setApple] = useState(false);
   const [agaveCard, setAgaveCard] = useState<string | null>(null);
+  // Phones: an open place card can be reduced to its title so the map shows (pin taps, "See it on the map", map taps).
+  const [cardMin, setCardMin] = useState(false);
   const [agaveQuery, setAgaveQuery] = useState("");
   const [agaveSort, setAgaveSort] = useState<"az" | "rare">("az");
   const [saved, setSaved] = useState<string[]>([]);
@@ -112,7 +138,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     const t = p.get("type");
     if (t === "drink" || t === "buy") setKind(t);
     const v = p.get("venue");
-    if (v) setSelected(v);
+    // Arriving from "See it on the map": the card starts reduced so the map is what you see.
+    if (v) { setSelected(v); setCardMin(true); }
     const near = p.get("in");
     if (near && !v) pendingIn.current = near;
     setApple(isAppleDevice());
@@ -142,24 +169,34 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     });
   }
 
-  function openVenue(slug: string, fly = true) {
+  function openVenue(slug: string, fly = true, min = false) {
     if (isMobile && appRef.current) {
       const top = appRef.current.getBoundingClientRect().top + window.scrollY;
       if (window.scrollY < top - 2) window.scrollTo({ top, behavior: "smooth" });
     }
     if (slug !== selected) window.history.pushState({ venue: slug }, "", urlFor(slug));
     setSelected(slug);
+    setCardMin(min);
     if (isMobile && snap === "peek") setSnap("half");
     const v = venues?.find((x) => x.slug === slug);
     const map = mapRef.current;
     // An offset, not padding: easeTo keeps padding on the camera, and it would add to the next fitBounds.
     // On phones the place card is about to cover the lower 64%: keep the pin in the gap above it.
-    const dy = isMobile ? (128 - (Math.round(appH * 0.64) + 16)) / 2 : 0;
+    const dy = isMobile ? (128 - ((min ? CARD_MIN : Math.round(appH * 0.64)) + 16)) / 2 : 0;
     if (fly && v && map) map.easeTo({ center: [v.lng, v.lat], zoom: Math.max(map.getZoom(), 14), duration: 600, offset: [0, dy] });
   }
   function closeVenue() {
     if (window.history.state?.venue) window.history.back();
     else { window.history.replaceState(null, "", urlFor(null)); setSelected(null); }
+    // Back to the map: the list comes back small, so the map stays in view.
+    setCardMin(false);
+    if (isMobile) setSnap("peek");
+  }
+  // A tap on the map itself (not a pin), or a drag: close what is open over it and shrink the card or list.
+  function backToMap() {
+    setAgaveCard(null); setAgaveOpen(false); setSuggestOpen(false);
+    if (!isMobile) return;
+    if (selected) setCardMin(true); else setSnap("peek");
   }
 
   // A new search, "Search this area" or "Use my location" replaces an open place with the list of results.
@@ -197,8 +234,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   // Phones: the search bar floats over the top of the map (about 120px), the list or place card covers the bottom.
   // With a place open, its card can cover up to 64% of the screen, so the pin sits in the gap above it.
   const mapPadding = useCallback(() => (isMobile
-    ? { top: 128, left: 24, right: 24, bottom: selected ? Math.round(appH * 0.64) + 16 : Math.min(sheetH, snapH.half) + 16 }
-    : 48), [isMobile, sheetH, snapH, selected, appH]);
+    ? { top: 128, left: 24, right: 24, bottom: selected ? (cardMin ? CARD_MIN : Math.round(appH * 0.64)) + 16 : Math.min(sheetH, snapH.half) + 16 }
+    : 48), [isMobile, sheetH, snapH, selected, appH, cardMin]);
 
   function onDragStart(e: React.PointerEvent) {
     dragRef.current = { y: e.clientY, h: sheetH };
@@ -367,7 +404,14 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       mapRef.current = map;
       map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
       // Map credits are a text line under the list (required by OpenStreetMap and OpenFreeMap), not an (i) on the map.
-      map.on("load", () => {
+      map.on("load", async () => {
+        try {
+          const ratio = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+          const [bar, shop] = await Promise.all([rasterPin(PIN.bar, PIN_PX, ratio), rasterPin(PIN.shop, PIN_PX, ratio)]);
+          map.addImage("pin-bar", bar, { pixelRatio: ratio });
+          map.addImage("pin-shop", shop, { pixelRatio: ratio });
+        } catch { /* the circles below still show if the pins cannot load */ }
+        const pins = map.hasImage("pin-bar") && map.hasImage("pin-shop");
         const set = (id: string, prop: string, val: unknown) => { if (map.getLayer(id)) map.setPaintProperty(id, prop as never, val as never); };
         set("background", "background-color", DARK);
         set("water", "fill-color", "#1F211E");
@@ -380,16 +424,26 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
           layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": "#FFFFFF" } });
         map.addLayer({ id: "venue-hover", type: "circle", source: "venues", filter: ["==", ["get", "slug"], ""],
           paint: { "circle-radius": 12, "circle-color": "rgba(223,183,37,0.25)" } });
-        map.addLayer({ id: "venue-points", type: "circle", source: "venues", filter: ["!", ["has", "point_count"]],
-          paint: { "circle-radius": 7, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW],
-            "circle-stroke-color": ["case", ["==", ["get", "store"], 1], YELLOW, DARK], "circle-stroke-width": ["case", ["==", ["get", "store"], 1], 3, 2] } });
+        // The selected place: a white halo under its pin, and the pin drawn larger on top.
         map.addLayer({ id: "venue-selected", type: "circle", source: "venues", filter: ["==", ["get", "slug"], ""],
-          paint: { "circle-radius": 11, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 3 } });
+          paint: { "circle-radius": pins ? 22 : 11, "circle-color": pins ? "rgba(255,255,255,0.9)" : ["case", ["==", ["get", "store"], 1], DARK, YELLOW], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": pins ? 0 : 3 } });
+        if (pins) {
+          map.addLayer({ id: "venue-points", type: "symbol", source: "venues", filter: ["!", ["has", "point_count"]],
+            layout: { "icon-image": ["case", ["==", ["get", "store"], 1], "pin-shop", "pin-bar"], "icon-allow-overlap": true, "icon-ignore-placement": true } });
+        } else {
+          map.addLayer({ id: "venue-points", type: "circle", source: "venues", filter: ["!", ["has", "point_count"]],
+            paint: { "circle-radius": 7, "circle-color": ["case", ["==", ["get", "store"], 1], DARK, YELLOW],
+              "circle-stroke-color": ["case", ["==", ["get", "store"], 1], YELLOW, DARK], "circle-stroke-width": ["case", ["==", ["get", "store"], 1], 3, 2] } });
+        }
+        if (pins) {
+          map.addLayer({ id: "venue-selected-pin", type: "symbol", source: "venues", filter: ["==", ["get", "slug"], ""],
+            layout: { "icon-image": ["case", ["==", ["get", "store"], 1], "pin-shop", "pin-bar"], "icon-size": 1.35, "icon-allow-overlap": true, "icon-ignore-placement": true } });
+        }
         map.addLayer({ id: "venue-labels", type: "symbol", source: "venues", minzoom: 13.5, filter: ["!", ["has", "point_count"]],
-          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9, "text-optional": true },
+          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, pins ? 1.5 : 1.1], "text-anchor": "top", "text-max-width": 9, "text-optional": true },
           paint: { "text-color": "#E6E4DA", "text-halo-color": DARK, "text-halo-width": 1.5 } });
         map.addLayer({ id: "venue-selected-label", type: "symbol", source: "venues", filter: ["==", ["get", "slug"], ""],
-          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.3], "text-anchor": "top", "text-allow-overlap": true },
+          layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, pins ? 1.9 : 1.3], "text-anchor": "top", "text-allow-overlap": true },
           paint: { "text-color": "#FFFFFF", "text-halo-color": DARK, "text-halo-width": 2 } });
         map.addLayer({ id: "me-halo", type: "circle", source: "me", paint: { "circle-radius": 16, "circle-color": "rgba(255,255,255,0.18)" } });
         map.addLayer({ id: "me-dot", type: "circle", source: "me", paint: { "circle-radius": 7, "circle-color": "#FFFFFF", "circle-stroke-color": DARK, "circle-stroke-width": 2 } });
@@ -399,7 +453,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
           const zoom = await (map.getSource("venues") as maplibregl.GeoJSONSource).getClusterExpansionZoom(f.properties?.cluster_id);
           map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
         });
-        map.on("click", "venue-points", (e) => { const s = e.features?.[0]?.properties?.slug as string | undefined; if (s) openVenueRef.current(s, false); });
+        // A pin opens the place with its card reduced, so the map stays in view; tap the card for the rest.
+        map.on("click", "venue-points", (e) => { const s = e.features?.[0]?.properties?.slug as string | undefined; if (s) openVenueRef.current(s, false, true); });
+        map.on("click", (e) => {
+          if (map.queryRenderedFeatures(e.point, { layers: ["venue-points", "clusters"] }).length) return;
+          backToMapRef.current();
+        });
+        map.on("dragstart", () => backToMapRef.current());
         for (const id of ["clusters", "venue-points"]) {
           map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
           map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
@@ -414,6 +474,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }, []);
   const openVenueRef = useRef(openVenue);
   openVenueRef.current = openVenue;
+  const backToMapRef = useRef(backToMap);
+  backToMapRef.current = backToMap;
 
   // Points on the map follow the filters (not the area: the map shows everything around).
   const geojson = useMemo<GeoJSON.FeatureCollection>(() => ({
@@ -434,6 +496,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     if (!mapReady || !map) return;
     map.setFilter("venue-selected", ["==", ["get", "slug"], selected ?? ""]);
     map.setFilter("venue-selected-label", ["==", ["get", "slug"], selected ?? ""]);
+    if (map.getLayer("venue-selected-pin")) map.setFilter("venue-selected-pin", ["==", ["get", "slug"], selected ?? ""]);
     map.setFilter("venue-hover", ["==", ["get", "slug"], hovered ?? ""]);
   }, [selected, hovered, mapReady]);
 
@@ -586,7 +649,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
                     onMouseEnter={() => setHovered(v.slug)} onMouseLeave={() => setHovered(null)}>
                     <button type="button" className="f-row" onClick={() => openVenue(v.slug)} onFocus={() => setHovered(v.slug)} onBlur={() => setHovered(null)}>
                       <span className="f-rtop">
-                        <i className={`f-dot ${v.type === "store" ? "ring" : ""}`} aria-hidden="true" />
+                        {/* eslint-disable-next-line @next/next/no-img-element -- the same pin as on the map */}
+                        <img className="f-pin" src={v.type === "store" ? PIN.shop : PIN.bar} alt="" width={16} height={16} />
                         <span className="f-rname">{v.name}</span>
                         {d != null ? <span className="f-rdist">{fmtMiles(d)}</span> : null}
                       </span>
@@ -714,26 +778,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       ) : null}
 
       {agaveCard ? (
-        <div className="f-agave f-acard" role="dialog" aria-label={nameOf(agaveCard)} onClick={(e) => e.target === e.currentTarget && setAgaveCard(null)}>
-          <div className="f-agave-in">
-            <div className="f-agave-head">
-              <b>{nameOf(agaveCard)}</b>
-              <button type="button" onClick={() => setAgaveCard(null)} aria-label="Close">×</button>
-            </div>
-            <div className="f-acard-body">
-              {/* eslint-disable-next-line @next/next/no-img-element -- one deck card */}
-              {info[agaveCard]?.img ? <img src={info[agaveCard]!.img!} alt="" /> : null}
-              <div>
-                {info[agaveCard]?.line ? <p>{info[agaveCard]!.line}</p> : null}
-                <p className="f-acount">{(speciesCount[agaveCard] ?? 0) <= RARE_MAX ? "Only " : "At "}<b>{speciesCount[agaveCard] ?? 0}</b> {speciesCount[agaveCard] === 1 ? "place" : "places"} in the US</p>
-              </div>
-            </div>
-            <div className="f-acard-actions">
-              <button type="button" className="f-directions" onClick={() => { const k = agaveCard; setAgaveCard(null); setSelected(null); setSpecies(k); }}>Show only {nameOf(agaveCard)}</button>
-              {info[agaveCard]?.page ? <Link className="f-acard-read" href={`/directory/${agaveCard}`}>Read about it <Arrow /></Link> : null}
-            </div>
-          </div>
-        </div>
+        <AgaveCard slug={agaveCard} info={info} count={speciesCount[agaveCard] ?? 0} onClose={() => setAgaveCard(null)}
+          primary={{ label: `Show only ${nameOf(agaveCard)}`, onClick: () => { const k = agaveCard; setAgaveCard(null); setSelected(null); setCardMin(false); setSpecies(k); } }} />
       ) : null}
 
       <section className="f-app" ref={appRef} aria-label="Places">
@@ -741,12 +787,14 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
         <div className="f-mapbox">
           <div className="f-map" ref={mapEl} aria-hidden="true" />
           <p className="f-legend" aria-hidden="true">
-            <span><i className="f-dot" /> Bar or restaurant</span>
-            <span><i className="f-dot ring" /> Shop</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- the same pins as on the map */}
+            <span><img className="f-pin" src={PIN.bar} alt="" width={18} height={18} /> Bar or restaurant</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- the same pins as on the map */}
+            <span><img className="f-pin" src={PIN.shop} alt="" width={18} height={18} /> Shop</span>
           </p>
         </div>
         <aside
-          className={`f-panel ${dragH != null ? "dragging" : ""} ${isMobile && sel ? "card" : ""}`}
+          className={`f-panel ${dragH != null ? "dragging" : ""} ${isMobile && sel ? "card" : ""} ${isMobile && sel && cardMin ? "min" : ""}`}
           style={isMobile && !sel ? { height: sheetH } : undefined}
           aria-label={sel ? sel.name : "Places list"}
         >
@@ -764,6 +812,9 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
             </div>
           ) : null}
           {sel ? detail : list}
+          {isMobile && sel && cardMin ? (
+            <button type="button" className="f-cardopen" onClick={() => setCardMin(false)} aria-label={`Show details for ${sel.name}`} />
+          ) : null}
         </aside>
       </section>
     </div>
