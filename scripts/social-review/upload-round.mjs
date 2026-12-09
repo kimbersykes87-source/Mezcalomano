@@ -102,7 +102,9 @@ function put(key, file, contentType) {
     console.log(`  would upload ${path.basename(file)} -> ${MEDIA}/${key}`);
     return;
   }
-  const r = spawnSync("wrangler", ["r2", "object", "put", `${bucket}/${key}`, "--file", file, "--content-type", contentType, "--remote"], {
+  // On Windows the call goes through cmd (shell: true), which splits unquoted paths at spaces (e.g. "G:\Shared drives").
+  const fileArg = process.platform === "win32" ? `"${file}"` : file;
+  const r = spawnSync("wrangler", ["r2", "object", "put", `${bucket}/${key}`, "--file", fileArg, "--content-type", contentType, "--remote"], {
     stdio: ["ignore", "ignore", "inherit"],
     shell: process.platform === "win32",
   });
