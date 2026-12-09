@@ -32,7 +32,7 @@ const MANIFEST = fs.existsSync(path.join(DATA, "image-manifest.json")) ? JSON.pa
 const hostName = (h) => String(h).replace(/^www\./, "").replace(/\.(com|net|org|co|io|mx)$/, "");
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 5;
+const ALGO = 6;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -231,6 +231,8 @@ export function buildBottles(raw, table, previous = [], lex) {
     if (!agaves.length && /\bbacanora\b/.test(fold(`${row.title} ${row.type}`))) { agaves = ["pacifica"]; agavesFrom = "bacanora rule"; }
     if (!isBottle(row, agaves)) { skipped++; if (skippedSample.length < 400 && skipped % 6 === 0) skippedSample.push(`${row.host} | ${row.title}`); continue; }
     if (!producer) { unplaced.push({ host: row.host, vendor: row.vendor, title: row.title, why: "producer" }); continue; }
+    const ens = !agaves.length && config.ensambleAgaves?.[producer];
+    if (Array.isArray(ens) && /\bensamble\b/.test(fold(row.title))) { agaves = [...ens].sort(); agavesFrom = "producer ensamble (confirmed)"; }
     const dflt = !agaves.length && config.defaultAgaves?.[producer];
     if (Array.isArray(dflt) && (dflt.length > 1 ? !/\bpechuga\b/.test(fold(row.title)) : !/\b(pechuga|ensamble|ensemble|blend|destilado con|criollo|silvestre)\b/.test(fold(row.title)))) {
       agaves = [...dflt].sort(); agavesFrom = "producer default (to confirm)";
