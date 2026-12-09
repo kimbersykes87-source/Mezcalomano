@@ -894,6 +894,9 @@ select.s-intl-in option{background:#2F322F;color:#FFFFFF}
 .f-legend span{display:inline-flex;align-items:center;gap:6px}
 .f-dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:#DFB725}
 .f-dot.ring{background:transparent;border:3px solid #DFB725}
+/* The same pin files as the map, so the key and the list always match it. */
+.f-pin{flex:none;display:inline-block;width:18px;height:18px}
+.f-rtop .f-pin{width:16px;height:16px;margin-top:3px}
 .f-panel{order:1;display:flex;flex-direction:column;min-height:0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);overflow:hidden}
 .f-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid rgba(255,255,255,.10)}
 .f-summary{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
@@ -982,6 +985,12 @@ button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 .f-acard-body{display:flex;gap:16px;padding:4px 20px 8px}
 .f-acard-body img{flex:none;width:96px;height:auto;border-radius:8px}
 .f-acard-body p{font-size:15px;color:#E6E4DA}
+.f-anick{font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB!important}
+.f-ataste-h{margin-top:10px;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB!important}
+.f-ataste{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
+.f-ataste li{display:inline-flex;align-items:baseline;gap:6px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:16px;font-weight:300}
+.f-ataste li b{font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#DFB725}
+.f-anote{margin-top:8px;font-size:13px!important;color:#B9B8B0!important}
 .f-acount{margin-top:10px;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB!important}
 .f-acount b,.f-spn{font-size:17px;font-weight:700;font-stretch:75%;color:#B86744}
 .f-spn{font-size:15px;margin-left:2px}
@@ -1017,6 +1026,12 @@ button.f-sp.sm{background:none;color:#FFFFFF;font-family:inherit;cursor:pointer}
 /* An open place is a card floating over the map, not the list sheet. */
 .f-panel.card{left:8px;right:8px;bottom:8px;height:auto;max-height:64%;border-radius:16px;border-bottom:1px solid rgba(255,255,255,.14);overflow-y:auto;overscroll-behavior:contain}
 .f-panel.card .f-detail{padding-top:12px}
+/* Reduced to its title (pin tap, "See it on the map", a tap on the map): the map shows; a tap anywhere opens it. */
+.f-panel.card.min{max-height:168px;overflow:hidden;transition:max-height .25s ease}
+.f-panel.card.min .f-back{display:none}
+.f-panel.card.min::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.36)}
+.f-panel.card.min .f-detail{padding-top:22px;overflow:hidden}
+.f-cardopen{position:absolute;inset:0;z-index:2;width:100%;border:0;background:transparent;cursor:pointer}
 /* The newsletter band in the footer is dropped under the map on phones. */
 body:has(.f-root) .s-news{display:none}
 .f-panel{position:absolute;left:0;right:0;bottom:0;z-index:10;border-radius:16px 16px 0 0;background:#272926;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transition:height .25s ease}

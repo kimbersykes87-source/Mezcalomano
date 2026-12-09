@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchAllSpecies } from "@/lib/species-list-server";
-import { speciesDirectorySlug } from "@/lib/slug";
-import { SPECIES_GROUPS, venuesLayerOn } from "@/lib/venues-public";
-import { resolveMatrixImagePathForCommonName } from "@/lib/matrix-card-urls-server";
-import type { AgaveInfo } from "@/lib/venues-shared";
+import { venuesLayerOn } from "@/lib/venues-public";
+import { agaveInfo } from "@/lib/agave-info-server";
 import FindClient from "./FindClient";
 
 // DRAFT title and description, pending Siona's sign-off.
@@ -27,22 +24,8 @@ export default async function FindPage({ searchParams }: PageProps) {
   // Behind the NEXT_PUBLIC_VENUES_LAYER switch: until it is on, only /find?preview=venues opens the page.
   if (!venuesLayerOn() && !preview) notFound();
 
-  const species = await fetchAllSpecies();
-  // Each agave's deck name, card image and one line, for the agave picker and the agave card on the map.
-  const info: Record<string, AgaveInfo> = {};
-  const firstSentence = (t: string | null | undefined) => {
-    const m = (t ?? "").trim().match(/^.{20,160}?[.!?](\s|$)/);
-    return m ? m[0].trim() : null;
-  };
-  for (const s of species) {
-    info[speciesDirectorySlug(s)] = {
-      name: s.common_name,
-      img: resolveMatrixImagePathForCommonName(s.common_name) ?? s.image_url ?? null,
-      line: firstSentence(s.description),
-      page: true,
-    };
-  }
-  for (const [key, g] of Object.entries(SPECIES_GROUPS)) info[key] = { name: g.name, img: null, line: null, page: false };
+  // Each agave's deck name, card image and tasting words, for the agave picker and the agave card on the map.
+  const info = await agaveInfo();
   const raw = params.agave ?? params.species;
   const initialSpecies = typeof raw === "string" ? raw : "";
 
