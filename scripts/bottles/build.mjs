@@ -32,7 +32,7 @@ const MANIFEST = fs.existsSync(path.join(DATA, "image-manifest.json")) ? JSON.pa
 const hostName = (h) => String(h).replace(/^www\./, "").replace(/\.(com|net|org|co|io|mx)$/, "");
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 6;
+const ALGO = 7;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -61,7 +61,7 @@ export function cleanTitle(title) {
 // Shop spellings the shared matcher does not know.
 const MISSPELT = [[/\btepexate\b/g, "tepextate"], [/\btepeztae\b/g, "tepeztate"], [/\blechugilla\b/g, "lechuguilla"], [/\bespandin\b|\bespadine\b|\bspadin\b/g, "espadin"],
   [/\bchuparossa\b|\bchuparosa\b/g, "chuparrosa"], [/\bpapalome\b|\bpapalometl\b/g, "papalote"], [/\btorala\b|\btobola\b|\btobalaa\b/g, "tobala"], [/\barroquen[io]\b/g, "arroqueno"],
-  [/\bmadre ?cuis[eh]?\b/g, "madrecuishe"], [/\btobasich[ei]?\b/g, "tobasiche"], [/\bjabalin?\b/g, "jabali"]];
+  [/\bmadre ?cuis[eh]?\b/g, "madrecuishe"], [/\btobasich[ei]?\b/g, "tobasiche"], [/\bjabalin?\b/g, "jabali"], [/\bciushe\b|\bcushe\b|\bcuishi\b/g, "cuishe"]];
 
 const NOT_A_BOTTLE = /\b(tee|t ?shirt|shirt|hoodie|sweatshirt|bandana|hat|cap|gorra|tote|bag|glass|glasses|glassware|copita|copitas|jicara|jicaras|veladora|candle|sticker|poster|book|libro|apron|socks|pin|gift card|tarjeta|class|tasting|cata|event|ticket|tour|alojamiento|experience|subscription|club|membership|sampler|combo|pack|bundle|kit|flight|package|paquete|gin|vodka|rum|ron|whisky|whiskey|bourbon|scotch|brandy|cognac|wine|vino|rose|riesling|pet nat|petnat|ancestrale|sparkling|champagne|beer|cerveza|ale|ipa|lager|sour|seltzer|soda|cocktail|cocktails|margarita|paloma|negroni|rtd|mixer|mixers|syrup|jarabe|nectar|bitters|salt|sal|sauce|salsa|liqueur|licor|non alcoholic|na|zero proof|infusion|can|cans|canned|desert water|collection|rebate|dice)\b/;
 const SPIRIT_WORD = /\b(mezcal|mezcales|mescal|raicilla|bacanora|destilado|destilados|agave spirit|agave spirits|maguey|comiteco|tuxca)\b/;

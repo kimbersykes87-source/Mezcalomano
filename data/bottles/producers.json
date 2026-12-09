@@ -343,7 +343,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 3,
+   "bottles": 4,
    "website": null,
    "mezcalistas": null
   },
@@ -555,9 +555,12 @@
    "slug": "antidoto",
    "name": "Antidoto",
    "agaves": [
-    "tepextate"
+    "cuishe",
+    "espadin",
+    "tepextate",
+    "tobala"
    ],
-   "bottles": 1,
+   "bottles": 5,
    "website": null,
    "mezcalistas": null
   },
@@ -644,10 +647,9 @@
    "slug": "armando-rodriguez",
    "name": "Armando Rodriguez",
    "agaves": [
-    "arroqueno",
-    "tepextate"
+    "arroqueno"
    ],
-   "bottles": 2,
+   "bottles": 1,
    "website": null,
    "mezcalistas": null
   },
@@ -1307,16 +1309,6 @@
    "mezcalistas": null
   },
   {
-   "slug": "casa-lumbre--ojo-de-tigre",
-   "name": "Casa Lumbre - Ojo de Tigre",
-   "agaves": [
-    "lumbre"
-   ],
-   "bottles": 1,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
    "slug": "casa-maestri",
    "name": "Casa Maestri",
    "agaves": [
@@ -1429,7 +1421,7 @@
     "mexicano",
     "tobala"
    ],
-   "bottles": 8,
+   "bottles": 9,
    "website": null,
    "mezcalistas": null
   },
@@ -1830,6 +1822,20 @@
    "mezcalistas": null
   },
   {
+   "slug": "colores-de-oaxaca",
+   "name": "Colores de Oaxaca",
+   "agaves": [],
+   "bottles": 0,
+   "knownBrand": true,
+   "website": null,
+   "expressions": [
+    "FOLLOW ALONG",
+    "Mezcalistas",
+    "Support Mezcalistas!"
+   ],
+   "mezcalistas": "https://www.mezcalistas.com/brand/colores-de-oaxaca/"
+  },
+  {
    "slug": "colteca",
    "name": "Colteca",
    "agaves": [],
@@ -1934,10 +1940,8 @@
   {
    "slug": "cortijo",
    "name": "Cortijo",
-   "agaves": [
-    "espadin"
-   ],
-   "bottles": 2,
+   "agaves": [],
+   "bottles": 1,
    "website": "https://mezcalelcortijo.com",
    "mezcalistas": null
   },
@@ -2158,7 +2162,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 6,
+   "bottles": 7,
    "website": null,
    "mezcalistas": null
   },
@@ -2427,7 +2431,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 26,
+   "bottles": 25,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/mezcal-dixeebe/"
   },
@@ -2853,26 +2857,9 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 24,
+   "bottles": 27,
    "website": "https://elbuhomezcal.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/el-buho-mezcal/"
-  },
-  {
-   "slug": "el-buho-especial",
-   "name": "El Buho Especial",
-   "agaves": [
-    "arroqueno",
-    "cuishe",
-    "espadin",
-    "jabali",
-    "mexicano",
-    "pulquero",
-    "tepextate",
-    "tobala"
-   ],
-   "bottles": 21,
-   "website": null,
-   "mezcalistas": null
   },
   {
    "slug": "el-caballero-mayor",
@@ -2978,7 +2965,7 @@
     "tobala",
     "tobaziche"
    ],
-   "bottles": 68,
+   "bottles": 69,
    "website": "https://casacortes.mx",
    "mezcalistas": "https://www.mezcalistas.com/brand/el-jolgorio/"
   },
@@ -3861,6 +3848,16 @@
    "mezcalistas": null
   },
   {
+   "slug": "granja",
+   "name": "Granja",
+   "agaves": [
+    "espadin"
+   ],
+   "bottles": 1,
+   "website": null,
+   "mezcalistas": null
+  },
+  {
    "slug": "granja-nomada",
    "name": "Granja Nomada",
    "agaves": [
@@ -4255,7 +4252,7 @@
    "agaves": [
     "espadin"
    ],
-   "bottles": 13,
+   "bottles": 12,
    "website": "https://shop.ilegalmezcal.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/ilegal/"
   },
@@ -4840,6 +4837,16 @@
    "mezcalistas": null
   },
   {
+   "slug": "lagrimas",
+   "name": "Lagrimas",
+   "agaves": [
+    "cenizo"
+   ],
+   "bottles": 1,
+   "website": null,
+   "mezcalistas": null
+  },
+  {
    "slug": "lagrimas-de-dolores",
    "name": "Lágrimas de Dolores",
    "agaves": [
@@ -4876,7 +4883,7 @@
     "tobala",
     "tobaziche"
    ],
-   "bottles": 32,
+   "bottles": 31,
    "website": "https://mezcallalocura.com",
    "mezcalistas": "https://www.mezcalistas.com/brand/lalocura/"
   },
@@ -5305,7 +5312,7 @@
     "espadin",
     "tobala"
    ],
-   "bottles": 6,
+   "bottles": 5,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/los-vecinos/"
   },
@@ -5476,7 +5483,7 @@
     "espadin",
     "tobaziche"
    ],
-   "bottles": 20,
+   "bottles": 21,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/madre-mezcal/"
   },
@@ -5846,17 +5853,6 @@
    "mezcalistas": null
   },
   {
-   "slug": "matra-tobala-espadin",
-   "name": "Matra Tobala Espadin",
-   "agaves": [
-    "espadin",
-    "tobala"
-   ],
-   "bottles": 1,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
    "slug": "mauthia",
    "name": "Mauthia",
    "agaves": [
@@ -6047,16 +6043,6 @@
    "mezcalistas": "https://www.mezcalistas.com/brand/mexicat/"
   },
   {
-   "slug": "mexxo",
-   "name": "Mexxo",
-   "agaves": [
-    "espadin"
-   ],
-   "bottles": 1,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
    "slug": "mexxo-x",
    "name": "Mexxo X",
    "agaves": [],
@@ -6075,16 +6061,6 @@
     "Mezcal Buen Viaje Arroqueño"
    ],
    "mezcalistas": "https://www.mezcalistas.com/brand/mezcal-buen-viaje/"
-  },
-  {
-   "slug": "mezcal-colores",
-   "name": "Mezcal Colores",
-   "agaves": [
-    "jabali"
-   ],
-   "bottles": 1,
-   "website": "https://mezcalcolores.com",
-   "mezcalistas": null
   },
   {
    "slug": "mezcal-marcavidas",
@@ -6137,7 +6113,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 53,
+   "bottles": 51,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/vago/"
   },
@@ -6402,19 +6378,6 @@
    "mezcalistas": "https://www.mezcalistas.com/brand/minamonte/"
   },
   {
-   "slug": "missing-link",
-   "name": "Missing Link",
-   "agaves": [
-    "cuishe",
-    "espadin",
-    "tepextate",
-    "tobala"
-   ],
-   "bottles": 4,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
    "slug": "mission-cielo",
    "name": "Mission Cielo",
    "agaves": [
@@ -6662,16 +6625,6 @@
    "mezcalistas": "https://www.mezcalistas.com/brand/neta/"
   },
   {
-   "slug": "ninos-viejos",
-   "name": "Ninos Viejos",
-   "agaves": [
-    "madrecuixe"
-   ],
-   "bottles": 1,
-   "website": null,
-   "mezcalistas": null
-  },
-  {
    "slug": "nixta",
    "name": "Nixta",
    "agaves": [],
@@ -6829,9 +6782,10 @@
    "name": "Ojo de Tigre",
    "agaves": [
     "espadin",
+    "lumbre",
     "tobala"
    ],
-   "bottles": 4,
+   "bottles": 5,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/ojo-de-tigre/"
   },
@@ -6976,7 +6930,7 @@
     "espadin",
     "madrecuixe"
    ],
-   "bottles": 8,
+   "bottles": 7,
    "website": null,
    "mezcalistas": null
   },
@@ -7809,7 +7763,7 @@
     "tepextate",
     "tobala"
    ],
-   "bottles": 44,
+   "bottles": 45,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/rey-campero/"
   },
@@ -8973,7 +8927,7 @@
     "tobala",
     "warash"
    ],
-   "bottles": 11,
+   "bottles": 12,
    "website": null,
    "mezcalistas": "https://www.mezcalistas.com/brand/tosba/"
   },
@@ -9376,7 +9330,9 @@
   {
    "slug": "vivo-clandestino",
    "name": "Vivo Clandestino",
-   "agaves": [],
+   "agaves": [
+    "espadin"
+   ],
    "bottles": 2,
    "website": null,
    "mezcalistas": null
