@@ -44,7 +44,7 @@
   {
     "slug": "tobala",
     "question": "Where does Tobalá grow?",
-    "answer": "Tobalá grows in Oaxaca, Puebla and Veracruz, Mexico. Main region: Central Oaxaca, southern Puebla and west-central Veracruz dry forests (Tehuacán-Cuicatlán and adjacent). Habitat: semi arid highlands on rocky slopes and cliffs. Elevation: about 1,300 to 2,400 m (4,300 to 7,900 ft).",
+    "answer": "Tobalá grows in Oaxaca, Puebla, Guerrero and Veracruz, Mexico. Main region: southern Mexico highlands, from Oaxaca, Puebla and Guerrero to west-central Veracruz (Tehuacán-Cuicatlán and nearby). Habitat: semi arid highlands on rocky slopes and cliffs. Elevation: about 1,300 to 2,400 m (4,300 to 7,900 ft).",
     "approved": true
   },
   {
@@ -404,7 +404,7 @@
   {
     "slug": "sierra_negra",
     "question": "Where does Sierra Negra grow?",
-    "answer": "Sierra Negra grows in Oaxaca, Mexico. Main region: Valles Centrales (Tlacolula), Oaxaca. Habitat: arid to semi arid scrub and open woodland plus disturbed ground. Elevation: about 1,600 to 2,400 m (5,200 to 7,900 ft).",
+    "answer": "Sierra Negra grows in Oaxaca and Puebla, Mexico. Main region: Valles Centrales of Oaxaca (Tlacolula) and nearby Puebla. Habitat: arid to semi arid scrub and open woodland plus disturbed ground. Elevation: about 1,600 to 2,400 m (5,200 to 7,900 ft).",
     "approved": true
   },
   {
@@ -542,7 +542,7 @@
   {
     "slug": "papalote",
     "question": "Where does Papalote grow?",
-    "answer": "Papalote grows in Michoacán and Guerrero, Mexico. Main region: Río Balsas basin. Habitat: rocky slopes in oak forest and tropical dry forest. Elevation: about 1,200 to 1,800 m (3,900 to 5,900 ft).",
+    "answer": "Papalote grows in Guerrero, Michoacán and Oaxaca, Mexico. Main region: Río Balsas basin (Guerrero and Michoacán) and the edge of the Oaxaca Mixteca. Habitat: rocky slopes in oak forest and tropical dry forest. Elevation: about 1,200 to 1,800 m (3,900 to 5,900 ft).",
     "approved": true
   },
   {
@@ -578,7 +578,7 @@
   {
     "slug": "alto",
     "question": "Where does Alto grow?",
-    "answer": "Alto grows across a wide area of Mexico. Main region: Trans-Mexican Volcanic Belt and adjacent highlands. Habitat: high elevation pine oak and oak forests on rocky slopes and ravines. Elevation: about 1,400 to 3,000 m (4,600 to 9,800 ft).",
+    "answer": "Alto grows across a wide area of Mexico. Main region: Trans-Mexican Volcanic Belt and the Sierra Madre Occidental. Habitat: high elevation pine oak and oak forests on rocky slopes and ravines. Elevation: about 1,400 to 3,000 m (4,600 to 9,800 ft).",
     "approved": true
   },
   {
@@ -638,7 +638,7 @@
   {
     "slug": "cimarron",
     "question": "Where does Cimarrón grow?",
-    "answer": "Cimarrón grows in San Luis Potosí, Querétaro, Zacatecas and Hidalgo, Mexico. Main region: Zacatecas Plateau (Mexican Altiplano). Habitat: high plateau semi arid scrub and open slopes on rocky often limestone soils. Elevation: about 1,400 to 2,400 m (4,600 to 7,900 ft).",
+    "answer": "Cimarrón grows in San Luis Potosí, Querétaro, Zacatecas and Hidalgo, Mexico. Main region: Mexican Altiplano, from Zacatecas and San Luis Potosí south to Hidalgo and Puebla. Habitat: high plateau semi arid scrub and open slopes on rocky often limestone soils. Elevation: about 1,400 to 2,400 m (4,600 to 7,900 ft).",
     "approved": true
   },
   {
@@ -650,7 +650,7 @@
   {
     "slug": "cimarron",
     "question": "Who makes Cimarrón mezcal?",
-    "answer": "Our directory lists 3 producers making mezcal from Cimarrón: Mexicat, Cielo Rojo and Chacolo. The full list, with links, is below.",
+    "answer": "Our directory lists Derrumbes, whose San Luis Potosí mezcal is made from Agave salmiana subsp. crassispina. The link is below. Some bottles from Jalisco are also called Cimarrón, but they are made from a different agave.",
     "approved": true
   },
   {
@@ -848,7 +848,7 @@
   {
     "slug": "verde",
     "question": "Where does Verde grow?",
-    "answer": "Verde grows across a wide area of Mexico. Main region: Sierra Madre Oriental and northern highlands. Habitat: open mountain slopes in pine oak forest at high elevation. Elevation: about 1,800 to 2,600 m (5,900 to 8,500 ft).",
+    "answer": "Verde grows across a wide area of Mexico. Main region: Sierra Madre Oriental and the northern Mexican Altiplano. Habitat: open mountain slopes in pine oak forest at high elevation. Elevation: about 1,800 to 2,600 m (5,900 to 8,500 ft).",
     "approved": true
   },
   {
@@ -1244,7 +1244,7 @@
   {
     "slug": "cincoanero",
     "question": "Who makes Cincoañero mezcal?",
-    "answer": "The one US bottling we list, Yuku Savi's Mexicanito, is sold under another name, and its label does not name the species. Our listing rests on a cross reference, not the label. Loma Noble in San Pablo Etla, Oaxaca, grows Cincoañero in its own fields and lists it among its future varieties. We will add a bottling labeled Cincoañero when one is released.",
+    "answer": "We do not list a bottle yet. The one we listed before, Yuku Savi's Mexicanito, is described by a US shop as Agave macroacantha, so we took it off. Loma Noble in San Pablo Etla, Oaxaca, grows Cincoañero in its own fields and lists it among its future varieties. We will add a bottling labeled Cincoañero when one is released.",
     "approved": true
   },
   {
@@ -1262,7 +1262,7 @@
   {
     "slug": "castilla",
     "question": "Where does Castilla grow?",
-    "answer": "Castilla grows in Puebla and Veracruz, Mexico. Main region: Gulf slope highlands (central Veracruz and adjacent Puebla). Habitat: temperate and tropical dry forest on weathering lava flows. Elevation: about 1,500 to 2,500 m (4,900 to 8,200 ft).",
+    "answer": "Castilla grows in Oaxaca and Durango, Mexico. Main region: Oaxaca (Central Valleys and Sierra Sur) and Durango. Habitat: dry valleys and foothills in tropical dry forest and scrub. Elevation: about 1,500 to 2,500 m (4,900 to 8,200 ft).",
     "approved": true
   },
   {

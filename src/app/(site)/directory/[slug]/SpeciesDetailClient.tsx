@@ -17,8 +17,9 @@ const COMPASS_SLOTS = ["Smoke", "Agave", "Fermentation"];
 
 /** Cincoañero has no bottling on sale right now. */
 // Species with no bottling on sale anywhere: the page says so instead of showing a producer
-// count. Cincoanero left this list on 2026-11-07 when a Mexicanito bottling was found.
-const NO_BOTTLING_SLUGS = new Set<string>([]);
+// count. Cincoanero left this list on 2026-11-07 when a Mexicanito bottling was found, and came
+// back on 2026-12-09: that bottle is A. macroacantha, not A. cantala (Kimber).
+const NO_BOTTLING_SLUGS = new Set<string>(["cincoanero"]);
 
 
 /** How many states to list in the hero before summarising the rest. */
