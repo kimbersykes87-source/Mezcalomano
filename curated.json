@@ -1,0 +1,1077 @@
+{
+ "_about": "Producers per agave from our own directory research (species CSV producers and producer_links).",
+ "curated": {
+  "espadin": [
+   {
+    "producer": "Ilegal",
+    "url": "https://shop.ilegalmezcal.com/products/joven-750"
+   },
+   {
+    "producer": "Real Minero",
+    "url": "https://elcerritoliquor.com/products/real-minero-espadin-mezcal-750ml"
+   },
+   {
+    "producer": "Mezcal Vago",
+    "url": "https://gomadreshop.com/products/copy-of-vago-pechuga-joel-barriga"
+   },
+   {
+    "producer": "Paquera",
+    "url": "https://paqueramezcal.com/products/espadin"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://casacortes.mx/ecommerce/producto/21"
+   },
+   {
+    "producer": "Victorioso",
+    "url": "https://victoriosomezcal.com/espadin/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/espadin/"
+   },
+   {
+    "producer": "Lalocura",
+    "url": "https://flaskfinewines.com/products/copy-of-lalocura-ensamble-tobasiche-espadin-mezcal-95-86pf-500ml"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/espadin-3/"
+   },
+   {
+    "producer": "Mezcal Colores",
+    "url": "https://mezcalcolores.com/producto/mezcal-maguey-espadin/"
+   },
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/espadin/"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/dixeebe-3rd-edition-espadin"
+   },
+   {
+    "producer": "Rufina",
+    "url": "https://gomadreshop.com/products/rufina-maguey-silvestre-espadin-nuevo"
+   },
+   {
+    "producer": "Rey Campero",
+    "url": "https://gomadreshop.com/products/rey-campero-fusion-criolla-espadin"
+   }
+  ],
+  "tobala": [
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/tobala/"
+   },
+   {
+    "producer": "5 Sentidos",
+    "url": "https://flaskfinewines.com/products/5-sentidos-mezcal-tobala-batch-tbalb09-19"
+   },
+   {
+    "producer": "Real Minero",
+    "url": "https://realminero.com.mx/producto/tobala/"
+   },
+   {
+    "producer": "QuiQuiRiQui",
+    "url": "https://www.quiquiriquimezcal.com/services-9-1"
+   },
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/tobala/"
+   },
+   {
+    "producer": "Victorioso",
+    "url": "https://victoriosomezcal.com/tobala/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/tobala/"
+   },
+   {
+    "producer": "Neta",
+    "url": "https://netaspirits.com/united-states/2024/7/8/tobal-capn-december-2023-primitivo-vsquez-vsquez-72-bottles-roc-ny-elite-barrel-pickers-prestige-ledroit"
+   },
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-tobala/"
+   },
+   {
+    "producer": "Lalocura",
+    "url": "https://www.mezcallalocura.com/tobala"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/tobala-3/"
+   },
+   {
+    "producer": "Carreño",
+    "url": "https://mezcalcarreno.com/producto/tobala/"
+   },
+   {
+    "producer": "Koch",
+    "url": "https://mezcalkoch.com/expresiones/tobala.php"
+   },
+   {
+    "producer": "Los Siete Misterios",
+    "url": "https://www.sietemisterios.com/en/#buy-now-container"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobala"
+   },
+   {
+    "producer": "Entre Maguey",
+    "url": "https://www.entre-maguey.com/tobal"
+   },
+   {
+    "producer": "Mezcal Colores",
+    "url": "https://mezcalcolores.com/producto/mezcal-tobala/"
+   },
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/tobala-ancestral/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-tobala-reserva-mezcal"
+   },
+   {
+    "producer": "Tepanal",
+    "url": "https://gomadreshop.com/products/tepanal-tobala-1"
+   },
+   {
+    "producer": "MDM",
+    "url": "https://gomadreshop.com/products/mdm-tobala-rodolfo"
+   }
+  ],
+  "tepextate": [
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/tepextate/"
+   },
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/tepeztate/"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://bittersandbottles.com/products/el-jolgorio-tepeztate-mezcal"
+   },
+   {
+    "producer": "Gusto Historico",
+    "url": "https://elcerritoliquor.com/products/gusto-historico-ignacio-juarez-puntas-tepeztate-59-9-abv-750ml"
+   },
+   {
+    "producer": "Neta",
+    "url": "https://netaspirits.com/united-states/2025/9/4/tepextate-march-2025-hermgenes-vsquez-paula-aquino-tpxhmg2503-fall-2025-release-42-bottles-pm-wine-new-mexico"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/tepeztate-3/"
+   },
+   {
+    "producer": "Carreño",
+    "url": "https://mezcalcarreno.com/producto/tepeztate/"
+   },
+   {
+    "producer": "Koch",
+    "url": "https://elcerritoliquor.com/products/koch-el-mezcal-de-oaxaca-tepeztate-artesanal-mezcal-750ml"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tepeztate"
+   },
+   {
+    "producer": "El Buho",
+    "url": "https://elbuhomezcal.com/product/tepeztate/"
+   },
+   {
+    "producer": "Mezcal Colores",
+    "url": "https://mezcalcolores.com/producto/mezcal-tepeztate/"
+   },
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/tepeztate-ancestral/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-tepeztate-mezcal"
+   },
+   {
+    "producer": "Rufina",
+    "url": "https://gomadreshop.com/products/rufina-maguey-silvestre-tepextate-nuevo"
+   },
+   {
+    "producer": "Tres Tiempos",
+    "url": "https://gomadreshop.com/products/tres-tiempos-tepeztate-1"
+   },
+   {
+    "producer": "Rezpiral",
+    "url": "https://gomadreshop.com/products/rezpiral-series-9-mexicanito"
+   }
+  ],
+  "cuishe": [
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/cuishe/"
+   },
+   {
+    "producer": "Victorioso",
+    "url": "https://victoriosomezcal.com/cuishe/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/cuishe/"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://casacortes.mx/ecommerce/producto/20"
+   },
+   {
+    "producer": "5 Sentidos",
+    "url": "https://www.drink5sentidos.com/buy-cuishe"
+   },
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/cuixe/"
+   },
+   {
+    "producer": "Paquera",
+    "url": "https://paqueramezcal.com/products/ancestral-cuishe"
+   },
+   {
+    "producer": "Lalocura",
+    "url": "https://flaskfinewines.com/products/copy-of-lalocura-san-martinero-mezcal-500ml"
+   },
+   {
+    "producer": "Carreño",
+    "url": "https://mezcalcarreno.com/producto/cuishe/"
+   },
+   {
+    "producer": "El Buho",
+    "url": "https://elbuhomezcal.com/product/cuishe/"
+   },
+   {
+    "producer": "Mezcal Colores",
+    "url": "https://mezcalcolores.com/producto/mezcal-cuishe/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://elcerritoliquor.com/products/bozal-single-maguey-cuishe-mezcal-750ml"
+   },
+   {
+    "producer": "Mal de Amor",
+    "url": "https://gomadreshop.com/products/mal-amor-4"
+   },
+   {
+    "producer": "Rey Campero",
+    "url": "https://elcerritoliquor.com/products/rey-campero-cuishe-mezcal-joven"
+   }
+  ],
+  "barril": [
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/barril/"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://bittersandbottles.com/products/el-jolgorio-barril-mezcal"
+   },
+   {
+    "producer": "Real Minero",
+    "url": "https://realminero.com.mx/producto/barril/"
+   },
+   {
+    "producer": "Paquera",
+    "url": "https://paqueramezcal.com/products/barril"
+   },
+   {
+    "producer": "Creador",
+    "url": "https://www.creadorspirits.com/releases-barril"
+   },
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-barril/"
+   },
+   {
+    "producer": "Koch",
+    "url": "https://mezcalkoch.com/expresiones/barril.php"
+   },
+   {
+    "producer": "Los Siete Misterios",
+    "url": "https://www.sietemisterios.com/en/#buy-now-container"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-barill-mezcal-reserva"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/dixeebe-barril-edition-1"
+   }
+  ],
+  "madrecuixe": [
+   {
+    "producer": "5 Sentidos",
+    "url": "https://flaskfinewines.com/products/5-sentidos-madrecuixe"
+   },
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/madrecuixe/"
+   },
+   {
+    "producer": "Gusto Historico",
+    "url": "https://gomadreshop.com/products/gusto-historico-madrecuixe"
+   },
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/madre-cuishe/"
+   },
+   {
+    "producer": "Neta",
+    "url": "https://gomadreshop.com/products/neta-madrecuixe-cap"
+   },
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-madrecuixe/"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://mezcalamaras.com/en/products/logia-madrecuishe"
+   },
+   {
+    "producer": "Koch",
+    "url": "https://mezcalkoch.com/expresiones/madrecuishe.php"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-madrecuishe"
+   },
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/madrecuishe-ancestral/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal"
+   },
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-12"
+   },
+   {
+    "producer": "Rufina",
+    "url": "https://elcerritoliquor.com/products/rufina-madre-cuixe-750ml"
+   },
+   {
+    "producer": "Mal de Amor",
+    "url": "https://gomadreshop.com/products/mal-de-amor-madrecuishe"
+   }
+  ],
+  "bicuixe": [
+   {
+    "producer": "Neta",
+    "url": "https://netaspirits.com/united-states/2025/9/4/bicuixe-may-2013-cndido-garca-cruz-bcxcan1305-fall-2025-release-162-700-ml-bottles"
+   },
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-bicuixe/"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://gomadreshop.com/products/la-medida-bicuishe"
+   },
+   {
+    "producer": "Tres Tiempos",
+    "url": "https://gomadreshop.com/products/tres-tiempos-bicuixe"
+   },
+   {
+    "producer": "Mezcalosfera",
+    "url": "https://agavebymontiel.com/products/mezcalosfera-by-mezcaloteca-bicuixe-700ml"
+   },
+   {
+    "producer": "Agua del Sol",
+    "url": "https://gomadreshop.com/products/agua-del-sol-bicuishe"
+   },
+   {
+    "producer": "Gusto Historico",
+    "url": "https://gomadreshop.com/products/gusto-historico-bicuixe-new"
+   },
+   {
+    "producer": "5 Sentidos",
+    "url": "https://dewinespot.co/products/cinco-sentidos-bicuixe-verde-javier-vasquez-agave-spirit"
+   }
+  ],
+  "tobaziche": [
+   {
+    "producer": "Neta",
+    "url": "https://netaspirits.com/united-states/2025/9/4/tobaziche-april-2022-toms-garca-cruz-tbztgc2204-fall-2025-release-54-bottles-whislers-travis-heights"
+   },
+   {
+    "producer": "Lalocura",
+    "url": "https://www.mezcallalocura.com/tobasiche"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/tobasiche-3/"
+   },
+   {
+    "producer": "Carreño",
+    "url": "https://mezcalcarreno.com/producto/tobasiche/"
+   },
+   {
+    "producer": "Koch",
+    "url": "https://elcerritoliquor.com/products/koch-el-mezcal-de-oaxaca-tobasiche-mezcal-750ml"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobasiche-chichicapam-750-ml"
+   },
+   {
+    "producer": "Maguey Melate",
+    "url": "https://www.magueymelate.com/product/felix-tobaziche-375-ml/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-tobasiche-mezcal"
+   },
+   {
+    "producer": "Gozona",
+    "url": "https://gomadreshop.com/products/gozona-tobaziche"
+   },
+   {
+    "producer": "Agua del Sol",
+    "url": "https://gomadreshop.com/products/agua-sol-1"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://bittersandbottles.com/products/el-jolgorio-tobasiche-mezcal"
+   }
+  ],
+  "lumbre": [
+   {
+    "producer": "Creador",
+    "url": "https://www.creadorspirits.com/releases-lumbre"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/lumbre-3/"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://elcerritoliquor.com/products/amores-amaras-logia-lumbre-c2-joven-mezcal-700ml"
+   }
+  ],
+  "montana": [
+   {
+    "producer": "El Tinieblo",
+    "url": "https://eltinieblo.com.mx/producto/el-tinieblo-montana/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://www.laxwineandspirits.com/Mezcales-Unicos-Montana-Leyenda-2016-50256-1050256/"
+   }
+  ],
+  "arroqueno": [
+   {
+    "producer": "5 Sentidos",
+    "url": "https://www.drink5sentidos.com/buy-arroqueo"
+   },
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/arroqueno/"
+   },
+   {
+    "producer": "Rey Campero",
+    "url": "https://gomadreshop.com/products/rey-campero-arroqueno"
+   },
+   {
+    "producer": "Paquera",
+    "url": "https://paqueramezcal.com/products/arroqueno"
+   },
+   {
+    "producer": "QuiQuiRiQui",
+    "url": "https://www.quiquiriquimezcal.com/services-9-1"
+   },
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/arroqueno/"
+   },
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/arroqueno/"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://casacortes.mx/ecommerce/producto/12"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://elcerritoliquor.com/products/amaras-reserva-especial-ancestral-c2-arroqueno-joven-mezcal-750ml"
+   },
+   {
+    "producer": "Los Siete Misterios",
+    "url": "https://theepicureantrader.com/products/los-siete-misterios-arroqueno-mezcal-arroqueno-750ml"
+   },
+   {
+    "producer": "Real Minero",
+    "url": "https://realminero.com.mx/producto/arroqueno-750ml-tradicional-2/"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://gomadreshop.com/products/la-medida-arroqueno"
+   },
+   {
+    "producer": "El Buho",
+    "url": "https://elbuhomezcal.com/product/arroqueno/"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/dixeebe-arroqueno-edition-1"
+   },
+   {
+    "producer": "MDM",
+    "url": "https://gomadreshop.com/products/mdm-arroqueno-teodomiro"
+   }
+  ],
+  "sierra_negra": [
+   {
+    "producer": "Gozona",
+    "url": "https://gomadreshop.com/products/gozona-sierra-negra"
+   },
+   {
+    "producer": "5 Sentidos",
+    "url": "https://flaskfinewines.com/products/5-sentidos-sierra-negra"
+   },
+   {
+    "producer": "Rezpiral",
+    "url": "https://flaskfinewines.com/products/rezpiral-abel-martinez-tobala-750ml"
+   },
+   {
+    "producer": "Yuku Savi",
+    "url": "https://flaskfinewines.com/products/yuku-savi-agave-spirits-siera-negra-de-puebla-de-feliz-macedas-750ml"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://mashandgrape.com/products/mezcal-amaras-logia-sierra-negra-700-ml"
+   }
+  ],
+  "coyote": [
+   {
+    "producer": "Creador",
+    "url": "https://www.creadorspirits.com/releases-coyote"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://bittersandbottles.com/products/el-jolgorio-coyote-ancestral-mezcal"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/coyote-3/"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://mezcalamaras.com/en/products/logia-coyote"
+   },
+   {
+    "producer": "Los Siete Misterios",
+    "url": "https://elcerritoliquor.com/products/los-siete-misterios-coyote-mezcal-joven-750ml"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-coyote-reserva-mezcal"
+   },
+   {
+    "producer": "Agua del Sol",
+    "url": "https://gomadreshop.com/products/agua-del-sol-mexicano-2024"
+   },
+   {
+    "producer": "Tepanal",
+    "url": "https://gomadreshop.com/products/tepanal-joven"
+   },
+   {
+    "producer": "Rufina",
+    "url": "https://gomadreshop.com/products/rufina-maguey-silvestre-coyote-nuevo"
+   }
+  ],
+  "mexicano": [
+   {
+    "producer": "Rey Campero",
+    "url": "https://gomadreshop.com/products/rey-campero-mexicano-penca-larga"
+   },
+   {
+    "producer": "Creador",
+    "url": "https://www.creadorspirits.com/releases-mexicano"
+   },
+   {
+    "producer": "El Jolgorio",
+    "url": "https://bittersandbottles.com/products/el-jolgorio-mexicano-mezcal"
+   },
+   {
+    "producer": "Gusto Historico",
+    "url": "https://www.skurnik.com/sku/destilado-de-agave-mexicano-ignacio-juarez-gusto-historico/"
+   },
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/mexicano/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/mexicano/"
+   },
+   {
+    "producer": "Los Siete Misterios",
+    "url": "https://www.sietemisterios.com/en/#buy-now-container"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-mexicano-chichicapam"
+   },
+   {
+    "producer": "El Buho",
+    "url": "https://elbuhomezcal.com/product/mexicano/"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/dixeebe-mexicano"
+   },
+   {
+    "producer": "Rufina",
+    "url": "https://elcerritoliquor.com/products/rufina-maguey-silvestre-mexicano-750ml-48-10"
+   },
+   {
+    "producer": "Agua del Sol",
+    "url": "https://gomadreshop.com/products/agua-del-sol-mexicano-2023"
+   }
+  ],
+  "masparillo": [
+   {
+    "producer": "Maguey Melate",
+    "url": "https://www.magueymelate.com/product/maximiliana-375-ml-julio/"
+   },
+   {
+    "producer": "Burrito Fiestero",
+    "url": "https://shop.magueyspirits.com/products/burrito-fiestro-mezcal-ancestral-masparillo"
+   },
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-1"
+   }
+  ],
+  "papalote": [
+   {
+    "producer": "Gracias a Dios",
+    "url": "https://thankgad.com/tienda/p/cupreata/"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://elcerritoliquor.com/products/amaras-cupreata-mezcal-joven-artesanal-750ml"
+   },
+   {
+    "producer": "Marca Negra",
+    "url": "https://buen-mezcal.myshopify.com/collections/all"
+   },
+   {
+    "producer": "Entre Maguey",
+    "url": "https://www.entre-maguey.com/papalote"
+   },
+   {
+    "producer": "Clase Azul",
+    "url": "https://claseazul.com/clase-azul-family/clase-azul-mezcal-guerrero"
+   },
+   {
+    "producer": "Don Mateo",
+    "url": "https://gomadreshop.com/products/don-mateo-cupreata"
+   },
+   {
+    "producer": "Hacienda de Bañuelos",
+    "url": "https://gomadreshop.com/products/hacienda-oponguio-cupreata"
+   },
+   {
+    "producer": "Aguerrido",
+    "url": "https://gomadreshop.com/products/aguerrido-sonido-cupreata-edicion-especial-puntas"
+   },
+   {
+    "producer": "Mal Bien",
+    "url": "https://missionliquor.com/products/mal-bien-mezcal-papalote-refugio-calzada-750ml"
+   }
+  ],
+  "alto": [
+   {
+    "producer": "Maguey Melate",
+    "url": "https://www.magueymelate.com/product/inaequidens-aged-in-glass-375-ml/"
+   },
+   {
+    "producer": "Don Mateo",
+    "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-alto/"
+   },
+   {
+    "producer": "Hacienda de Bañuelos",
+    "url": "https://gomadreshop.com/products/hacienda-oponguio-inaequidens-frutal"
+   },
+   {
+    "producer": "Mezonte",
+    "url": "https://gomadreshop.com/products/mezonte-pachita"
+   }
+  ],
+  "salmiana": [
+   {
+    "producer": "The Lost Explorer",
+    "url": "https://flaskfinewines.com/products/the-lost-explorer-mezcal-salmiana-12-yr"
+   },
+   {
+    "producer": "Don Ramon",
+    "url": "https://casadonramon.com/en/mezcal/mezcal-salmiana-40"
+   },
+   {
+    "producer": "Mil Lumbres",
+    "url": "https://liquorama.com/mil-lumbres-verde-agave-salmiana-mezcal-750ml.html"
+   },
+   {
+    "producer": "Pal'alma",
+    "url": "https://gomadreshop.com/products/pal-alma-san-luis-potosi"
+   },
+   {
+    "producer": "Jurame",
+    "url": "https://caskcartel.com/products/mezcal-jurame-artesanal-joven-100-salmiana-700ml"
+   }
+  ],
+  "cimarron": [
+   {
+    "producer": "Chacolo",
+    "url": "https://gomadreshop.com/products/chacolo-cimarron-puntas"
+   }
+  ],
+  "cenizo": [
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/cenizo/"
+   },
+   {
+    "producer": "Amarás",
+    "url": "https://woodencork.com/products/amaras-logia-cenizo-joven-mezcal-700ml"
+   },
+   {
+    "producer": "Clase Azul",
+    "url": "https://claseazul.com/clase-azul-family/mezcal-clase-azul_durango"
+   },
+   {
+    "producer": "Sacro Imperio",
+    "url": "https://sacroimperio.com/product/caja-personalizable-joven-250ml/"
+   },
+   {
+    "producer": "Mil Lumbres",
+    "url": "https://www.finewinehouse.com/mil-lumbres-cenizo-agave-durangesis-mezcal-750ml.html"
+   },
+   {
+    "producer": "Lágrimas de Dolores",
+    "url": "https://lagrimasdedolores.com/nuestros-mezcales/"
+   },
+   {
+    "producer": "Burrito Fiestero",
+    "url": "https://shop.magueyspirits.com/products/burrito-fiestero-cenizo-mezcal"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-cenizo-mezcal"
+   },
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-11"
+   }
+  ],
+  "manso_sahuayo": [
+   {
+    "producer": "Don Mateo",
+    "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-manso-de-sahuayo/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/cementerio-mezcalero/"
+   },
+   {
+    "producer": "La Luna",
+    "url": "https://gomadreshop.com/products/la-luna-3"
+   }
+  ],
+  "lyobaa_coyote": [
+   {
+    "producer": "Neta",
+    "url": "https://netaspirits.com/united-states/2025/9/4/coyote-silvestre-january-2025-manuel-aquino-garca-coymaq2501-fall-2025-release-36-bottles-the-alchemist-geneva-bottles-up"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-coyote-750-ml-a-iyobaa"
+   },
+   {
+    "producer": "Agua del Sol",
+    "url": "https://flaskfinewines.com/products/agua-del-sol-coyote-lyobaa-de-maestro-raul-garcia-750ml"
+   }
+  ],
+  "churique": [
+   {
+    "producer": "Cumbrita de la Sierra",
+    "url": "https://gomadreshop.com/products/cumbrita-de-la-sierra-lechuguilla"
+   },
+   {
+    "producer": "Rancho Tepua",
+    "url": "https://lot001brands.com/rancho-tepua/lechuguilla/"
+   }
+  ],
+  "weber_azul": [
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/azul/"
+   },
+   {
+    "producer": "La Luna",
+    "url": "https://lalunamezcal.myshopify.com/products/100-tequilana"
+   },
+   {
+    "producer": "La Leyenda",
+    "url": "https://laleyenda.io/shop/"
+   },
+   {
+    "producer": "Tlamati",
+    "url": "https://wainscottmain.com/products/tlamati-destillado-de-agave-tequiliana-weber-750ml"
+   },
+   {
+    "producer": "Pal'alma",
+    "url": "https://gomadreshop.com/products/palalma-michoacan-azul"
+   },
+   {
+    "producer": "Neta",
+    "url": "https://gomadreshop.com/products/neta"
+   }
+  ],
+  "verde": [
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-verde-puntas-nuevo-leon-mex"
+   },
+   {
+    "producer": "Pechotierra",
+    "url": "https://www.cuchillo.ca/items/pecho-tierra-verde"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://elcerritoliquor.com/products/mezcal-de-leyendas-maguey-verde-mezcal-artesanal-blanco-750ml"
+   }
+  ],
+  "warash": [
+   {
+    "producer": "Tosba",
+    "url": "https://www.oldtowntequila.com/mezcal-tosba-joven-warash-750ml/"
+   }
+  ],
+  "rayo": [
+   {
+    "producer": "Neta",
+    "url": "https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez"
+   }
+  ],
+  "henequen": [
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/henequen/"
+   }
+  ],
+  "pacifica": [
+   {
+    "producer": "Kilinga",
+    "url": "https://theepicureantrader.com/products/kilinga-silvestre-bacanora-750ml"
+   },
+   {
+    "producer": "Mazot",
+    "url": "https://caskcartel.com/en-ca/products/mazot-bacanora-blanco-liqueur"
+   },
+   {
+    "producer": "Los Cantiles",
+    "url": "https://gomadreshop.com/products/los-cantiles-bacanora-blanco"
+   },
+   {
+    "producer": "100 Pueblos",
+    "url": "https://www.100pueblos.com/tienda"
+   },
+   {
+    "producer": "Rancho Tepua",
+    "url": "https://flaskfinewines.com/products/copy-of-rancho-tepua-sotol-pelmilla-blanco-lot-4-104pf-750ml"
+   },
+   {
+    "producer": "Cielo Rojo",
+    "url": "https://www.mezcalistas.com/label/cielo-rojo-bacanora-blanco/"
+   }
+  ],
+  "wocomahi": [
+   {
+    "producer": "Lágrimas de Dolores",
+    "url": "https://www.bswliquor.com/products/lagrimas-de-dolores-sierreno"
+   }
+  ],
+  "jabali": [
+   {
+    "producer": "Del Maguey",
+    "url": "https://delmaguey.com/jabali/"
+   },
+   {
+    "producer": "Grulani",
+    "url": "https://grulani.com/en/mezcales/jabali-3/"
+   },
+   {
+    "producer": "Mezcales de Leyenda",
+    "url": "https://mezcaldeleyendas.com/jabali/"
+   },
+   {
+    "producer": "Creador",
+    "url": "https://www.creadorspirits.com/releases-jabali"
+   },
+   {
+    "producer": "La Medida",
+    "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-jabali-cuna"
+   },
+   {
+    "producer": "El Buho",
+    "url": "https://elbuhomezcal.com/product/jabali/"
+   },
+   {
+    "producer": "Mezcal Colores",
+    "url": "https://mezcalcolores.com/producto/mezcal-maguey-jabali/"
+   },
+   {
+    "producer": "Erstwhile",
+    "url": "https://www.erstwhilemezcal.com/product/jabali-silverio/"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-jabali-mezcal"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/dixeebe-jabali-edition-2"
+   }
+  ],
+  "lamparillo": [
+   {
+    "producer": "Mil Lumbres",
+    "url": "https://liquorama.com/mil-lumbres-lamparillo-agave-asperrima-mezcal-750ml.html"
+   },
+   {
+    "producer": "Ultramundo",
+    "url": "https://elcerritoliquor.com/products/ultramundo-lamparillo-gilberto-roldan-750ml"
+   },
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-lamparillo-durango-50-3-babv"
+   }
+  ],
+  "tepemete": [
+   {
+    "producer": "Burrito",
+    "url": "https://shop.magueyspirits.com/products/burrito-fiestro-mezcal-ancestral-tepemete"
+   },
+   {
+    "producer": "Lamata",
+    "url": "https://gomadreshop.com/products/lamata-8"
+   },
+   {
+    "producer": "Hacienda de Bañuelos",
+    "url": "https://www.tedwardwines.com/collections/hacienda-de-banuelos"
+   },
+   {
+    "producer": "Lágrimas de Dolores",
+    "url": "https://www.bswliquor.com/products/lagrimas-de-dolores-tepemete"
+   }
+  ],
+  "chahuiqui": [
+   {
+    "producer": "Maguey Melate",
+    "url": "https://shop.klwines.com/products/details/1678724"
+   },
+   {
+    "producer": "Cumbrita de la Sierra",
+    "url": "https://craftcity.com/products/cumbrita-de-la-sierra-destilado-de-agave-ensamble-lechuguilla-chawi"
+   }
+  ],
+  "espadilla": [
+   {
+    "producer": "Maguey Melate",
+    "url": "https://www.magueymelate.com/product/espadilla-375-ml-noel/"
+   },
+   {
+    "producer": "Tlamati",
+    "url": "https://astorwines.com/item/45477"
+   },
+   {
+    "producer": "Tosba",
+    "url": "https://gomadreshop.com/products/tosba-espadilla"
+   },
+   {
+    "producer": "Cuish",
+    "url": "https://gomadreshop.com/products/cuish-espadilla"
+   },
+   {
+    "producer": "Yuku Savi",
+    "url": "https://theepicureantrader.com/products/yuku-savi-espadilla-mezcal-espadilla-750ml"
+   }
+  ],
+  "cincoanero": [
+   {
+    "producer": "Yuku Savi",
+    "url": "https://flaskfinewines.com/products/yuku-savi-agave-spirits-mexicanito-de-felix-macedas-750ml"
+   }
+  ],
+  "castilla": [
+   {
+    "producer": "Lamata",
+    "url": "https://canalponds.com/shop/product/lamata-castilla-durango/6202e9d896067d11a7445c85?option-id=b6dd10e6051e75a17ad729a6d75ef3d0c448b4a20e70808809083339c687b825"
+   },
+   {
+    "producer": "Lágrimas de Dolores",
+    "url": "https://www.bswliquor.com/products/lagrimas-de-dolores-castilla"
+   },
+   {
+    "producer": "Bozal",
+    "url": "https://shop.magueyspirits.com/products/bozal-castilla-mezcal"
+   }
+  ],
+  "chuparrosa": [
+   {
+    "producer": "Maguey Melate",
+    "url": "https://www.magueymelate.com/product/chuparrosa-375-ml-sergio/"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://flaskfinewines.com/products/dixeebe-mazhcail-chuparrosa-edition-no-1-104pf-375ml"
+   }
+  ],
+  "pulquero": [
+   {
+    "producer": "Cortijo",
+    "url": "https://mezcalelcortijo.com/producto/mezcal-pulquero/"
+   },
+   {
+    "producer": "Dixeebe",
+    "url": "https://gomadreshop.com/products/copy-of-dixeebe-espadin-1"
+   },
+   {
+    "producer": "MDM",
+    "url": "https://gomadreshop.com/products/mdm-pulquero-reina"
+   },
+   {
+    "producer": "Rey Campero",
+    "url": "https://gomadreshop.com/products/rey-campero-pulquero"
+   },
+   {
+    "producer": "Rezpiral",
+    "url": "https://flaskfinewines.com/products/copy-of-rezpiral-series-9-castilla-de-maestra-berta-vasquez-750ml"
+   }
+  ],
+  "pulque_chino": [
+   {
+    "producer": "Neta",
+    "url": "https://gomadreshop.com/products/neta-pulquero-copy"
+   }
+  ]
+ }
+}
