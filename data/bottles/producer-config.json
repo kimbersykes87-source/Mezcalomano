@@ -269,5 +269,21 @@
    "cuishe",
    "espadin"
   ]
- }
+ },
+ "titleAgaves": [
+  {
+   "producer": "5 Sentidos",
+   "has": "mexicanito",
+   "without": [
+    "cuishe",
+    "coyote",
+    "tobala",
+    "espadin"
+   ],
+   "agaves": [
+    "mexicano"
+   ],
+   "why": "5 Sentidos Mexicanito is A. rhodacantha, San Jose Rio Minas (mezcalreviews.com/mezcal/5-sentidos-mexicanito/). Kimber thread 2026-12-10."
+  }
+ ]
 }

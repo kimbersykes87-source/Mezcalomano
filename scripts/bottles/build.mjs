@@ -32,7 +32,7 @@ const MANIFEST = fs.existsSync(path.join(DATA, "image-manifest.json")) ? JSON.pa
 const hostName = (h) => String(h).replace(/^www\./, "").replace(/\.(com|net|org|co|io|mx)$/, "");
 const imageStatus = (producer) => IMAGES.producers?.[producer]?.status ?? IMAGES.default ?? "credited";
 // Bump when bottle ids change meaning, so the last build's ids are not carried over as ghosts.
-const ALGO = 8;
+const ALGO = 9;
 
 export const fold = (s) => foldAccents(String(s ?? "")).replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -220,6 +220,9 @@ export function buildBottles(raw, table, previous = [], lex) {
     if (!producer && (producer = guessProducer(row, lex))) producerGuessed = true;
     let agaves = agavesIn(row.title, table);
     let agavesFrom = "title";
+    // Checked by hand: titles whose words map to no agave or the wrong one ("Mexicanito" names several species).
+    const fixed = (config.titleAgaves ?? []).find((f) => f.producer === producer && fold(row.title).includes(fold(f.has)) && !(f.without ?? []).some((w) => fold(row.title).includes(fold(w))));
+    if (fixed) { agaves = [...fixed.agaves].sort(); agavesFrom = "title"; }
     if (!agaves.length && row.tags) { agaves = agavesIn(String(row.tags).replace(/\|/g, " . "), table); if (agaves.length > 3) agaves = []; agavesFrom = "shop tags"; }
     if (!agaves.length && row.body) {
       // The description names the agave when the title does not. A shop text naming many agaves is a brand blurb, not this bottle.
