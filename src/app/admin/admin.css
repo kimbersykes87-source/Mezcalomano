@@ -232,12 +232,27 @@
 .sr-pill-approved { background: var(--adm-good); color: #1f211e; }
 .sr-pill-feedback { background: #e0a07f; color: #1f211e; }
 .sr-pill-waiting { border: 1px solid rgba(255, 255, 255, 0.35); }
-.sr-player { flex: 0 1 300px; display: grid; gap: 10px; justify-items: center; }
+.sr-player { flex: 0 1 320px; display: grid; gap: 10px; justify-items: center; }
 .sr-player > * { width: 100%; }
 .sr-tabs { display: grid; grid-template-columns: 1fr 1fr; }
 .sr-tabs .adm-btn { font-size: 13px; padding: 6px; }
-.sr-phone { max-width: 264px; aspect-ratio: 9 / 16; border: 6px solid #111; border-radius: 26px; overflow: hidden; background: #000; box-sizing: border-box; }
-.sr-phone video { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* iPhone 15 Pro Max frame (1279 x 2578, screen 44,32 to 1233,2547) with the app UI drawn over the video */
+.sr-device { position: relative; max-width: 280px; aspect-ratio: 1279 / 2578; }
+.sr-device-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+.sr-screen { position: absolute; left: 3.44%; top: 1.24%; width: 92.96%; height: 97.56%; border-radius: 14.9% / 7.04%; overflow: hidden; background: #000; cursor: pointer; }
+.sr-screen:focus-visible { outline: 2px solid var(--adm-yellow); outline-offset: 4px; }
+.sr-area { position: absolute; top: 0; left: 0; right: 0; overflow: hidden; }
+.sr-frame9 { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 9 / 16; transform: translateX(-50%); }
+.sr-frame9 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sr-ui { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.sr-safe-layer { z-index: 2; pointer-events: none; }
+.sr-safe { position: absolute; outline: 2px dashed #f5d33b; box-shadow: 0 0 0 999px rgba(230, 60, 60, 0.3); }
+.sr-safe span { position: absolute; top: 4px; left: 6px; font-size: 10px; font-weight: 700; color: #f5d33b; text-shadow: 0 1px 2px #000; }
+.sr-playhint { position: absolute; left: 50%; top: 45%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); z-index: 3; pointer-events: none; }
+.sr-playhint::after { content: ""; position: absolute; left: 22px; top: 16px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent rgba(255, 255, 255, 0.9); }
+.sr-controls { display: flex; gap: 8px; align-items: center; }
+.sr-controls input { flex: 1 1 auto; min-width: 0; accent-color: var(--adm-yellow); }
+.sr-controls .adm-btn { font-size: 13px; padding: 6px 10px; min-width: 64px; }
 .sr-track { position: relative; height: 16px; background: linear-gradient(var(--adm-line), var(--adm-line)) center / 100% 3px no-repeat; }
 .sr-dot {
   position: absolute; top: 1px; width: 14px; height: 14px; border-radius: 50%; padding: 0; cursor: pointer;

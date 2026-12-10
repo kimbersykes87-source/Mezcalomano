@@ -26,6 +26,15 @@ function setReviewerCookie(who: Reviewer) {
   document.cookie = `mm_reviewer=${who}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=strict; secure`;
 }
 
+// Phone preview. Safe zones are % of the 9:16 video frame (TikTok: RightBlogger overlay figures; Reels: Meta guidance).
+// navPct is the app's opaque bottom bar as a % of the iPhone screen height.
+const PHONE_UI = {
+  tiktok: { src: "/assets/social-review/tiktok-ui.png", navPct: 11.8, safe: { top: 10.3, bottom: 27.5, left: 0, right: 17.1 } },
+  reels: { src: "/assets/social-review/reels-ui.svg", navPct: 8.9, safe: { top: 14, bottom: 35, left: 6, right: 6 } },
+} as const;
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
@@ -45,6 +54,10 @@ export default function ReviewBoard({
   const [who, setWho] = useState<Reviewer | null>(initialWho);
   const [sel, setSel] = useState(0);
   const [clean, setClean] = useState(false);
+  const [showUi, setShowUi] = useState(true);
+  const [showSafe, setShowSafe] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [now, setNow] = useState(0);
   const [draftTc, setDraftTc] = useState("Whole video");
   const [draftText, setDraftText] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
@@ -126,12 +139,22 @@ export default function ReviewBoard({
     document.getElementById("sr-note")?.focus();
   };
 
+  const ui = clean ? PHONE_UI.reels : PHONE_UI.tiktok;
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) void v.play();
+    else v.pause();
+  };
+
   const seek = (t: string) => {
     const s = tcSeconds(t);
     const v = videoRef.current;
     if (s == null || !v) return;
     v.currentTime = s;
     v.pause();
+    setNow(s);
   };
 
   const save = async (another: boolean) => {
@@ -278,16 +301,87 @@ export default function ReviewBoard({
               Instagram (clean)
             </button>
           </div>
-          <div className="sr-phone">
-            <video
-              ref={videoRef}
-              key={`${cur.id}-${clean}`}
-              src={clean && cur.clean_url ? cur.clean_url : cur.video_url}
-              poster={cur.poster_url ?? undefined}
-              controls
-              playsInline
-              preload="metadata"
+          <div className="sr-device">
+            <div
+              className="sr-screen"
+              role="button"
+              tabIndex={0}
+              aria-label={playing ? "Pause video" : "Play video"}
+              onClick={togglePlay}
+              onKeyDown={(e) => {
+                if (e.key === " " || e.key === "Enter") {
+                  e.preventDefault();
+                  togglePlay();
+                }
+              }}
+            >
+              <div className="sr-area" style={{ bottom: `${ui.navPct}%` }}>
+                <div className="sr-frame9">
+                  <video
+                    ref={videoRef}
+                    key={`${cur.id}-${clean}`}
+                    src={clean && cur.clean_url ? cur.clean_url : cur.video_url}
+                    poster={cur.poster_url ?? undefined}
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => setPlaying(true)}
+                    onPause={() => setPlaying(false)}
+                    onEnded={() => setPlaying(false)}
+                    onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
+                    onLoadedMetadata={() => {
+                      setNow(0);
+                      setPlaying(false);
+                    }}
+                  />
+                </div>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {showUi && <img className="sr-ui" src={ui.src} alt="" />}
+              {showSafe && (
+                <div className="sr-area sr-safe-layer" style={{ bottom: `${ui.navPct}%` }}>
+                  <div className="sr-frame9">
+                    <div
+                      className="sr-safe"
+                      style={{ top: `${ui.safe.top}%`, bottom: `${ui.safe.bottom}%`, left: `${ui.safe.left}%`, right: `${ui.safe.right}%` }}
+                    >
+                      <span>Safe zone</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {!playing && <span className="sr-playhint" aria-hidden="true" />}
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sr-device-frame" src="/assets/social-review/iphone-frame.png" alt="" />
+          </div>
+          <div className="sr-controls">
+            <button type="button" className="adm-btn" onClick={togglePlay} aria-label={playing ? "Pause" : "Play"}>
+              {playing ? "Pause" : "Play"}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={dur || 0}
+              step={0.01}
+              value={Math.min(now, dur || 0)}
+              aria-label="Position"
+              onChange={(e) => {
+                const v = videoRef.current;
+                if (v) v.currentTime = Number(e.target.value);
+                setNow(Number(e.target.value));
+              }}
             />
+            <span className="adm-sub">
+              {clock(now)} / {clock(dur)}
+            </span>
+          </div>
+          <div className="sr-tabs" role="group" aria-label="Overlays">
+            <button type="button" className={`adm-btn${showUi ? " adm-btn-primary" : ""}`} aria-pressed={showUi} onClick={() => setShowUi(!showUi)}>
+              App buttons
+            </button>
+            <button type="button" className={`adm-btn${showSafe ? " adm-btn-primary" : ""}`} aria-pressed={showSafe} onClick={() => setShowSafe(!showSafe)}>
+              Safe zone
+            </button>
           </div>
           <div className="sr-track" aria-label="Comments on the timeline">
             {cur.comments
