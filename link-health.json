@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-06T17:14:45.148Z",
+  "updated": "2026-12-11T01:32:57.194Z",
   "links": {
-    "madrecuixe|https://gomadreshop.com/products/neta-madrecuixe-cap": {
+    "madrecuixe|https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal": {
       "species": "Madrecuixe",
       "slug": "madrecuixe",
-      "producer": "Neta",
-      "url": "https://gomadreshop.com/products/neta-madrecuixe-cap",
-      "firstFailed": "2026-12-06",
-      "lastFailed": "2026-12-06",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal",
+      "firstFailed": "2026-12-11",
+      "lastFailed": "2026-12-11",
       "strikes": 1,
       "verdict": "INFO",
-      "note": "\"Neta - Madrecuixe Capón\" is sold out"
+      "note": "\"Bozal Mezcal Single Maguey (Madrecuishe)\" is sold out"
     }
   }
 }
