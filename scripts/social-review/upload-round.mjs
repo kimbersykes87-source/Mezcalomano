@@ -20,6 +20,12 @@
  *   node scripts/social-review/upload-round.mjs --folder "D:\Claude\Mezcalomano\exports\TikTok_2026-12-03" --version v02 \
  *     --title "TikTok 2026-12-03" --drive https://drive.google.com/drive/folders/... --dry-run
  * Drop --dry-run to upload. --replace swaps out a round with the same slug (its comments are deleted with it).
+ *
+ * --add puts the videos into an existing round instead of making a new one, so a series shares one entry in the
+ * dropdown. Video titles then carry their version, a video with the same code is replaced (its comments go with it),
+ * the others are kept, and the round's email is reset so the feedback goes again once everything is decided.
+ * Agave in the City: every city goes into the one round, e.g.
+ *   node scripts/social-review/upload-round.mjs --folder "D:\Claude\Mezcalomanoe\AgaveInTheCity\exports\AITC_review_<date>"  *     --version v01 --slug agave-in-the-city --add
  */
 
 import { createClient } from "@supabase/supabase-js";
@@ -55,8 +61,9 @@ const bucket = arg("bucket", "mezcalomano-giveaway");
 const drive = arg("drive");
 const dryRun = flag("dry-run");
 const replace = flag("replace");
-if (!folder || !version || !title) {
-  console.error('Usage: --folder <dir> --version v02 --title "TikTok 2026-12-03" [--drive <url>] [--slug s] [--env file] [--dry-run] [--replace]');
+const add = flag("add");
+if (!folder || !version || !(title || (add && arg("slug")))) {
+  console.error('Usage: --folder <dir> --version v02 --title "TikTok 2026-12-03" [--drive <url>] [--slug s] [--env file] [--dry-run] [--replace | --add]');
   process.exit(1);
 }
 if (!/^v\d{2}$/.test(version)) throw new Error("--version looks like v02");
@@ -145,7 +152,7 @@ async function main() {
       position: Number(code),
       code,
       slug: vslug,
-      title: titleFrom(vslug),
+      title: add ? `${titleFrom(vslug)} ${version}` : titleFrom(vslug),
       file_name: file,
       clean_file_name: hasClean ? cleanName : null,
       duration_s: duration(path.join(folder, file)),
@@ -171,7 +178,22 @@ async function main() {
 
   const { data: existing, error: e0 } = await db.from("social_review_rounds").select("id").eq("slug", slug).maybeSingle();
   if (e0) throw new Error(e0.message);
-  if (existing && !replace) throw new Error(`Round ${slug} already exists. Use --replace to swap it out (deletes its comments).`);
+  if (add) {
+    if (!existing) throw new Error(`Round ${slug} not found: --add puts videos into an existing round.`);
+    const codes = videos.map((v) => v.code);
+    const { error: d } = await db.from("social_review_videos").delete().eq("round_id", existing.id).in("code", codes);
+    if (d) throw new Error(d.message);
+    const { error: i } = await db.from("social_review_videos").insert(videos.map((v) => ({ ...v, round_id: existing.id })));
+    if (i) throw new Error(i.message);
+    const { error: u } = await db
+      .from("social_review_rounds")
+      .update({ email_sent_at: null, email_to: null, opened_at: new Date().toISOString() })
+      .eq("id", existing.id);
+    if (u) throw new Error(u.message);
+    console.log(`Done: added ${codes.join(", ")} to https://admin.mezcalomano.com/social-review?round=${slug}`);
+    return;
+  }
+  if (existing && !replace) throw new Error(`Round ${slug} already exists. Use --replace to swap it out (deletes its comments), or --add.`);
   if (existing) {
     const { error } = await db.from("social_review_rounds").delete().eq("id", existing.id);
     if (error) throw new Error(error.message);
