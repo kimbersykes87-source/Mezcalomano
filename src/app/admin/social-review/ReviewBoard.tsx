@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import {
   allDecided,
@@ -33,6 +33,11 @@ const PHONE_UI = {
   reels: { src: "/assets/social-review/reels-ui.svg", navPct: 8.9, safe: { top: 14, bottom: 35, left: 6, right: 6 } },
 } as const;
 
+// Review files are 1080p at about 12 Mbps, far more than a 280 px preview needs. When Cloudflare Media
+// Transformations is enabled on the zone, play a cached 720p copy; if it is not (404), the video falls back to the original.
+const MEDIA_HOST = "https://media.mezcalomano.com/";
+const fastSrc = (u: string) => (u.startsWith(MEDIA_HOST) ? `${MEDIA_HOST}cdn-cgi/media/mode=video,width=720,height=1280,fit=scale-down/${u}` : u);
+
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 const when = (iso: string) =>
@@ -57,7 +62,8 @@ export default function ReviewBoard({
   const [showUi, setShowUi] = useState(true);
   const [showSafe, setShowSafe] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [now, setNow] = useState(0);
+  const [buffering, setBuffering] = useState(false);
+  const [slowFailed, setSlowFailed] = useState<Set<string>>(() => new Set());
   const [draftTc, setDraftTc] = useState("Whole video");
   const [draftText, setDraftText] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
@@ -65,6 +71,28 @@ export default function ReviewBoard({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Keyboard: space play/pause, left/right 1 s, comma/period one frame. Ignored while typing or on a focused control.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.metaKey || e.ctrlKey || e.altKey || el?.closest("input, textarea, select, button, a, [contenteditable]")) return;
+      const v = videoRef.current;
+      if (!v) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ",": -1 / 30, ".": 1 / 30 }[e.key];
+      if (e.key === " ") {
+        e.preventDefault();
+        if (v.paused) void v.play();
+        else v.pause();
+      } else if (step != null) {
+        e.preventDefault();
+        v.pause();
+        v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + step));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const videos = state.videos;
   const cur: Video | undefined = videos[sel];
@@ -140,6 +168,7 @@ export default function ReviewBoard({
   };
 
   const ui = clean ? PHONE_UI.reels : PHONE_UI.tiktok;
+  const origSrc = clean && cur.clean_url ? cur.clean_url : cur.video_url;
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -154,7 +183,6 @@ export default function ReviewBoard({
     if (s == null || !v) return;
     v.currentTime = s;
     v.pause();
-    setNow(s);
   };
 
   const save = async (another: boolean) => {
@@ -320,17 +348,19 @@ export default function ReviewBoard({
                   <video
                     ref={videoRef}
                     key={`${cur.id}-${clean}`}
-                    src={clean && cur.clean_url ? cur.clean_url : cur.video_url}
+                    src={slowFailed.has(origSrc) ? origSrc : fastSrc(origSrc)}
                     poster={cur.poster_url ?? undefined}
                     playsInline
-                    preload="metadata"
+                    loop
+                    preload="auto"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
-                    onEnded={() => setPlaying(false)}
-                    onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
-                    onLoadedMetadata={() => {
-                      setNow(0);
-                      setPlaying(false);
+                    onWaiting={() => setBuffering(true)}
+                    onPlaying={() => setBuffering(false)}
+                    onCanPlay={() => setBuffering(false)}
+                    onLoadedMetadata={() => setPlaying(false)}
+                    onError={() => {
+                      if (!slowFailed.has(origSrc)) setSlowFailed((prev) => new Set(prev).add(origSrc));
                     }}
                   />
                 </div>
@@ -349,32 +379,13 @@ export default function ReviewBoard({
                   </div>
                 </div>
               )}
-              {!playing && <span className="sr-playhint" aria-hidden="true" />}
+              {!playing && !buffering && <span className="sr-playhint" aria-hidden="true" />}
+              {buffering && <span className="sr-spinner" role="status" aria-label="Loading video" />}
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="sr-device-frame" src="/assets/social-review/iphone-frame.png" alt="" />
           </div>
-          <div className="sr-controls">
-            <button type="button" className="adm-btn" onClick={togglePlay} aria-label={playing ? "Pause" : "Play"}>
-              {playing ? "Pause" : "Play"}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={dur || 0}
-              step={0.01}
-              value={Math.min(now, dur || 0)}
-              aria-label="Position"
-              onChange={(e) => {
-                const v = videoRef.current;
-                if (v) v.currentTime = Number(e.target.value);
-                setNow(Number(e.target.value));
-              }}
-            />
-            <span className="adm-sub">
-              {clock(now)} / {clock(dur)}
-            </span>
-          </div>
+          <Scrubber videoRef={videoRef} videoKey={`${cur.id}-${clean}`} dur={dur} playing={playing} onToggle={togglePlay} />
           <div className="sr-tabs" role="group" aria-label="Overlays">
             <button type="button" className={`adm-btn${showUi ? " adm-btn-primary" : ""}`} aria-pressed={showUi} onClick={() => setShowUi(!showUi)}>
               App buttons
@@ -405,7 +416,11 @@ export default function ReviewBoard({
             <button type="button" className="adm-btn" onClick={() => videoRef.current?.requestFullscreen?.()}>
               Full screen
             </button>
+            <a className="adm-btn" href={origSrc} target="_blank" rel="noopener noreferrer" title="Opens the full 1080p file in a new tab">
+              Full quality
+            </a>
           </div>
+          <p className="adm-sub sr-keys">Keys: space play or pause, ← → one second, , . one frame</p>
           {cur.beats.length > 0 && (
             <div>
               <div className="adm-sub">Beats (pick one to comment on it)</div>
@@ -554,6 +569,59 @@ export default function ReviewBoard({
         <p className="adm-sub">Paste it into Claude Code in D:\Claude\Mezcalomano to make the changes.</p>
         <pre className="sr-brief">{brief}</pre>
       </section>
+    </div>
+  );
+}
+
+// Own component so the 4 times a second timeupdate only re-renders the scrub bar, not the whole board.
+function Scrubber({
+  videoRef,
+  videoKey,
+  dur,
+  playing,
+  onToggle,
+}: {
+  videoRef: RefObject<HTMLVideoElement | null>;
+  videoKey: string;
+  dur: number;
+  playing: boolean;
+  onToggle: () => void;
+}) {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    setNow(v.currentTime);
+    const tick = () => setNow(v.currentTime);
+    v.addEventListener("timeupdate", tick);
+    v.addEventListener("seeked", tick);
+    return () => {
+      v.removeEventListener("timeupdate", tick);
+      v.removeEventListener("seeked", tick);
+    };
+  }, [videoRef, videoKey]);
+  return (
+    <div className="sr-controls">
+      <button type="button" className="adm-btn" onClick={onToggle} aria-label={playing ? "Pause" : "Play"}>
+        {playing ? "Pause" : "Play"}
+      </button>
+      <input
+        type="range"
+        min={0}
+        max={dur || 0}
+        step={0.01}
+        value={Math.min(now, dur || 0)}
+        aria-label="Position"
+        onChange={(e) => {
+          const t = Number(e.target.value);
+          const v = videoRef.current;
+          if (v) v.currentTime = t;
+          setNow(t);
+        }}
+      />
+      <span className="adm-sub">
+        {clock(now)} / {clock(dur)}
+      </span>
     </div>
   );
 }
