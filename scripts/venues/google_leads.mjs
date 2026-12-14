@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import { buildAliasTable } from "./lib/aliases.mjs";
 import { politeGet, pickMenuLinks } from "./lib/http.mjs";
-import { analyzeCatalog, fetchCatalog, storeQualifies } from "./lib/catalog.mjs";
+import { fetchShopRange, summarizeRange } from "./lib/shop_range.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { fetchPage } from "./lib/menu_fetch.mjs";
 import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
@@ -44,6 +44,17 @@ export const cityKey = (city, state) => `${String(city ?? "").trim().toLowerCase
 export function byCoverage(items, counts) {
   return items.map((x, i) => ({ x, i, n: counts.get(cityKey(x.city, x.state ?? x.region)) ?? 0 }))
     .sort((a, b) => a.n - b.n || a.i - b.i).map((r) => r.x);
+}
+
+/** Check order: states with the fewest published venues first (Ohio and Virginia had none on 14 Dec 2026),
+ *  then the emptiest cities, then list order. */
+export function byStateCoverage(items, counts) {
+  const perState = new Map();
+  for (const [k, n] of counts) { const st = k.split("|")[1]; perState.set(st, (perState.get(st) ?? 0) + n); }
+  return items.map((x, i) => {
+    const st = String(x.state ?? x.region ?? "").trim().toUpperCase();
+    return { x, i, s: perState.get(st) ?? 0, n: counts.get(cityKey(x.city, st)) ?? 0 };
+  }).sort((a, b) => a.s - b.s || a.n - b.n || a.i - b.i).map((r) => r.x);
 }
 
 async function coverage(db) {
@@ -86,8 +97,10 @@ async function details(key, id) {
 
 async function checkSite(url, type, table) {
   if (type === "store") {
-    const c = await fetchCatalog(url, politeGet);
-    if (c.ok) { const r = analyzeCatalog(c.products, table); return { readable: true, species: r.distinctNonEspadin, qualifies: storeQualifies(r) }; }
+    // The shop's whole mezcal range (lib/shop_range.mjs), not only the page it lands on. A bot check is unreadable.
+    const range = await fetchShopRange(url, politeGet);
+    if (range.ok) { const s = summarizeRange(range.products, table); return { readable: true, species: s.agaves, qualifies: s.agaves.length >= 2 }; }
+    if (range.botCheck) return { readable: false, reason: "bot_check", species: [] };
   }
   const home = await politeGet(url);
   if (!home.ok) return { readable: false, reason: home.reason, species: [] };
@@ -140,8 +153,15 @@ async function main() {
   console.log(`search: ${calls} calls, ${found} place ids`);
 
   // 2. Check: a few unchecked leads read through their own website.
-  const { data: pool } = await db.from("venue_leads").select("place_id, city, region").is("checked_at", null).order("found_at").limit(2000);
-  const leads = byCoverage(pool ?? [], counts).slice(0, maxCheck);
+  // Every unchecked lead, not only the oldest 2,000, so an empty state reaches the front however late it was searched.
+  const pool = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("venue_leads").select("place_id, city, region").is("checked_at", null).order("found_at").range(from, from + 999);
+    if (error) throw new Error(error.message);
+    pool.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  const leads = byStateCoverage(pool, counts).slice(0, maxCheck);
   const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
   const tally = {};
   for (const l of leads ?? []) {
