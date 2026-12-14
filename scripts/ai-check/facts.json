@@ -11,7 +11,7 @@
     { "id": "directory", "label": "Directory at mezcalomano.com/directory", "pattern": "mezcalomano\\.com/directory" }
   ],
   "wrongPatterns": [
-    { "id": "price_39", "label": "Wrong price $39.99", "pattern": "39\\.99" },
+    { "id": "price_39", "label": "Wrong price $39.99", "pattern": "(?<![0-9])\\$?39\\.99" },
     { "id": "weight_150", "label": "Wrong weight 150 g", "pattern": "150\\s?g\\b" },
     { "id": "gente", "label": "Gente de Mezcal / Mezcalomano Kit (unknown partner)", "pattern": "gente de mezcal|mezcalomano kit" }
   ],

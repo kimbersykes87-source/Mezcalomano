@@ -12,6 +12,7 @@ const PAGES = [
   { href: "/admin/qr", label: "Box QR", match: "qr" },
   { href: "/admin/venues/review", label: "Venues review", match: "venues/review" },
   { href: "/admin/directory", label: "Directory", match: "directory" },
+  { href: "/admin/ai-answers", label: "AI answers", match: "ai-answers" },
   { href: "/admin/social-review", label: "Social review", match: "social-review" },
 ] as const;
 
