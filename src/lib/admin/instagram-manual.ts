@@ -232,3 +232,15 @@ export async function tiktokCards(): Promise<{ day: string | null; cards: PostCa
   );
   return cardsFor("tiktok", meta, { title: "TikTok video", alt: "TikTok video cover", url: (k) => `https://www.tiktok.com/@mezcalomano/video/${k}` });
 }
+
+/** Every known Pinterest Pin with its figures for the last 90 days, most impressions first. */
+export async function pinterestCards(): Promise<{ day: string | null; cards: PostCard[] }> {
+  const { data } = await serviceClient().from("pinterest_pins").select("id, title, thumb, posted_on");
+  const meta = new Map<string, PostMeta>(
+    (data ?? []).map((p) => [
+      p.id as string,
+      { title: p.title as string, alt: null, thumb: p.thumb as string, postedOn: p.posted_on as string, url: null },
+    ])
+  );
+  return cardsFor("pinterest", meta, { title: "Pin", alt: "Pinterest Pin", url: (k) => `https://www.pinterest.com/pin/${k}/` });
+}

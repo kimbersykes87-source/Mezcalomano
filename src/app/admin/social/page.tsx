@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { buildSummary, latestRuns, SITE, type Period } from "@/lib/admin/summary";
-import { latestInstagram, latestSnapshot, postCards, tiktokCards } from "@/lib/admin/instagram-manual";
+import { latestInstagram, latestSnapshot, pinterestCards, postCards, tiktokCards } from "@/lib/admin/instagram-manual";
 import { isCumulative, periodKey as readPeriod, periodRange, longDay } from "@/lib/admin/period";
 import SocialView, { type SocialData, type Stat } from "./SocialView";
 
@@ -12,9 +12,12 @@ const LEVELS = new Set(["followers", "following", "posts"]);
 
 const TT_LEVELS = new Set(["followers", "following", "likes_total", "videos", "total_video_views"]);
 
+const PIN_LEVELS = new Set(["followers", "following", "pins", "boards", "monthly_views"]);
+const LEVELS_BY_SOURCE: Record<string, Set<string>> = { tiktok: TT_LEVELS, pinterest: PIN_LEVELS, pinterest_daily: new Set() };
+
 function stat(cur: Period, prev: Period, key: string, label: string, help: string, metrics: string[], source = "instagram"): Stat {
   const metric = metrics.find((m) => cur.value(source, m) !== null) ?? metrics[0];
-  const levels = source === "tiktok" ? TT_LEVELS : LEVELS;
+  const levels = LEVELS_BY_SOURCE[source] ?? LEVELS;
   return {
     key,
     label,
@@ -32,13 +35,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const { p } = await searchParams;
   const key = readPeriod(p);
   const { from, to } = periodRange(key);
-  const [summary, runs, ig, posts, tt, videos] = await Promise.all([
+  const [summary, runs, ig, posts, tt, videos, pin, pins] = await Promise.all([
     buildSummary(from, to, { compare: !isCumulative(key) }),
     latestRuns(),
     latestInstagram(),
     postCards(),
     latestSnapshot("tiktok"),
     tiktokCards(),
+    latestSnapshot("pinterest"),
+    pinterestCards(),
   ]);
   const cur = summary.current;
   const prev = summary.previous;
@@ -46,6 +51,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const followers = summary.headlines.find((h) => h.key === "ig_followers");
   const ttRun = runs.find((r) => r.source === "tiktok");
   const ttNotConnected = !tt && (!ttRun || /not connected yet/i.test(ttRun.detail ?? ""));
+  const pinRun = runs.find((r) => r.source === "pinterest");
+  const pinNotConnected = !pin && (!pinRun || /not connected yet/i.test(pinRun.detail ?? ""));
 
   const audience: Stat[] = [
     {
@@ -114,6 +121,34 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
         stat(cur, prev, "tt_following", "Following", "Accounts we follow", ["following"], "tiktok"),
       ].filter((s) => s.value !== null),
       videos: videos.cards,
+    },
+    pinterest: {
+      status: {
+        ok: pinNotConnected ? null : pinRun ? pinRun.ok : pin ? true : null,
+        lastRun: pinRun && !pinNotConnected ? londonTime(pinRun.ran_at) : null,
+        figuresDay: pin?.day ?? null,
+        tokenDays: pin?.values.token_days_left ?? null,
+        detail: pinRun?.detail ?? null,
+      },
+      connected: !pinNotConnected,
+      account: [
+        stat(cur, prev, "pin_followers", "Followers", "People following the Pinterest profile", ["followers"], "pinterest"),
+        stat(cur, prev, "pin_monthly", "Monthly views", "Pinterest's own count of views in the last 30 days", ["monthly_views"], "pinterest"),
+        stat(cur, prev, "pin_pins", "Pins", "Pins on the profile", ["pins"], "pinterest"),
+        stat(cur, prev, "pin_boards", "Boards", "Boards on the profile", ["boards"], "pinterest"),
+      ].filter((s) => s.value !== null),
+      activity: [
+        stat(cur, prev, "pin_impr", "Impressions", "Times our Pins were shown", ["impressions"], "pinterest_daily"),
+        stat(cur, prev, "pin_saves", "Saves", "Times people saved our Pins to their boards", ["saves"], "pinterest_daily"),
+        stat(cur, prev, "pin_clicks", "Pin clicks", "Taps to open a Pin up close", ["pin_clicks"], "pinterest_daily"),
+        stat(cur, prev, "pin_out", "Outbound clicks", "Clicks from a Pin through to the shop or site", ["outbound_clicks"], "pinterest_daily"),
+      ].filter((s) => s.value !== null),
+      impressionsChart: [{ name: "Impressions", color: "#dfb725", points: cur.series("pinterest_daily", "impressions") }],
+      clicksChart: [
+        { name: "Saves", color: "#dfb725", points: cur.series("pinterest_daily", "saves") },
+        { name: "Outbound clicks", color: "#b86744", points: cur.series("pinterest_daily", "outbound_clicks") },
+      ],
+      pins: pins.cards,
     },
   };
 

@@ -30,7 +30,20 @@ export type SocialData = {
     stats: Stat[];
     videos: PostCard[];
   };
+  pinterest: {
+    status: SourceStatus;
+    connected: boolean;
+    account: Stat[];
+    activity: Stat[];
+    impressionsChart: Series[];
+    clicksChart: Series[];
+    pins: PostCard[];
+  };
 };
+
+type GridLabels = { views: string; likes: string; comments: string; shares: string };
+const POST_LABELS: GridLabels = { views: "views", likes: "likes", comments: "comments", shares: "shares" };
+const PIN_LABELS: GridLabels = { views: "impressions", likes: "saves", comments: "pin clicks", shares: "outbound clicks" };
 
 function StatTile({ s }: { s: Stat }) {
   const h: Headline = { key: s.key, label: s.label, value: s.value, previous: s.previous, format: "number", kind: s.kind };
@@ -74,16 +87,16 @@ function Status({ d, name, tokenText, warnBelow }: { d: SourceStatus; name: stri
   );
 }
 
-function PostGrid({ posts, openText, empty }: { posts: PostCard[]; openText: string; empty: string }) {
+function PostGrid({ posts, openText, empty, labels = POST_LABELS }: { posts: PostCard[]; openText: string; empty: string; labels?: GridLabels }) {
   if (posts.length === 0) return <p className="adm-empty">{empty}</p>;
   const maxViews = Math.max(1, ...posts.map((c) => c.views));
   return (
     <div className="adm-posts">
       {posts.map((c) => {
         const counts = [
-          c.likes === null ? null : `${fmtNumber(c.likes)} likes`,
-          c.comments === null ? null : `${fmtNumber(c.comments)} comments`,
-          c.shares === null ? null : `${fmtNumber(c.shares)} shares`,
+          c.likes === null ? null : `${fmtNumber(c.likes)} ${labels.likes}`,
+          c.comments === null ? null : `${fmtNumber(c.comments)} ${labels.comments}`,
+          c.shares === null ? null : `${fmtNumber(c.shares)} ${labels.shares}`,
         ].filter(Boolean);
         return (
           <a className="adm-post" key={c.shortcode} href={c.url} target="_blank" rel="noopener noreferrer">
@@ -96,7 +109,7 @@ function PostGrid({ posts, openText, empty }: { posts: PostCard[]; openText: str
             <div className="adm-post-body">
               <div className="adm-post-title">{c.title}</div>
               <div className="adm-post-big">
-                {fmtNumber(c.views)} <span>views</span>
+                {fmtNumber(c.views)} <span>{labels.views}</span>
                 {c.change ? <span className={c.change > 0 ? "adm-up" : "adm-down"}> {c.change > 0 ? "+" : ""}{c.change}</span> : null}
               </div>
               <div className="adm-post-bar">
@@ -115,7 +128,7 @@ function PostGrid({ posts, openText, empty }: { posts: PostCard[]; openText: str
 }
 
 export default function SocialView({ data }: { data: SocialData }) {
-  const { posts, tiktok } = data;
+  const { posts, tiktok, pinterest } = data;
   return (
     <div className="adm-wrap">
       <header className="adm-top">
@@ -132,6 +145,8 @@ export default function SocialView({ data }: { data: SocialData }) {
         <a href="#to-site">To the site</a>
         <a href="#tiktok">TikTok</a>
         {tiktok.connected && <a href="#tiktok-videos">TikTok videos</a>}
+        <a href="#pinterest">Pinterest</a>
+        {pinterest.connected && <a href="#pinterest-pins">Pins</a>}
       </nav>
 
       <section className="adm-section" id="instagram">
@@ -241,6 +256,73 @@ export default function SocialView({ data }: { data: SocialData }) {
               <p className="adm-sub adm-foot">
                 Pulled from TikTok every night. Newest figures are for {longDay(tiktok.status.figuresDay)}. The change next to views is since
                 the pull before.
+              </p>
+            )}
+          </>
+        )}
+      </section>
+
+      <section className="adm-section" id="pinterest">
+        <h2>Pinterest mezcalomano</h2>
+        {!pinterest.connected ? (
+          <p className="adm-empty">
+            Not connected yet. Once the Pinterest app is approved and its keys are in Vercel, someone logged in to the Mezcalómano
+            Pinterest business account opens <a href="/api/pinterest/connect">Connect Pinterest</a> and taps Allow. Figures arrive with
+            the next nightly pull.
+          </p>
+        ) : (
+          <>
+            <Status
+              d={pinterest.status}
+              name="Pinterest"
+              tokenText={(n) => (n < 14 ? `Login ends in ${n} days: tap Connect Pinterest again` : `Login renews itself, ${n} days left`)}
+              warnBelow={14}
+            />
+            {pinterest.status.tokenDays !== null && pinterest.status.tokenDays < 14 && (
+              <p className="adm-sub">
+                The nightly pull renews the Pinterest login. If it has stopped, <a href="/api/pinterest/connect">Connect Pinterest</a> again
+                while logged in to the business account.
+              </p>
+            )}
+
+            <h3 className="adm-h3">Account</h3>
+            <div className="adm-grid">
+              {pinterest.account.map((s) => (
+                <StatTile key={s.key} s={s} />
+              ))}
+            </div>
+
+            <h3 className="adm-h3">Activity in this period</h3>
+            {pinterest.activity.length === 0 ? (
+              <p className="adm-empty">No daily figures for this period yet. Pinterest reports each day a day or two late.</p>
+            ) : (
+              <div className="adm-grid">
+                {pinterest.activity.map((s) => (
+                  <StatTile key={s.key} s={s} />
+                ))}
+              </div>
+            )}
+
+            <div className="adm-cols">
+              <div>
+                <h3 className="adm-h3">Impressions per day</h3>
+                <LineChart label="Pinterest impressions per day" series={pinterest.impressionsChart} />
+              </div>
+              <div>
+                <h3 className="adm-h3">Saves and outbound clicks per day</h3>
+                <LineChart label="Pinterest saves and outbound clicks per day" series={pinterest.clicksChart} />
+              </div>
+            </div>
+
+            <h3 className="adm-h3" id="pinterest-pins">
+              Pins, most impressions first ({pinterest.pins.length})
+            </h3>
+            <PostGrid posts={pinterest.pins} openText="Open on Pinterest" empty="No Pins recorded yet." labels={PIN_LABELS} />
+            {pinterest.status.figuresDay && (
+              <p className="adm-sub adm-foot">
+                Pulled from Pinterest every night. Pin figures cover the last 90 days (the most Pinterest keeps), newest pull{" "}
+                {longDay(pinterest.status.figuresDay)}. Daily figures are in UTC days and settle a day or two late. The change next to
+                impressions is since the pull before.
               </p>
             )}
           </>

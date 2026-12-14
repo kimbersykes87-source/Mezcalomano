@@ -86,6 +86,7 @@ const SOURCE_NAMES: Record<string, string> = {
   instagram: "Instagram (API)",
   instagram_manual: "Instagram (browser or form)",
   tiktok: "TikTok",
+  pinterest: "Pinterest",
   weekly_email: "Monday email",
   weekly_email_test: "Monday email (test)",
   instagram_reminder: "Sunday reminder",
@@ -110,7 +111,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const { from, to } = periodRange(key);
   const [summary, runs, ig] = await Promise.all([buildSummary(from, to, { compare: !isCumulative(key) }), latestRuns(), latestInstagram()]);
   const cur = summary.current;
-  const notes = notesFor(cur, ["shop", "instagram", "tiktok"]);
+  const notes = notesFor(cur, ["shop", "instagram", "tiktok", "pinterest"]);
   const head = (k: string) => summary.headlines.find((h) => h.key === k);
   // A source that is simply not connected yet (TikTok) is shown in the table but is not a fault.
   const notConnected = (r: { ok: boolean; detail: string | null }) => !r.ok && /not connected yet/i.test(r.detail ?? "");
