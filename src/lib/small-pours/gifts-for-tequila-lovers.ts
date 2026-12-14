@@ -133,7 +133,7 @@ export const giftsForTequilaLovers: PostEntry = {
       },
       {
         type: "p",
-        text: "Not sure which agave your person would love? Our [directory](/directory) has all 40, our [map](/map) shows where each one grows, and How to Drink Mezcal covers the basics for a new sipper."
+        text: "Not sure which agave your person would love? Our [directory](/directory) has all 40, our [map](/map) shows where each one grows, and [How to Drink Mezcal](/small-pours/how-to-drink-mezcal) covers the basics for a new sipper."
       }
     ],
     faq: [

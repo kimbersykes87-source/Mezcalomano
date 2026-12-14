@@ -131,7 +131,7 @@ export const jovenReposadoAnejoMezcal: PostEntry = {
       },
       {
         type: "p",
-        text: "For a wider comparison of the two spirits, see Mezcal vs Tequila, and for the rest of the label, How to Read a Mezcal Label."
+        text: "For a wider comparison of the two spirits, see [Mezcal vs Tequila](/small-pours/mezcal-vs-tequila), and for the rest of the label, How to Read a Mezcal Label."
       },
       {
         type: "h2",

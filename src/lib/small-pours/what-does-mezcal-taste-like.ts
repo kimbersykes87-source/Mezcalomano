@@ -92,12 +92,12 @@ export const whatDoesMezcalTasteLike: PostEntry = {
           "**Change one thing at a time.** A different agave from the same maker, or the same agave from a different maker, shows you what you enjoy.",
           "**Order by agave name.** Ask for the agave, not just \"a mezcal\". Our label guide helps.",
           "**Check the category.** Ancestral, artesanal or mezcal on the label tells you how it was cooked and distilled (see [what is mezcal?](/small-pours/what-is-mezcal)).",
-          "**Taste side by side.** Two or three small pours next to each other teach more than one big one. How to drink mezcal covers the basics, and mezcal tasting games makes it a night."
+          "**Taste side by side.** Two or three small pours next to each other teach more than one big one. [How to drink mezcal](/small-pours/how-to-drink-mezcal) covers the basics, and [mezcal tasting games](/small-pours/mezcal-tasting-games) makes it a night."
         ]
       },
       {
         type: "p",
-        text: "Coming from tequila? Mezcal vs tequila is a good next read."
+        text: "Coming from tequila? [Mezcal vs tequila](/small-pours/mezcal-vs-tequila) is a good next read."
       }
     ],
     faq: [
