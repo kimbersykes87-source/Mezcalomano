@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // Monthly AI answer check. Usage:
-//   node scripts/ai-check/run.mjs [--dry-run] [--only openai,gemini] [--out ai-check-results] [--runs 1] [--no-email]
+//   node scripts/ai-check/run.mjs [--dry-run] [--only openai,gemini] [--out ai-check-results] [--runs 1]
+//        [--questions 2] [--deadline-min 50] [--date 2026-12-14] [--no-report] [--report-only] [--no-email]
 // --dry-run uses built in mock answers, no keys, no network. Exit code 1 if any source failed badly.
+// Every answer is appended to <out>/<date>/answers-<source>.jsonl as soon as it arrives, so a run that is
+// cut off still keeps what it paid for. --no-report only collects (one GitHub job per source);
+// --report-only builds raw.json, results.csv and report.md from the answers files (the final GitHub job).
+// --deadline-min stops starting new calls after that many minutes, so the job ends cleanly before its time limit.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,13 +21,17 @@ const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i
 
 const cfg = readJson("config.json");
 const facts = readJson("facts.json");
-const { questions } = readJson("questions.json");
+const allQuestions = readJson("questions.json").questions;
+const qLimit = opt("questions") ? Number(opt("questions")) : 0;
+const questions = qLimit > 0 ? allQuestions.slice(0, qLimit) : allQuestions;
 const dry = flag("dry-run");
-const sources = (opt("only", "openai,anthropic,gemini,google")).split(",").filter(Boolean);
+const sources = (opt("only", "openai,anthropic,gemini,google")).split(",").map((s) => s.trim()).filter(Boolean);
 const forcedRuns = opt("runs") ? Number(opt("runs")) : null;
-const stamp = new Date().toISOString().slice(0, 10);
+const deadline = opt("deadline-min") ? Date.now() + Number(opt("deadline-min")) * 60000 : Infinity;
+const stamp = opt("date") || new Date().toISOString().slice(0, 10);
 const outDir = path.resolve(opt("out", "ai-check-results"), stamp);
 fs.mkdirSync(outDir, { recursive: true });
+for (const src of sources) if (!ADAPTERS[src]) { console.error(`Unknown source: ${src}`); process.exit(1); }
 
 const mock = async (q, _c, src) => ({
   text: src === "google" ? "" : `Mock answer for ${src}. Mezcalómano Discovery Deck, 40 agave species, $29.99, ships Nov 30, US addresses only. Also TUYO. ${q}`,
@@ -31,23 +40,51 @@ const mock = async (q, _c, src) => ({
   raw: { mock: true },
 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const answersFile = (src) => path.join(outDir, `answers-${src}.jsonl`);
+const statusFile = (src) => path.join(outDir, `status-${src}.json`);
 
+// Collect: one source after another (in GitHub each source runs in its own job, so this loop has one source).
+if (!flag("report-only")) {
+  for (const src of sources) {
+    const runs = forcedRuns ?? cfg.runsPerQuestion[src] ?? 1;
+    const planned = questions.length * runs;
+    fs.writeFileSync(answersFile(src), "");
+    let done = 0, stoppedEarly = false;
+    const started = new Date().toISOString();
+    outer: for (const q of questions) {
+      for (let run = 1; run <= runs; run++) {
+        if (Date.now() > deadline) { stoppedEarly = true; break outer; }
+        const at = new Date().toISOString();
+        let r, error = "";
+        try { r = await (dry ? mock : ADAPTERS[src])(q.text, cfg, src); }
+        catch (e) { error = String(e.message ?? e).slice(0, 500); r = { text: "", links: [], model: "", raw: null }; }
+        const s = score(r, facts);
+        const row = { at, source: src, model: r.model, qid: q.id, run, error, ...s, links: r.links.map((l) => l.url).join(" "), text: r.text };
+        const raw = { at, source: src, qid: q.id, run, model: r.model, error, text: r.text, links: r.links, raw: r.raw };
+        fs.appendFileSync(answersFile(src), JSON.stringify({ row, raw }) + "\n");
+        done++;
+        console.log(`${src} ${q.id} run ${run}: ${error ? "ERROR " + error.slice(0, 120) : (s.mentioned ? "mentioned" : "not mentioned")} (${done}/${planned})`);
+        if (!dry) await sleep(cfg.delayMs);
+      }
+    }
+    fs.writeFileSync(statusFile(src), JSON.stringify({ source: src, planned, done, stoppedEarly, started, finished: new Date().toISOString() }, null, 2));
+    if (stoppedEarly) console.error(`${src}: stopped at the time limit after ${done} of ${planned} answers (saved).`);
+  }
+  if (flag("no-report")) process.exit(0);
+}
+
+// Load every saved answer for the requested sources.
 const rows = [];
 const raws = [];
+const status = {};
 for (const src of sources) {
-  const runs = forcedRuns ?? cfg.runsPerQuestion[src] ?? 1;
-  for (const q of questions) {
-    for (let run = 1; run <= runs; run++) {
-      const at = new Date().toISOString();
-      let r, error = "";
-      try { r = await (dry ? mock : ADAPTERS[src])(q.text, cfg, src); }
-      catch (e) { error = String(e.message ?? e).slice(0, 500); r = { text: "", links: [], model: "", raw: null }; }
-      const s = score(r, facts);
-      rows.push({ at, source: src, model: r.model, qid: q.id, run, error, ...s, links: r.links.map((l) => l.url).join(" "), text: r.text });
-      raws.push({ at, source: src, qid: q.id, run, model: r.model, error, text: r.text, links: r.links, raw: r.raw });
-      if (!dry) await sleep(cfg.delayMs);
+  if (fs.existsSync(answersFile(src))) {
+    for (const line of fs.readFileSync(answersFile(src), "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      try { const { row, raw } = JSON.parse(line); rows.push(row); raws.push(raw); } catch { /* a half written last line from a killed job */ }
     }
   }
+  status[src] = fs.existsSync(statusFile(src)) ? JSON.parse(fs.readFileSync(statusFile(src), "utf8")) : null;
 }
 
 // Store: raw answers (JSON) plus one CSV row per answer.
@@ -68,6 +105,10 @@ lines.push("## By source", "", "| Source | Models seen | Mentioned us | Our doma
 for (const src of sources) {
   const all = rows.filter((r) => r.source === src);
   const ok = all.filter((r) => !r.error);
+  const st = status[src];
+  if (!all.length) failed.push(`${src}: no answers saved (its job failed or was cut off before the first answer)`);
+  else if (!st) failed.push(`${src}: ${all.length} answers saved, but the job was cut off before it finished`);
+  else if (st.stoppedEarly) failed.push(`${src}: stopped at the time limit after ${st.done} of ${st.planned} answers`);
   const errs = all.length - ok.length;
   if (all.length && errs / all.length > cfg.failRateAlert) failed.push(`${src}: ${errs} of ${all.length} calls failed (${all.find((r) => r.error)?.error.slice(0, 160)})`);
   // Google AI Overview is legitimately empty when no overview is shown, so only the other sources are checked.
