@@ -8,7 +8,8 @@ export const wormInMezcal: PostEntry = {
   category: "Myths",
   answer:
     "The worm in some mezcal bottles is a larva that lives in agave, and nobody can point to a clear ancient tradition behind putting it in the bottle: the habit looks more like twentieth century marketing. The real tradition is sal de gusano, a salt made from dried, ground agave larvae and chile, served with orange slices alongside mezcal.",
-  status: "draft",
+  status: "published",
+  published: "2026-12-14",
   updated: "2026-12-14",
   image: {
     src: "/small-pours/worm-in-mezcal-hero.webp",

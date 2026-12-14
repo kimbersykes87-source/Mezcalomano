@@ -8,7 +8,8 @@ export const mezcalTastingGames: PostEntry = {
   category: "Tasting nights",
   answer:
     "The easiest mezcal tasting games turn the flavor compass into a score: guests name the smoke, the agave and the fermentation in the glass, then compare their guesses with a card and with each other. Here are five ideas, with the rules left loose on purpose so you can bend them to your table.",
-  status: "draft",
+  status: "published",
+  published: "2026-12-14",
   updated: "2026-12-14",
   image: {
     src: "/small-pours/mezcal-tasting-games-hero.webp",

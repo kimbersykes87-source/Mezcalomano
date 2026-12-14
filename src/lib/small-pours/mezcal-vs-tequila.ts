@@ -8,7 +8,8 @@ export const mezcalVsTequila: PostEntry = {
   category: "Basics",
   answer:
     "Tequila is made from one plant, the blue Weber agave, while mezcal can be made from dozens of agaves, which is why its flavors range so widely. Mezcal is also traditionally cooked in earth pits, and that is where its reputation for smoke comes from, although not every mezcal is smoky.",
-  status: "draft",
+  status: "published",
+  published: "2026-12-14",
   updated: "2026-11-09",
   image: {
     src: "/small-pours/mezcal-vs-tequila-hero.webp",

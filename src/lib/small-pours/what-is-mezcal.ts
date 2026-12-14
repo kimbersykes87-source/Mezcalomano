@@ -51,7 +51,7 @@ export const whatIsMezcal: PostEntry = {
       },
       {
         type: "p",
-        text: "The two are cousins: both start with cooked agave. Blue Weber is one of the 40 agaves in our [Discovery Deck](https://shop.mezcalomano.com/products/discovery-deck), our card deck of agaves used for mezcal, as [Weber Azul](/directory/weber_azul), because our data notes it is occasionally used in mezcal in some regions. For the side by side, read Mezcal vs Tequila."
+        text: "The two are cousins: both start with cooked agave. Blue Weber is one of the 40 agaves in our [Discovery Deck](https://shop.mezcalomano.com/products/discovery-deck), our card deck of agaves used for mezcal, as [Weber Azul](/directory/weber_azul), because our data notes it is occasionally used in mezcal in some regions. For the side by side, read [Mezcal vs Tequila](/small-pours/mezcal-vs-tequila)."
       },
       {
         type: "h2",
@@ -124,7 +124,7 @@ export const whatIsMezcal: PostEntry = {
       },
       {
         type: "p",
-        text: "Slowly, in small pours, so you can taste the agave. Our guide to how to drink mezcal covers cups, orange slices and sal de gusano. If you want to learn the agaves as you go, our Discovery Deck puts each one on a card."
+        text: "Slowly, in small pours, so you can taste the agave. Our guide to [how to drink mezcal](/small-pours/how-to-drink-mezcal) covers cups, orange slices and sal de gusano. If you want to learn the agaves as you go, our Discovery Deck puts each one on a card."
       }
     ],
     faq: [

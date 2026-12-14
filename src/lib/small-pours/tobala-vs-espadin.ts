@@ -8,7 +8,8 @@ export const tobalaVsEspadin: PostEntry = {
   category: "Agave vs agave",
   answer:
     "Espadín is the farmed, widely planted agave behind about 85% of certified mezcal. Tobalá is a small, mostly wild agave from rocky slopes in southern Mexico, and only a small share of mezcal is made from it. The real difference is how common one is and how rare the other is.",
-  status: "draft",
+  status: "published",
+  published: "2026-12-14",
   updated: "2026-12-14",
   image: {
     src: "/small-pours/tobala-vs-espadin-hero.webp",

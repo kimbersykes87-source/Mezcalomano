@@ -8,7 +8,8 @@ export const howToDrinkMezcal: PostEntry = {
   category: "Basics",
   answer:
     "Drink mezcal neat, in small pours, at room temperature, and sip it slowly from a small cup. Smell it first, take a small sip, wait for the flavors to open, and keep a glass of water close by. Skip the shot and give the agave a minute.",
-  status: "draft",
+  status: "published",
+  published: "2026-12-14",
   updated: "2026-12-14",
   image: {
     src: "/small-pours/how-to-drink-mezcal-hero.webp",

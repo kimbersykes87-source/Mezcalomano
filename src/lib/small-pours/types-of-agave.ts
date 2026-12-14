@@ -311,7 +311,7 @@ export const typesOfAgave: PostEntry = {
           "**Check how it was cooked.** If you are wary of smoke, the category on the label (ancestral, artesanal or mezcal) tells you more than the agave. Our post [does all mezcal taste smoky?](/small-pours/is-mezcal-smoky) explains why.",
           "**Notice shared species.** Several names can share one species. [Cuishe](/directory/cuishe), [Barril](/directory/barril), [Madrecuixe](/directory/madrecuixe), [Bicuixe](/directory/bicuixe) and [Tobaziche](/directory/tobaziche) are all Agave karwinskii (see [the karwinskii family explained](/small-pours/karwinskii-family-explained)).",
           "**Order by agave name.** The common name in the first column is how you will usually see it on a label or menu. Our guide to reading a mezcal label helps.",
-          "**Read up on wild agaves.** [How long agave takes to grow](/small-pours/how-long-does-agave-take-to-grow) explains why wild ones are scarcer, and Mezcal vs Tequila covers why mezcal can cost more."
+          "**Read up on wild agaves.** [How long agave takes to grow](/small-pours/how-long-does-agave-take-to-grow) explains why wild ones are scarcer, and [Mezcal vs Tequila](/small-pours/mezcal-vs-tequila) covers why mezcal can cost more."
         ]
       },
       {
