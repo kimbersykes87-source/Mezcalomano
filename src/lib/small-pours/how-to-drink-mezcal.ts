@@ -9,7 +9,7 @@ export const howToDrinkMezcal: PostEntry = {
   answer:
     "Drink mezcal neat, in small pours, at room temperature, and sip it slowly from a small cup. Smell it first, take a small sip, wait for the flavors to open, and keep a glass of water close by. Skip the shot and give the agave a minute.",
   status: "draft",
-  updated: "2026-11-09",
+  updated: "2026-12-14",
   image: {
     src: "/small-pours/how-to-drink-mezcal-hero.webp",
     alt: "A glass of clear mezcal beside a fan of Discovery Deck agave cards on a wooden table.",
@@ -51,21 +51,21 @@ export const howToDrinkMezcal: PostEntry = {
     { type: "h2", text: "What goes well with which mezcal?" },
     {
       type: "p",
-      text: "Use the three-word flavor compass on our cards (smoke, agave, fermentation) as a guide. These are our suggestions, not rules, so treat them as a starting point and trust your palate.",
+      text: "Go by what is in your glass, not by the agave name on the label, because the same agave can taste very different from one maker to the next. Taste first, then pick a snack. These are our suggestions, not rules, so treat them as a starting point and trust your palate.",
     },
     {
       type: "table",
-      head: ["The compass says", "Try alongside"],
+      head: ["If your mezcal tastes", "Try alongside"],
       rows: [
-        ["Clean and fruity, like [Madrecuixe](/directory/madrecuixe)", "A slice of fresh orange or other citrus."],
-        ["Toasty and roasted, like [Espadín](/directory/espadin)", "Something toasted or lightly sweet, like nuts."],
-        ["Smoky and herbal, like [Lyobaa Coyote](/directory/lyobaa_coyote)", "Something salty or savory."],
+        ["Clean and fruity", "A slice of fresh orange or other citrus."],
+        ["Toasty and roasted", "Something toasted or lightly sweet, like nuts."],
+        ["Smoky and herbal", "Something salty or savory."],
       ],
     },
     { type: "h2", text: "Can you mix mezcal?" },
     {
       type: "p",
-      text: "Yes, and many people do. A good rule is to taste a mezcal neat first, so you know what the agave is doing before anything else joins it. Our [directory](/directory) shows what each of the 40 agaves tastes like, and our Discovery Deck turns it into a game for the table.",
+      text: "Yes, and many people do. A good rule is to taste a mezcal neat first, so you know what that bottle is doing before anything else joins it. Our Discovery Deck gives each of its 40 agaves a three-word flavor compass for smoke, agave and fermentation. It is our own shorthand, not a rule: taste is personal, and bottles vary by maker. Our [directory](/directory) shows where each agave grows and who bottles it.",
     },
     { type: "h2", text: "Sources" },
     {
@@ -92,9 +92,10 @@ export const howToDrinkMezcal: PostEntry = {
     },
   ],
   reviewNotes: [
+    "DRAFT changes 2026-12-14 (Siona's review): the directory line no longer says it shows what each agave tastes like; it now uses the site's compass wording (our own shorthand, not a rule; taste is personal; bottles vary by maker). The pairing table now goes by what is in the glass, not by agave, so it no longer ties a taste to Madrecuixe, Espadín or Lyobaa Coyote.",
     "DRAFT changes 2026-11-09 (SEO audit): added Sources section; answer lengthened to 40 to 60 words.",
     "Sources: general tradition and practice (copitas, jícaras, orange with sal de gusano, sipping neat) cross-checked against Cocktail Society on sal de gusano (https://cocktail-society.com/barkeeping/sal-de-gusano/) and several how-to-drink guides. Most of this is common practice, not law, so please sanity check it against your own experience.",
-    "The pairing table is our suggestion built on the flavor compass. It is inference, not fact. Please taste before publishing and change any you disagree with.",
+    "The pairing table is our suggestion. It is inference, not fact. Please taste before publishing and change any you disagree with.",
     "The line that cold dulls aroma, and the 'ounce or less' pour, are general guidance. Please confirm you are comfortable with them.",
     "We are agave first, so this article names no brands and should not.",
     "Swap the hero photo for a copita or a jícara with a poured mezcal and an orange slice if you can shoot one.",
