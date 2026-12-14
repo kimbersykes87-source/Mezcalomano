@@ -1,0 +1,755 @@
+[
+  {
+    "at": "2026-12-14T04:49:31.977Z",
+    "source": "openai",
+    "qid": "Q1",
+    "run": 1,
+    "model": "",
+    "error": "openai HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+    "text": "",
+    "links": [],
+    "raw": null
+  },
+  {
+    "at": "2026-12-14T04:49:35.514Z",
+    "source": "openai",
+    "qid": "Q2",
+    "run": 1,
+    "model": "",
+    "error": "openai HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}",
+    "text": "",
+    "links": [],
+    "raw": null
+  },
+  {
+    "at": "2026-12-14T04:49:22.304Z",
+    "source": "anthropic",
+    "qid": "Q1",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "error": "",
+    "text": "Here are some gift ideas for a mezcal lover, grouped by budget and style.\n\n**Bottles**\n- **Small-batch or single-village bottles:** Look for producers like Del Maguey (Single Village series), Mezcal Vago, Alipús, or Ilegal. Del Maguey's Vida is a good entry-level pick, and Vago and Alipús are good if they like more variety.\n- **Ensamble or rare-agave bottles:** Espadín is the common agave. Tobalá, Tepeztate, Madrecuixe, or Cuishe are rarer and show how much agave type changes the flavor.\n- **Pechuga:** This is a festive style that's distilled with fruit, nuts, and sometimes a hanging chicken or turkey breast. It's a fun and unusual choice.\n\n**Tasting gear**\n- **Copitas:** Traditional small clay or glass cups. Veladora-style glasses are also common.\n- **Venencia:** A long, thin sipper used to pull mezcal from a barrel or bottle. It makes a good conversation piece.\n- **Tasting flight set:** A few small bottles let them compare styles without committing to full-size ones.\n\n**Accompaniments**\n- **Sal de gusano:** This is a traditional salt made with ground chili and agave worm. Pair it with orange slices.\n- **Chocolate:** Oaxacan chocolate pairs well with smoky mezcal.\n- **Spicy dried snacks:** Chapulines (grasshoppers) or chili-lime peanuts are common pairings.\n\n**Books and experiences**\n- **Books:** *Mezcal: The History, Craft & Cocktails of the World's Ultimate Artisanal Spirit* by Emma Janzen is a well-regarded intro.\n- **Mezcal tasting class:** A local or online class works well for a gift.\n- **Trip to Oaxaca:** If the budget allows, a distillery tour (palenque visit) is the top-tier gift.\n\n**Tips for choosing**\n- Look for **NOM-certified** bottles. Brands that name the maestro mezcalero and the village are a good sign.\n- If you don't know what they already own, go with a **gift set (bottle plus copitas)**, which is hard to get wrong.\n- Check shipping and alcohol laws before sending a bottle to someone out of state.\n\nIf you tell me your budget and whether they're a beginner or a seasoned collector, I can suggest something more specific.",
+    "links": [],
+    "raw": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci11okr3VbToFjvp5n9VV",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Here are some gift ideas for a mezcal lover, grouped by budget and style.\n\n**Bottles**\n- **Small-batch or single-village bottles:** Look for producers like Del Maguey (Single Village series), Mezcal Vago, Alipús, or Ilegal. Del Maguey's Vida is a good entry-level pick, and Vago and Alipús are good if they like more variety.\n- **Ensamble or rare-agave bottles:** Espadín is the common agave. Tobalá, Tepeztate, Madrecuixe, or Cuishe are rarer and show how much agave type changes the flavor.\n- **Pechuga:** This is a festive style that's distilled with fruit, nuts, and sometimes a hanging chicken or turkey breast. It's a fun and unusual choice.\n\n**Tasting gear**\n- **Copitas:** Traditional small clay or glass cups. Veladora-style glasses are also common.\n- **Venencia:** A long, thin sipper used to pull mezcal from a barrel or bottle. It makes a good conversation piece.\n- **Tasting flight set:** A few small bottles let them compare styles without committing to full-size ones.\n\n**Accompaniments**\n- **Sal de gusano:** This is a traditional salt made with ground chili and agave worm. Pair it with orange slices.\n- **Chocolate:** Oaxacan chocolate pairs well with smoky mezcal.\n- **Spicy dried snacks:** Chapulines (grasshoppers) or chili-lime peanuts are common pairings.\n\n**Books and experiences**\n- **Books:** *Mezcal: The History, Craft & Cocktails of the World's Ultimate Artisanal Spirit* by Emma Janzen is a well-regarded intro.\n- **Mezcal tasting class:** A local or online class works well for a gift.\n- **Trip to Oaxaca:** If the budget allows, a distillery tour (palenque visit) is the top-tier gift.\n\n**Tips for choosing**\n- Look for **NOM-certified** bottles. Brands that name the maestro mezcalero and the village are a good sign.\n- If you don't know what they already own, go with a **gift set (bottle plus copitas)**, which is hard to get wrong.\n- Check shipping and alcohol laws before sending a bottle to someone out of state.\n\nIf you tell me your budget and whether they're a beginner or a seasoned collector, I can suggest something more specific."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 6114,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 815,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "diagnostics": null
+    }
+  },
+  {
+    "at": "2026-12-14T04:49:32.114Z",
+    "source": "anthropic",
+    "qid": "Q2",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "error": "",
+    "text": "Here are some ways to learn about mezcal with friends, roughly from low effort to high effort.\n\n**Host a tasting night at home**\n- **Pick 3–5 bottles that show range.** Try different agaves, such as espadín (the most common), tobalá, and tepeztate. Include one from a different region of Mexico, like Oaxaca, Durango, or Guerrero.\n- **Taste in order from lightest to smokiest.** This keeps the bigger, smokier mezcals from overwhelming your palate.\n- **Serve it the traditional way.** Use small copitas or tulip glasses, with orange slices and sal de gusano (a salt blended with chili and ground agave worm) on the side. Skip the shot-glass-and-lime routine.\n- **Add a scorecard.** Have everyone note aroma, flavor, finish, and smokiness, then reveal the bottles after a blind round. Friendly arguments over \"is that banana or pineapple?\" are half the fun.\n\n**Make it a comparison game**\n- **Mezcal vs. tequila.** Taste them side by side. Tequila is made only from blue Weber agave, while mezcal can use many agave species and is usually cooked in earthen pits, which gives it the smoke.\n- **Same agave, different producers.** This shows how much the maker matters.\n- **Cocktail vs. neat.** Try a mezcal Paloma, Oaxacan Old Fashioned, or Naked & Famous, then taste the spirit on its own.\n\n**Pair it with food**\n- Try tacos al pastor, mole, grilled pineapple, dark chocolate, or Oaxacan cheese.\n- Chapulines (toasted grasshoppers) are a traditional snack for the adventurous.\n\n**Go out**\n- **Mezcalerías and bars with a good mezcal list.** Ask the bartender for a flight, since many will talk you through it.\n- **Distributor or brand tastings.** Many cities have these, and they're often cheap or free.\n- **Classes.** Some cocktail bars and spirits schools run mezcal workshops.\n\n**Go bigger**\n- **Travel to Oaxaca.** Tour palenques (small distilleries) and watch the roasting, crushing, and distilling. Many tours include tastings with the producers.\n- **Watch documentaries** or read about mezcal before your tasting to give it some context.\n\n**Tips for a good night**\n- **Sip slowly.** Mezcal is usually 40–50% ABV or higher.\n- **Keep water and snacks on hand.**\n- **Look for bottles from small producers.** Labels that name the maestro mezcalero, the agave species, and the village tell you more than ones that don't.\n- **Plan safe rides home.**\n\nIf you tell me your budget and how many people are coming, I can suggest specific bottles or a tasting-night plan.",
+    "links": [],
+    "raw": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci11pTvqbigNnXYLVzdZc",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Here are some ways to learn about mezcal with friends, roughly from low effort to high effort.\n\n**Host a tasting night at home**\n- **Pick 3–5 bottles that show range.** Try different agaves, such as espadín (the most common), tobalá, and tepeztate. Include one from a different region of Mexico, like Oaxaca, Durango, or Guerrero.\n- **Taste in order from lightest to smokiest.** This keeps the bigger, smokier mezcals from overwhelming your palate.\n- **Serve it the traditional way.** Use small copitas or tulip glasses, with orange slices and sal de gusano (a salt blended with chili and ground agave worm) on the side. Skip the shot-glass-and-lime routine.\n- **Add a scorecard.** Have everyone note aroma, flavor, finish, and smokiness, then reveal the bottles after a blind round. Friendly arguments over \"is that banana or pineapple?\" are half the fun.\n\n**Make it a comparison game**\n- **Mezcal vs. tequila.** Taste them side by side. Tequila is made only from blue Weber agave, while mezcal can use many agave species and is usually cooked in earthen pits, which gives it the smoke.\n- **Same agave, different producers.** This shows how much the maker matters.\n- **Cocktail vs. neat.** Try a mezcal Paloma, Oaxacan Old Fashioned, or Naked & Famous, then taste the spirit on its own.\n\n**Pair it with food**\n- Try tacos al pastor, mole, grilled pineapple, dark chocolate, or Oaxacan cheese.\n- Chapulines (toasted grasshoppers) are a traditional snack for the adventurous.\n\n**Go out**\n- **Mezcalerías and bars with a good mezcal list.** Ask the bartender for a flight, since many will talk you through it.\n- **Distributor or brand tastings.** Many cities have these, and they're often cheap or free.\n- **Classes.** Some cocktail bars and spirits schools run mezcal workshops.\n\n**Go bigger**\n- **Travel to Oaxaca.** Tour palenques (small distilleries) and watch the roasting, crushing, and distilling. Many tours include tastings with the producers.\n- **Watch documentaries** or read about mezcal before your tasting to give it some context.\n\n**Tips for a good night**\n- **Sip slowly.** Mezcal is usually 40–50% ABV or higher.\n- **Keep water and snacks on hand.**\n- **Look for bottles from small producers.** Labels that name the maestro mezcalero, the agave species, and the village tell you more than ones that don't.\n- **Plan safe rides home.**\n\nIf you tell me your budget and how many people are coming, I can suggest specific bottles or a tasting-night plan."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 6117,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 938,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "diagnostics": null
+    }
+  },
+  {
+    "at": "2026-12-14T04:49:22.940Z",
+    "source": "gemini",
+    "qid": "Q1",
+    "run": 1,
+    "model": "gemini-3.8-flash",
+    "error": "",
+    "text": "Here are some of the best gifts for a mezcal lover, ranging from traditional drinkware and rare bottles to authentic tasting accompaniments:\n\n---\n\n### 1. Traditional Drinkware (The Most Authentic Choice)\nMezcal is traditionally sipped from wide, shallow vessels rather than narrow shot glasses to let the alcohol vapor disperse and allow the complex agave aromas to shine.\n\n* **Ceramic or Clay *Copitas*:** Hand-thrown clay tasting cups made by Oaxacan artisans. They feel grounding in the hand and honor traditional craft.\n* **Glass *Veladoras*:** These are the small ribbed glass cups originally used as prayer candle holders in Mexican churches. You’ll find them in almost every traditional *mezcalería* in Oaxaca, usually featuring a cross stamped on the base.\n* ***Jícaras* with Woven Bases:** Carved from the dried fruit of the calabash tree, these traditional natural bowls sit atop woven palm rings (*rodetes*) and offer the most ancestral way to sip.\n\n---\n\n### 2. A Standout Bottle of Mezcal\nIf you want to gift an actual bottle, avoid mass-market commercial brands and look for **artisanal** or **ancestral** mezcals made from wild or semi-wild agaves (rather than standard *Espadín*):\n\n* **Top Agave Varieties to Look For:**\n  * **Tobalá:** Floral, herbaceous, and sweet; a crowd favorite.\n  * **Tepeztate:** Made from slow-growing wild agaves (25–35 years to mature); intense, vegetal, and spicy.\n  * **Arroqueño:** Rich, fruity, and chocolatey.\n  * **Pechuga:** Distilled with seasonal fruits, spices, and a cured meat (often turkey or chicken breast) suspended in the still—traditionally saved for holidays and celebrations.\n* **Respected Brands / Producers:**\n  * *Rey Campero* (incredible wild agave selections)\n  * *Mezcal Vago* (look for their *Elote* or *Madrecuixe*)\n  * *Cinco Sentidos* or *Lalocura* (ancestral, small-batch, clay-pot distilled)\n  * *Real Minero* (high-end, legendary producer)\n  * *Del Maguey Single Village* (e.g., *Chichicapa* or *Tobalá*)\n\n---\n\n### 3. Authentic Pairings & Gourmet Salts\nIn Oaxaca, mezcal is served neat alongside fresh orange slices and seasoned salts.\n\n* ***Sal de Gusano* (Agave Worm Salt):** A blend of toasted ground chinicuil (agave caterpillars), sea salt, and dried chiles. It provides a savory, umami, earthy contrast to the smoke and citrus of the mezcal.\n* ***Sal de Chapulín* (Grasshopper Salt):** Similar to worm salt, but made with toasted grasshoppers; salty, tangy, and deeply savory.\n* **Oaxacan Stone-Ground Dark Chocolate:** High-cacao, lightly spiced Mexican chocolate (like *Taza* or authentic Oaxacan chocolate tablets with cinnamon) pairs exceptionally well with smokier, earthy mezcals.\n\n---\n\n### 4. Books on Agave Culture\nFor someone who appreciates the history, botany, and culture behind the spirit:\n\n* ***Mezcal: The History, Craft & Cocktails of the World's Ultimate Artisanal Spirit* by Emma Janzen:** Beautifully photographed, informative, and includes great cocktail recipes.\n* ***Finding Mezcal* by Ron Cooper:** The memoir of the artist who founded Del Maguey and largely introduced single-village mezcal to the global stage.\n* ***Agave Spirits: The Past, Present, and Future of Mezcals* by David Suro Piñera and Gary Paul Nabhan:** A deeper dive into sustainability, biodiversity, and the cultural history of agave.\n\n---\n\n### 5. Tasting Sets or Gift Bundles\n* **A \"Mezcal Tasting Kit\" DIY Bundle:** Put together a pair of clay copitas, a jar of *sal de gusano*, a couple of navel oranges, and a tasting notebook.\n* **Flaviar or Agave Tasting Club Membership:** A curated subscription box that lets them explore hard-to-find agaves from different regions of Mexico.",
+    "links": [],
+    "raw": {
+      "id": "v1_ChdVM1VmYS0tSERQN1h6N0lQMzkyQXlRVRIXVTNVZmEtLUhEUDdYejdJUDM5MkF5UVU",
+      "status": "completed",
+      "usage": {
+        "total_tokens": 1521,
+        "total_input_tokens": 13,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 13
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 928,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 580,
+        "initial_input_tokens": 13
+      },
+      "created": "2026-12-14T04:49:36Z",
+      "updated": "2026-12-14T04:49:36Z",
+      "service_tier": "standard",
+      "steps": [
+        {
+          "signature": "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",
+          "type": "thought"
+        },
+        {
+          "content": [
+            {
+              "text": "Here are some of the best gifts for a mezcal lover, ranging from traditional drinkware and rare bottles to authentic tasting accompaniments:\n\n---\n\n### 1. Traditional Drinkware (The Most Authentic Choice)\nMezcal is traditionally sipped from wide, shallow vessels rather than narrow shot glasses to let the alcohol vapor disperse and allow the complex agave aromas to shine.\n\n* **Ceramic or Clay *Copitas*:** Hand-thrown clay tasting cups made by Oaxacan artisans. They feel grounding in the hand and honor traditional craft.\n* **Glass *Veladoras*:** These are the small ribbed glass cups originally used as prayer candle holders in Mexican churches. You’ll find them in almost every traditional *mezcalería* in Oaxaca, usually featuring a cross stamped on the base.\n* ***Jícaras* with Woven Bases:** Carved from the dried fruit of the calabash tree, these traditional natural bowls sit atop woven palm rings (*rodetes*) and offer the most ancestral way to sip.\n\n---\n\n### 2. A Standout Bottle of Mezcal\nIf you want to gift an actual bottle, avoid mass-market commercial brands and look for **artisanal** or **ancestral** mezcals made from wild or semi-wild agaves (rather than standard *Espadín*):\n\n* **Top Agave Varieties to Look For:**\n  * **Tobalá:** Floral, herbaceous, and sweet; a crowd favorite.\n  * **Tepeztate:** Made from slow-growing wild agaves (25–35 years to mature); intense, vegetal, and spicy.\n  * **Arroqueño:** Rich, fruity, and chocolatey.\n  * **Pechuga:** Distilled with seasonal fruits, spices, and a cured meat (often turkey or chicken breast) suspended in the still—traditionally saved for holidays and celebrations.\n* **Respected Brands / Producers:**\n  * *Rey Campero* (incredible wild agave selections)\n  * *Mezcal Vago* (look for their *Elote* or *Madrecuixe*)\n  * *Cinco Sentidos* or *Lalocura* (ancestral, small-batch, clay-pot distilled)\n  * *Real Minero* (high-end, legendary producer)\n  * *Del Maguey Single Village* (e.g., *Chichicapa* or *Tobalá*)\n\n---\n\n### 3. Authentic Pairings & Gourmet Salts\nIn Oaxaca, mezcal is served neat alongside fresh orange slices and seasoned salts.\n\n* ***Sal de Gusano* (Agave Worm Salt):** A blend of toasted ground chinicuil (agave caterpillars), sea salt, and dried chiles. It provides a savory, umami, earthy contrast to the smoke and citrus of the mezcal.\n* ***Sal de Chapulín* (Grasshopper Salt):** Similar to worm salt, but made with toasted grasshoppers; salty, tangy, and deeply savory.\n* **Oaxacan Stone-Ground Dark Chocolate:** High-cacao, lightly spiced Mexican chocolate (like *Taza* or authentic Oaxacan chocolate tablets with cinnamon) pairs exceptionally well with smokier, earthy mezcals.\n\n---\n\n### 4. Books on Agave Culture\nFor someone who appreciates the history, botany, and culture behind the spirit:\n\n* ***Mezcal: The History, Craft & Cocktails of the World's Ultimate Artisanal Spirit* by Emma Janzen:** Beautifully photographed, informative, and includes great cocktail recipes.\n* ***Finding Mezcal* by Ron Cooper:** The memoir of the artist who founded Del Maguey and largely introduced single-village mezcal to the global stage.\n* ***Agave Spirits: The Past, Present, and Future of Mezcals* by David Suro Piñera and Gary Paul Nabhan:** A deeper dive into sustainability, biodiversity, and the cultural history of agave.\n\n---\n\n### 5. Tasting Sets or Gift Bundles\n* **A \"Mezcal Tasting Kit\" DIY Bundle:** Put together a pair of clay copitas, a jar of *sal de gusano*, a couple of navel oranges, and a tasting notebook.\n* **Flaviar or Agave Tasting Club Membership:** A curated subscription box that lets them explore hard-to-find agaves from different regions of Mexico.",
+              "type": "text"
+            }
+          ],
+          "type": "model_output"
+        }
+      ],
+      "object": "interaction",
+      "model": "gemini-3.8-flash"
+    }
+  },
+  {
+    "at": "2026-12-14T04:49:38.407Z",
+    "source": "gemini",
+    "qid": "Q2",
+    "run": 1,
+    "model": "gemini-3.8-flash",
+    "error": "",
+    "text": "Hosting a **DIY Mezcal Tasting Night** is one of the most fun and interactive ways to explore mezcal with friends. Because mezcal is deeply tied to tradition, terroir, and artisan craft, it lends itself naturally to storytelling, tasting games, and great food.\n\nHere is a step-by-step guide to putting together a memorable mezcal night:\n\n---\n\n### 1. Pick a 3-to-4 Bottle Theme\nTo keep it accessible and budget-friendly, have everyone pitch in or bring a bottle based on a clear theme:\n\n* **The Agave Varietal Flight (Most Popular):** \n  * **Espadín:** The benchmark (cultivated, balanced, smoky, fruit-forward; e.g., *Del Maguey Vida*, *Banhez*, or *Nuestra Soledad*).\n  * **Tobalá:** Small, wild-harvested highland agave (floral, herbal, subtly sweet; e.g., *Montelobos Tobalá* or *El Jolgorio*).\n  * **Tepeztate or Arroqueño:** Wild agaves that take 25–35 years to mature (peppery, earthy, complex, intense).\n* **The Regional Flight:** Compare a classic Oaxacan Espadín against a Mezcal from Durango (often made from wild *Cenizo* agave, known for green/mineral notes) or Michoacán.\n\n---\n\n### 2. Teach the \"Mezcal Rituals\"\nBefore diving in, share a few traditional tasting tricks to make it feel like an authentic experience:\n\n* **The Palm Test:** Put a drop of mezcal in your palms, rub them together vigorously for a few seconds to evaporate the alcohol, and cup your hands over your nose. You’ll smell pure roasted agave, smoke, and earth without any alcohol burn.\n* **Take \"Besitos\" (Little Kisses):** Mezcal is typically high-proof (45–50% ABV) and should never be taken as a shot. Instruct everyone to take tiny \"kisses\" to let the palate adjust.\n* **The Right Glassware:** Drink out of traditional shallow clay bowls (*copitas*) or fluted votive candle glasses (*veladoras*). Their wide rims allow harsh alcohol vapors to dissipate so you can smell the botanicals.\n\n---\n\n### 3. Add a Tasting Game or Scorecard\nTurn the tasting into an interactive game rather than a lecture:\n* **Blind Tasting Challenge:** Wrap bottles in foil or brown paper bags. Give everyone index cards to write down funny, creative flavor notes (e.g., “campfire leather,” “sweet bell pepper,” “grandma’s antique attic”). At the end, reveal the bottles and vote on the best descriptor.\n* **Rate by Category:** Rate each bottle out of 5 for **Smokiness**, **Sweetness**, **Fruit/Herbal Notes**, and **Drinkability**.\n\n---\n\n### 4. Pair with Traditional Snacks\nPalate cleansers and authentic Mexican accompaniments will make the night feel like a fiesta:\n* **The Classics:** Fresh orange and grapefruit wedges dusted with *sal de gusano* (agave worm salt) or chili-lime salt (like Tajín). A nibble of orange cleanses the palate between sips.\n* **Savory Bites:** Queso fresco, roasted salted pepitas (pumpkin seeds), guacamole, and *tlayudas* or quesadillas.\n* **The Mole & Chocolate Match:** High-percentage dark chocolate (70%+) or chips with dark Oaxacan mole pair extraordinarily well with the earthy, roasted agave notes of aged or wild mezcal.\n\n---\n\n### 5. Finish with a Mini Cocktail Lab\nOnce you’ve tasted neat, transition into a cocktail hour. Set out simple ingredients and let friends build:\n* **Oaxaca Old Fashioned:** Mezcal, reposado tequila, agave nectar, Angostura bitters, and an orange twist.\n* **Mezcal Paloma:** Mezcal, fresh lime juice, grapefruit soda (like Jarritos or Fever-Tree), and a salted rim.\n* **Naked & Famous:** Equal parts mezcal, yellow Chartreuse, Aperol, and fresh lime juice (a modern craft-cocktail classic).\n\n---\n\n### *Low-Effort Alternative: Visit a Mezcalería*\nIf you don't want to source multiple bottles yourself, look for a dedicated **mezcalería** or Mexican craft cocktail bar in your city. Sit at the bar on a quiet weeknight, tell the bartender you want a guided flight, and let them talk your group through different agaves, regions, and ancestral production methods.",
+    "links": [],
+    "raw": {
+      "id": "v1_ChdZblVmYTRDeEg2aWR6N0lQcl9xejBRNBIXWW5VZmE0Q3hINmlkejdJUHJfcXowUTQ",
+      "status": "completed",
+      "usage": {
+        "total_tokens": 1818,
+        "total_input_tokens": 15,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 15
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 988,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 815,
+        "initial_input_tokens": 15
+      },
+      "created": "2026-12-14T04:49:54Z",
+      "updated": "2026-12-14T04:49:54Z",
+      "service_tier": "standard",
+      "steps": [
+        {
+          "signature": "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",
+          "type": "thought"
+        },
+        {
+          "content": [
+            {
+              "text": "Hosting a **DIY Mezcal Tasting Night** is one of the most fun and interactive ways to explore mezcal with friends. Because mezcal is deeply tied to tradition, terroir, and artisan craft, it lends itself naturally to storytelling, tasting games, and great food.\n\nHere is a step-by-step guide to putting together a memorable mezcal night:\n\n---\n\n### 1. Pick a 3-to-4 Bottle Theme\nTo keep it accessible and budget-friendly, have everyone pitch in or bring a bottle based on a clear theme:\n\n* **The Agave Varietal Flight (Most Popular):** \n  * **Espadín:** The benchmark (cultivated, balanced, smoky, fruit-forward; e.g., *Del Maguey Vida*, *Banhez*, or *Nuestra Soledad*).\n  * **Tobalá:** Small, wild-harvested highland agave (floral, herbal, subtly sweet; e.g., *Montelobos Tobalá* or *El Jolgorio*).\n  * **Tepeztate or Arroqueño:** Wild agaves that take 25–35 years to mature (peppery, earthy, complex, intense).\n* **The Regional Flight:** Compare a classic Oaxacan Espadín against a Mezcal from Durango (often made from wild *Cenizo* agave, known for green/mineral notes) or Michoacán.\n\n---\n\n### 2. Teach the \"Mezcal Rituals\"\nBefore diving in, share a few traditional tasting tricks to make it feel like an authentic experience:\n\n* **The Palm Test:** Put a drop of mezcal in your palms, rub them together vigorously for a few seconds to evaporate the alcohol, and cup your hands over your nose. You’ll smell pure roasted agave, smoke, and earth without any alcohol burn.\n* **Take \"Besitos\" (Little Kisses):** Mezcal is typically high-proof (45–50% ABV) and should never be taken as a shot. Instruct everyone to take tiny \"kisses\" to let the palate adjust.\n* **The Right Glassware:** Drink out of traditional shallow clay bowls (*copitas*) or fluted votive candle glasses (*veladoras*). Their wide rims allow harsh alcohol vapors to dissipate so you can smell the botanicals.\n\n---\n\n### 3. Add a Tasting Game or Scorecard\nTurn the tasting into an interactive game rather than a lecture:\n* **Blind Tasting Challenge:** Wrap bottles in foil or brown paper bags. Give everyone index cards to write down funny, creative flavor notes (e.g., “campfire leather,” “sweet bell pepper,” “grandma’s antique attic”). At the end, reveal the bottles and vote on the best descriptor.\n* **Rate by Category:** Rate each bottle out of 5 for **Smokiness**, **Sweetness**, **Fruit/Herbal Notes**, and **Drinkability**.\n\n---\n\n### 4. Pair with Traditional Snacks\nPalate cleansers and authentic Mexican accompaniments will make the night feel like a fiesta:\n* **The Classics:** Fresh orange and grapefruit wedges dusted with *sal de gusano* (agave worm salt) or chili-lime salt (like Tajín). A nibble of orange cleanses the palate between sips.\n* **Savory Bites:** Queso fresco, roasted salted pepitas (pumpkin seeds), guacamole, and *tlayudas* or quesadillas.\n* **The Mole & Chocolate Match:** High-percentage dark chocolate (70%+) or chips with dark Oaxacan mole pair extraordinarily well with the earthy, roasted agave notes of aged or wild mezcal.\n\n---\n\n### 5. Finish with a Mini Cocktail Lab\nOnce you’ve tasted neat, transition into a cocktail hour. Set out simple ingredients and let friends build:\n* **Oaxaca Old Fashioned:** Mezcal, reposado tequila, agave nectar, Angostura bitters, and an orange twist.\n* **Mezcal Paloma:** Mezcal, fresh lime juice, grapefruit soda (like Jarritos or Fever-Tree), and a salted rim.\n* **Naked & Famous:** Equal parts mezcal, yellow Chartreuse, Aperol, and fresh lime juice (a modern craft-cocktail classic).\n\n---\n\n### *Low-Effort Alternative: Visit a Mezcalería*\nIf you don't want to source multiple bottles yourself, look for a dedicated **mezcalería** or Mexican craft cocktail bar in your city. Sit at the bar on a quiet weeknight, tell the bartender you want a guided flight, and let them talk your group through different agaves, regions, and ancestral production methods.",
+              "type": "text"
+            }
+          ],
+          "type": "model_output"
+        }
+      ],
+      "object": "interaction",
+      "model": "gemini-3.8-flash"
+    }
+  },
+  {
+    "at": "2026-12-14T04:49:27.180Z",
+    "source": "google",
+    "qid": "Q1",
+    "run": 1,
+    "model": "google-ai-overview",
+    "error": "",
+    "text": "A great gift for a mezcal lover pairs small-batch agave bottles or curated tasting bundles with traditional sipping vessels like copitas or vaso veladoras, plus classic accompaniments like sal de gusano (agave worm salt).\nCurated Gift Sets & Bundles\nCombines a 750mL bottle of El Mero Mero Mezcal Espadín from Santiago Matatlán with two handmade ceramic copitas, a jar of RAYU sal de gusano, and a linen bar cloth for an all-in-one tasting setup.\nPairs a small-batch Oaxacan espadín mezcal—known for a gentler smoke profile—with sweet and savory snacks like chocolate truffles, roasted almonds, fruit jellies, and crackers, with optional bottle engraving.\nFeatures two bottles (Los Danzantes 'Coyote' Mezcal Joven Go to product viewer dialog for this item. and Madre 'Ensamble' Mezcal) alongside two handmade Ojos Cerrados clay cups packed in a wooden box.\nSipping Vessels & Tasting Gear\nGlassique Cadeau Mezcal and Spirits Sipping Glasses Tequila Tasting Collection Set of 4 Go to product viewer dialog for this item.: A set of four hand-blown, lead-free crystal copitas designed with a wide rim and heavy base to open up aromas and channel neat sips smoothly.\nVerve Culture INFUSE Mezcal & Tequila Infusion & Tasting Kit Go to product viewer dialog for this item.: Includes a decanter for experimenting with infusions, four wide-mouthed jícara-style glasses, and recipe ideas in a copper-accented gift box.\nTraditional Copitas & : On Reddit's r/Mezcal , multiple users recommend gifting barro negro clay copitas or glass vaso veladoras alongside sal de gusano when you aren't sure which specific bottle suits the recipient's palate.\nBottles, Subscriptions & Experiences\nDos Hombres Mezcal Joven Go to product viewer dialog for this item.: A small-batch Oaxacan espadín mezcal made in San Luis Del Rio that reviewers frequently highlight as smooth and versatile for both neat sipping and cocktails.\nHeritage Agave & Subscriptions: Look for less common regional spirits like from northern Mexico, small-batch discovery clubs such as Maguey Melate or Agave Mixtape, or sensory/tasting kits and distillery tours if they love learning the craft.\nTo help narrow down the best option, let me know:\nYour approximate budget\nWhether they prefer sipping neat or making cocktails\nWhether you're shopping in person (around Tijuana/Southern California) or online\nI can tailor the recommendations to fit your exact situation.",
+    "links": [
+      {
+        "url": "https://www.thecuratedpantry.com/products/mezcal-lover-s-gift-box-includes-mezcal-glasses-cuna-de-piedra-mezcal-chocolate-bars-sal-de-gusano-and-postcard",
+        "title": "Includes Vaso Veladora Mezcal Glasses, Cuna"
+      },
+      {
+        "url": "https://www.reddit.com/r/Mezcal/comments/tsa6q1/mezcal_gift_ideas/",
+        "title": "Mezcal gift ideas? - Reddit"
+      },
+      {
+        "url": "https://www.mezcalculture.com/learn/2026-christmas-gift-guide-for-mezcal-lovers",
+        "title": "2026 Mezcal Gift Guide for Mezcal Lovers"
+      },
+      {
+        "url": "https://folkwayswines.com/products/the-mezcal-lover",
+        "title": "The Mezcal Lover Gift Basket | Mezcal Gift Sets | For Home Bartenders – Folkways"
+      },
+      {
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A9812910360875969979&q=product",
+        "title": "\"The Boss\" Mezcal Gift Set"
+      },
+      {
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A9120570776594137879&q=product",
+        "title": "Rosaluna Mezcal Gourmet Gift Basket"
+      },
+      {
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A1543566690227133407%2Ccatalogid%3A13352657160122028041%2Cgpcid%3A3021609354886888563%2Cmid%3A576462716712945831&q=product",
+        "title": "Glassique Cadeau Mezcal and Spirits Sipping Glasses Tequila Tasting Collection Set of 4"
+      },
+      {
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A18016098676969362003%2Ccatalogid%3A3825162541239625688%2Cgpcid%3A15195526895821195209%2Cmid%3A576462321324537247&q=product",
+        "title": "Verve Culture INFUSE Mezcal & Tequila Infusion & Tasting Kit"
+      },
+      {
+        "url": "https://www.mezcalistas.com/2025-annual-mezcal-holiday-gift-guide/",
+        "title": "2025 Annual Mezcal Holiday Gift Guide"
+      },
+      {
+        "url": "https://agaveroadtrip.com/episodes/s2e60-best-gifts-for-biggest-mezcal-lovers",
+        "title": "The Best Gifts for the Biggest Mezcal Fans"
+      },
+      {
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A4800802629752184382%2Ccatalogid%3A3353321492024797883%2Cgpcid%3A5288435715215490782&q=product",
+        "title": "Dos Hombres Mezcal Joven"
+      }
+    ],
+    "raw": {
+      "text_blocks": [
+        {
+          "type": "paragraph",
+          "snippet": "A great gift for a mezcal lover pairs small-batch agave bottles or curated tasting bundles with traditional sipping vessels like copitas or vaso veladoras, plus classic accompaniments like sal de gusano (agave worm salt).",
+          "reference_indexes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "heading",
+          "snippet": "Curated Gift Sets & Bundles"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "shopping_result": {
+                "title": "\"The Boss\" Mezcal Gift Set",
+                "product_link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,imageDocid:18345951014727100343,headlineOfferDocid:9812910360875969979,productDocid:9812910360875969979&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQgLcPeggIAggACBwQAg",
+                "thumbnail": "https://serpapi.com/searches/6b1f75588bed6deae4effa88/images/kVAFkxZgNNB3nYk9OczA1O_6UbNDH9u-dr65FlgBh0aqpMx1ghhLcvfC4-0bQBPlw3tzAsbg54W_Cn--tZY4VA.jpg",
+                "price": "$160.00",
+                "extracted_price": 160,
+                "source": "Flask & Field"
+              },
+              "snippet": "Combines a 750mL bottle of El Mero Mero Mezcal Espadín from Santiago Matatlán with two handmade ceramic copitas, a jar of RAYU sal de gusano, and a linen bar cloth for an all-in-one tasting setup.",
+              "reference_indexes": [
+                4
+              ]
+            },
+            {
+              "shopping_result": {
+                "title": "Rosaluna Mezcal Gourmet Gift Basket",
+                "product_link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,imageDocid:12416676298823600135,headlineOfferDocid:9120570776594137879,productDocid:9120570776594137879&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQgLcPeggIAggACBwQDA",
+                "thumbnail": "https://serpapi.com/searches/6b1f75588bed6deae4effa88/images/kVAFkxZgNNB3nYk9OczA1PbDJ9B8wVMpKWn-3ehGlabhc79yNGPGXhHkyUg_tAh5TfkFCdWKskjpUK2cCLPuwQ.jpg",
+                "price": "$119.99",
+                "extracted_price": 119.99,
+                "source": "Spirited Gifts"
+              },
+              "snippet": "Pairs a small-batch Oaxacan espadín mezcal—known for a gentler smoke profile—with sweet and savory snacks like chocolate truffles, roasted almonds, fruit jellies, and crackers, with optional bottle engraving.",
+              "reference_indexes": [
+                5
+              ]
+            },
+            {
+              "shopping_result": {
+                "title": "The Mezcal Lover Gift Basket",
+                "product_link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,imageDocid:12416676298823600135,headlineOfferDocid:9120570776594137879,productDocid:9120570776594137879&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQgLcPeggIAggACBwQFg",
+                "thumbnail": "https://serpapi.com/searches/6b1f75588bed6deae4effa88/images/kVAFkxZgNNB3nYk9OczA1AEvQpIjeq84FfomkF43pSMww3y57wyAD9LVnCqczih6eJQvmBi7IzTyp5H0y9zyCA.jpg",
+                "price": "$119.99",
+                "extracted_price": 119.99,
+                "source": "Spirited Gifts"
+              },
+              "snippet": "Features two bottles (Los Danzantes 'Coyote' Mezcal Joven Go to product viewer dialog for this item. and Madre 'Ensamble' Mezcal) alongside two handmade Ojos Cerrados clay cups packed in a wooden box.",
+              "snippet_links": [
+                {
+                  "text": "Los Danzantes 'Coyote' Mezcal Joven Go to product viewer dialog for this item.",
+                  "link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,imageDocid:5898231901109070863,gpcid:11561285614300281600,headlineOfferDocid:10153206753986935832,catalogid:755183253231213014,productDocid:12883252885392610497&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQxa4PeggIAggACBwQHg"
+                }
+              ],
+              "reference_indexes": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "snippet": "Sipping Vessels & Tasting Gear"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "snippet": "Glassique Cadeau Mezcal and Spirits Sipping Glasses Tequila Tasting Collection Set of 4 Go to product viewer dialog for this item.: A set of four hand-blown, lead-free crystal copitas designed with a wide rim and heavy base to open up aromas and channel neat sips smoothly.",
+              "snippet_links": [
+                {
+                  "text": "Glassique Cadeau Mezcal and Spirits Sipping Glasses Tequila Tasting Collection Set of 4 Go to product viewer dialog for this item.",
+                  "link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,mid:576462716712945831,imageDocid:518402176729318150,gpcid:3021609354886888563,headlineOfferDocid:14089680177361507872,catalogid:13352657160122028041,productDocid:1543566690227133407,rds:PC_3021609354886888563%7CPROD_PC_3021609354886888563&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQxa4PeggIAggACCcQAw"
+                }
+              ]
+            },
+            {
+              "snippet": "Verve Culture INFUSE Mezcal & Tequila Infusion & Tasting Kit Go to product viewer dialog for this item.: Includes a decanter for experimenting with infusions, four wide-mouthed jícara-style glasses, and recipe ideas in a copper-accented gift box.",
+              "snippet_links": [
+                {
+                  "text": "Verve Culture INFUSE Mezcal & Tequila Infusion & Tasting Kit Go to product viewer dialog for this item.",
+                  "link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,mid:576462321324537247,imageDocid:10318952597030936267,gpcid:15195526895821195209,headlineOfferDocid:4712433295006267076,catalogid:3825162541239625688,productDocid:18016098676969362003,rds:PC_15195526895821195209%7CPROD_PC_15195526895821195209&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQxa4PeggIAggACCcQBg"
+                }
+              ]
+            },
+            {
+              "snippet": "Traditional Copitas & : On Reddit's r/Mezcal , multiple users recommend gifting barro negro clay copitas or glass vaso veladoras alongside sal de gusano when you aren't sure which specific bottle suits the recipient's palate.",
+              "snippet_links": [
+                {
+                  "text": "Reddit's r/Mezcal",
+                  "link": "https://www.google.com/url?sa=i&source=web&rct=j&url=https://www.reddit.com/r/Mezcal/comments/tsa6q1/mezcal_gift_ideas/&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQy_kOeggIAggACCcQCQ&opi=89978449&cd&psig=AOvVaw3Rv8UXgJqb7ml035L-dNQF&ust=1797310167826000"
+                }
+              ],
+              "reference_indexes": [
+                1,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "snippet": "Bottles, Subscriptions & Experiences"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "snippet": "Dos Hombres Mezcal Joven Go to product viewer dialog for this item.: A small-batch Oaxacan espadín mezcal made in San Luis Del Rio that reviewers frequently highlight as smooth and versatile for both neat sipping and cocktails.",
+              "snippet_links": [
+                {
+                  "text": "Dos Hombres Mezcal Joven Go to product viewer dialog for this item.",
+                  "link": "https://www.google.com/search?ibp=oshop&prds=pvt:hg,pvo:48,imageDocid:10174200181123777503,gpcid:5288435715215490782,headlineOfferDocid:7302542336075527228,catalogid:3353321492024797883,productDocid:4800802629752184382,rds:PC_5288435715215490782%7CPROD_PC_5288435715215490782&q=product&sa=X&ved=2ahUKEwj5uo2ijNKYAxUYkmoFHUReAoEQxa4PeggIAggACCwQAw"
+                }
+              ]
+            },
+            {
+              "snippet": "Heritage Agave & Subscriptions: Look for less common regional spirits like from northern Mexico, small-batch discovery clubs such as Maguey Melate or Agave Mixtape, or sensory/tasting kits and distillery tours if they love learning the craft.",
+              "reference_indexes": [
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "snippet": "To help narrow down the best option, let me know:"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "snippet": "Your approximate budget"
+            },
+            {
+              "snippet": "Whether they prefer sipping neat or making cocktails"
+            },
+            {
+              "snippet": "Whether you're shopping in person (around Tijuana/Southern California) or online"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "snippet": "I can tailor the recommendations to fit your exact situation."
+        }
+      ],
+      "references": [
+        {
+          "index": 0,
+          "title": "Includes Vaso Veladora Mezcal Glasses, Cuna",
+          "link": "https://www.thecuratedpantry.com/products/mezcal-lover-s-gift-box-includes-mezcal-glasses-cuna-de-piedra-mezcal-chocolate-bars-sal-de-gusano-and-postcard",
+          "snippet": "# Mezcal Lover's Gift Box - Includes Vaso Veladora Mezcal Glasses, Cuna de Piedra Mezcal Chocolate Bars, and Sal de Gusano (agave worm salt) * This unique gift bun...",
+          "source": "The Curated Pantry",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.thecuratedpantry.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg5kcIG62JNnq07v-wRKnZhkql8DRcxlTxVtP33PfindJU6np10dscQ9af8fcCEp87HhBJszyPiXmlgzGT7lLfpzg"
+        },
+        {
+          "index": 1,
+          "title": "Mezcal gift ideas? - Reddit",
+          "link": "https://www.reddit.com/r/Mezcal/comments/tsa6q1/mezcal_gift_ideas/",
+          "snippet": "Traditional Drinkware and Garnishes: Commenters recommend gifting traditional mezcal accessories—such as barro negro clay copitas, glass veladoras, and sal de gusa...",
+          "source": "Reddit",
+          "source_icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL"
+        },
+        {
+          "index": 2,
+          "title": "2026 Mezcal Gift Guide for Mezcal Lovers",
+          "link": "https://www.mezcalculture.com/learn/2026-christmas-gift-guide-for-mezcal-lovers",
+          "snippet": "2026 Mezcal Gift Guide for Mezcal Lovers covers tasting sets, copitas, playing cards, snacks, merch, bottles, and books. Tasting & Cards: Agave Sensory Kit ($80), ...",
+          "source": "Mezcal Culture",
+          "source_icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://www.mezcalculture.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ-yPGxVQjdjJMwPvU78UC6f7YICQDJ1kK38gKBZDqO7zRmzfoFN-WEHSiEQMBNn9cREMgALk01hBEJuYElSvccYvPSCYQxj_0bJeAe"
+        },
+        {
+          "index": 3,
+          "title": "The Mezcal Lover Gift Basket | Mezcal Gift Sets | For Home Bartenders – Folkways",
+          "link": "https://folkwayswines.com/products/the-mezcal-lover",
+          "snippet": "The Mezcal Lover gift basket: $215.00 regular price; packed in a wooden box with lid; optional greeting card; custom corporate gifting or bulk orders via email; ou...",
+          "source": "Folkways Wines",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://folkwayswines.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSO6sp_w8HjQH3e26gfuuyEu9YwzM7Vl9hMIpMT5n3VE02AlQIIG9Lc7ASR0jFY0STucHbrvuQ1VST3sAnS5skEYQqd2p_PwR0cvfff"
+        },
+        {
+          "index": 4,
+          "title": "\"The Boss\" Mezcal Gift Set",
+          "link": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A9812910360875969979&q=product",
+          "snippet": "All hail The Boss of mezcal! This star of this set is an artisanal bottle of mezcal, one of our bestsellers and a staff favorite, year after year. We taste ALL the mezcals throughout the year - it's a tough job, but someone's gotta do it. El Mero Mero Mezcal Espadín is such a standout. A pure expression of Oaxacan craftsmanship: bold, elegant, and unapologetically authentic. Produced in Santiago Matatlán, the heart of mezcal country, it is made from 100% Espadín agave that is roasted in an earthen pit, stone-crushed by tahona, and fermented naturally in open wood vats. The result is a mezcal that opens with bright notes of roasted agave and citrus peel, followed by layers of minerality, white pepper, and a hint of clean smoke. On the palate it feels supple and balanced, with vegetal tones, a touch of sweetness, and a whisper of salinity. “El Mero Mero” translates to the boss, the real deal, and this mezcal lives up to its name by delivering a smooth, honest spirit that celebrates tradition while inviting everyday enjoyment neat, over ice, or in a refined cocktail. Each set comes with printed F&F tasting notes and is presented a recyclable, eco-friendly gift box. Included: El Mero Mero Mezcal Espadín (750mL), set of 2 of the cutest handmade ceramic sipping copitas, jar of artisanal RAYU sal de gusano, and organic Japanese linen bar cloth Please note that all of the items we source are small-batch from small businesses around the world, so items may be substituted based on current availability and season. Thank you for supporting a small business that supports small business. ----------- Want to send 10 or more to your corporate client guest list? Supplies are limited and lead times are taking longer than ever so email us at hello@flaskandfield.com to reserve your gifts!",
+          "source": "Google",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.google.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSiAWa4zxPpCwhQipfLL1dQRQMvKPSgPNF9sotFwWshSDaioxxrTKDfwKkbTcHywrYkPHEcZqESQORAnOA"
+        },
+        {
+          "index": 5,
+          "title": "Rosaluna Mezcal Gourmet Gift Basket",
+          "link": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A9120570776594137879&q=product",
+          "snippet": "Agave beyond tequila: the Rosaluna Mezcal Gourmet Gift Basket is the introduction for the curious sipper. Rosaluna is an artisanal Oaxacan mezcal made in small batches from espadin agave, using slow, traditional methods. Gently smoky rather than overpowering, it converts people who thought mezcal was too much. Around it: caramel corn, Pirouline wafers, pretzels, crackers, a rustic queso, fruit jellies, chocolate truffles and roasted almonds. It suits a birthday, a housewarming or a Cinco de Mayo. The recipient walks away with a handmade spirit of real character. The bottle can be engraved with your custom text, and our team designs the layout.",
+          "source": "Google",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.google.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSjiRaW0HbMvcdnQyq5jtkG-mQujiw9Co4ORcXA3TIqbiIv9tSibpoG_JMxwKUN5LWoTx4l6f6w83jb6QY"
+        },
+        {
+          "index": 6,
+          "title": "Glassique Cadeau Mezcal and Spirits Sipping Glasses Tequila Tasting Collection Set of 4",
+          "link": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A1543566690227133407%2Ccatalogid%3A13352657160122028041%2Cgpcid%3A3021609354886888563%2Cmid%3A576462716712945831&q=product",
+          "snippet": "SPECIALTY COPITAS – for sipping finest Joven, Reposado, and Añejo mezcals. Tasting this rich Mexican spirit in its essence is tasting the place where the agave plants used in its production grew. Each mezcal develops its distinct character and taste from climate, elevation, and soil, making every batch unique and fascinating to discover. Our mezcal sipping glasses are shaped to open even the most complex flavors and aromas, making every sip a sensory perfection. FINEST TASTING EXPERIENCE – inspired by original jicara mezcal gourds, the stemless heavy-based bowls are fitted with wide-open rims allowing for optimal neat spirit aeration. The sharp nose-numbing vapors are effectively dispersed away, allowing the taster to enjoy the delicate floral, fruity, or earthy aromatic notes. Once the glass is lifted for a sip, the flow of the drink is channeled toward the front of the palate, highlighting the rich flavors of the mezcal. SOPHISTICATED GIFT – for any mezcal lover. Every set of four tasting glasses comes neatly packed in our signature gift and storage box. The back shares a few smart tips for learning and mastering mezcal tasting, while the soft shape matching cloth carefully secures each copita to protect it from dust, scratching, and breaking. ️ Lead-free crystal glass ️ Hand blown ️ Dishwasher friendly",
+          "source": "Google",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.google.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTFPKxgbh67eDjG4NsA01O69u4PDO_MACyCTbAVK-TstJvCeN9aVeTr1ykc3FPS5VWI5C-Y1Vu5KdJDb-0"
+        },
+        {
+          "index": 7,
+          "title": "Verve Culture INFUSE Mezcal & Tequila Infusion & Tasting Kit",
+          "link": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A18016098676969362003%2Ccatalogid%3A3825162541239625688%2Cgpcid%3A15195526895821195209%2Cmid%3A576462321324537247&q=product",
+          "snippet": "Tequila and mezcal are a great drink to drink and enjoy with friends but what do you serve it in? Our solution is the Infuse Mezcal and Tequila Tasting Set from Verve Culture! This handblown glass set includes 4 jicara tasting cups with wide mouths to allow the alcohol to evaporate, with a large decanter that allows you to make your own tequila infusions. Great as a gift, it comes packaged in a beautiful craft gift box with copper detailing, and includes infusion recipes and suggestions as well. The glasses are handblown from recycled glass, and support artisans and small-scale makers. From mezcal, to tequila, and beyond, this drinkware set is perfect for any happy hour!",
+          "source": "Google",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.google.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQwX_FIVrvBZJ9SWlG-ckHsERM7ateIjMd788vQt19OlyJNCnWRLLENxGLsnxzPDPH5BEd2V6zvaO6zPpw"
+        },
+        {
+          "index": 8,
+          "title": "2025 Annual Mezcal Holiday Gift Guide",
+          "link": "https://www.mezcalistas.com/2025-annual-mezcal-holiday-gift-guide/",
+          "snippet": "# The Mezcal * Maybe the perfect gift is creating an unforgettable experience. Check out our DIY tasting guides that walk you through how to create unique and fun ...",
+          "source": "Mezcalistas",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.mezcalistas.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSRneOlM5TzP-PD-f9F75W5Ai_H7a1B6vA5mBNNQcdXMgj_iIVMel3OD2mDvoUiVlAQjrJJTQd0HrV1Kwwksga_NdjzhyJiNqiKULS1"
+        },
+        {
+          "index": 9,
+          "title": "The Best Gifts for the Biggest Mezcal Fans",
+          "link": "https://agaveroadtrip.com/episodes/s2e60-best-gifts-for-biggest-mezcal-lovers",
+          "snippet": "# Episode notes Here are the holiday gifts we suggested in this episode for the big mezcal lover in your life: • A subscription to Maguey Melate! Your favorite mez...",
+          "source": "Agave Road Trip",
+          "source_icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://agaveroadtrip.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQo9d_N4VWuMN3TXLtkHUY7Iw7S9zDbMvZhGMGRyae47_JGeNtlieIcTcd3Wz8ffVG0OekG65_VuSfla-8oNu5Cw-VTljanIYtE_MXe"
+        },
+        {
+          "index": 10,
+          "title": "Dos Hombres Mezcal Joven",
+          "link": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A4800802629752184382%2Ccatalogid%3A3353321492024797883%2Cgpcid%3A5288435715215490782&q=product",
+          "snippet": "What makes two succesful American actors take a road trip into one of the most remote villages of Mexico? The lure of finding the greatest Mezcal maestro in all of Mexico! Gregorio Velasco has been making his very own mezcal the traditional way in the tiny village of San Luis Del Rio since he was young. Today, the legendary mezcalero continues his craft in partnership with Aaron Paul and Bryan Cranston of Breaking Bad fame. When Aaron and Bryan spent time in the village of just 500 people and got to know maestro Velasco and his family, they knew they'd found something exceptional. A unique blend of the finest Espadin agave, hand-selected from the hillsides of a small village in Oaxaca. Dos Hombres presents an appealing fragrance and a rich taste that engages the palate, ensuring the distinctive smoothness of the brand.",
+          "source": "Google",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.google.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTkBCwVOk-80ZVe5pReybM3wlXvkoE-3YzE443EBBRS0vQS2kGd7AorWdqpJv-H9MlXX5_gcxZ0ehmNXXI"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-14T04:49:34.934Z",
+    "source": "google",
+    "qid": "Q2",
+    "run": 1,
+    "model": "google-ai-overview",
+    "error": "",
+    "text": "Host a side-by-side agave tasting night with a small flight of distinct bottles, orange slices, and a few simple food pairings so everyone can compare how different agaves and styles taste.\nFun Ways to Do It\nBuild a \"Contrast Flight\": Pour small, neat sips of three or four different styles so friends can taste the range of mezcal. Try starting with a familiar Espadín , moving to an ensemble (blend of agaves), and finishing with a wilder or more distinct agave (like Tobalá or a traditional agave spirit made with Agave tequilana). On the r/Mezcal subreddit _Y3Ufa9m2MdLIgLQP6ufWuAE_29 , commenters expressed mixed opinions on flight lineups—some preferred starting with Espadín and working up to a standout bottle like Tobalá or Pechuga, while others suggested skipping Pechuga for a different agave species to highlight varietal differences.\nPair Sips with Oranges, Salt, and Snacks: Set out orange slices alongside sal de gusano (agave worm salt), chili salt, or cinnamon. Sipping neat first, then biting into citrus or savory snacks (like grilled meats, ceviche, or fruit) shows how food cuts smoke and brings out sweet or herbal notes. You can read more food-pairing ideas in Mezcalistas' food pairing lesson recap _Y3Ufa9m2MdLIgLQP6ufWuAE_30 .\nDo a \"Neat vs. Cocktail\" Round: After tasting neat from small cups or glasses, make one easy cocktail—like a Oaxaca Old Fashioned or a smoky mezcal margarita —so friends who are hesitant about straight spirits can see how mezcal plays with citrus and bitters.\nPlay \"Guess the Flavor Notes\": Have everyone jot down two words they smell or taste (camp smoke, sweet fruit, mineral, green herbs) before comparing notes out loud. For more hands-on ritual ideas, check out Agave Road Trip's guide to drinking mezcal _Y3Ufa9m2MdLIgLQP6ufWuAE_31 .\nPeople who host or join group mezcal tastings tend to emphasize slowing down, sharing food, and turning tasting into a shared ritual rather than treating it like shots.\n“So, 10 strangers sat around a large table, with an incredibly eclectic mix of tableware, glasses, and chairs borrowed from various neighbors. Everyone got to know one another, something made easier by the eclectic mix of personalities, and of course the...”\n“one of the best way to learn about agave spirit is actually to join us for a charity mezcal tasting called mezcal mission which actually happens bi-weekly on monday at koa.”\n“so we're going to use a spittoon you got to get these aren't you got to get oranges you're going to get these oranges. they're navel oranges they're oranges from the grocery. store but you got to get sal de gosano.”\nIf you want help planning it, tell me:\nHow many friends are coming and your rough bottle budget\nWhether everyone already likes neat spirits or prefers cocktails\nI can put together a specific bottle lineup and snack list for your group.",
+    "links": [
+      {
+        "url": "https://www.reddit.com/r/Mezcal/comments/175h91d/setting_up_a_mezcal_flight_for_friends/",
+        "title": "Setting up a mezcal flight for friends - Reddit"
+      },
+      {
+        "url": "https://www.mezcalistas.com/so-many-bottles-so-little-time-what-to-do-what-to-do-aka-food-pairing-lessons-in-the-world-of-mezcal/",
+        "title": "AKA Food pairing lessons in the world of Mezcal"
+      },
+      {
+        "url": "https://www.thrillist.com/shopping/nation/la-fiera-mezcal-sisters-how-to-taste-mezcal-tips",
+        "title": "La Fiera Mezcal Sisters Share Tips On How to Taste ... - Thrillist"
+      },
+      {
+        "url": "https://siptequila.com/blogs/tequila-101/what-is-mezcal-beginners-guide",
+        "title": "What Is Mezcal? A Beginner's Guide to Smoky Agave Spirits"
+      },
+      {
+        "url": "https://www.seriouseats.com/guide-to-mezcal",
+        "title": "A Guide to Mezcal: How It's Made and Which Bottles to Try"
+      },
+      {
+        "url": "https://www.youtube.com/watch?t=39&v=q3OyTzdnMus",
+        "title": "How To Make the Oaxaca Old Fashioned (Mezcal + Tequila)"
+      },
+      {
+        "url": "https://agaveroadtrip.com/episodes/s2ep25-the-correct-way-to-drink-mezcal",
+        "title": "The Only Correct Way to Drink Mezcal - Agave Road Trip"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Lcqy9y2_ixY",
+        "title": "Everything you need to know about Mezcal | How to Drink"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=s5QOTkdAxF0",
+        "title": "How To Drink Mezcal Like The Mexicans"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rj1vEbOKczc",
+        "title": "Mezcal 101: Everything you need to know"
+      }
+    ],
+    "raw": {
+      "text_blocks": [
+        {
+          "type": "paragraph",
+          "snippet": "Host a side-by-side agave tasting night with a small flight of distinct bottles, orange slices, and a few simple food pairings so everyone can compare how different agaves and styles taste.",
+          "reference_indexes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "heading",
+          "snippet": "Fun Ways to Do It"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "snippet": "Build a \"Contrast Flight\": Pour small, neat sips of three or four different styles so friends can taste the range of mezcal. Try starting with a familiar Espadín , moving to an ensemble (blend of agaves), and finishing with a wilder or more distinct agave (like Tobalá or a traditional agave spirit made with Agave tequilana). On the r/Mezcal subreddit _Y3Ufa9m2MdLIgLQP6ufWuAE_29 , commenters expressed mixed opinions on flight lineups—some preferred starting with Espadín and working up to a standout bottle like Tobalá or Pechuga, while others suggested skipping Pechuga for a different agave species to highlight varietal differences.",
+              "reference_indexes": [
+                0,
+                4
+              ]
+            },
+            {
+              "snippet": "Pair Sips with Oranges, Salt, and Snacks: Set out orange slices alongside sal de gusano (agave worm salt), chili salt, or cinnamon. Sipping neat first, then biting into citrus or savory snacks (like grilled meats, ceviche, or fruit) shows how food cuts smoke and brings out sweet or herbal notes. You can read more food-pairing ideas in Mezcalistas' food pairing lesson recap _Y3Ufa9m2MdLIgLQP6ufWuAE_30 .",
+              "reference_indexes": [
+                1,
+                2,
+                3,
+                7,
+                8
+              ]
+            },
+            {
+              "snippet": "Do a \"Neat vs. Cocktail\" Round: After tasting neat from small cups or glasses, make one easy cocktail—like a Oaxaca Old Fashioned or a smoky mezcal margarita —so friends who are hesitant about straight spirits can see how mezcal plays with citrus and bitters.",
+              "reference_indexes": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "snippet": "Play \"Guess the Flavor Notes\": Have everyone jot down two words they smell or taste (camp smoke, sweet fruit, mineral, green herbs) before comparing notes out loud. For more hands-on ritual ideas, check out Agave Road Trip's guide to drinking mezcal _Y3Ufa9m2MdLIgLQP6ufWuAE_31 .",
+              "reference_indexes": [
+                2,
+                6,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "snippet": "People who host or join group mezcal tastings tend to emphasize slowing down, sharing food, and turning tasting into a shared ritual rather than treating it like shots."
+        },
+        {
+          "type": "paragraph",
+          "snippet": "“So, 10 strangers sat around a large table, with an incredibly eclectic mix of tableware, glasses, and chairs borrowed from various neighbors. Everyone got to know one another, something made easier by the eclectic mix of personalities, and of course the...”"
+        },
+        {
+          "type": "paragraph",
+          "snippet": "“one of the best way to learn about agave spirit is actually to join us for a charity mezcal tasting called mezcal mission which actually happens bi-weekly on monday at koa.”"
+        },
+        {
+          "type": "paragraph",
+          "snippet": "“so we're going to use a spittoon you got to get these aren't you got to get oranges you're going to get these oranges. they're navel oranges they're oranges from the grocery. store but you got to get sal de gosano.”"
+        },
+        {
+          "type": "paragraph",
+          "snippet": "If you want help planning it, tell me:"
+        },
+        {
+          "type": "list",
+          "list": [
+            {
+              "snippet": "How many friends are coming and your rough bottle budget"
+            },
+            {
+              "snippet": "Whether everyone already likes neat spirits or prefers cocktails"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "snippet": "I can put together a specific bottle lineup and snack list for your group."
+        }
+      ],
+      "references": [
+        {
+          "index": 0,
+          "title": "Setting up a mezcal flight for friends - Reddit",
+          "link": "https://www.reddit.com/r/Mezcal/comments/175h91d/setting_up_a_mezcal_flight_for_friends/",
+          "snippet": "Mezcal Flight Style Selection: For a contrasting mezcal flight, skipping pechuga in favor of another agave species is suggested, especially considering a Tequilana...",
+          "source": "Reddit",
+          "source_icon": "https://encrypted-tbn2.gstatic.com/faviconV2?url=https://www.reddit.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL"
+        },
+        {
+          "index": 1,
+          "title": "AKA Food pairing lessons in the world of Mezcal",
+          "link": "https://www.mezcalistas.com/so-many-bottles-so-little-time-what-to-do-what-to-do-aka-food-pairing-lessons-in-the-world-of-mezcal/",
+          "snippet": "# So many bottles, so little time, what to do, what to do: AKA Food pairing lessons in the world of Mezcal So, 10 strangers sat around a large table, with an incre...",
+          "source": "Mezcalistas",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://www.mezcalistas.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQCahVtsPsl7kbbtGLCdwDdqgwhy2RyzFrCvfq6BuyyW_fMN4WBp2XgPfsWtE6R43cd2riDpJX1KYtMz8s8eWDiq15Mqy6ZThg_E4ZO"
+        },
+        {
+          "index": 2,
+          "title": "La Fiera Mezcal Sisters Share Tips On How to Taste ... - Thrillist",
+          "link": "https://www.thrillist.com/shopping/nation/la-fiera-mezcal-sisters-how-to-taste-mezcal-tips",
+          "snippet": "In addition to launching La Fiera, the sisters also offer private tasting classes in their home in Mexico City for those looking to learn more about the Mexican sp...",
+          "source": "Thrillist",
+          "source_icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.thrillist.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSdDDKUs0m5RqLL1BCRjm9F1IfVDH02PIZwkfqibtUy2OU6Ejlext8EaHGvykhe-I7BghYA8hrXpBYU4yGddf9hALnes17HGhpGcgeV"
+        },
+        {
+          "index": 3,
+          "title": "What Is Mezcal? A Beginner's Guide to Smoky Agave Spirits",
+          "link": "https://siptequila.com/blogs/tequila-101/what-is-mezcal-beginners-guide",
+          "snippet": "No Mescaline: Despite the name, this spirit has no drugs in it. * Add Traditional Pairings In Mexico, mezcal often comes with a side of orange slices and sal de gu...",
+          "source": "Sip Tequila",
+          "source_icon": "https://encrypted-tbn1.gstatic.com/faviconV2?url=https://siptequila.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT6RC11febIiGFutmeEYYYtI1VjPgcC_TLVZRxMh-xrlzBcIroO4_Zb-wCgRx8gJzRjSFxlra921Bbl_APTVvHZRfvR00g6m9t6B69a"
+        },
+        {
+          "index": 4,
+          "title": "A Guide to Mezcal: How It's Made and Which Bottles to Try",
+          "link": "https://www.seriouseats.com/guide-to-mezcal",
+          "snippet": "These terms refer to whether or not a mezcal was aged in oak after distilling. Joven, or \"young,\" mezcal, is clear and unaged, like an eau de vie. Reposado is \"res...",
+          "source": "Serious Eats",
+          "source_icon": "https://encrypted-tbn0.gstatic.com/faviconV2?url=https://www.seriouseats.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTcgDyLvEYvLqiv7VDQAQFrF2ysfDgJ04MMLuc4yNz5Ud3Kejh_jUwYnR9kSM0efiObDkSaqZa-_HnhjLUH-yI5RLWj2jY6l9p8ok3l"
+        },
+        {
+          "index": 5,
+          "title": "How To Make the Oaxaca Old Fashioned (Mezcal + Tequila)",
+          "link": "https://www.youtube.com/watch?t=39&v=q3OyTzdnMus",
+          "snippet": "How To Make the Oaxaca Old Fashioned (Mezcal + Tequila) Cocktails. get dark today what are we making today Derek. we're making uh we're making the Aaka Oldfashion ...",
+          "source": "YouTube",
+          "source_icon": "https://serpapi.com/images/i/iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAABn0lEQVR4AXzOIWyEMBiG4d97r-dPzmdeoJETGDRu6lJdUVtXW4-drUPiTs1h2Az935WjIWfuXgFt8qT5xIwvMzLysrEA5Wl6B2jOCqp5P5TKt_wzWakA2Kit1FsGKiDZEK92_jK-c9-TGRLqbQz9VMH4CeCIEkTa_t1Ck4Cf8QBZluPtGIYmddZbYsu-ZT3ALHVxyBKSC9HSOe6DT6DsBdzwZrZwAD1HrnKjglWSpQD3QeYEuEsFcJVfvOVPAg8AfzHRu1sXtqVn7tuJpW3KllSBov-lkwGHRDEMhP__j3vAAgIEEUICfYFp5-pqgVvv2JEy6pMMkfBid2H7u3twcbiDB3hc1qhPyv4fwP6to_5jRJR6uVBevLYXDAoFr_SxDkAYS1Lc1ZihRQ0xcY8DhGt4lETKyPDRvvHOaRSeDGjyxn7cQvfkIrnWeGcwDy2F3HK3hdu8WDUprQdwEkbKIPpKdo-IzEVTHEBJN0KDGSkcLSVVRL0zQASpSlcDVnQXu8rL1A8w18RcC3NOAPPU9vsfJ4N-VG3g-9N77PB0_j-Bc5GrwTOddgAAAABJRU5ErkJggg.png",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRG3px0CvC06Beavnta-2AIwDgKUitLJd3_I0BH_Q5xzpIT0BNPMm4BiWH5mCsYSqVLkqPfYw2POKb2_uDpCIuGxCodI-mneSVrpJma"
+        },
+        {
+          "index": 6,
+          "title": "The Only Correct Way to Drink Mezcal - Agave Road Trip",
+          "link": "https://agaveroadtrip.com/episodes/s2ep25-the-correct-way-to-drink-mezcal",
+          "snippet": "You know, so you just, you just sent me down a whole different path in my head where one of my favorite things to do pre-pandemic was to show up at any party I was...",
+          "source": "Agave Road Trip",
+          "source_icon": "https://encrypted-tbn3.gstatic.com/faviconV2?url=https://agaveroadtrip.com&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTgn-kAZDA7aSvc0vd4YooliukXGDnaaQNV9H4zX0hmaUOycyBsCD8a4D7No-CnX0HVrlZqA9HNk8tiN-4dvlWHAqzraLiI4KPLXDNf"
+        },
+        {
+          "index": 7,
+          "title": "Everything you need to know about Mezcal | How to Drink",
+          "link": "https://www.youtube.com/watch?v=Lcqy9y2_ixY",
+          "snippet": "so i want you to understand. like. there's a lot of mezcal. it would be very stupid for me to just drink all this mezcal that i'm about to taste. so we're going to...",
+          "source": "YouTube",
+          "source_icon": "https://serpapi.com/images/i/_9j_4AAQSkZJRgABAQAAAQABAAD_2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys_RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzU3Nzc3Nzc3Nzc3Nzc3Nys3N__AABEIACAAIAMBIgACEQEDEQH_xAAXAAEBAQEAAAAAAAAAAAAAAAAGBQID_8QALBAAAgEDAgQGAAcAAAAAAAAAAQIDBBEhAAUGEjFBEyJRYXGhFCMkJYGSwf_EABgBAAIDAAAAAAAAAAAAAAAAAAQFAAID_8QAHBEAAgMBAAMAAAAAAAAAAAAAAQIAAxEhEjFB_9oADAMBAAIRAxEAPwChttYtI8TyRS-IIkAaOK-LY7_Gt73uW77jD-0BjToeSQtZGLXuQL4xqbBX5gCLciBFJXsQMg6tPHUw7dUNHGgEJSzLJkOx82LECxI-9JKBjFo6u6AIW3up3HaoUO603LRVKiNnCrh7EdQfc9tJOE5om2aFYpyqvB5WQAcrF2Pc_Bt3v7a48YUlTU8PU6yRqZ1kDfmWVUAVrsxvYW9dR9np5qna6WKk3CWppURgTRTpZXCsSGHUE2BFu3yNEg6uj3Byp6u8kSCGGGHxJkSNbYLP1_0_xpNATU0oqqKqZqeQh5I3kLJfn5nxixBv69xjQyWrnrJoJpDG8IAYCw7kWvbNsfWk3Cg21tv_AA0EwLpK00QfIUHrb2JzqLSKwfuzR7PIgiIeJtxaGjhKzhWmblDMM2GTy-nYdxm2okO41JYiKSsYxMvN-oZeW_TF7nr0_sRo5udbJWvUPNVePUIwu3LZVsTYBc2FwfvW6OpjlMtI1RDLTtJ5VcN05sC4tix6XzjVlQZhEjVMw8g0_9k.jpg",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRWGv8jM4ObaNRmsEpsnXR0afoIazMFVBjbL_VTCg2G-w0goDFEHEhRBEPSOubtqsTXR5t9cSpoL09ul4mpLmVfOfcwneuXlqqrJ6G3"
+        },
+        {
+          "index": 8,
+          "title": "How To Drink Mezcal Like The Mexicans",
+          "link": "https://www.youtube.com/watch?v=s5QOTkdAxF0",
+          "snippet": "How To Drink Mezcal Like The Mexicans how to drink mezcow like the Mexicans. do just to clarify. again I am not Mexican i just appreciate Mexican spirits and peopl...",
+          "source": "YouTube",
+          "source_icon": "https://serpapi.com/images/i/_9j_4AAQSkZJRgABAQAAAQABAAD_2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys_RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzI3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3LTc3Nzc3N__AABEIACAAIAMBIgACEQEDEQH_xAAYAAEBAQEBAAAAAAAAAAAAAAAGBwUEAv_EACwQAAIBAwIFAwIHAAAAAAAAAAECAwQRIQAFBhIxQWETI4EUcQcVMkJDUdH_xAAXAQADAQAAAAAAAAAAAAAAAAACAwQB_8QAHBEAAwEAAgMAAAAAAAAAAAAAAQIRABIhAzFB_9oADAMBAAIRAxEAPwD1xfsVPuG2zxyKwIUsrj-NgDYnx2-dTQ7ClJQ1ru6SyJTu18EYdACP6wTm-bi2qlxVv30VJV7vAJp4prwQxcvtsGP63xhTgAd_nEo-v3D36tZS0hssxCABo2_b0wL2x58an8JYij1qPIqL192SsI9Q9kt1OuaQe6w1Qt43LZp-GI12-lpE3Ga8bt6Tc8UdyTkjF7gaLk06RJFHCquy2kZ0yxxkG_QEDTkYsOxMp1CmA3UfiqSoj4Wko6CbmhaySJyBmKjPXxYaz_w5gU07xzLGySyWfmPW1rEA9c_PXRfda6spaialM_NSELZSw5uYqCe331sbdVflmyUs6F1KQsxkjbmFypPY4IwDg9OusVAok2OzOaDkddwjw7LPKIKwwBI72jK8qgXubW6_5oju-wPtSRRbnHIlQeaWJVIZfTI7le9wO9tL6njTh5tqipdypKub1kaKWqgBjBsovZQ1wMgDvo3xVvUHEktLPQbjT06RRyRBapyrWsDkkZ6WH386EF-UnWMqvG3f_9k.jpg",
+          "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT_zmjl0UtlNQsFT_F8UNaF4F82mOaX6nrlMwcwlrLBP4ipI5WpUr1ndB9IGba6avbfknQGqSSD7_uX9nQa7PJGpI6rZI_wyaXKwMPn"
+        },
+        {
+          "index": 9,
+          "title": "Mezcal 101: Everything you need to know",
+          "link": "https://www.youtube.com/watch?v=rj1vEbOKczc",
+          "snippet": "Mezcal 101: Everything you need to know la Josie is a family-owned Mexican restaurant in the city's west loop that offers an extensive mezzel program and here to p...",
+          "source": "YouTube",
+          "source_icon": "https://serpapi.com/images/i/_9j_4AAQSkZJRgABAQAAAQABAAD_2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys_RD84QzQ5OjcBCgoKDQwNGg8PGi0lHyU3Ny03Ny43Nzc3Nzc3Nzc3NzcsNzc3Ljc3MDc3Nzc3ODg3Kzc3Kzc3Nys3LisuNzUsK__AABEIACAAIAMBIgACEQEDEQH_xAAbAAACAQUAAAAAAAAAAAAAAAAGBwQBAgMFCP_EACkQAAIBAgQFAwUAAAAAAAAAAAECAwQRABIhMQUGEyJBUXGBI1KR0fD_xAAYAQACAwAAAAAAAAAAAAAAAAACBQADBP_EABwRAAIBBQEAAAAAAAAAAAAAAAABEQIDBCFxEv_aAAwDAQACEQMRAD8Az8r1OeBVJ1XtP97WwZ0j6DCw5D4VGKGlmD10klZSzVPYVKDosVYb3B1Hre4wwqfh8aRRO1RJGsqqyGWREzXANgL72K_nfXTXkJU3HACWghifEpGxoqele0KgzdSaHqp3DKRa--JZXpxSsHl-n92x7sunrrijRIEBy3zrNwLhMdDHRrK8datQsxksRHmjZ4rW2cxJf22OGxw_mSOqZKl6clVYvAEkAyobWQ3U3FgNdDjnsYY3I1f1uGCJj3wHJ8eP18Ya5tml0e0ukQz6fmFknaRqdShjVQga2VgoXMNPIG3t6YrUcciliqlSl6ZnIsepcIAb2At5Nz43wL9a3nFjVNvOFUBH_9k.jpg",
+          "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQ0-4lic9Acru91pj1oKKx8z2GqVigU37Fa5LBqwbBmSjiyif8-D-cT6PQvE5NEGuw9R11pcfCHzKnGi2E5GDL_3ISYrlFcFSRs7rnj"
+        }
+      ]
+    }
+  }
+]
