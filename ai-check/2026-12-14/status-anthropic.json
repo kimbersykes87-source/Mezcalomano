@@ -1,8 +1,8 @@
 {
   "source": "anthropic",
-  "planned": 2,
-  "done": 2,
+  "planned": 60,
+  "done": 60,
   "stoppedEarly": false,
-  "started": "2026-12-14T04:49:22.304Z",
-  "finished": "2026-12-14T04:49:42.689Z"
+  "started": "2026-12-14T11:19:47.214Z",
+  "finished": "2026-12-14T11:28:13.360Z"
 }

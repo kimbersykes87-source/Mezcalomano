@@ -1,8 +1,8 @@
 {
   "source": "openai",
-  "planned": 2,
-  "done": 2,
+  "planned": 60,
+  "done": 60,
   "stoppedEarly": false,
-  "started": "2026-12-14T04:49:31.977Z",
-  "finished": "2026-12-14T04:49:38.298Z"
+  "started": "2026-12-14T11:19:40.093Z",
+  "finished": "2026-12-14T11:31:58.566Z"
 }
