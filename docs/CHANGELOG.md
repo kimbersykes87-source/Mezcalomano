@@ -2,6 +2,19 @@
 
 All notable changes to the Mezcalómano marketing site project.
 
+## [2026-12-14] Admin Social: Pinterest
+
+### Added
+- **Pinterest panel on admin /social**: followers, monthly views, Pins and boards; impressions, saves, Pin clicks and
+  outbound clicks for the chosen period with daily charts; a tile per Pin (last 90 days) sorted by impressions.
+- Nightly source `pinterest` in /api/cron/daily (`src/lib/metrics/pinterest.ts`), Pinterest API v5, Trial access.
+  Account figures and per Pin figures are saved under `pinterest`; account totals per UTC day under `pinterest_daily`
+  (the last 30 days are re-read each night because Pinterest settles figures late). Table `pinterest_pins` (migration
+  20261214090000) holds Pin titles, dates and image links.
+- `/api/pinterest/connect` and `/api/pinterest/callback`: one-time approval by the Mezcalómano Pinterest business account.
+  The refresh token rotates on every refresh (60 day window), so the job saves the new one each night.
+- Vercel env vars: `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` (optional `PINTEREST_EXPECTED_USERNAME`).
+
 ## [2026-12-08] Social review: Send feedback button
 
 ### Changed

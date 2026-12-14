@@ -9,7 +9,7 @@ import { londonYesterday } from "@/lib/metrics/time";
 
 type Row = { day: string; source: string; metric: string; dimension: string; value: number };
 
-const LEVEL_METRICS = new Set(["list_total", "followers", "following", "posts", "token_days_left", "total_video_views", "likes_total", "videos"]);
+const LEVEL_METRICS = new Set(["list_total", "followers", "following", "posts", "token_days_left", "total_video_views", "likes_total", "videos", "pins", "boards", "monthly_views", "daily_days_saved"]);
 
 export function addDays(day: string, n: number): string {
   const [y, m, d] = day.split("-").map(Number);

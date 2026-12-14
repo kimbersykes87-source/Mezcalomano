@@ -2,6 +2,7 @@ import { collectCloudflare, CF_SITES } from "@/lib/metrics/cloudflare";
 import { collectInstagram } from "@/lib/metrics/instagram";
 import { collectClicks, collectContacts } from "@/lib/metrics/local";
 import { collectEmailList, collectShop } from "@/lib/metrics/shopify";
+import { collectPinterest } from "@/lib/metrics/pinterest";
 import { collectTiktok } from "@/lib/metrics/tiktok";
 import { collectVercel } from "@/lib/metrics/vercel";
 import { logRun, saveMetrics, serviceClient, type MetricRow } from "@/lib/metrics/store";
@@ -20,9 +21,10 @@ const COLLECTORS: Record<string, Collector> = {
   clicks: (_d, s, e) => collectClicks(s, e),
   instagram: (_d, s, e) => collectInstagram(s, e),
   tiktok: () => collectTiktok(),
+  pinterest: () => collectPinterest(),
 };
 
-/** Sources that make sense for a day that is still in progress (Instagram and TikTok are level snapshots, not daily). */
+/** Sources that make sense for a day that is still in progress (Instagram, TikTok and Pinterest are level snapshots, not daily). */
 const TODAY_SOURCES = ["web_vercel", "web_main", "web_shop", "shop", "email", "contact", "clicks"];
 
 /** Collect the given sources for one London day, one at a time, so one failure never blocks the rest. */
