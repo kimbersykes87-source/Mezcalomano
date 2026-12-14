@@ -14,8 +14,10 @@ import { serviceClient, type MetricRow } from "./store";
  *   INSTAGRAM_EXPECTED_ID       defaults to the @mezcalomano account ID, so only that account can be saved
  *
  * The 60 day token lives in Supabase `admin_tokens` (service role only) and is
- * refreshed by the nightly job when fewer than 21 days are left. Figures only
- * are stored (counts and insights), not copies of posts or media.
+ * refreshed by the nightly job when fewer than 21 days are left. Figures are
+ * stored per post; for a post the dashboard has no picture for yet, one small
+ * cover copy goes into the public Storage bucket `instagram-covers` (Instagram
+ * image links expire), with its date and a short title from the caption.
  */
 
 export const META_VERSION = process.env.META_GRAPH_VERSION?.trim() || "v23.0";
@@ -123,9 +125,63 @@ type InsightsResponse = {
   }[];
 };
 
-type MediaList = {
-  data: { id: string; shortcode?: string; like_count?: number; comments_count?: number }[];
+type Media = {
+  id: string;
+  shortcode?: string;
+  like_count?: number;
+  comments_count?: number;
+  caption?: string;
+  timestamp?: string;
+  media_type?: string;
+  media_url?: string;
+  thumbnail_url?: string;
 };
+
+type MediaList = { data: Media[] };
+
+const COVER_BUCKET = "instagram-covers";
+
+/** Title from the caption's first line, cut to fit a tile. Hand-written titles are never replaced. */
+const captionTitle = (caption?: string) => {
+  const first = (caption ?? "").split("\n")[0].replace(/#\S+/g, "").replace(/\s+/g, " ").trim();
+  return first.length > 48 ? `${first.slice(0, 47).trimEnd()}…` : first || "New post";
+};
+
+/** Adds a row (title, date, cover copy) for posts the dashboard has no picture for. Existing titles and covers are kept. */
+async function saveNewPostDetails(media: Media[]): Promise<void> {
+  const db = serviceClient();
+  const { data: known } = await db.from("instagram_posts").select("shortcode, thumb");
+  const knownMap = new Map((known ?? []).map((k) => [k.shortcode as string, k.thumb as string | null]));
+  for (const m of media) {
+    if (!m.shortcode || knownMap.get(m.shortcode)) continue;
+    const src = m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
+    let thumb: string | null = null;
+    if (src) {
+      try {
+        const img = await fetch(src);
+        if (img.ok) {
+          const path = `${m.shortcode}.jpg`;
+          const up = await db.storage
+            .from(COVER_BUCKET)
+            .upload(path, await img.arrayBuffer(), { contentType: img.headers.get("content-type") ?? "image/jpeg", upsert: true });
+          if (!up.error) thumb = db.storage.from(COVER_BUCKET).getPublicUrl(path).data.publicUrl;
+        }
+      } catch (err) {
+        console.error("[instagram] cover:", err instanceof Error ? err.message : err);
+      }
+    }
+    if (knownMap.has(m.shortcode)) {
+      if (thumb) await db.from("instagram_posts").update({ thumb }).eq("shortcode", m.shortcode);
+      continue;
+    }
+    const posted = m.timestamp ? new Date(m.timestamp).toLocaleDateString("en-CA", { timeZone: "Europe/London" }) : null;
+    const title = captionTitle(m.caption);
+    const { error } = await db
+      .from("instagram_posts")
+      .insert({ shortcode: m.shortcode, title, alt: title, thumb, posted_on: posted });
+    if (error) throw new Error(`saving Instagram post ${m.shortcode}: ${error.message}`);
+  }
+}
 
 export async function collectInstagram(start: Date, end: Date): Promise<MetricRow[]> {
   const { token, igId, expiresAt } = await freshToken();
@@ -170,7 +226,7 @@ export async function collectInstagram(start: Date, end: Date): Promise<MetricRo
   // Per post figures for the latest 25 posts: likes, comments and views, keyed by shortcode.
   try {
     const media = await graphGet<MediaList>(`/${igId}/media`, {
-      fields: "id,shortcode,like_count,comments_count",
+      fields: "id,shortcode,like_count,comments_count,caption,timestamp,media_type,media_url,thumbnail_url",
       limit: "25",
       access_token: token,
     });
@@ -186,6 +242,11 @@ export async function collectInstagram(start: Date, end: Date): Promise<MetricRo
       } catch {
         // Some posts (older, or in a format without views) have no insight; skip them quietly.
       }
+    }
+    try {
+      await saveNewPostDetails(media.data ?? []);
+    } catch (err) {
+      rows.push({ metric: "source_note", dimension: `post details not saved: ${err instanceof Error ? err.message : err}`, value: 1 });
     }
   } catch (err) {
     missing.push("posts");
