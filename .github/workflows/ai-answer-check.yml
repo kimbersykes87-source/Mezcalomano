@@ -16,6 +16,7 @@
 # Results go to the bot-reports branch, never to main.
 # Test by hand: Actions > AI answer check > Run workflow. dry_run ticked costs nothing. A small live test:
 # untick dry_run, questions 2, runs 1 (about 8 paid calls in total).
+# Monthly: the 10 targeted questions (core in questions.json), 1 run each and 3 on Q21 to Q23 (about $2.60).
 name: AI answer check
 
 on:
@@ -34,8 +35,12 @@ on:
         description: "Only the first N questions (0 = all). Use 2 for a cheap live test"
         default: "0"
       runs:
-        description: "Runs per question (blank = config.json: 3, Google 2). Use 1 for a cheap live test"
+        description: "Runs per question (blank = config.json: 1, and 3 on Q21 to Q23). Use 1 for a cheap live test"
         default: ""
+      all_questions:
+        description: "Ask all 20 questions, not just the 10 targeted ones (an occasional full check)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,6 +53,7 @@ env:
   ONLY: ${{ inputs.only || 'openai,anthropic,gemini,google' }}
   QUESTIONS: ${{ inputs.questions || '0' }}
   RUNS: ${{ inputs.runs || '' }}
+  ALLQ: ${{ inputs.all_questions && '--all-questions' || '' }}
 
 jobs:
   gate:
@@ -97,7 +103,7 @@ jobs:
           EXTRA=""
           if [ "$QUESTIONS" != "0" ]; then EXTRA="$EXTRA --questions $QUESTIONS"; fi
           if [ -n "$RUNS" ]; then EXTRA="$EXTRA --runs $RUNS"; fi
-          node scripts/ai-check/run.mjs $DRY $EXTRA --only "${{ matrix.source }}" --date "${{ needs.gate.outputs.date }}" \
+          node scripts/ai-check/run.mjs $DRY $EXTRA $ALLQ --only "${{ matrix.source }}" --date "${{ needs.gate.outputs.date }}" \
             --deadline-min 60 --no-report --out ai-check-results
       - name: Keep this source's answers
         if: always()
@@ -135,7 +141,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
           EXTRA=""
           if [ "$QUESTIONS" != "0" ]; then EXTRA="--questions $QUESTIONS"; fi
-          node scripts/ai-check/run.mjs $DRY $EXTRA --report-only --only "$ONLY" --date "${{ needs.gate.outputs.date }}" --out ai-check-results
+          node scripts/ai-check/run.mjs $DRY $EXTRA $ALLQ --report-only --only "$ONLY" --date "${{ needs.gate.outputs.date }}" --out ai-check-results
       - name: Keep the combined results (artifact, 90 days)
         if: always()
         uses: actions/upload-artifact@v4
@@ -154,6 +160,8 @@ jobs:
           git checkout -B bot-reports origin/bot-reports
           mkdir -p ai-check
           cp -r /tmp/aic-out/* ai-check/
+          # index.json lists every run that has a summary, newest first, for the admin page.
+          node -e 'const fs=require("fs");const d=fs.readdirSync("ai-check").filter((x)=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&fs.existsSync("ai-check/"+x+"/summary.json")).sort().reverse();fs.writeFileSync("ai-check/index.json",JSON.stringify({runs:d},null,2)+"\n")'
           git add ai-check
           if git diff --cached --quiet; then echo "Nothing to commit"; else
             git commit -m "AI answer check $(date -u +%Y-%m-%d)"

@@ -21,9 +21,11 @@ const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i
 
 const cfg = readJson("config.json");
 const facts = readJson("facts.json");
-const allQuestions = readJson("questions.json").questions;
+// The monthly run asks the 10 targeted questions (core: true); --all-questions asks all 20.
+const allQuestions = readJson("questions.json").questions.filter((q) => flag("all-questions") || q.core);
 const qLimit = opt("questions") ? Number(opt("questions")) : 0;
 const questions = qLimit > 0 ? allQuestions.slice(0, qLimit) : allQuestions;
+const focus = new Set(cfg.focusQuestions ?? []);
 const dry = flag("dry-run");
 const sources = (opt("only", "openai,anthropic,gemini,google")).split(",").map((s) => s.trim()).filter(Boolean);
 const forcedRuns = opt("runs") ? Number(opt("runs")) : null;
@@ -46,13 +48,14 @@ const statusFile = (src) => path.join(outDir, `status-${src}.json`);
 // Collect: one source after another (in GitHub each source runs in its own job, so this loop has one source).
 if (!flag("report-only")) {
   for (const src of sources) {
-    const runs = forcedRuns ?? cfg.runsPerQuestion[src] ?? 1;
-    const planned = questions.length * runs;
+    // One run per question, more on the focus questions where we appear (config.json).
+    const runsFor = (q) => forcedRuns ?? (focus.has(q.id) ? cfg.focusRuns?.[src] : undefined) ?? cfg.runsPerQuestion[src] ?? 1;
+    const planned = questions.reduce((n, q) => n + runsFor(q), 0);
     fs.writeFileSync(answersFile(src), "");
     let done = 0, stoppedEarly = false;
     const started = new Date().toISOString();
     outer: for (const q of questions) {
-      for (let run = 1; run <= runs; run++) {
+      for (let run = 1; run <= runsFor(q); run++) {
         if (Date.now() > deadline) { stoppedEarly = true; break outer; }
         const at = new Date().toISOString();
         let r, error = "";
@@ -81,7 +84,12 @@ for (const src of sources) {
   if (fs.existsSync(answersFile(src))) {
     for (const line of fs.readFileSync(answersFile(src), "utf8").split("\n")) {
       if (!line.trim()) continue;
-      try { const { row, raw } = JSON.parse(line); rows.push(row); raws.push(raw); } catch { /* a half written last line from a killed job */ }
+      let rec;
+      try { rec = JSON.parse(line); } catch { continue; /* a half written last line from a killed job */ }
+      if (!questions.some((q) => q.id === rec.row.qid)) continue; // report only the question set asked for
+      // Re-score from the saved text, so a scoring fix also applies to answers already collected.
+      if (!rec.row.error) Object.assign(rec.row, score({ text: rec.raw.text, links: rec.raw.links ?? [] }, facts));
+      rows.push(rec.row); raws.push(rec.raw);
     }
   }
   status[src] = fs.existsSync(statusFile(src)) ? JSON.parse(fs.readFileSync(statusFile(src), "utf8")) : null;
@@ -130,6 +138,53 @@ lines.push("", "## Competitors named (answers)", "", Object.entries(comp).sort((
 if (failed.length) lines.push("", "## FAILURES", "", ...failed.map((f) => `- ${f}`));
 const report = lines.join("\n") + "\n";
 fs.writeFileSync(path.join(outDir, "report.md"), report);
+
+// summary.json: what the admin page (admin.mezcalomano.com/ai-answers) reads. Small, so it loads fast.
+const brandRe = new RegExp(facts.brandPattern, "i");
+const excerpt = (t) => {
+  const s = String(t ?? "").replace(/\s+/g, " ").trim();
+  const m = s.search(brandRe);
+  if (m < 0) return s.slice(0, 400);
+  const a = Math.max(0, m - 200);
+  return (a > 0 ? "…" : "") + s.slice(a, m + 400) + (m + 400 < s.length ? "…" : "");
+};
+const summary = {
+  date: stamp,
+  dry,
+  questions: questions.map((q) => ({ id: q.id, group: q.group, text: q.text, focus: focus.has(q.id) })),
+  sources: sources.map((src) => {
+    const all = rows.filter((r) => r.source === src);
+    const ok = all.filter((r) => !r.error);
+    return {
+      source: src,
+      models: [...new Set(ok.map((r) => r.model).filter(Boolean))],
+      answers: ok.length,
+      errors: all.length - ok.length,
+      mentioned: ok.filter((r) => r.mentioned).length,
+      linked: ok.filter((r) => r.domainLinked).length,
+      status: status[src],
+    };
+  }),
+  cells: questions.flatMap((q) => sources.map((src) => {
+    const ok = rows.filter((r) => r.source === src && r.qid === q.id && !r.error);
+    return { qid: q.id, source: src, answers: ok.length, mentioned: ok.filter((r) => r.mentioned).length, linked: ok.filter((r) => r.domainLinked).length };
+  })),
+  answers: rows.filter((r) => !r.error).map((r) => ({
+    source: r.source, qid: r.qid, run: r.run, mentioned: r.mentioned, linked: r.domainLinked,
+    factsHit: r.factsHit, wrong: r.wrong, competitors: r.competitors,
+    ourLinks: String(r.links).split(" ").filter((u) => /mezcalomano\.com/i.test(u)).slice(0, 3),
+    excerpt: excerpt(r.text),
+  })),
+  competitors: Object.entries(comp).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count })),
+  // Everything that makes this run incomplete, including a few failed calls that do not fail the job.
+  failures: [...failed, ...sources.flatMap((src) => {
+    const all = rows.filter((r) => r.source === src);
+    const errs = all.filter((r) => r.error);
+    if (!errs.length || failed.some((f) => f.startsWith(`${src}:`))) return [];
+    return [`${src}: ${errs.length} of ${all.length} calls failed (${errs[0].error.slice(0, 120)})`];
+  })],
+};
+fs.writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary));
 console.log(report);
 
 // Optional five line email to hola@ through the existing Apps Script mailer, if its secrets are present.

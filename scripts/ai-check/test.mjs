@@ -10,6 +10,12 @@ assert.deepEqual(s.factsHit.sort(), ["price", "species", "ships", "usonly"].sort
 assert.deepEqual(s.competitors, ["TUYO"]);
 s = score({ text: "Mezcalomano deck is $39.99 and weighs 150g", links: [] }, facts);
 assert.deepEqual(s.wrong.sort(), ["price_39", "weight_150"]);
+// A bottle price or a brand elsewhere in a shopping answer is not a wrong fact about us.
+s = score({ text: "Del Maguey Tobala costs $139.99 at Zachys. Gente de Mezcal Tobala is also listed. The Mezcalómano Discovery Deck is $29.99.", links: [] }, facts);
+assert.deepEqual(s.wrong, []);
+assert.ok(s.factsHit.includes("price"));
+s = score({ text: "| Mezcalómano Discovery Deck | $39.99 |\n| Other | $12 |", links: [] }, facts);
+assert.deepEqual(s.wrong, ["price_39"]);
 s = score({ text: "A cruise ship has a Discovery deck 5", links: [] }, facts);
 assert.ok(s.mentioned, "known false positive: cruise decks match 'discovery deck'");
 s = score({ text: "", links: [] }, facts);
@@ -43,6 +49,15 @@ const rep = execFileSync("node", [runPath, "--report-only", "--only", "openai,ge
 assert.match(rep, /\| openai \| mock-openai \| 2\/2 /);
 assert.match(rep, /\| gemini \| mock-gemini \| 2\/2 /);
 assert.doesNotMatch(rep, /FAILURES/);
+// 10 targeted questions: 1 run each, 3 on the focus questions (Google 2).
+const full = (process.env.TMPDIR || "/tmp") + "/ai-check-full-" + process.pid;
+execFileSync("node", [runPath, "--dry-run", "--only", "openai,google", "--out", full, "--date", "2000-01-01", "--no-email"]);
+const sum = JSON.parse(fs.readFileSync(full + "/2000-01-01/summary.json", "utf8"));
+assert.equal(sum.questions.length, 10);
+assert.equal(sum.sources.find((x) => x.source === "openai").answers, 7 + 3 * 3);
+assert.equal(sum.sources.find((x) => x.source === "google").answers, 7 + 3 * 2);
+assert.ok(sum.answers.every((a) => a.excerpt.length <= 700));
+fs.rmSync(full, { recursive: true, force: true });
 // A source whose job never saved anything makes the report fail loudly.
 assert.throws(() => execFileSync("node", [runPath, "--report-only", "--only", "openai,anthropic", "--out", split, "--date", "2000-01-01", "--no-email"], { stdio: "pipe" }));
 fs.rmSync(split, { recursive: true, force: true });

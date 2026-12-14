@@ -1,129 +1,149 @@
 {
-  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date.",
+  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date. 2026-12-14 Kimber: monthly run cut to 10 targeted questions (core: true) to cut cost; the other 10 are kept for an occasional full run (--all-questions). Siona to confirm (OPEN_ITEMS).",
   "frozen": true,
   "questions": [
     {
       "id": "Q1",
       "group": "gift",
       "text": "What's a good gift for a mezcal lover?",
-      "winnable": "Yes"
+      "winnable": "Yes",
+      "core": true
     },
     {
       "id": "Q2",
       "group": "gift",
       "text": "What's a fun way to learn about mezcal with friends?",
-      "winnable": "Yes"
+      "winnable": "Yes",
+      "core": true
     },
     {
       "id": "Q3",
       "group": "education",
       "text": "What is mezcal?",
-      "winnable": "Hard"
+      "winnable": "Hard",
+      "core": false
     },
     {
       "id": "Q4",
       "group": "education",
       "text": "What's the difference between mezcal and tequila?",
-      "winnable": "Hard"
+      "winnable": "Hard",
+      "core": false
     },
     {
       "id": "Q6",
       "group": "education",
       "text": "What's the difference between sotol and mezcal?",
-      "winnable": "Medium"
+      "winnable": "Medium",
+      "core": false
     },
     {
       "id": "Q7",
       "group": "education",
       "text": "What is raicilla?",
-      "winnable": "Medium"
+      "winnable": "Medium",
+      "core": false
     },
     {
       "id": "Q8",
       "group": "education",
       "text": "What types of agave are used to make mezcal?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": true
     },
     {
       "id": "Q9",
       "group": "education",
       "text": "Why is there a worm in mezcal?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": true
     },
     {
       "id": "Q12",
       "group": "education",
       "text": "What is artesanal mezcal?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": false
     },
     {
       "id": "Q13",
       "group": "education",
       "text": "What is a mezcalero?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": false
     },
     {
       "id": "Q14",
       "group": "education",
       "text": "Does all mezcal taste smoky?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": false
     },
     {
       "id": "Q15",
       "group": "education",
       "text": "How do you drink mezcal?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": false
     },
     {
       "id": "Q16",
       "group": "education",
       "text": "How long does agave take to grow?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": false
     },
     {
       "id": "Q17",
       "group": "directory",
       "text": "Where can I buy tobala mezcal in the US?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": true
     },
     {
       "id": "Q18",
       "group": "directory",
       "text": "What is cuishe mezcal and where can I buy it?",
-      "winnable": "Best"
+      "winnable": "Best",
+      "core": true
     },
     {
       "id": "Q19",
       "group": "directory",
       "text": "Where can I buy espadin mezcal in the US?",
-      "winnable": "Medium"
+      "winnable": "Medium",
+      "core": false
     },
     {
       "id": "Q20",
       "group": "directory",
       "text": "Where can I buy tepextate mezcal in the US?",
-      "winnable": "Good"
+      "winnable": "Good",
+      "core": true
     },
     {
       "id": "Q21",
       "group": "product",
       "text": "Are there educational playing cards about agave?",
       "winnable": "Yes",
-      "origin": "added 2026-11-09, accepted"
+      "origin": "added 2026-11-09, accepted",
+      "core": true
     },
     {
       "id": "Q22",
       "group": "product",
       "text": "Where can I buy a deck of agave cards?",
       "winnable": "Yes",
-      "origin": "added 2026-11-09, accepted"
+      "origin": "added 2026-11-09, accepted",
+      "core": true
     },
     {
       "id": "Q23",
       "group": "directory",
       "text": "Is there a directory of US mezcal shops and producers by agave species?",
       "winnable": "Good",
-      "origin": "added 2026-11-09, accepted"
+      "origin": "added 2026-11-09, accepted",
+      "core": true
     }
   ],
   "frozenOn": "2026-11-09",
