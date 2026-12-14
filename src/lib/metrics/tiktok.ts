@@ -1,4 +1,5 @@
 import { serviceClient, type MetricRow } from "./store";
+import { BIZ_PROVIDER, collectTiktokBusiness } from "./tiktok-business";
 
 /**
  * TikTok figures for @mezcalomano via TikTok for Developers (Login Kit +
@@ -84,7 +85,7 @@ export async function tiktokUser(accessToken: string) {
   return json.data?.user ?? {};
 }
 
-type TikTokVideo = {
+export type TikTokVideo = {
   id?: string;
   title?: string;
   video_description?: string;
@@ -133,7 +134,7 @@ const shortTitle = (v: TikTokVideo) => {
 };
 
 /** Saves title, date and link for each video, and copies the cover once (TikTok's cover link expires). */
-async function saveVideoDetails(videos: TikTokVideo[]): Promise<void> {
+export async function saveVideoDetails(videos: TikTokVideo[]): Promise<void> {
   const db = serviceClient();
   const { data: known } = await db.from("tiktok_videos").select("id, thumb");
   const hasThumb = new Set((known ?? []).filter((k) => k.thumb).map((k) => k.id as string));
@@ -169,6 +170,14 @@ async function saveVideoDetails(videos: TikTokVideo[]): Promise<void> {
 }
 
 export async function collectTiktok(): Promise<MetricRow[]> {
+  // Once @mezcalomano has approved the Business API app, that richer source wins.
+  const { data: biz } = await serviceClient()
+    .from("admin_tokens")
+    .select("refresh_token")
+    .eq("provider", BIZ_PROVIDER)
+    .maybeSingle();
+  if (biz?.refresh_token) return collectTiktokBusiness();
+
   const { data, error } = await serviceClient()
     .from("admin_tokens")
     .select("refresh_token, account_name")

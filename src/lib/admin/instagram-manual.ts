@@ -152,6 +152,8 @@ export type PostCard = {
   likes: number | null;
   comments: number | null;
   shares: number | null;
+  /** Extra one-line figures, such as TikTok reach and watch time. */
+  extra?: string[];
 };
 
 type PostMeta = { title: string | null; alt: string | null; thumb: string | null; postedOn: string | null; url: string | null };
@@ -230,7 +232,45 @@ export async function tiktokCards(): Promise<{ day: string | null; cards: PostCa
       { title: v.title as string, alt: null, thumb: v.thumb as string, postedOn: v.posted_on as string, url: v.share_url as string },
     ])
   );
-  return cardsFor("tiktok", meta, { title: "TikTok video", alt: "TikTok video cover", url: (k) => `https://www.tiktok.com/@mezcalomano/video/${k}` });
+  const result = await cardsFor("tiktok", meta, {
+    title: "TikTok video",
+    alt: "TikTok video cover",
+    url: (k) => `https://www.tiktok.com/@mezcalomano/video/${k}`,
+  });
+
+  // TikTok API for Business adds reach and watch figures per video (none from the sandbox app).
+  const db = serviceClient();
+  const newestBy = async (metric: string) => {
+    const { data: rows } = await db
+      .from("metrics_daily")
+      .select("day, dimension, value")
+      .eq("source", "tiktok")
+      .eq("metric", metric)
+      .order("day", { ascending: false })
+      .limit(500);
+    const m = new Map<string, number>();
+    for (const r of (rows ?? []) as { dimension: string; value: number }[]) if (!m.has(r.dimension)) m.set(r.dimension, Number(r.value));
+    return m;
+  };
+  const [reach, avgWatch, fullRate, newFollowers] = await Promise.all([
+    newestBy("post_reach"),
+    newestBy("post_avg_watch"),
+    newestBy("post_full_watch_rate"),
+    newestBy("post_new_followers"),
+  ]);
+  for (const c of result.cards) {
+    const extra: string[] = [];
+    const r = reach.get(c.shortcode);
+    if (r !== undefined) extra.push(`${r.toLocaleString("en-US")} reached`);
+    const w = avgWatch.get(c.shortcode);
+    if (w !== undefined) extra.push(`${w.toFixed(1)} s avg watch`);
+    const f = fullRate.get(c.shortcode);
+    if (f !== undefined) extra.push(`${Math.round(f <= 1 ? f * 100 : f)}% watched to the end`);
+    const n = newFollowers.get(c.shortcode);
+    if (n !== undefined && n > 0) extra.push(`${n} new followers`);
+    if (extra.length) c.extra = extra;
+  }
+  return result;
 }
 
 /** Every known Pinterest Pin with its figures for the last 90 days, most impressions first. */

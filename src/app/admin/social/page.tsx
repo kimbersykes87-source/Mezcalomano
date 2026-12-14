@@ -10,7 +10,7 @@ export const metadata = { title: "Social Media" };
 
 const LEVELS = new Set(["followers", "following", "posts"]);
 
-const TT_LEVELS = new Set(["followers", "following", "likes_total", "videos", "total_video_views"]);
+const TT_LEVELS = new Set(["followers", "following", "likes_total", "videos", "total_video_views", "total_reach", "total_new_followers", "total_profile_views"]);
 
 const PIN_LEVELS = new Set(["followers", "following", "pins", "boards", "monthly_views"]);
 const LEVELS_BY_SOURCE: Record<string, Set<string>> = { tiktok: TT_LEVELS, pinterest: PIN_LEVELS, pinterest_daily: new Set() };
@@ -113,9 +113,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
         detail: ttRun?.detail ?? null,
       },
       connected: !ttNotConnected,
+      business: tt?.values.total_reach !== undefined,
       stats: [
         stat(cur, prev, "tt_followers", "Followers", "People following @mezcalomano", ["followers"], "tiktok"),
         stat(cur, prev, "tt_views", "Video views", "All views of the latest 100 videos", ["total_video_views"], "tiktok"),
+        stat(cur, prev, "tt_reach", "People reached", "Viewers of the latest 100 videos, added up per video", ["total_reach"], "tiktok"),
+        stat(cur, prev, "tt_new_followers", "Followers from videos", "New followers the latest 100 videos brought in", ["total_new_followers"], "tiktok"),
+        stat(cur, prev, "tt_profile_views", "Profile visits from videos", "Profile visits from the latest 100 videos", ["total_profile_views"], "tiktok"),
         stat(cur, prev, "tt_likes", "Likes", "All likes on the account", ["likes_total"], "tiktok"),
         stat(cur, prev, "tt_videos", "Videos", "Videos on the profile", ["videos"], "tiktok"),
         stat(cur, prev, "tt_following", "Following", "Accounts we follow", ["following"], "tiktok"),
