@@ -165,7 +165,9 @@ export async function saveVideoDetails(videos: TikTokVideo[]): Promise<void> {
     });
   }
   if (!rows.length) return;
-  const { error } = await db.from("tiktok_videos").upsert(rows, { onConflict: "id" });
+  // defaultToNull false: rows without a new cover keep the saved one. Without it, a batch where only some rows
+  // carry `thumb` writes null into the others and their covers vanish from the dashboard.
+  const { error } = await db.from("tiktok_videos").upsert(rows, { onConflict: "id", defaultToNull: false });
   if (error) throw new Error(`saving TikTok videos: ${error.message}`);
 }
 
