@@ -4,12 +4,13 @@ import { DISCOVERY_DECK_PRODUCT_URL } from "@/lib/site-seo";
 import { PRESS_IMAGES, PRESS_KIT_ZIP, PRESS_LOGOS, PRESS_PACKSHOTS, formatMegabytes } from "@/lib/press";
 
 // DRAFT title and description, pending Siona's sign-off.
-const PRESS_TITLE = "Press Kit: Agave Card Deck Photos and Facts | Mezcalómano";
+// 2026-12-14 SEO draft: ranks about #8 with no clicks; name the product and say what is free to download.
+const PRESS_TITLE = "Press Kit: Discovery Deck Photos, Logos and Facts | Mezcalómano";
 const PRESS_DESCRIPTION =
-  "Photos, packshots, logos and quick facts for the Discovery Deck, 40 agave playing cards for the mezcal-curious. Press contact included.";
+  "Free to download: high-res photos, packshots, logos and quick facts on the Discovery Deck, 40 agave playing cards. Press contact and features.";
 
 export const metadata: Metadata = {
-  title: "Press Kit: Agave Card Deck Photos and Facts",
+  title: "Press Kit: Discovery Deck Photos, Logos and Facts",
   description: PRESS_DESCRIPTION,
   alternates: { canonical: "/press" },
   openGraph: {

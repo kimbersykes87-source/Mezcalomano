@@ -87,6 +87,12 @@
 .h-price p span{display:block;margin-top:4px;font-size:16px;color:#D4D3CB}
 .h-feat{padding-top:64px;padding-bottom:64px}
 .h-feat .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.h-pours{border-top:1px solid rgba(255,255,255,.10)}
+.h-pours .s-wrap{padding-top:40px;padding-bottom:56px}
+.h-pours h2{margin:0;font-size:34px;line-height:1.05;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
+.h-pours ul{list-style:none;margin:16px 0 0;padding:0;font-size:18px;font-weight:300;line-height:1.9}
+.h-pours a{text-decoration:underline;text-underline-offset:4px}
+.h-pours p{margin:12px 0 0;font-size:16px;color:#D4D3CB}
 .h-card{padding:28px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
 .h-card i{font-style:normal;display:block;font-size:56px;line-height:1;font-weight:700;font-stretch:75%;color:#84866D}
 .h-card h3{margin:14px 0 0;font-size:18px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
@@ -128,6 +134,7 @@
 .h-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .h-tile h3{font-size:16px}
 .h-press h2{font-size:26px;margin-bottom:12px}
+.h-pours h2{font-size:26px}
 .h-press blockquote{font-size:16px}
 .h-press-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}
 .h-press-card{scroll-snap-align:start}
