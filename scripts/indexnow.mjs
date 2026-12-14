@@ -2,21 +2,21 @@
  * IndexNow: tell Bing (and Yandex, Seznam, Naver; Bing also feeds ChatGPT search) which pages changed, right after a
  * production deploy, so they recrawl in minutes instead of days. Google does not use IndexNow.
  *
- * Reads the live sitemap, compares each URL's lastmod with the copy saved by the last run (STATE file, kept in the
- * Actions cache), and submits only new or changed URLs. With no saved copy it submits everything once.
+ * Reads the live sitemap and submits the URLs whose lastmod is within the last DAYS days (default 2). No saved state:
+ * deploy-triggered runs can't share the Actions cache (each runs on its own ref), so the dates do the job.
+ * --all submits every URL (first setup, or after a site-wide change).
  * The key is public by design: it must be served at https://mezcalomano.com/<key>.txt (public/<key>.txt).
  *
- * Usage: node scripts/indexnow.mjs [--state .indexnow/state.json] [--dry-run]
+ * Usage: node scripts/indexnow.mjs [--days 2] [--all] [--dry-run]
  */
-import fs from "node:fs";
-import path from "node:path";
-
 const SITE = "https://mezcalomano.com";
 const KEY = "50048a63348d105a84df883aa7772416";
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
-const si = args.indexOf("--state");
-const STATE = si >= 0 ? args[si + 1] : ".indexnow/state.json";
+const all = args.includes("--all");
+const di = args.indexOf("--days");
+const DAYS = di >= 0 ? Number(args[di + 1]) : 2;
+const since = new Date(Date.now() - DAYS * 86400000).toISOString().slice(0, 10);
 
 async function sitemap() {
   const res = await fetch(`${SITE}/sitemap.xml`, { headers: { "cache-control": "no-cache" } });
@@ -32,14 +32,8 @@ async function sitemap() {
 }
 
 const now = await sitemap();
-let before = null;
-try {
-  before = JSON.parse(fs.readFileSync(STATE, "utf8"));
-} catch {
-  before = null;
-}
-const changed = Object.keys(now).filter((u) => !before || before[u] !== now[u]);
-console.log(`${Object.keys(now).length} URLs in the sitemap, ${changed.length} new or changed${before ? "" : " (first run)"}.`);
+const changed = Object.keys(now).filter((u) => all || (now[u] && now[u].slice(0, 10) >= since));
+console.log(`${Object.keys(now).length} URLs in the sitemap, ${changed.length} ${all ? "(all)" : `changed since ${since}`}.`);
 for (const u of changed) console.log(`  ${u}`);
 
 if (changed.length && !dryRun) {
@@ -49,10 +43,6 @@ if (changed.length && !dryRun) {
     body: JSON.stringify({ host: new URL(SITE).host, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: changed.slice(0, 10000) }),
   });
   console.log(`IndexNow answered ${res.status} ${res.statusText}`);
-  // 200 and 202 are both success (202 = key not checked yet). Anything else: keep the old state so the next run retries.
+  // 200 and 202 are both success (202 = key not checked yet).
   if (res.status !== 200 && res.status !== 202) process.exit(1);
-}
-if (!dryRun) {
-  fs.mkdirSync(path.dirname(STATE), { recursive: true });
-  fs.writeFileSync(STATE, JSON.stringify(now, null, 2));
 }
