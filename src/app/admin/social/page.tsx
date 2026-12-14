@@ -72,7 +72,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const tapMetric = cur.value("instagram", "profile_links_taps") !== null ? "profile_links_taps" : "website_clicks";
   const socialVisits = cur
     .top(SITE, "visits_by_referrer", 40)
-    .filter((r) => /instagram|tiktok|facebook|fb\.|meta/i.test(r.name))
+    .filter((r) => /instagram|tiktok|facebook|fb\.|meta|pinterest|pin\.it/i.test(r.name))
     .slice(0, 8);
 
   const data: SocialData = {
