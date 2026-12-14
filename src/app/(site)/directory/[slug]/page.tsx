@@ -19,12 +19,28 @@ function blockText(b: PostBlock): string {
   return [...b.head, ...b.rows.flat()].join("\n");
 }
 
-/** Published Small Pours posts whose body links to this directory page. */
+/**
+ * Evergreen posts that fit every agave page. They fill the "From Small Pours" list after the posts that link
+ * to this agave, so every directory page links to them (internal links for the posts closest to page 1 on Google).
+ */
+const EVERGREEN_POSTS = [
+  "artesanal-vs-ancestral-mezcal",
+  "joven-reposado-anejo-mezcal",
+  "how-long-does-agave-take-to-grow",
+  "what-does-mezcal-taste-like",
+];
+const RELATED_MAX = 6;
+
+/** Published Small Pours posts whose body links to this directory page, then evergreen posts, up to RELATED_MAX. */
 function relatedPosts(slug: string) {
   const link = new RegExp(`\\(/directory/${slug}(?=[)#?/])`);
-  return publishedPosts()
-    .filter((e) => e.body.some((b) => link.test(blockText(b))))
-    .map((e) => ({ slug: e.slug, title: e.title }));
+  const posts = publishedPosts();
+  const linking = posts.filter((e) => e.body.some((b) => link.test(blockText(b))));
+  const evergreen = EVERGREEN_POSTS.map((s) => posts.find((e) => e.slug === s)).filter(
+    (e): e is (typeof posts)[number] => !!e && !linking.includes(e),
+  );
+  const room = Math.max(RELATED_MAX - linking.length, 2);
+  return [...linking, ...evergreen.slice(0, room)].map((e) => ({ slug: e.slug, title: e.title }));
 }
 
 const DEFAULT_OG = OG_IMAGE_PATH;
