@@ -12,7 +12,7 @@ export const wormInMezcal: PostEntry = {
   updated: "2026-10-31",
   image: {
     src: "/small-pours/worm-in-mezcal-hero.webp",
-    alt: "Three copitas of mezcal with sal de gusano rims, orange slices and an agave leaf on a wooden board.",
+    alt: "Three small glasses of mezcal rimmed with sal de gusano, beside an orange slice and an agave leaf on a wooden board.",
     width: 2400,
     height: 1000,
   },
