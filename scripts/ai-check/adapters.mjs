@@ -3,8 +3,13 @@
 
 const strip = (s) => String(s ?? "").replace(/(api_key=)[^&\s"]+/gi, "$1***").replace(/(key[=:]\s*)[A-Za-z0-9_\-.]{12,}/gi, "$1***");
 
+// Every call gets a time limit, so one stuck answer cannot use up the whole job.
+const CALL_TIMEOUT_MS = Number(process.env.AI_CHECK_CALL_TIMEOUT_MS) || 180000;
+
 async function http(url, opts, label) {
-  const res = await fetch(url, opts);
+  let res;
+  try { res = await fetch(url, { ...opts, signal: AbortSignal.timeout(CALL_TIMEOUT_MS) }); }
+  catch (e) { throw new Error(e?.name === "TimeoutError" ? `${label} timed out after ${CALL_TIMEOUT_MS / 1000}s` : `${label} network error: ${strip(e?.message ?? e).slice(0, 200)}`); }
   const body = await res.text();
   if (!res.ok) throw new Error(`${label} HTTP ${res.status}: ${strip(body).slice(0, 400)}`);
   try { return JSON.parse(body); } catch { throw new Error(`${label} returned non JSON: ${strip(body).slice(0, 200)}`); }

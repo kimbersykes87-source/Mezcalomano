@@ -8,9 +8,14 @@
 # Runs on the first Monday of the month. The cron line fires every Monday and the gate job
 # skips every Monday after day 7. (In cron, setting both day-of-month and day-of-week means
 # "either", so "days 1 to 7 plus Monday" would have fired far too often.)
-# If a source mostly fails, the job fails and GitHub emails the failure to the repo owner.
+# Each source (OpenAI, Anthropic, Gemini, Google) runs in its own job with its own time limit, so a slow
+# source cannot stop the others. Every answer is saved the moment it arrives, and a source stops starting
+# new calls after 60 minutes, so a long run still keeps what it paid for. The report job then combines them.
+# (The 2026-12-07 run asked all four in one 40 minute job, was cut off, and saved nothing.)
+# If a source mostly fails, is cut short or saves nothing, the report job fails and GitHub emails the repo owner.
 # Results go to the bot-reports branch, never to main.
-# First run: Actions > AI answer check > Run workflow with dry_run ticked, then once unticked.
+# Test by hand: Actions > AI answer check > Run workflow. dry_run ticked costs nothing. A small live test:
+# untick dry_run, questions 2, runs 1 (about 8 paid calls in total).
 name: AI answer check
 
 on:
@@ -25,6 +30,12 @@ on:
       only:
         description: "Comma list of sources: openai,anthropic,gemini,google"
         default: "openai,anthropic,gemini,google"
+      questions:
+        description: "Only the first N questions (0 = all). Use 2 for a cheap live test"
+        default: "0"
+      runs:
+        description: "Runs per question (blank = config.json: 3, Google 2). Use 1 for a cheap live test"
+        default: ""
 
 permissions:
   contents: write
@@ -33,11 +44,18 @@ concurrency:
   group: ai-answer-check
   cancel-in-progress: false
 
+env:
+  ONLY: ${{ inputs.only || 'openai,anthropic,gemini,google' }}
+  QUESTIONS: ${{ inputs.questions || '0' }}
+  RUNS: ${{ inputs.runs || '' }}
+
 jobs:
   gate:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.g.outputs.go }}
+      date: ${{ steps.g.outputs.date }}
+      sources: ${{ steps.g.outputs.sources }}
     steps:
       - id: g
         run: |
@@ -47,19 +65,24 @@ jobs:
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
-  check:
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "sources=$(echo "$ONLY" | jq -Rc 'split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  collect:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ${{ fromJSON(needs.gate.outputs.sources) }}
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-      WEEKLY_EMAIL_URL: ${{ secrets.WEEKLY_EMAIL_URL }}
-      WEEKLY_EMAIL_TOKEN: ${{ secrets.WEEKLY_EMAIL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,13 +90,53 @@ jobs:
           node-version: 22
       - name: Tests (no network)
         run: node scripts/ai-check/test.mjs
-      - name: Run the check
+      - name: Ask ${{ matrix.source }}
         run: |
           DRY=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
-          ONLY="${{ inputs.only || 'openai,anthropic,gemini,google' }}"
-          node scripts/ai-check/run.mjs $DRY --only "$ONLY" --out ai-check-results
-      - name: Keep the results (artifact, 90 days)
+          EXTRA=""
+          if [ "$QUESTIONS" != "0" ]; then EXTRA="$EXTRA --questions $QUESTIONS"; fi
+          if [ -n "$RUNS" ]; then EXTRA="$EXTRA --runs $RUNS"; fi
+          node scripts/ai-check/run.mjs $DRY $EXTRA --only "${{ matrix.source }}" --date "${{ needs.gate.outputs.date }}" \
+            --deadline-min 60 --no-report --out ai-check-results
+      - name: Keep this source's answers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-check-${{ matrix.source }}
+          path: ai-check-results
+          retention-days: 90
+          if-no-files-found: ignore
+
+  report:
+    needs: [gate, collect]
+    if: always() && needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WEEKLY_EMAIL_URL: ${{ secrets.WEEKLY_EMAIL_URL }}
+      WEEKLY_EMAIL_TOKEN: ${{ secrets.WEEKLY_EMAIL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gather every source's answers
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: ai-check-*
+          path: ai-check-results
+          merge-multiple: true
+      - name: Build the report
+        id: report
+        run: |
+          DRY=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          EXTRA=""
+          if [ "$QUESTIONS" != "0" ]; then EXTRA="--questions $QUESTIONS"; fi
+          node scripts/ai-check/run.mjs $DRY $EXTRA --report-only --only "$ONLY" --date "${{ needs.gate.outputs.date }}" --out ai-check-results
+      - name: Keep the combined results (artifact, 90 days)
         if: always()
         uses: actions/upload-artifact@v4
         with:
