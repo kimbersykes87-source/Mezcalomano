@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-13",
+  "pullRequest": "https://github.com/kimbersykes87-source/Mezcalomano/pull/113",
+  "runUrl": "https://github.com/kimbersykes87-source/Mezcalomano/actions/runs/49181365435",
+  "suggestions": [
+    {
+      "action": "swap",
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "El Jolgorio",
+      "from": "https://casacortes.mx/ecommerce/producto/21",
+      "to": "https://caskcartel.com/products/el-jolgorio-espadin-mezcal",
+      "title": "El Jolgorio Espadin Mezcal",
+      "shop": "Cask Cartel",
+      "price": 249.99
+    },
+    {
+      "action": "swap",
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "Ilegal Mezcal",
+      "from": "https://shop.ilegalmezcal.com/products/joven-750",
+      "to": "https://flaskfinewines.com/products/ilegal-mezcal-anejo-750ml",
+      "title": "Ilegal Mezcal Anejo Espadin 750ml",
+      "shop": "Flask Fine Wine",
+      "price": 109.99
+    },
+    {
+      "action": "swap",
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "La Medida",
+      "from": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobala",
+      "to": "https://caskcartel.com/products/la-medida-tobala-mezcal",
+      "title": "La Medida Tobala Mezcal",
+      "shop": "Cask Cartel",
+      "price": 189.99
+    },
+    {
+      "action": "swap",
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Gracias a Dios",
+      "from": "https://thankgad.com/tienda/p/tobala/",
+      "to": "https://missionliquor.com/products/gracias-a-dios-tobala-mezcal-750ml-1",
+      "title": "Gracias a Dios Tobala Mezcal 750ml",
+      "shop": "Mission Wine & Spirits",
+      "price": 89.99
+    },
+    {
+      "action": "swap",
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "El Buho",
+      "from": "https://elbuhomezcal.com/product/tepeztate/",
+      "to": "https://caskcartel.com/products/el-buho-especial-tepeztate-mezcal",
+      "title": "El Buho Especial Tepeztate Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "swap",
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Gracias a Dios",
+      "from": "https://thankgad.com/tienda/p/tepeztate/",
+      "to": "https://missionliquor.com/products/gracias-a-dios-tepextate-mezcal-750ml-1",
+      "title": "Gracias a Dios Tepextate Mezcal 750ml",
+      "shop": "Mission Wine & Spirits",
+      "price": 84.99
+    },
+    {
+      "action": "swap",
+      "species": "Cuishe",
+      "slug": "cuishe",
+      "producer": "El Buho",
+      "from": "https://elbuhomezcal.com/product/cuishe/",
+      "to": "https://caskcartel.com/products/el-buho-especial-cuishe-mezcal",
+      "title": "El Buho Especial Cuishe Mezcal",
+      "shop": "Cask Cartel",
+      "price": 269.99
+    },
+    {
+      "action": "swap",
+      "species": "Cuishe",
+      "slug": "cuishe",
+      "producer": "Cinco Sentidos",
+      "from": "https://www.drink5sentidos.com/buy-cuishe",
+      "to": "https://caskcartel.com/products/5-sentidos-cuishe-batch-telcu07-mezcal",
+      "title": "5 Sentidos Cuishe (Batch #TELCU07) Mezcal",
+      "shop": "Cask Cartel",
+      "price": 169.99
+    },
+    {
+      "action": "swap",
+      "species": "Cuishe",
+      "slug": "cuishe",
+      "producer": "El Jolgorio",
+      "from": "https://casacortes.mx/ecommerce/producto/20",
+      "to": "https://caskcartel.com/products/el-jolgorio-cuixe-mezcal",
+      "title": "El Jolgorio Cuixe Mezcal",
+      "shop": "Cask Cartel",
+      "price": 239.99
+    },
+    {
+      "action": "swap",
+      "species": "Cuishe",
+      "slug": "cuishe",
+      "producer": "Gracias a Dios",
+      "from": "https://thankgad.com/tienda/p/cuishe/",
+      "to": "https://missionliquor.com/products/gracias-a-dios-cuixe-mezcal-750ml-1",
+      "title": "Gracias a Dios Cuixe Mezcal 750ml",
+      "shop": "Mission Wine & Spirits",
+      "price": 79.99
+    },
+    {
+      "action": "swap",
+      "species": "Barril",
+      "slug": "barril",
+      "producer": "Siete Misterios",
+      "from": "https://www.sietemisterios.com/en/#buy-now-container",
+      "to": "https://caskcartel.com/products/siete-misterios-barril-mezcal",
+      "title": "Siete Misterios Barril Mezcal",
+      "shop": "Cask Cartel",
+      "price": 299.99
+    },
+    {
+      "action": "add",
+      "species": "Lumbre",
+      "slug": "lumbre",
+      "producer": "Koch Lumbre",
+      "to": "https://caskcartel.com/products/koch-lumbre-mezcal",
+      "title": "Koch Lumbre Mezcal",
+      "shop": "Cask Cartel",
+      "price": 129.99
+    },
+    {
+      "action": "swap",
+      "species": "Arroqueño",
+      "slug": "arroqueno",
+      "producer": "El Buho",
+      "from": "https://elbuhomezcal.com/product/arroqueno/",
+      "to": "https://caskcartel.com/products/el-buho-2017-especial-arroqueno-artesanal-mezcal",
+      "title": "El Buho 2017 Especial Arroqueno Artesanal Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "swap",
+      "species": "Arroqueño",
+      "slug": "arroqueno",
+      "producer": "El Jolgorio",
+      "from": "https://casacortes.mx/ecommerce/producto/12",
+      "to": "https://caskcartel.com/products/el-jolgorio-arroqueno-mezcal-750ml",
+      "title": "El Jolgorio Arroqueno Mezcal",
+      "shop": "Cask Cartel",
+      "price": 299.99
+    },
+    {
+      "action": "swap",
+      "species": "Arroqueño",
+      "slug": "arroqueno",
+      "producer": "Cinco Sentidos",
+      "from": "https://www.drink5sentidos.com/buy-arroqueo",
+      "to": "https://caskcartel.com/products/5-sentidos-arroqueno-tio-pedro-mezcal",
+      "title": "5 Sentidos Arroqueño Tio Pedro Mezcal",
+      "shop": "Cask Cartel",
+      "price": 299.99
+    },
+    {
+      "action": "swap",
+      "species": "Mexicano",
+      "slug": "mexicano",
+      "producer": "La Medida",
+      "from": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-mexicano-chichicapam",
+      "to": "https://caskcartel.com/products/la-medida-mexicano-chichicapam-mexican-mezcal-700ml",
+      "title": "La Medida Mexicano Chichicapam Mexican Mezcal | 700ML",
+      "shop": "Cask Cartel",
+      "price": 309.99
+    },
+    {
+      "action": "add",
+      "species": "Masparillo",
+      "slug": "masparillo",
+      "producer": "Hacienda de",
+      "to": "https://caskcartel.com/products/hacienda-de-banuelos-joven-masparillo-silvestre-mezcal",
+      "title": "Hacienda de Banuelos Joven Masparillo Silvestre Mezcal",
+      "shop": "Cask Cartel",
+      "price": 299.99
+    },
+    {
+      "action": "add",
+      "species": "Alto",
+      "slug": "alto",
+      "producer": "Palomas Mensajeras",
+      "to": "https://caskcartel.com/products/palomas-mensajeras-maguey-alto-mezcal",
+      "title": "Palomas Mensajeras Maguey Alto Mezcal",
+      "shop": "Cask Cartel",
+      "price": 209.99
+    },
+    {
+      "action": "add",
+      "species": "Salmiana",
+      "slug": "salmiana",
+      "producer": "Metiche 49",
+      "to": "https://caskcartel.com/products/metiche-49-agave-salmiana-san-luis-potosi-mezcal",
+      "title": "Metiche 49 Agave Salmiana San Luis Potosi Mezcal",
+      "shop": "Cask Cartel",
+      "price": 99.99
+    },
+    {
+      "action": "add",
+      "species": "Cimarrón",
+      "slug": "cimarron",
+      "producer": "Chacolo",
+      "to": "https://gomadreshop.com/products/chacolo-cimarron-puntas",
+      "title": "Chaco- Cimarron Puntas",
+      "shop": "Madre Shop",
+      "price": 195
+    },
+    {
+      "action": "swap",
+      "species": "Cenizo",
+      "slug": "cenizo",
+      "producer": "Sacro Imperio",
+      "from": "https://sacroimperio.com/product/caja-personalizable-joven-250ml/",
+      "to": "https://caskcartel.com/products/sacro-imperio-cenizo-joven-mezcal",
+      "title": "Sacro Imperio Cenizo Joven Mezcal",
+      "shop": "Cask Cartel",
+      "price": 99.99
+    },
+    {
+      "action": "add",
+      "species": "Verde",
+      "slug": "verde",
+      "producer": "Mezcal de",
+      "to": "https://caskcartel.com/products/mezcal-de-leyendas-maguey-verde-durango",
+      "title": "Mezcal de Leyendas Maguey Verde Durango",
+      "shop": "Cask Cartel",
+      "price": 99.99
+    },
+    {
+      "action": "add",
+      "species": "Warash",
+      "slug": "warash",
+      "producer": "Tosba Dua",
+      "to": "https://caskcartel.com/products/tosba-dua-warash-mezcal",
+      "title": "Tosba Dua Warash Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "add",
+      "species": "Henequén",
+      "slug": "henequen",
+      "producer": "Erstwhile Henequén",
+      "to": "https://caskcartel.com/products/erstwhile-henequen-mezcal",
+      "title": "Erstwhile Henequén Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "add",
+      "species": "Pacífica",
+      "slug": "pacifica",
+      "producer": "Aguamiel Bacanora",
+      "to": "https://caskcartel.com/products/aguamiel-bacanora-blanco-41-proof-mezcal",
+      "title": "Aguamiel Bacanora Blanco 41 Proof Mezcal",
+      "shop": "Cask Cartel",
+      "price": 149.99
+    },
+    {
+      "action": "swap",
+      "species": "Jabalí",
+      "slug": "jabali",
+      "producer": "El Buho",
+      "from": "https://elbuhomezcal.com/product/jabali/",
+      "to": "https://caskcartel.com/products/el-buho-especial-jabali-mezcal",
+      "title": "El Buho Especial Jabali Mezcal",
+      "shop": "Cask Cartel",
+      "price": 149.99
+    },
+    {
+      "action": "add",
+      "species": "Lamparillo",
+      "slug": "lamparillo",
+      "producer": "Ultramundo Lamparillo",
+      "to": "https://caskcartel.com/products/ultramundo-lamparillo-artesanal-joven-mezcal",
+      "title": "Ultramundo Lamparillo Artesanal Joven Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "add",
+      "species": "Tepemete",
+      "slug": "tepemete",
+      "producer": "Hacienda de",
+      "to": "https://caskcartel.com/products/hacienda-de-banuelos-joven-tepemete-silvestre-mezcal",
+      "title": "Hacienda de Banuelos Joven Tepemete Silvestre Mezcal",
+      "shop": "Cask Cartel",
+      "price": 279.99
+    },
+    {
+      "action": "add",
+      "species": "Espadilla",
+      "slug": "espadilla",
+      "producer": "Tosba Joven",
+      "to": "https://caskcartel.com/products/tosba-joven-espadilla-mezcal",
+      "title": "Tosba Joven Espadilla Mezcal",
+      "shop": "Cask Cartel",
+      "price": 229.99
+    },
+    {
+      "action": "add",
+      "species": "Castilla",
+      "slug": "castilla",
+      "producer": "Bozal Castilla",
+      "to": "https://caskcartel.com/products/bozal-castilla-reserva-metodo-ancestral-mezcal",
+      "title": "Bozal Castilla Reserva Metodo Ancestral Mezcal",
+      "shop": "Cask Cartel",
+      "price": 199.99
+    },
+    {
+      "action": "add",
+      "species": "Castilla",
+      "slug": "castilla",
+      "producer": "Dos Boots",
+      "to": "https://caskcartel.com/products/dos-boots-ancestral-castilla-mezcal",
+      "title": "Dos Boots Ancestral Castilla Mezcal",
+      "shop": "Cask Cartel",
+      "price": 249.99
+    },
+    {
+      "action": "add",
+      "species": "Pulquero",
+      "slug": "pulquero",
+      "producer": "El Buho",
+      "to": "https://caskcartel.com/products/el-buho-especial-pulquero-artesanal-mezcal",
+      "title": "El Buho Especial Pulquero Artesanal Mezcal",
+      "shop": "Cask Cartel",
+      "price": 99.99
+    }
+  ]
+}

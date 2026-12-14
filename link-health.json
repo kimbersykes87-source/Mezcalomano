@@ -1,16 +1,4 @@
 {
-  "updated": "2026-12-11T01:32:57.194Z",
-  "links": {
-    "madrecuixe|https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal": {
-      "species": "Madrecuixe",
-      "slug": "madrecuixe",
-      "producer": "Bozal",
-      "url": "https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal",
-      "firstFailed": "2026-12-11",
-      "lastFailed": "2026-12-11",
-      "strikes": 1,
-      "verdict": "INFO",
-      "note": "\"Bozal Mezcal Single Maguey (Madrecuishe)\" is sold out"
-    }
-  }
+  "updated": "2026-12-13T23:53:34.925Z",
+  "links": {}
 }
