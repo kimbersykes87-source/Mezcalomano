@@ -1,149 +1,169 @@
 {
-  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date. 2026-12-14 Kimber: monthly run cut to 10 targeted questions (core: true) to cut cost; the other 10 are kept for an occasional full run (--all-questions). Siona to confirm (OPEN_ITEMS).",
+  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date. 2026-12-14 Kimber: monthly run cut to 10 targeted questions (core: true) to cut cost; the other 10 are kept for an occasional full run (--all-questions). Siona to confirm (OPEN_ITEMS). 2026-12-14 Kimber: renumbered: the 10 targeted questions are Q1 to Q10, the other 10 are X1 to X10; \"was\" keeps the old id so earlier runs still line up.",
   "frozen": true,
   "questions": [
     {
       "id": "Q1",
-      "group": "gift",
-      "text": "What's a good gift for a mezcal lover?",
-      "winnable": "Yes",
-      "core": true
-    },
-    {
-      "id": "Q2",
-      "group": "gift",
-      "text": "What's a fun way to learn about mezcal with friends?",
-      "winnable": "Yes",
-      "core": true
-    },
-    {
-      "id": "Q3",
-      "group": "education",
-      "text": "What is mezcal?",
-      "winnable": "Hard",
-      "core": false
-    },
-    {
-      "id": "Q4",
-      "group": "education",
-      "text": "What's the difference between mezcal and tequila?",
-      "winnable": "Hard",
-      "core": false
-    },
-    {
-      "id": "Q6",
-      "group": "education",
-      "text": "What's the difference between sotol and mezcal?",
-      "winnable": "Medium",
-      "core": false
-    },
-    {
-      "id": "Q7",
-      "group": "education",
-      "text": "What is raicilla?",
-      "winnable": "Medium",
-      "core": false
-    },
-    {
-      "id": "Q8",
-      "group": "education",
-      "text": "What types of agave are used to make mezcal?",
-      "winnable": "Good",
-      "core": true
-    },
-    {
-      "id": "Q9",
-      "group": "education",
-      "text": "Why is there a worm in mezcal?",
-      "winnable": "Good",
-      "core": true
-    },
-    {
-      "id": "Q12",
-      "group": "education",
-      "text": "What is artesanal mezcal?",
-      "winnable": "Good",
-      "core": false
-    },
-    {
-      "id": "Q13",
-      "group": "education",
-      "text": "What is a mezcalero?",
-      "winnable": "Good",
-      "core": false
-    },
-    {
-      "id": "Q14",
-      "group": "education",
-      "text": "Does all mezcal taste smoky?",
-      "winnable": "Good",
-      "core": false
-    },
-    {
-      "id": "Q15",
-      "group": "education",
-      "text": "How do you drink mezcal?",
-      "winnable": "Good",
-      "core": false
-    },
-    {
-      "id": "Q16",
-      "group": "education",
-      "text": "How long does agave take to grow?",
-      "winnable": "Good",
-      "core": false
-    },
-    {
-      "id": "Q17",
-      "group": "directory",
-      "text": "Where can I buy tobala mezcal in the US?",
-      "winnable": "Good",
-      "core": true
-    },
-    {
-      "id": "Q18",
-      "group": "directory",
-      "text": "What is cuishe mezcal and where can I buy it?",
-      "winnable": "Best",
-      "core": true
-    },
-    {
-      "id": "Q19",
-      "group": "directory",
-      "text": "Where can I buy espadin mezcal in the US?",
-      "winnable": "Medium",
-      "core": false
-    },
-    {
-      "id": "Q20",
-      "group": "directory",
-      "text": "Where can I buy tepextate mezcal in the US?",
-      "winnable": "Good",
-      "core": true
-    },
-    {
-      "id": "Q21",
       "group": "product",
       "text": "Are there educational playing cards about agave?",
       "winnable": "Yes",
       "origin": "added 2026-11-09, accepted",
-      "core": true
+      "core": true,
+      "was": "Q21"
     },
     {
-      "id": "Q22",
+      "id": "Q2",
       "group": "product",
       "text": "Where can I buy a deck of agave cards?",
       "winnable": "Yes",
       "origin": "added 2026-11-09, accepted",
-      "core": true
+      "core": true,
+      "was": "Q22"
     },
     {
-      "id": "Q23",
+      "id": "Q3",
       "group": "directory",
       "text": "Is there a directory of US mezcal shops and producers by agave species?",
       "winnable": "Good",
       "origin": "added 2026-11-09, accepted",
-      "core": true
+      "core": true,
+      "was": "Q23"
+    },
+    {
+      "id": "Q4",
+      "group": "gift",
+      "text": "What's a good gift for a mezcal lover?",
+      "winnable": "Yes",
+      "core": true,
+      "was": "Q1"
+    },
+    {
+      "id": "Q5",
+      "group": "gift",
+      "text": "What's a fun way to learn about mezcal with friends?",
+      "winnable": "Yes",
+      "core": true,
+      "was": "Q2"
+    },
+    {
+      "id": "Q6",
+      "group": "directory",
+      "text": "What is cuishe mezcal and where can I buy it?",
+      "winnable": "Best",
+      "core": true,
+      "was": "Q18"
+    },
+    {
+      "id": "Q7",
+      "group": "directory",
+      "text": "Where can I buy tobala mezcal in the US?",
+      "winnable": "Good",
+      "core": true,
+      "was": "Q17"
+    },
+    {
+      "id": "Q8",
+      "group": "directory",
+      "text": "Where can I buy tepextate mezcal in the US?",
+      "winnable": "Good",
+      "core": true,
+      "was": "Q20"
+    },
+    {
+      "id": "Q9",
+      "group": "education",
+      "text": "What types of agave are used to make mezcal?",
+      "winnable": "Good",
+      "core": true,
+      "was": "Q8"
+    },
+    {
+      "id": "Q10",
+      "group": "education",
+      "text": "Why is there a worm in mezcal?",
+      "winnable": "Good",
+      "core": true,
+      "was": "Q9"
+    },
+    {
+      "id": "X1",
+      "group": "education",
+      "text": "What is mezcal?",
+      "winnable": "Hard",
+      "core": false,
+      "was": "Q3"
+    },
+    {
+      "id": "X2",
+      "group": "education",
+      "text": "What's the difference between mezcal and tequila?",
+      "winnable": "Hard",
+      "core": false,
+      "was": "Q4"
+    },
+    {
+      "id": "X3",
+      "group": "education",
+      "text": "What's the difference between sotol and mezcal?",
+      "winnable": "Medium",
+      "core": false,
+      "was": "Q6"
+    },
+    {
+      "id": "X4",
+      "group": "education",
+      "text": "What is raicilla?",
+      "winnable": "Medium",
+      "core": false,
+      "was": "Q7"
+    },
+    {
+      "id": "X5",
+      "group": "education",
+      "text": "What is artesanal mezcal?",
+      "winnable": "Good",
+      "core": false,
+      "was": "Q12"
+    },
+    {
+      "id": "X6",
+      "group": "education",
+      "text": "What is a mezcalero?",
+      "winnable": "Good",
+      "core": false,
+      "was": "Q13"
+    },
+    {
+      "id": "X7",
+      "group": "education",
+      "text": "Does all mezcal taste smoky?",
+      "winnable": "Good",
+      "core": false,
+      "was": "Q14"
+    },
+    {
+      "id": "X8",
+      "group": "education",
+      "text": "How do you drink mezcal?",
+      "winnable": "Good",
+      "core": false,
+      "was": "Q15"
+    },
+    {
+      "id": "X9",
+      "group": "education",
+      "text": "How long does agave take to grow?",
+      "winnable": "Good",
+      "core": false,
+      "was": "Q16"
+    },
+    {
+      "id": "X10",
+      "group": "directory",
+      "text": "Where can I buy espadin mezcal in the US?",
+      "winnable": "Medium",
+      "core": false,
+      "was": "Q19"
     }
   ],
   "frozenOn": "2026-11-09",

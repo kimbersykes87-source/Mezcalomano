@@ -34,7 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
           <h1 className="adm-live-title">AI answers</h1>
           <p className="adm-sub">
             Do ChatGPT, Claude, Gemini and Google&apos;s AI Overview name or link Mezcalómano for our 10 target questions? Asked on
-            the first Monday of each month: once each, three times on the deck and directory questions (Q21 to Q23).
+            the first Monday of each month: once each, three times on the deck and directory questions (Q1 to Q3).
           </p>
         </div>
         {data && data.runs.length > 1 && (

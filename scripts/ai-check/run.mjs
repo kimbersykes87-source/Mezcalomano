@@ -62,7 +62,7 @@ if (!flag("report-only")) {
         try { r = await (dry ? mock : ADAPTERS[src])(q.text, cfg, src); }
         catch (e) { error = String(e.message ?? e).slice(0, 500); r = { text: "", links: [], model: "", raw: null }; }
         const s = score(r, facts);
-        const row = { at, source: src, model: r.model, qid: q.id, run, error, ...s, links: r.links.map((l) => l.url).join(" "), text: r.text };
+        const row = { at, source: src, model: r.model, qid: q.id, qv: 2, run, error, ...s, links: r.links.map((l) => l.url).join(" "), text: r.text };
         const raw = { at, source: src, qid: q.id, run, model: r.model, error, text: r.text, links: r.links, raw: r.raw };
         fs.appendFileSync(answersFile(src), JSON.stringify({ row, raw }) + "\n");
         done++;
@@ -86,6 +86,13 @@ for (const src of sources) {
       if (!line.trim()) continue;
       let rec;
       try { rec = JSON.parse(line); } catch { continue; /* a half written last line from a killed job */ }
+      // Answers saved before the 2026-12-14 renumbering (no qv) carry the old ids, kept in questions.json as "was".
+      if (!rec.row.qv) {
+        const q = questions.find((x) => x.was === rec.row.qid);
+        if (!q) continue;
+        rec.row.qid = q.id;
+        rec.raw.qid = q.id;
+      }
       if (!questions.some((q) => q.id === rec.row.qid)) continue; // report only the question set asked for
       // Re-score from the saved text, so a scoring fix also applies to answers already collected.
       if (!rec.row.error) Object.assign(rec.row, score({ text: rec.raw.text, links: rec.raw.links ?? [] }, facts));
