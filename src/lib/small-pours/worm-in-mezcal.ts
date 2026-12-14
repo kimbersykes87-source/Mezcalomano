@@ -9,7 +9,7 @@ export const wormInMezcal: PostEntry = {
   answer:
     "The worm in some mezcal bottles is a larva that lives in agave, and nobody can point to a clear ancient tradition behind putting it in the bottle: the habit looks more like twentieth century marketing. The real tradition is sal de gusano, a salt made from dried, ground agave larvae and chile, served with orange slices alongside mezcal.",
   status: "draft",
-  updated: "2026-10-31",
+  updated: "2026-12-14",
   image: {
     src: "/small-pours/worm-in-mezcal-hero.webp",
     alt: "Three small glasses of mezcal rimmed with sal de gusano, beside an orange slice and an agave leaf on a wooden board.",
@@ -52,7 +52,7 @@ export const wormInMezcal: PostEntry = {
     },
     {
       type: "p",
-      text: "If you want to taste what worm salt does, try it with a mezcal described as clean and fruity in our flavor compass, such as [Madrecuixe](/directory/madrecuixe), where the orange and salt play against the fruit. Our Discovery Deck shows the compass for all 40 agaves.",
+      text: "If you want to taste what worm salt does, try it with a mezcal that tastes clean and fruity to you, where the orange and salt play against the fruit. Our Discovery Deck gives each of its 40 agaves a three-word flavor compass, but it is our own shorthand, not a rule. Taste is personal. Bottles vary by maker.",
     },
   ],
   faq: [
@@ -70,6 +70,7 @@ export const wormInMezcal: PostEntry = {
     },
   ],
   reviewNotes: [
+    "DRAFT changes 2026-12-14: the sal de gusano tip no longer ties a taste to Madrecuixe; it uses the site's compass wording (Siona's flavor note on the batch). Alt text now says small glasses, not copitas.",
     "Sources: InsideHook, 'Uncovering the Real Reason Behind the Mexican Mezcal Worm' (history, 1940s trademarks, theories, red and white larva species, Oaxaca link) and Cocktail Society on sal de gusano (https://cocktail-society.com/barkeeping/sal-de-gusano/). Second check 31 Oct 2026: Wikipedia's Mezcal worm page credits a 1950 introduction of larvae to mezcal by one named producer, which conflicts with InsideHook's 1940s trademark evidence; the body therefore says nobody knows for certain and names no date or person. Wikipedia also confirms the red larva, Comadia redtenbacheri, and says the white one is a separate larva, so the species wording in the body is fine but the exact white species should be confirmed by a specialist.",
     "Claims I am less than certain about: that bottles with a worm are generally sold as a flavored style ('abocado con') and must declare it (the standard summary I could read only says such ingredients must be on the label); that the worm is a moth larva (the white one may be a skipper butterfly larva); and the mescaline mix-up (general knowledge). Please verify or soften.",
     "I left out the 'less than 8% of the market' and '1994 export' figures from the source because they come from one article.",
