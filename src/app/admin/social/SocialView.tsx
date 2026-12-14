@@ -269,7 +269,7 @@ export default function SocialView({ data }: { data: SocialData }) {
             {tiktok.status.figuresDay && (
               <p className="adm-sub adm-foot">
                 Pulled from TikTok every night. Newest figures are for {longDay(tiktok.status.figuresDay)}. The change next to views is since
-                the pull before.
+                the pull before. <a href="/api/admin/tiktok/export">Download all video figures (CSV)</a>.
               </p>
             )}
           </>
