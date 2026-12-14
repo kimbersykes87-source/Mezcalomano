@@ -27,6 +27,8 @@ export type SocialData = {
   tiktok: {
     status: SourceStatus;
     connected: boolean;
+    /** True once the TikTok API for Business app is the source (reach and watch time). */
+    business: boolean;
     stats: Stat[];
     videos: PostCard[];
   };
@@ -118,6 +120,11 @@ function PostGrid({ posts, openText, empty, labels = POST_LABELS }: { posts: Pos
               <div className="adm-post-meta">
                 <span>{counts.join(", ")}</span>
               </div>
+              {c.extra?.length ? (
+                <div className="adm-post-meta">
+                  <span>{c.extra.join(", ")}</span>
+                </div>
+              ) : null}
               {c.postedOn && <div className="adm-post-meta"><span>{longDay(c.postedOn)}</span></div>}
             </div>
           </a>
@@ -240,7 +247,14 @@ export default function SocialView({ data }: { data: SocialData }) {
             />
             {tiktok.status.tokenDays !== null && tiktok.status.tokenDays < 30 && (
               <p className="adm-sub">
-                TikTok approvals last one year. <a href="/api/tiktok/connect">Connect TikTok</a> again while logged in to @mezcalomano.
+                TikTok approvals run out. <a href={tiktok.business ? "/api/tiktok/business/connect" : "/api/tiktok/connect"}>Connect TikTok</a>{" "}
+                again while logged in to @mezcalomano.
+              </p>
+            )}
+            {!tiktok.business && (
+              <p className="adm-sub">
+                Using the basic TikTok app. For reach and watch time per video, someone logged in to @mezcalomano opens{" "}
+                <a href="/api/tiktok/business/connect">Connect TikTok for Business</a> and taps Authorize.
               </p>
             )}
             <div className="adm-grid">
