@@ -36,7 +36,7 @@
 - [Types of Agave Used for Mezcal](https://mezcalomano.com/small-pours/types-of-agave): Every agave in our directory, grouped from cultivated to wild at risk, with its species and size.
 - [What Does Mezcal Taste Like?](https://mezcalomano.com/small-pours/what-does-mezcal-taste-like): What does mezcal taste like? Cooked agave first, then fruit, herbs, smoke, minerals or funk. What shapes the flavor, and how to find one you like.
 - [What Is Mezcal?](https://mezcalomano.com/small-pours/what-is-mezcal): What is mezcal? A Mexican spirit distilled from cooked agave. What the word means, how it differs from tequila, and the three official categories.
-- [What Is a Mezcalero? Who Makes Mezcal](https://mezcalomano.com/small-pours/who-makes-mezcal): What is a mezcalero? Meet the maestro or maestra who leads the making, the jimador who harvests the agave, and the palenque where it happens.
+- [Who Makes Mezcal? Mezcaleros, Jimadores and the Palenque](https://mezcalomano.com/small-pours/who-makes-mezcal): Who makes mezcal? The maestro mezcalero leads the cooking, grinding, fermenting and distilling, the jimador harvests the agave. Here is who does what.
 
 ## How to cite us
 
@@ -174,7 +174,7 @@ https://mezcalomano.com/small-pours/what-is-mezcal
 
 Mezcal is a Mexican spirit distilled from the cooked hearts of agave plants. Mexico's official standard, NOM-070-SCFI-2016, defines it as 100% agave, made from mature agave hearts that are cooked, crushed, fermented and distilled, and harvested inside a legally protected region. It can be made from many kinds of agave, which is why no two mezcals taste quite alike.
 
-### What Is a Mezcalero? Who Makes Mezcal
+### Who Makes Mezcal? Mezcaleros, Jimadores and the Palenque
 https://mezcalomano.com/small-pours/who-makes-mezcal
 
 A mezcalero is a maker of mezcal, and the maestro or maestra mezcalero is the master maker who leads the cooking, grinding, fermenting and distilling in a palenque, a small traditional distillery. The jimador or jimadora harvests the agave. Their choices shape what ends up in the glass as much as the plant does.

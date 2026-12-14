@@ -731,8 +731,9 @@ export default function MapPage() {
       <section className="m-head">
         <div className="s-wrap">
           <div>
-            <p className="s-eyebrow">Where agaves grow</p>
-            <h1>Find Your Agave</h1>
+            {/* DRAFT pending Siona: H1 matches "agave map" searches; "Find your agave" moves to the eyebrow. */}
+            <p className="s-eyebrow">Find your agave</p>
+            <h1>Agave Map of Mexico</h1>
             <p>Pick a species or a state</p>
           </div>
           <div className="m-sel">

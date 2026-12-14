@@ -3,8 +3,9 @@ import type { PostEntry } from "./types";
 /** Generated from the signed off pack by scripts/small-pours/convert-pack.mjs. Edit the markdown, not this file. */
 export const whoMakesMezcal: PostEntry = {
     slug: "who-makes-mezcal",
-    title: "What Is a Mezcalero? Who Makes Mezcal",
-    description: "What is a mezcalero? Meet the maestro or maestra who leads the making, the jimador who harvests the agave, and the palenque where it happens.",
+    // DRAFT title and description pending Siona (SEO: ranks about #6, no clicks yet). Was "What Is a Mezcalero? Who Makes Mezcal".
+    title: "Who Makes Mezcal? Mezcaleros, Jimadores and the Palenque",
+    description: "Who makes mezcal? The maestro mezcalero leads the cooking, grinding, fermenting and distilling, the jimador harvests the agave. Here is who does what.",
     category: "Culture",
     answer: "A mezcalero is a maker of mezcal, and the maestro or maestra mezcalero is the master maker who leads the cooking, grinding, fermenting and distilling in a palenque, a small traditional distillery. The jimador or jimadora harvests the agave. Their choices shape what ends up in the glass as much as the plant does.",
     status: "published",

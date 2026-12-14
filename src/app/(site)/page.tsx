@@ -9,6 +9,15 @@ import {
   OG_IMAGE_PATH,
   SITE_URL,
 } from "@/lib/site-seo";
+import { SMALL_POURS_NAME, hasPublishedPosts, publishedPosts } from "@/lib/small-pours";
+
+/** DRAFT pending Siona: Small Pours posts linked from the home page (the ones closest to page 1 on Google). */
+const HOME_POSTS = [
+  "artesanal-vs-ancestral-mezcal",
+  "joven-reposado-anejo-mezcal",
+  "how-long-does-agave-take-to-grow",
+  "what-does-mezcal-taste-like",
+];
 
 const OG_IMAGE_ALT =
   "The Discovery Deck box beside the Sierra Negra card on a charcoal background";
@@ -128,6 +137,10 @@ const HOME_HERO_ALT =
   "A Discovery Deck card standing on terracotta plaster, its agave back casting a long shadow on the wall.";
 
 export default function HomePage() {
+  const posts = hasPublishedPosts() ? publishedPosts() : [];
+  const homePosts = HOME_POSTS.map((slug) => posts.find((e) => e.slug === slug)).filter(
+    (e): e is (typeof posts)[number] => !!e,
+  );
   return (
     <>
       <JsonLd data={discoveryDeckProductLd} />
@@ -218,6 +231,24 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {homePosts.length > 0 ? (
+        <section className="h-pours" aria-labelledby="home-pours">
+          <div className="s-wrap">
+            <h2 id="home-pours">From {SMALL_POURS_NAME}</h2>
+            <ul>
+              {homePosts.map((e) => (
+                <li key={e.slug}>
+                  <Link href={`/small-pours/${e.slug}`}>{e.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <Link href="/small-pours">All articles</Link>
+            </p>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
