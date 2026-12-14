@@ -28,6 +28,11 @@ const REFERENCE_GROUPS: { heading: string; items: Reference[] }[] = [
         label: "Howard Scott Gentry, Agaves of Continental North America (University of Arizona Press, 1982)",
         href: "https://uapress.arizona.edu/book/agaves-of-continental-north-america",
       },
+      {
+        label:
+          "Gary Paul Nabhan and David Suro Piñera, Agave Spirits: The Past, Present, and Future of Mezcals (W. W. Norton, 2023)",
+        href: "https://wwnorton.com/books/9780393867107",
+      },
       { label: "COMERCAM, Informe Estadístico 2026", href: COMERCAM_REPORT_URL },
       { label: "Royal Botanic Gardens, Kew: Plants of the World Online", href: "https://powo.science.kew.org/" },
       { label: "IUCN Red List of Threatened Species", href: "https://www.iucnredlist.org/" },
@@ -251,7 +256,7 @@ export default function SourcesPage() {
             <a className="s-cta" href="mailto:hola@mezcalomano.com">
               Email us
             </a>
-            <p className="upd">Last updated October 2026.</p>
+            <p className="upd">Last updated December 2026.</p>
           </div>
         </div>
       </section>
