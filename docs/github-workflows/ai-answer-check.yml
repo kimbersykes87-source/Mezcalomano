@@ -16,7 +16,7 @@
 # Results go to the bot-reports branch, never to main.
 # Test by hand: Actions > AI answer check > Run workflow. dry_run ticked costs nothing. A small live test:
 # untick dry_run, questions 2, runs 1 (about 8 paid calls in total).
-# Monthly: the 10 targeted questions (core in questions.json), 1 run each and 3 on Q21 to Q23 (about $2.60).
+# Monthly: the 10 targeted questions (core in questions.json), 1 run each and 3 on Q1 to Q3 (about $2.60).
 name: AI answer check
 
 on:
@@ -35,7 +35,7 @@ on:
         description: "Only the first N questions (0 = all). Use 2 for a cheap live test"
         default: "0"
       runs:
-        description: "Runs per question (blank = config.json: 1, and 3 on Q21 to Q23). Use 1 for a cheap live test"
+        description: "Runs per question (blank = config.json: 1, and 3 on Q1 to Q3). Use 1 for a cheap live test"
         default: ""
       all_questions:
         description: "Ask all 20 questions, not just the 10 targeted ones (an occasional full check)"

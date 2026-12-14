@@ -58,6 +58,15 @@ assert.equal(sum.sources.find((x) => x.source === "openai").answers, 7 + 3 * 3);
 assert.equal(sum.sources.find((x) => x.source === "google").answers, 7 + 3 * 2);
 assert.ok(sum.answers.every((a) => a.excerpt.length <= 700));
 fs.rmSync(full, { recursive: true, force: true });
+// Answers saved before the renumbering (old id Q21, no qv) show under the new id Q1.
+const old = (process.env.TMPDIR || "/tmp") + "/ai-check-old-" + process.pid;
+fs.mkdirSync(old + "/2000-01-01", { recursive: true });
+fs.writeFileSync(old + "/2000-01-01/answers-gemini.jsonl", JSON.stringify({ row: { source: "gemini", qid: "Q21", run: 1, error: "", links: "" }, raw: { qid: "Q21", text: "Try the Mezcalómano Discovery Deck.", links: [] } }) + "\n");
+fs.writeFileSync(old + "/2000-01-01/status-gemini.json", JSON.stringify({ planned: 1, done: 1, stoppedEarly: false }));
+execFileSync("node", [runPath, "--report-only", "--only", "gemini", "--out", old, "--date", "2000-01-01", "--no-email"], { stdio: "pipe" });
+const oldSum = JSON.parse(fs.readFileSync(old + "/2000-01-01/summary.json", "utf8"));
+assert.equal(oldSum.cells.find((c) => c.qid === "Q1" && c.source === "gemini").mentioned, 1);
+fs.rmSync(old, { recursive: true, force: true });
 // A source whose job never saved anything makes the report fail loudly.
 assert.throws(() => execFileSync("node", [runPath, "--report-only", "--only", "openai,anthropic", "--out", split, "--date", "2000-01-01", "--no-email"], { stdio: "pipe" }));
 fs.rmSync(split, { recursive: true, force: true });

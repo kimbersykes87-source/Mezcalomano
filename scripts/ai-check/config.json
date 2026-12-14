@@ -24,9 +24,9 @@
   },
   "failRateAlert": 0.5,
   "focusQuestions": [
-    "Q21",
-    "Q22",
-    "Q23"
+    "Q1",
+    "Q2",
+    "Q3"
   ],
   "focusRuns": {
     "openai": 3,
@@ -34,5 +34,5 @@
     "gemini": 3,
     "google": 2
   },
-  "_note": "2026-12-14: 1 run per question (the 2026-12-14 baseline came back all-or-nothing on every question), 3 runs (Google 2) on the focus questions where we appear."
+  "_note": "2026-12-14: 1 run per question (the 2026-12-14 baseline came back all-or-nothing on every question), 3 runs (Google 2) on the focus questions where we appear (Q1 to Q3: deck and directory)."
 }
