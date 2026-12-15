@@ -267,6 +267,10 @@ export default function SpeciesDetailClient({
             See where <span className="notranslate" translate="no">{species.common_name}</span> grows on the map
           </Link>
         </p>
+        {/* DRAFT copy, pending Siona's sign-off. Hub link (Kimber 2026-12-15: the hub owns "types of agave"). */}
+        <p className="d-maplink d-typeslink">
+          <Link href="/types-of-agave">See all types of agave for mezcal</Link>
+        </p>
       </section>
 
       {showBottleSection ? (

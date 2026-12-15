@@ -81,6 +81,13 @@ function heightText(s: Species): string | null {
   return ft ? ft.replace(/\s*[-–]\s*/g, " to ") : null;
 }
 
+/** IUCN Red List category as the species pages show it; "Not evaluated" means no IUCN assessment. */
+function iucnText(s: Species): string | null {
+  const v = (s.conservation_status ?? "").trim();
+  if (!v) return null;
+  return /^not evaluated$/i.test(v) ? "IUCN: not assessed" : `IUCN: ${v}`;
+}
+
 function AgaveGrid({ entries }: { entries: Entry[] }) {
   return (
     <ul className="l-grid">
@@ -96,6 +103,7 @@ function AgaveGrid({ entries }: { entries: Entry[] }) {
               </h3>
               <p>{card.sci}</p>
               {heightText(species) ? <p className="t-size">{heightText(species)} tall</p> : null}
+              {iucnText(species) ? <p className="t-iucn">{iucnText(species)}</p> : null}
             </div>
           </Link>
         </li>
@@ -223,6 +231,15 @@ export default async function TypesOfAgavePage() {
                   Most mezcal comes from one cultivated agave, Espadín. The rest of the list runs from farmed
                   giants to wild plants that can take many years to mature. These groups follow how our data says each
                   agave is usually sourced. A single bottle can still come from a planted field or a wild slope.
+                </p>
+                <h3 className="t-how">How we group these</h3>
+                <p>
+                  The sourcing groups are our own shorthand, built from producer and botanical sources, not an
+                  official classification. Conservation status is separate: each card shows the agave&apos;s{" "}
+                  <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener noreferrer">IUCN Red List</a>{" "}
+                  category, where one exists. So an agave can be widely tended and still listed as Vulnerable. Heights
+                  and states come from the same checked data as our agave pages. See our{" "}
+                  <Link href="/sources">sources</Link> for where it all comes from, and tell us if we got one wrong.
                 </p>
               </div>
             </div>

@@ -1135,3 +1135,6 @@ body:has(.f-root) .s-news{display:none}
 .t-links li{padding:0}
 .t-links a{padding:6px 12px}
 }
+.d-typeslink{margin-top:8px}
+.l-card p.t-iucn{font-style:normal;font-size:14px;margin-top:2px}
+.t-how{margin:8px 0 10px;font-size:16px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
