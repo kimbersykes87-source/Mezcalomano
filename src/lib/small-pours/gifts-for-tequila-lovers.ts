@@ -9,7 +9,7 @@ export const giftsForTequilaLovers: PostEntry = {
     answer: "The best gifts for tequila lovers, and for mezcal fans, make the next sip better: a tasting, a pair of copitas, a jar of sal de gusano, a good book, and our Discovery Deck, which opens up 40 agaves and shows where to find each one. Here are the ideas, a guide to who suits which, and a rough match between the tequila they love and a mezcal to try.",
     status: "published",
     published: "2026-11-09",
-    updated: "2026-11-08",
+    updated: "2026-12-15",
     image: {
       src: "/small-pours/gifts-for-tequila-lovers-hero.webp",
       alt: "The Mezcalómano Discovery Deck box beside its Sierra Negra card on an olive background.",
@@ -125,11 +125,11 @@ export const giftsForTequilaLovers: PostEntry = {
       },
       {
         type: "h2",
-        text: "When do you need to order for Christmas?"
+        text: "How fast does the deck ship?"
       },
       {
         type: "p",
-        text: "Order the Discovery Deck by December 14 for US Christmas delivery. It’s in stock and ships within 2 business days. Classes and tastings fill up in December, so book early."
+        text: "The Discovery Deck is in stock and ships within 2 business days, with free US shipping. Classes and tastings fill up fast, so book early."
       },
       {
         type: "p",

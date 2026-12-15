@@ -12,7 +12,7 @@ Mezcalómano makes the Discovery Deck, a 56-card poker deck of 40 agave species 
 - No em dashes or en dashes anywhere. Use commas, colons, full stops or parentheses.
 - Titles are short and fit on one line where possible.
 - Agave names keep their accents (Espadín, Tobalá, Arroqueño) and are never translated.
-- Key facts: 56 cards (40 agaves, 12 production roles, 2 pollinator jokers, 2 reference cards), poker size, $29.99, free US shipping, pre-orders ship from November 30, order by December 14 for US Christmas delivery, 30-day full refund on unopened decks. About 85% of mezcal is made from espadín.
+- Key facts: 56 cards (40 agaves, 12 production roles, 2 pollinator jokers, 2 reference cards), poker size, $29.99, free US shipping, in stock and ships within 2 business days, 30-day full refund on unopened decks. About 85% of mezcal is made from espadín.
 
 ## Colors
 
