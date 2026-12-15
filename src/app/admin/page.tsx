@@ -6,6 +6,8 @@ import { PERIODS, isCumulative, periodRange, longDay } from "@/lib/admin/period"
 import PeriodSwitch from "./PeriodSwitch";
 import LineChart from "./LineChart";
 import AdminActions from "./AdminActions";
+import CampaignLinks from "./CampaignLinks";
+import { campaignSummary } from "@/lib/admin/campaigns";
 
 export const metadata: Metadata = { title: "Dashboard" };
 export const dynamic = "force-dynamic";
@@ -109,7 +111,12 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const { p = "7" } = await searchParams;
   const key = PERIODS.some((x) => x.key === p) ? p : "7";
   const { from, to } = periodRange(key);
-  const [summary, runs, ig] = await Promise.all([buildSummary(from, to, { compare: !isCumulative(key) }), latestRuns(), latestInstagram()]);
+  const [summary, runs, ig, campaigns] = await Promise.all([
+    buildSummary(from, to, { compare: !isCumulative(key) }),
+    latestRuns(),
+    latestInstagram(),
+    campaignSummary(from, to),
+  ]);
   const cur = summary.current;
   const notes = notesFor(cur, ["shop", "instagram", "tiktok", "pinterest"]);
   const head = (k: string) => summary.headlines.find((h) => h.key === k);
@@ -187,6 +194,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
       </header>
 
       <nav className="adm-sections" aria-label="Sections">
+        <a href="#campaigns">Campaign links</a>
         <a href="#sales">Sales</a>
         <a href="#traffic">Traffic</a>
         <a href="#audience">Audience</a>
@@ -200,6 +208,8 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
         {hasTikTok && tiktok && <Tile h={tiktok} />}
         {hasTikTok && tiktokViews && tiktokViews.value !== null && <Tile h={tiktokViews} />}
       </section>
+
+      <CampaignLinks data={campaigns} />
 
       <section className="adm-section" id="sales">
         <h2>Sales</h2>
