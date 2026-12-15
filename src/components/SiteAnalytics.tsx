@@ -24,7 +24,14 @@ import { useEffect, useState } from "react";
  *    mezcalomano.com is sent to /api/track with navigator.sendBeacon, which
  *    saves it to the Supabase `events` table. Links can add
  *    data-track-species and data-track-group for directory reporting.
- * 5. Own-browser switch. Open mezcalomano.com/?ignore=1 once in a browser to
+ * 5. Campaign visits. When a page is opened with utm_campaign in the address
+ *    (for example the Christmas letter link), one "campaign_landing" is sent to
+ *    /api/track, and any later click to another site in that same visit is
+ *    sent as "campaign_click". A random visit id lives in this tab's
+ *    sessionStorage only (no cookie, cleared when the tab closes), so a reload
+ *    is not counted twice and a shop click can be tied to its landing.
+ *    Read by the "Campaign links" card on the admin dashboard.
+ * 6. Own-browser switch. Open mezcalomano.com/?ignore=1 once in a browser to
  *    stop it being counted anywhere (page views, GA4, clicks, and the shop if the
  *    theme snippet is added); ?ignore=0 turns counting back on. It sets a plain
  *    cookie `mm_ignore=1` on .mezcalomano.com, only in that browser.
@@ -51,25 +58,8 @@ const GTAG_IDS = [GA_ID, ADS_ID].filter(Boolean);
 
 const OWN_HOSTS = new Set(["mezcalomano.com", "www.mezcalomano.com", "localhost"]);
 
-function sendClick(anchor: HTMLAnchorElement) {
-  let target: URL;
-  try {
-    target = new URL(anchor.href, window.location.href);
-  } catch {
-    return;
-  }
-  if (target.protocol !== "http:" && target.protocol !== "https:") return;
-  if (OWN_HOSTS.has(target.hostname)) return;
-
-  const payload = JSON.stringify({
-    type: "outbound_click",
-    path: window.location.pathname,
-    url: target.href,
-    species: anchor.dataset.trackSpecies || null,
-    group: anchor.dataset.trackGroup || null,
-    referrer: document.referrer || null,
-  });
-
+function beacon(data: Record<string, unknown>) {
+  const payload = JSON.stringify(data);
   try {
     if (navigator.sendBeacon) {
       navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
@@ -82,8 +72,65 @@ function sendClick(anchor: HTMLAnchorElement) {
       });
     }
   } catch {
-    // Tracking must never get in the way of the click.
+    // Tracking must never get in the way of the visitor.
   }
+}
+
+const VISIT_KEY = "mm_campaign_visit";
+type CampaignVisit = { visit: string; campaign: string; source: string | null; medium: string | null; content: string | null };
+
+function readVisit(): CampaignVisit | null {
+  try {
+    const raw = sessionStorage.getItem(VISIT_KEY);
+    return raw ? (JSON.parse(raw) as CampaignVisit) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Logs one landing per visit when the address carries utm_campaign. */
+function noteCampaignLanding() {
+  const params = new URLSearchParams(window.location.search);
+  const campaign = params.get("utm_campaign")?.trim().toLowerCase();
+  if (!campaign) return;
+  const existing = readVisit();
+  if (existing?.campaign === campaign) return; // a reload or a second page of the same visit
+  const visit: CampaignVisit = {
+    visit: typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    campaign,
+    source: params.get("utm_source"),
+    medium: params.get("utm_medium"),
+    content: params.get("utm_content"),
+  };
+  try {
+    sessionStorage.setItem(VISIT_KEY, JSON.stringify(visit));
+  } catch {
+    // Private mode can refuse storage; the landing is still counted.
+  }
+  beacon({ type: "campaign_landing", ...visit, path: window.location.pathname, referrer: document.referrer || null });
+}
+
+function sendClick(anchor: HTMLAnchorElement) {
+  let target: URL;
+  try {
+    target = new URL(anchor.href, window.location.href);
+  } catch {
+    return;
+  }
+  if (target.protocol !== "http:" && target.protocol !== "https:") return;
+  if (OWN_HOSTS.has(target.hostname)) return;
+
+  beacon({
+    type: "outbound_click",
+    path: window.location.pathname,
+    url: target.href,
+    species: anchor.dataset.trackSpecies || null,
+    group: anchor.dataset.trackGroup || null,
+    referrer: document.referrer || null,
+  });
+
+  const visit = readVisit();
+  if (visit) beacon({ type: "campaign_click", ...visit, path: window.location.pathname, url: target.href });
 }
 
 export default function SiteAnalytics() {
@@ -95,6 +142,11 @@ export default function SiteAnalytics() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIgnored(readIgnore());
   }, []);
+
+  useEffect(() => {
+    if (ignored !== false) return;
+    noteCampaignLanding();
+  }, [ignored]);
 
   useEffect(() => {
     if (ignored !== false) return;
