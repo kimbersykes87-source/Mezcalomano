@@ -193,7 +193,7 @@ export default function HomePage() {
         <div className="s-wrap">
           <strong>$29.99</strong>
           <p>
-            Free US shipping. In stock and shipping now. Order by December 14 for US Christmas delivery.
+            Free US shipping. In stock and ships within 2 business days.
             <span>Gift it to the friend who always orders espadín. Or keep it.</span>
           </p>
         </div>

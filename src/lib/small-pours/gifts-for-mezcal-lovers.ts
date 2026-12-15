@@ -9,7 +9,7 @@ export const giftsForMezcalLovers: PostEntry = {
   answer:
     "The best gifts for mezcal lovers that aren't a bottle are the ones that make the next sip better: proper tasting cups, a way to learn what is in the glass, and an excuse to taste with friends. Here are seven that work, including one we make ourselves.",
   status: "draft",
-  updated: "2026-10-31",
+  updated: "2026-12-15",
   image: {
     src: "/assets/photography/about-hero-2026-10-20-1200.jpg",
     alt: "The Mezcalómano Discovery Deck box beside four agave cards laid out in a row on a wood table.",
@@ -56,10 +56,10 @@ export const giftsForMezcalLovers: PostEntry = {
       type: "p",
       text: "Novelty bottles with a worm inside, shot glass sets and anything that treats mezcal as a dare. Someone who loves mezcal is usually the person who sips it slowly and asks where the agave grew.",
     },
-    { type: "h2", text: "When do you need to order for Christmas?" },
+    { type: "h2", text: "How fast does the deck ship?" },
     {
       type: "p",
-      text: "Order the Discovery Deck by December 14 for US Christmas delivery. It’s in stock and ships within 2 business days. For classes and tastings, book early: December fills up fast.",
+      text: "The Discovery Deck is in stock and ships within 2 business days, with free US shipping. For classes and tastings, book early: dates fill up fast.",
     },
     {
       type: "p",
@@ -81,7 +81,7 @@ export const giftsForMezcalLovers: PostEntry = {
     },
   ],
   reviewNotes: [
-    "Facts used: 85% espadín (sourced to COMERCAM, Informe Estadístico 2026), deck contents, $29.99, free US shipping, in stock, ships within 2 business days, order by Dec 14. Please confirm they are still right.",
+    "Facts used: 85% espadín (sourced to COMERCAM, Informe Estadístico 2026), deck contents, $29.99, free US shipping, in stock, ships within 2 business days (the Dec 14 order-by line was removed 15 Dec). Please confirm they are still right.",
     "We are agave first, so this article names no brands and should not. If a gift needs more detail, describe it by what it is: the shape and material of the cups, the kind of book, which agaves to look for in a flight, and how it tastes.",
     "Add one photo of the cards with a pair of copitas, if you have one, to replace the hero image.",
     "Check the claim about orange and salt as the classic Oaxaca serving, and the shipping line, against your own experience and the Sources page.",

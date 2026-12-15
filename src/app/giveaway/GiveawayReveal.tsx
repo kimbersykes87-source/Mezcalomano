@@ -23,9 +23,8 @@ const COPY = {
   card: (name: string) => `Your card is the ${name}, one of the 40 agaves in the deck.`,
   meet: (name: string) => `Meet the ${name}`,
   shop: "Shop the deck",
-  // Non-winners only. The 7 Dec email deliberately carries no code, so this page is the only place it is delivered.
-  codeLead: "Thanks for entering. Here's 10% off the Mezcalómano Discovery Deck until December 14 with code",
-  codeTail: "It works on the two-pack and five-pack too.",
+  // The MEZCALCULTURE code ended 14 Dec 11:59 p.m. ET (15 Dec 05:00 UTC), so non-winners now get a thank you, no code.
+  thanks: "Thanks for entering. Free US shipping on every deck, and it ships within 2 business days.",
   notYet: "The draw is on December 7. Come back then to see your result.",
   // Shown when there is no code: no link, or a code that does not resolve. There is no address box to offer instead.
   needLink:
@@ -37,15 +36,11 @@ const STORE_KEY = "mm-giveaway-code";
 const clean = (raw: string) => raw.trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 32);
 
 /**
- * Non-winners only, tagged so the giveaway's own traffic to the deck is separable in analytics. Goes through Shopify's
- * discount link so MEZCALCULTURE is already applied in the cart; the redirect carries the product page and its UTMs
- * (URL encoded, checked 2026-12-07 that Shopify keeps them).
+ * Non-winners only, tagged so the giveaway's own traffic to the deck is separable in analytics. Until 15 Dec this went
+ * through Shopify's MEZCALCULTURE discount link; the code has ended, so it now goes straight to the product page.
  */
 const SHOP_URL =
-  "https://shop.mezcalomano.com/discount/MEZCALCULTURE?redirect=" +
-  encodeURIComponent(
-    "/products/discovery-deck?utm_source=mezcal-culture&utm_medium=web&utm_campaign=giveaway-2026&utm_content=reveal-page"
-  );
+  "https://shop.mezcalomano.com/products/discovery-deck?utm_source=mezcal-culture&utm_medium=web&utm_campaign=giveaway-2026&utm_content=reveal-page";
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -283,11 +278,7 @@ export default function GiveawayReveal({ initialCode = "", preview = "" }: { ini
                 {!r.won && <h2>{COPY.lose}</h2>}
                 <p className="gv-card">{COPY.card(r.name)}</p>
                 {r.won && <p>{COPY.winSub}</p>}
-                {!r.won && r.code && (
-                  <p className="gv-code">
-                    {COPY.codeLead} <span className="gv-code-value">{r.code}</span>. {COPY.codeTail}
-                  </p>
-                )}
+                {!r.won && <p className="gv-code">{COPY.thanks}</p>}
                 {/* Non-winners: the shop is the yellow button and comes first, the agave page is the outlined second
                     choice, so the code leads to a purchase (7 Dec, Kimber). A winner only gets the agave button. */}
                 <div className="gv-btns">
