@@ -9,7 +9,7 @@ export const typesOfAgave: PostEntry = {
     answer: "Mezcal can be made from many species of agave, and our directory covers 40 of them. The most common is Espadín (Agave angustifolia), a cultivated agave, while others range from managed wild giants like Madrecuixe to small wild agaves at risk like Tobalá. The tables below group them so you can scan species and size at a glance.",
     status: "published",
     published: "2026-11-09",
-    updated: "2026-11-08",
+    updated: "2026-12-15",
     image: {
       src: "/small-pours/types-of-agave-hero.webp",
       alt: "A hand holding a fan of four Discovery Deck agave cards in front of agave leaves.",
@@ -317,6 +317,10 @@ export const typesOfAgave: PostEntry = {
       {
         type: "p",
         text: "New to all this? Start with [what is mezcal?](/small-pours/what-is-mezcal) Every agave on this page also has a card in our Discovery Deck, so you can learn them at the table."
+      },
+      {
+        type: "p",
+        text: "Want to browse them as cards? Our [types of agave](/types-of-agave) page groups all 40 by sourcing, size and state."
       }
     ],
     faq: [
