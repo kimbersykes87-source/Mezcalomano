@@ -187,6 +187,10 @@ export default function DirectoryClient({ initialCards = [] }: { initialCards?: 
             <div>
               <h2 id="directory-all">All 40 agaves</h2>
               <p>Tap a plant to read its card, then find a bottle.</p>
+              {/* DRAFT copy, pending Siona's sign-off. Link to the types of agave hub (Critical Path row 127). */}
+              <p className="l-findlink">
+                See them grouped by sourcing, size and state: <Link href="/types-of-agave">Types of agave</Link>
+              </p>
               {/* DRAFT copy, pending Siona's sign-off. Key to the two card badges. */}
               <p className="l-key">
                 <span><ParcelIcon size={14} /> Makers you can order from</span>

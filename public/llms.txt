@@ -13,6 +13,7 @@
 
 - [Home](https://mezcalomano.com/): the Discovery Deck.
 - [Agave directory](https://mezcalomano.com/directory): all 40 agaves, with size, range, flavor notes and producers. One page per species at https://mezcalomano.com/directory/{slug}.
+- [Types of agave for mezcal](https://mezcalomano.com/types-of-agave): all 40 directory agaves grouped by sourcing (cultivated to wild at risk), by size and by Mexican state.
 - [Map of Mexico](https://mezcalomano.com/map): where each agave grows.
 - [Small Pours](https://mezcalomano.com/small-pours): short answers on agave and mezcal.
 - [Sources](https://mezcalomano.com/sources): where our facts come from.

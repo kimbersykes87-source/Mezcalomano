@@ -1115,3 +1115,23 @@ body:has(.f-root) .s-news{display:none}
 .ap-form .ap-consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#D4D3CB;margin:8px 0 16px}
 .ap-form .ap-consent input{width:auto;height:auto;margin-top:4px}
 .ap-form .ap-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* Types of agave hub (/types-of-agave) */
+.t-jump{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0}
+.t-jump a{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.36);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.t-jump a:hover{border-color:#FFFFFF}
+.o-hero .s-eyebrow a:hover{text-decoration:underline;text-underline-offset:3px}
+.t-group{border-top:1px solid rgba(255,255,255,.10)}
+.t-group .l-head{margin-bottom:24px}
+.l-card p.t-size{font-style:normal;font-size:14px}
+.t-list h3{margin:0 0 10px;font-size:16px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#D4D3CB}
+.t-list h3 span{color:#84866D}
+.t-links{margin:0 0 26px;padding:0;list-style:none}
+.t-links li{padding:0;border:0}
+.t-links a{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.26);transition:border-color .2s ease}
+.t-links a:hover{border-color:rgba(255,255,255,.6)}
+@media (max-width:900px){
+.t-jump{margin-top:20px}
+.t-links li{padding:0}
+.t-links a{padding:6px 12px}
+}

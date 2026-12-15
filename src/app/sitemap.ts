@@ -23,6 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/map`, lastModified: dateOnly(CONTENT_DATES.map) },
     { url: `${SITE_URL}/press`, lastModified: dateOnly(CONTENT_DATES.press) },
     { url: `${SITE_URL}/sources`, lastModified: dateOnly(CONTENT_DATES.sources) },
+    {
+      url: `${SITE_URL}/types-of-agave`,
+      lastModified: dateOnly(laterOf(CONTENT_DATES.typesOfAgave, CONTENT_DATES.speciesData)),
+    },
   ];
 
   const speciesEntries: MetadataRoute.Sitemap = segments.map((slug) => ({
