@@ -14,11 +14,21 @@ const shortDate = (iso: string) =>
 const pct = (part: number, whole: number) => (whole ? ` (${Math.round((part / whole) * 100)}%)` : "");
 
 export default function CampaignLinks({ data }: { data: CampaignSummary }) {
-  const { campaigns, social, error } = data;
+  const { campaigns, social, error, ga4 } = data;
+  const ga4On = ga4 === "connected";
   return (
     <section className="adm-section" id="campaigns">
       <h2>Campaign links</h2>
       {error && <p className="adm-note">{error}</p>}
+      {ga4 === "not connected" ? (
+        <p className="adm-note">
+          GA4 is not connected yet, so only the site&apos;s own counts show. <a href="/api/ga4/connect">Connect GA4 as hola@</a>.
+        </p>
+      ) : !ga4On ? (
+        <p className="adm-note">
+          GA4 could not be read ({ga4}). <a href="/api/ga4/connect">Reconnect GA4 as hola@</a>.
+        </p>
+      ) : null}
 
       <h3 className="adm-h3">Visits from campaign links (utm_campaign)</h3>
       {campaigns.length === 0 ? (
@@ -33,6 +43,8 @@ export default function CampaignLinks({ data }: { data: CampaignSummary }) {
               <th className="num">Went to shop</th>
               <th className="num">Visits since launch</th>
               <th className="num">Went to shop since launch</th>
+              {ga4On && <th className="num">GA4 sessions</th>}
+              {ga4On && <th className="num">GA4 since launch</th>}
               <th>First visit</th>
               <th>Last visit</th>
             </tr>
@@ -52,6 +64,8 @@ export default function CampaignLinks({ data }: { data: CampaignSummary }) {
                   {fmtNumber(c.totalShopVisits)}
                   <span className="adm-sub">{pct(c.totalShopVisits, c.totalVisits)}</span>
                 </td>
+                {ga4On && <td className="num">{fmtNumber(c.ga4Sessions)}</td>}
+                {ga4On && <td className="num">{fmtNumber(c.ga4TotalSessions)}</td>}
                 <td>{shortDate(c.firstAt)}</td>
                 <td>{shortDate(c.lastAt)}</td>
               </tr>
@@ -114,8 +128,8 @@ export default function CampaignLinks({ data }: { data: CampaignSummary }) {
         </tbody>
       </table>
       <p className="adm-sub" style={{ marginTop: 10 }}>
-        Visits and clicks in the selected period unless marked since launch or all time. Counted by the site itself (GA4
-        has the same visits with a few hours&apos; delay). Own browsers set with ?ignore=1 and bots are left out.
+        Visits and clicks in the selected period unless marked since launch or all time. Visits are counted by the site itself
+        from the moment it went live (15 Dec); GA4 sessions come from Google Analytics, lag a few hours and use Los Angeles days. Own browsers set with ?ignore=1 and bots are left out.
       </p>
     </section>
   );
