@@ -64,6 +64,7 @@ export async function act(who: Reviewer, action: Action, ids: string[], patch?: 
       if (who !== "kimber") { skip("only Kimber can confirm"); continue; }
       if (!editable(p)) { skip("already posting or posted"); continue; }
       if (action === "confirm" && !p.siona_ok_at) { skip("needs Siona's OK first"); continue; }
+      if (action === "confirm" && !p.media.length) { skip("no file attached yet"); continue; }
       await update(p.id, action === "confirm" ? { confirmed_at: now } : { confirmed_at: null });
     } else if (action === "cancel") {
       if (!editable(p)) { skip("already posting or posted"); continue; }

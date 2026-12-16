@@ -28,7 +28,7 @@ const dayHeading = (day: string) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
 const needsMe = (p: Post, who: Reviewer | null) =>
-  editable(p) && p.status !== "failed" && (who === "siona" ? !p.siona_ok_at : who === "kimber" ? Boolean(p.siona_ok_at) && !p.confirmed_at : false);
+  editable(p) && p.status !== "failed" && (who === "siona" ? !p.siona_ok_at : who === "kimber" ? Boolean(p.siona_ok_at) && !p.confirmed_at && p.media.length > 0 : false);
 
 export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]; initialWho: Reviewer | null }) {
   const [posts, setPosts] = useState<Post[]>(initial);
@@ -299,8 +299,8 @@ function PostCard({
                     Unconfirm
                   </button>
                 ) : (
-                  <button className="adm-btn adm-btn-primary" disabled={busy || !p.siona_ok_at} onClick={() => send("confirm", [p.id])}>
-                    {p.siona_ok_at ? "Confirm" : "Confirm (needs Siona first)"}
+                  <button className="adm-btn adm-btn-primary" disabled={busy || !p.siona_ok_at || !p.media.length} onClick={() => send("confirm", [p.id])}>
+                    {!p.media.length ? "Confirm (no file yet)" : p.siona_ok_at ? "Confirm" : "Confirm (needs Siona first)"}
                   </button>
                 )
               ) : null}
