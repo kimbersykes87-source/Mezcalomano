@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import ScheduleCalendar from "./ScheduleCalendar";
 import { isReviewer, reviewerName, REVIEWERS, type Reviewer } from "@/lib/social-review/shared";
 import {
   editable,
@@ -38,6 +39,7 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
   const [msg, setMsg] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [armed, setArmed] = useState(false);
+  const [view, setView] = useState<"calendar" | "list">("calendar");
 
   async function send(action: string, ids: string[], patch?: Record<string, unknown>) {
     if (!who) return setMsg("Pick who you are first.");
@@ -108,12 +110,33 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
           </button>
         ))}
         <span className="sch-gap" />
+        <span className="sch-views">
+          {(["calendar", "list"] as const).map((v) => (
+            <button key={v} className={`adm-btn${view === v ? " adm-btn-primary" : ""}`} onClick={() => setView(v)}>
+              {v === "calendar" ? "Calendar" : "List"}
+            </button>
+          ))}
+        </span>
         <span className="adm-sub">
           Needs Siona {counts.siona} · Needs Kimber {counts.kimber} · Confirmed {counts.ready} · Done {counts.done}
           {counts.failed ? <strong className="sch-bad"> · Failed {counts.failed}</strong> : null}
         </span>
       </div>
 
+      {view === "calendar" ? (
+        <>
+          {msg ? <p className="adm-msg">{msg}</p> : null}
+          <ScheduleCalendar
+            posts={posts}
+            renderPost={(p) => (
+              <PostCard p={p} who={who} busy={busy} editing={editing === p.id} onEdit={(on) => setEditing(on ? p.id : null)} send={send} />
+            )}
+          />
+        </>
+      ) : null}
+
+      {view === "list" ? (
+      <>
       <div className="sch-bar">
         {(["mine", "all", "instagram", "tiktok", "pinterest", "failed"] as Filter[]).map((f) => (
           <button key={f} className={`adm-btn${filter === f ? " adm-btn-primary" : ""}`} onClick={() => setFilter(f)}>
@@ -159,6 +182,8 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
           ))}
         </section>
       ))}
+      </>
+      ) : null}
     </div>
   );
 }
