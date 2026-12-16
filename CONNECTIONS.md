@@ -425,3 +425,12 @@ When starting work on this project:
 ---
 
 Last updated: 2026-04-05 (map URL correction, state-detail dialog on `/map`)
+
+## Social scheduler (admin.mezcalomano.com/schedule), added 2026-12-16
+
+- Table `social_posts` (+ `social_post_log`), public Storage bucket `social-media`, migration `20261216120000_social_schedule.sql`.
+- Flow: Siona OKs the words, Kimber confirms; `/api/cron/publish` (pg_cron job `mm-social-publish`, every 5 minutes, weekly_trigger token) posts rows with `route = 'api'` when due. Rows with `route = 'browser'` are scheduled by Claude in the platform's own scheduler and marked `scheduled_in_app`.
+- Instagram: same Meta app and token as the dashboard. Posting needs `instagram_content_publish` (and `pages_read_engagement`) in the Facebook Login for Business configuration, then a reconnect at `/api/admin/instagram/connect`.
+- TikTok: API for Business `/business/video/publish/` (public posts to our own account). Needs the `video.publish` scope on the "Mezcalómano Dashboard" business app, `TIKTOK_BIZ_SCOPES` updated in Vercel to include it, the media URL prefix verified in the portal, and a reconnect.
+- Pinterest: needs `pins:write` (now in PIN_SCOPES; reconnect at `/api/pinterest/connect`). Pins made on Trial access are private; Standard access makes them public.
+- Uploads: files go to `social-media/<code>/...`; anyone holding a live code from `social_upload_codes` (made in SQL, short expiry) can upload there with the publishable key. No secret needed.

@@ -87,7 +87,7 @@ export async function exchangeFor60Days(token: string): Promise<{ access_token: 
 }
 
 /** Returns a usable token, refreshing it when fewer than 21 days are left. A failed refresh never blocks today's fetch. */
-async function freshToken(): Promise<{ token: string; igId: string; expiresAt: Date | null }> {
+export async function freshToken(): Promise<{ token: string; igId: string; expiresAt: Date | null }> {
   const row = await loadToken();
   const igId = row.account_id || expectedAccountId();
   const expiresAt = row.expires_at ? new Date(row.expires_at) : null;

@@ -325,3 +325,37 @@
   .dr-notes { max-width: none; }
   .dr-table td:empty { display: none; }
 }
+
+/* Social schedule (/schedule) */
+.sch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.sch-gap { flex: 1; }
+.sch-bad { color: var(--adm-bad); }
+.sch-day h2 { font-size: 16px; margin: 26px 0 10px; color: var(--adm-yellow); }
+.sch-post { background: var(--adm-panel); border-left: 3px solid var(--adm-line); padding: 12px 14px; margin-bottom: 10px; }
+.sch-post.sch-ok { border-left-color: var(--adm-good); }
+.sch-post.sch-bad { border-left-color: var(--adm-bad); }
+.sch-post.sch-wait { border-left-color: var(--adm-yellow); }
+.sch-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sch-when { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sch-title { margin-top: 2px; }
+.sch-tag { font-size: 12px; padding: 1px 6px; border: 1px solid var(--adm-line); }
+.sch-instagram { border-color: #c1358a; }
+.sch-tiktok { border-color: #25c2c9; }
+.sch-pinterest { border-color: #d0303a; }
+.sch-stage { font-size: 13px; align-self: flex-start; }
+.sch-stage-ok { color: var(--adm-good); }
+.sch-stage-bad { color: var(--adm-bad); }
+.sch-stage-wait { color: var(--adm-yellow); }
+.sch-body { display: grid; grid-template-columns: minmax(120px, 300px) 1fr; gap: 14px; margin-top: 10px; }
+@media (max-width: 700px) { .sch-body { grid-template-columns: 1fr; } }
+.sch-media { display: flex; gap: 6px; overflow-x: auto; }
+.sch-media video, .sch-media img { height: 200px; width: auto; max-width: 140px; object-fit: cover; background: #000; }
+.sch-caption { white-space: pre-wrap; margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.sch-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.sch-route { margin-left: auto; }
+.sch-form { display: grid; gap: 8px; }
+.sch-form label { display: grid; gap: 4px; font-size: 13px; color: var(--adm-muted); }
+.sch .sch-form input {
+  background: var(--adm-bg); color: var(--adm-text); border: 1px solid var(--adm-line); padding: 8px 10px; font-size: 15px;
+  font-family: inherit; min-height: 40px;
+}
