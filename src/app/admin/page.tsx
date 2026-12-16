@@ -8,6 +8,7 @@ import LineChart from "./LineChart";
 import AdminActions from "./AdminActions";
 import CampaignLinks from "./CampaignLinks";
 import { campaignSummary } from "@/lib/admin/campaigns";
+import { ga4Traffic, fmtDuration } from "@/lib/admin/ga4-traffic";
 
 export const metadata: Metadata = { title: "Dashboard" };
 export const dynamic = "force-dynamic";
@@ -111,12 +112,14 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const { p = "7" } = await searchParams;
   const key = PERIODS.some((x) => x.key === p) ? p : "7";
   const { from, to } = periodRange(key);
-  const [summary, runs, ig, campaigns] = await Promise.all([
+  const [summary, runs, ig, campaigns, ga4] = await Promise.all([
     buildSummary(from, to, { compare: !isCumulative(key) }),
     latestRuns(),
     latestInstagram(),
     campaignSummary(from, to),
+    ga4Traffic(from, to),
   ]);
+  const ga4On = ga4.status === "connected";
   const cur = summary.current;
   const notes = notesFor(cur, ["shop", "instagram", "tiktok", "pinterest"]);
   const head = (k: string) => summary.headlines.find((h) => h.key === k);
@@ -232,8 +235,74 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           series={[
             { name: "mezcalomano.com visits", color: "#dfb725", points: cur.series(SITE, "visits") },
             { name: "Shop sessions (Shopify)", color: "#b86744", points: cur.series("shop", "sessions") },
+            ...(ga4On ? [{ name: "mezcalomano.com sessions (GA4, full history)", color: "#8a9a5b", points: ga4.daily }] : []),
           ]}
         />
+        {ga4On ? (
+          <div className="adm-cols" style={{ marginTop: 16 }}>
+            <div>
+              <h2>How visitors found us (GA4)</h2>
+              {ga4.channels.length === 0 ? (
+                <p className="adm-empty">Nothing yet for this period.</p>
+              ) : (
+                <table className="adm-table">
+                  <thead>
+                    <tr>
+                      <th>Channel</th>
+                      <th className="num">Sessions</th>
+                      <th className="num">Share</th>
+                      <th className="num">Engaged</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ga4.channels.map((c) => (
+                      <tr key={c.name}>
+                        <td className="name">{c.name}</td>
+                        <td className="num">{fmtNumber(c.sessions)}</td>
+                        <td className="num">{ga4.totalSessions ? `${Math.round((c.sessions / ga4.totalSessions) * 100)}%` : ""}</td>
+                        <td className="num">{`${Math.round(c.engagedRate * 100)}%`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+            <div>
+              <h2>Time on page (GA4)</h2>
+              {ga4.pages.length === 0 ? (
+                <p className="adm-empty">Nothing yet for this period.</p>
+              ) : (
+                <table className="adm-table">
+                  <thead>
+                    <tr>
+                      <th>Page</th>
+                      <th className="num">Views</th>
+                      <th className="num">Avg time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ga4.pages.map((r) => (
+                      <tr key={r.path}>
+                        <td className="name">{r.path}</td>
+                        <td className="num">{fmtNumber(r.views)}</td>
+                        <td className="num">{fmtDuration(r.avgSeconds)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        ) : (
+          <p className="adm-note" style={{ marginTop: 16 }}>
+            {ga4.status === "not connected" ? "GA4 is not connected, so channels and time on page are hidden." : `GA4 could not be read (${ga4.status}).`}{" "}
+            <a href="/api/ga4/connect">Connect GA4 as hola@</a>.
+          </p>
+        )}
+        <p className="adm-sub" style={{ marginTop: 8 }}>
+          Engaged = stayed 10 s or more, saw 2+ pages, or clicked something (GA4&apos;s rule). Avg time = engagement time per
+          visitor. GA4 counts by Los Angeles days and leaves out visitors who block it, so it reads a little lower than Vercel.
+        </p>
         <div className="adm-cols" style={{ marginTop: 16 }}>
           <TopTable title="Top pages, mezcalomano.com" rows={cur.top(SITE, "page_views_by_path")} unit="Views" />
           <TopTable title="Where site visitors came from" rows={cur.top(SITE, "visits_by_referrer")} unit="Visits" />
