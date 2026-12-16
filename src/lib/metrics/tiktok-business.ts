@@ -248,3 +248,36 @@ export async function collectTiktokBusiness(): Promise<MetricRow[]> {
   }
   return rows;
 }
+
+/** A working access token and account id for posting: reuses the saved one while it has an hour left, else refreshes. */
+export async function bizLiveToken(): Promise<{ token: string; openId: string }> {
+  const db = serviceClient();
+  const { data, error } = await db
+    .from("admin_tokens")
+    .select("token, account_id, expires_at, refresh_token, account_name")
+    .eq("provider", BIZ_PROVIDER)
+    .maybeSingle();
+  if (error) throw new Error(`loading TikTok Business token: ${error.message}`);
+  if (!data?.refresh_token) throw new Error("TikTok Business is not connected yet (open /api/tiktok/business/connect)");
+  const left = data.expires_at ? new Date(data.expires_at).getTime() - Date.now() : 0;
+  if (data.token && data.account_id && left > 3600_000) return { token: data.token, openId: data.account_id };
+  const t = await bizRefresh(data.refresh_token);
+  if (!t.open_id || !t.access_token) throw new Error("TikTok Business refresh: no token or account id returned");
+  await saveBizTokens(t, data.account_name ?? ttExpectedUsername());
+  return { token: t.access_token, openId: t.open_id };
+}
+
+/** POST with the access token header (publishing endpoints). Returns the raw envelope data. */
+export async function bizPostAuth<T>(path: string, token: string, body: Record<string, unknown>): Promise<T> {
+  const res = await fetch(`${API}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Access-Token": token },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  });
+  const json = (await res.json().catch(() => ({}))) as Envelope<T>;
+  if (json.code !== 0 || !json.data) throw new Error(`TikTok Business ${path}: ${json.message || `HTTP ${res.status}`} (code ${json.code ?? "?"})`);
+  return json.data;
+}
+
+export { bizGet };

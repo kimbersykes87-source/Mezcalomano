@@ -14,6 +14,7 @@ const PAGES = [
   { href: "/admin/directory", label: "Directory", match: "directory" },
   { href: "/admin/ai-answers", label: "AI answers", match: "ai-answers" },
   { href: "/admin/social-review", label: "Social review", match: "social-review" },
+  { href: "/admin/schedule", label: "Schedule", match: "schedule" },
 ] as const;
 
 /** Page switcher at the top of every dashboard page (hidden on the login page). */

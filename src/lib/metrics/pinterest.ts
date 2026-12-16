@@ -20,7 +20,8 @@ import { saveMetrics, serviceClient, type MetricRow } from "./store";
  *   DAILY_WINDOW days are re-read every night and replaced.
  */
 
-export const PIN_SCOPES = "user_accounts:read,pins:read,boards:read";
+// pins:write lets the scheduler create pins (a reconnect is needed after this was added on 2026-12-16).
+export const PIN_SCOPES = process.env.PINTEREST_SCOPES?.trim() || "user_accounts:read,pins:read,pins:write,boards:read";
 export const PIN_REDIRECT_PATH = "/api/pinterest/callback";
 export const pinExpectedUsername = () => (process.env.PINTEREST_EXPECTED_USERNAME?.trim() || "mezcalomano").toLowerCase();
 
@@ -262,4 +263,33 @@ export async function collectPinterest(): Promise<MetricRow[]> {
     rows.push({ metric: "source_note", dimension: `pins not available: ${err instanceof Error ? err.message : err}`, value: 1 });
   }
   return rows;
+}
+
+/** A fresh access token for posting (the refresh token rotates, so the new pair is saved first). */
+export async function pinterestLiveToken(): Promise<string> {
+  const { data, error } = await serviceClient()
+    .from("admin_tokens")
+    .select("token, expires_at, refresh_token, account_name, account_id")
+    .eq("provider", "pinterest")
+    .maybeSingle();
+  if (error) throw new Error(`loading Pinterest token: ${error.message}`);
+  if (!data?.refresh_token) throw new Error("Pinterest is not connected yet (open /api/pinterest/connect)");
+  const left = data.expires_at ? new Date(data.expires_at).getTime() - Date.now() : 0;
+  if (data.token && left > 86400_000) return data.token;
+  const t = await pinterestToken({ grant_type: "refresh_token", refresh_token: data.refresh_token });
+  await savePinterestTokens({ ...t, refresh_token: t.refresh_token ?? data.refresh_token }, data.account_name ?? "", data.account_id ?? null);
+  return t.access_token!;
+}
+
+/** Authenticated JSON call to the Pinterest API (used for creating pins). */
+export async function pinterestCall<T>(token: string, method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+  const res = await fetch(`${API}${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+  });
+  const json = (await res.json().catch(() => ({}))) as T & { code?: number; message?: string };
+  if (!res.ok) throw new Error(`Pinterest ${path}: ${json.message || `HTTP ${res.status}`}`);
+  return json;
 }
