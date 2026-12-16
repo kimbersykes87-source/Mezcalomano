@@ -76,7 +76,14 @@ async function igStep(p: Post, now: number, due: number): Promise<Step> {
     }
     const params: Record<string, string> = { access_token: token, caption: p.caption };
     if (p.format === "reel") {
-      Object.assign(params, { media_type: "REELS", video_url: p.media[0], share_to_feed: "true" });
+      // Agreed defaults (Kimber 16 Dec): Reels also show in the grid, and our own track gets a proper name.
+      // Instagram lets the audio be renamed only once, so it is set here at upload.
+      Object.assign(params, {
+        media_type: "REELS",
+        video_url: p.media[0],
+        share_to_feed: "true",
+        audio_name: "Mezcalómano original audio",
+      });
       if (p.cover_url) params.cover_url = p.cover_url;
     } else {
       params.image_url = p.media[0];
