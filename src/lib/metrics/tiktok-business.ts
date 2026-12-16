@@ -20,8 +20,9 @@ export const BIZ_PROVIDER = "tiktok_business";
 export const BIZ_REDIRECT_PATH = "/api/tiktok/business/callback";
 export const bizScopes = () =>
   process.env.TIKTOK_BIZ_SCOPES?.trim() ||
-  // The scopes the portal lists for this app (TikTok account holder authorization URL, 2026-12-14).
-  "user.info.basic,user.info.username,user.info.stats,user.info.profile,user.account.type,user.insights,biz.spark.auth,video.list,video.insights";
+  // The scopes the portal lists for this app (TikTok account holder authorization URL, 2026-12-16,
+  // after the posting scope change was approved: adds video.publish and video.upload).
+  "user.info.basic,user.info.username,user.info.stats,user.info.profile,user.account.type,user.insights,video.publish,video.upload,biz.spark.auth,video.list,video.insights";
 
 const API = "https://business-api.tiktok.com/open_api/v1.3";
 
