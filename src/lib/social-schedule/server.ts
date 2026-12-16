@@ -10,13 +10,14 @@ function fail(error: { message: string } | null) {
 
 /** Posts from two days ago onwards, plus anything that failed. */
 export async function listPosts(): Promise<Post[]> {
-  const since = new Date(Date.now() - 2 * 86400_000).toISOString();
+  // 8 days back so the calendar can show the whole current week.
+  const since = new Date(Date.now() - 8 * 86400_000).toISOString();
   const { data, error } = await db()
     .from("social_posts")
     .select("*")
     .or(`scheduled_at.gte.${since},status.eq.failed`)
     .order("scheduled_at", { ascending: true })
-    .limit(500);
+    .limit(1000);
   fail(error);
   return (data ?? []) as Post[];
 }

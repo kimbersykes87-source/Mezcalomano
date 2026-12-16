@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ScheduleCalendar from "./ScheduleCalendar";
 import { isReviewer, reviewerName, REVIEWERS, type Reviewer } from "@/lib/social-review/shared";
 import {
@@ -40,6 +40,41 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
   const [editing, setEditing] = useState<string | null>(null);
   const [armed, setArmed] = useState(false);
   const [view, setView] = useState<"calendar" | "list">("calendar");
+  const [updated, setUpdated] = useState<Date>(() => new Date());
+  const [liveOk, setLiveOk] = useState(true);
+  const busyRef = useRef(false);
+  useEffect(() => {
+    busyRef.current = busy;
+  }, [busy]);
+
+  // Live refresh: new posts and status changes (Claude adding posts, the publisher posting them) appear without a reload.
+  useEffect(() => {
+    let stop = false;
+    async function refresh() {
+      if (stop || busyRef.current || document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/admin/schedule", { cache: "no-store" });
+        const json = (await res.json()) as { ok: boolean; posts?: Post[] };
+        if (!stop && json.ok && json.posts && !busyRef.current) {
+          setPosts(json.posts);
+          setUpdated(new Date());
+          setLiveOk(true);
+        } else if (!json.ok) setLiveOk(false);
+      } catch {
+        setLiveOk(false);
+      }
+    }
+    const timer = window.setInterval(refresh, 30_000);
+    const onShow = () => document.visibilityState === "visible" && refresh();
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("focus", onShow);
+    return () => {
+      stop = true;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("focus", onShow);
+    };
+  }, []);
 
   async function send(action: string, ids: string[], patch?: Record<string, unknown>) {
     if (!who) return setMsg("Pick who you are first.");
@@ -53,7 +88,10 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
       });
       const json = (await res.json()) as { ok: boolean; error?: string; posts?: Post[]; changed?: number; skipped?: string[] };
       if (!json.ok) throw new Error(json.error || "Could not save.");
-      if (json.posts) setPosts(json.posts);
+      if (json.posts) {
+        setPosts(json.posts);
+        setUpdated(new Date());
+      }
       if (json.skipped?.length) setMsg(`Done ${json.changed}. Not changed: ${json.skipped.join("; ")}`);
       else if (ids.length > 1) setMsg(`Done: ${json.changed} posts.`);
       return true;
@@ -116,6 +154,9 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
               {v === "calendar" ? "Calendar" : "List"}
             </button>
           ))}
+        </span>
+        <span className={`adm-sub sch-live${liveOk ? "" : " sch-bad"}`} title="Refreshes every 30 seconds">
+          {liveOk ? "Live" : "Offline"} · updated {updated.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" })}
         </span>
         <span className="adm-sub">
           Needs Siona {counts.siona} · Needs Kimber {counts.kimber} · Confirmed {counts.ready} · Done {counts.done}

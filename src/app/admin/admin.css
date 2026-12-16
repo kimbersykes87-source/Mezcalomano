@@ -437,3 +437,5 @@
   .schc-picked { display: block; }
   .schc-drawer { top: auto; left: 0; height: 85vh; border-left: 0; border-top: 1px solid var(--adm-line); border-radius: 16px 16px 0 0; }
 }
+.sch-live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--adm-good); margin-right: 5px; vertical-align: 1px; }
+.sch-live.sch-bad::before { background: var(--adm-bad); }

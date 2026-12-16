@@ -8,6 +8,16 @@ export const dynamic = "force-dynamic";
 
 const ACTIONS: Action[] = ["siona_ok", "siona_undo", "confirm", "unconfirm", "cancel", "restore", "retry", "edit"];
 
+/** The current posts, for the page's live refresh. */
+export async function GET() {
+  if (!(await isLoggedIn())) return NextResponse.json({ ok: false, error: "Please log in again." }, { status: 401 });
+  try {
+    return NextResponse.json({ ok: true, posts: await listPosts() }, { headers: { "Cache-Control": "no-store" } });
+  } catch (err) {
+    return NextResponse.json({ ok: false, error: err instanceof Error ? err.message : "Could not load." }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   if (!(await isLoggedIn())) return NextResponse.json({ ok: false, error: "Please log in again." }, { status: 401 });
   const body = (await request.json().catch(() => null)) as { who?: unknown; action?: unknown; ids?: unknown; patch?: unknown } | null;
