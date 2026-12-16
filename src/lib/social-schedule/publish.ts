@@ -133,7 +133,18 @@ async function ttStep(p: Post, now: number, due: number): Promise<Step> {
     const body: Record<string, unknown> = {
       business_id: openId,
       video_url: p.media[0],
-      post_info: { caption: p.caption, is_brand_organic: true },
+      // Kimber's posting defaults (16 Dec 2026): comments, duet and stitch on; no AI label;
+      // "Your brand" (brand organic) disclosure only when the caption mentions the Deck.
+      // 18+ is not an API option: it comes from the account-wide Audience controls setting.
+      post_info: {
+        caption: p.caption,
+        disable_comment: false,
+        disable_duet: false,
+        disable_stitch: false,
+        is_ai_generated: false,
+        is_brand_organic: /\bdeck\b/i.test(p.caption),
+        is_branded_content: false,
+      },
     };
     if (p.cover_url) body.custom_thumbnail_url = p.cover_url;
     const r = await bizPostAuth<{ share_id?: string; publish_id?: string }>("/business/video/publish/", token, body);
