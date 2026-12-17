@@ -11,7 +11,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 export const PRESS_LINK_BASE = "https://mezcalomano.com/r/";
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 export const BOT_UA =
-  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|python|curl|wget|go-http|okhttp|safelinks|proofpoint|mimecast|barracuda|scanner|urldefense|wordpress|jetpack|pingback|embedly|linkcheck|link-check|validator|uptime|monitor|feedfetcher|feedly|java\/|libwww|httpclient|node-fetch|axios|postman|scrapy/i;
+  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|python|curl|wget|go-http|okhttp|safelinks|proofpoint|mimecast|barracuda|scanner|urldefense|wordpress|jetpack|pingback|embedly|linkcheck|link-check|validator|uptime|monitor|verifier|feedfetcher|feedly|java\/|libwww|httpclient|node-fetch|axios|postman|scrapy/i;
 
 /** Our own site never links to /r/ links, so a hit that says it came from us is a scanner or a test. */
 const OWN_HOSTS = /(^|\.)mezcalomano\.com$/i;
