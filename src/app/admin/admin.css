@@ -357,17 +357,26 @@
   background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 18px; line-height: 1;
 }
 .sch-zoom:hover { background: rgba(0, 0, 0, 0.85); }
-.sch-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.94); display: flex; flex-direction: column; }
-.sch-lb-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #fff; font-size: 14px; }
+.sch-lb {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1000; background: #000;
+  display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.sch-lb-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: #fff; font-size: 14px; }
 .sch-lb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sch-lb-btn {
   background: rgba(255, 255, 255, 0.12); color: #fff; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer;
-  font-size: 14px; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center;
+  font-size: 14px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center;
 }
-.sch-lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 8px 12px; }
-.sch-lb-stage img, .sch-lb-stage video { max-width: 100%; max-height: 100%; object-fit: contain; background: #000; }
+.sch-lb-bar { flex: 0 0 auto; }
+.sch-lb-stage { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; margin: 0 8px 8px; }
+/* Always fit the whole file inside the screen: never crop, whatever its shape or the screen's. */
+.sch-lb-stage img, .sch-lb-stage video {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  object-fit: contain; object-position: center; background: transparent; display: block;
+}
 .sch-lb-nav {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 72px; border: 0; border-radius: 8px;
+  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 64px; opacity: 0.8; border: 0; border-radius: 8px;
   background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 40px; cursor: pointer;
 }
 .sch-lb-prev { left: 10px; }
