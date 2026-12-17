@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ScheduleCalendar from "./ScheduleCalendar";
+import MediaLightbox from "./MediaLightbox";
 import { isReviewer, reviewerName, REVIEWERS, type Reviewer } from "@/lib/social-review/shared";
 import {
   editable,
@@ -245,6 +246,7 @@ function PostCard({
   send: (action: string, ids: string[], patch?: Record<string, unknown>) => Promise<boolean | void>;
 }) {
   const st = stage(p);
+  const [zoom, setZoom] = useState<number | null>(null);
   const [draft, setDraft] = useState({
     title: p.title,
     caption: p.caption,
@@ -271,16 +273,24 @@ function PostCard({
 
       <div className="sch-body">
         <div className="sch-media">
-          {p.media.slice(0, 10).map((u, i) =>
-            isVideo(u) ? (
-              <video key={i} src={`${u}#t=0.5`} preload="metadata" muted controls playsInline poster={p.cover_url ?? undefined} />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={u} alt="" loading="lazy" />
-            )
-          )}
+          {p.media.map((u, i) => (
+            <div key={i} className="sch-thumb">
+              {isVideo(u) ? (
+                <video src={`${u}#t=0.5`} preload="metadata" muted controls playsInline poster={p.cover_url ?? undefined} />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={u} alt="" loading="lazy" onClick={() => setZoom(i)} />
+              )}
+              <button type="button" className="sch-zoom" onClick={() => setZoom(i)} aria-label="View full screen" title="View full screen">
+                ⤢
+              </button>
+            </div>
+          ))}
           {!p.media.length ? <p className="adm-sub">No file attached yet.</p> : null}
         </div>
+        {zoom !== null && p.media.length ? (
+          <MediaLightbox items={p.media} start={zoom} title={p.title} onClose={() => setZoom(null)} />
+        ) : null}
 
         <div className="sch-copy">
           {editing ? (
