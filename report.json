@@ -1,419 +1,299 @@
 {
-  "date": "2026-12-13",
-  "mode": "monday",
+  "date": "2026-12-17",
+  "mode": "thursday",
   "counts": {
     "BAD_URL": 0,
-    "DEAD": 0,
-    "GENERIC": 1,
-    "BLOCKED": 14,
-    "INFO": 6,
-    "OK": 232
+    "DEAD": 16,
+    "GENERIC": 2,
+    "BLOCKED": 23,
+    "INFO": 31,
+    "OK": 189
   },
-  "linksChecked": 253,
+  "linksChecked": 261,
   "autoChanges": [],
   "urgent": [],
-  "suggestions": [
+  "suggestions": [],
+  "firstStrike": [
     {
-      "action": "swap",
-      "species": "Espadín",
-      "slug": "espadin",
-      "producer": "El Jolgorio",
-      "from": "https://casacortes.mx/ecommerce/producto/21",
-      "to": "https://caskcartel.com/products/el-jolgorio-espadin-mezcal",
-      "title": "El Jolgorio Espadin Mezcal",
-      "shop": "Cask Cartel",
-      "price": 249.99
-    },
-    {
-      "action": "swap",
-      "species": "Espadín",
-      "slug": "espadin",
-      "producer": "Ilegal Mezcal",
-      "from": "https://shop.ilegalmezcal.com/products/joven-750",
-      "to": "https://flaskfinewines.com/products/ilegal-mezcal-anejo-750ml",
-      "title": "Ilegal Mezcal Anejo Espadin 750ml",
-      "shop": "Flask Fine Wine",
-      "price": 109.99
-    },
-    {
-      "action": "swap",
-      "species": "Tobalá",
-      "slug": "tobala",
-      "producer": "La Medida",
-      "from": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobala",
-      "to": "https://caskcartel.com/products/la-medida-tobala-mezcal",
-      "title": "La Medida Tobala Mezcal",
-      "shop": "Cask Cartel",
-      "price": 189.99
-    },
-    {
-      "action": "swap",
-      "species": "Tobalá",
-      "slug": "tobala",
-      "producer": "Gracias a Dios",
-      "from": "https://thankgad.com/tienda/p/tobala/",
-      "to": "https://missionliquor.com/products/gracias-a-dios-tobala-mezcal-750ml-1",
-      "title": "Gracias a Dios Tobala Mezcal 750ml",
-      "shop": "Mission Wine & Spirits",
-      "price": 89.99
-    },
-    {
-      "action": "swap",
-      "species": "Tepextate",
-      "slug": "tepextate",
-      "producer": "El Buho",
-      "from": "https://elbuhomezcal.com/product/tepeztate/",
-      "to": "https://caskcartel.com/products/el-buho-especial-tepeztate-mezcal",
-      "title": "El Buho Especial Tepeztate Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
-    },
-    {
-      "action": "swap",
-      "species": "Tepextate",
-      "slug": "tepextate",
-      "producer": "Gracias a Dios",
-      "from": "https://thankgad.com/tienda/p/tepeztate/",
-      "to": "https://missionliquor.com/products/gracias-a-dios-tepextate-mezcal-750ml-1",
-      "title": "Gracias a Dios Tepextate Mezcal 750ml",
-      "shop": "Mission Wine & Spirits",
-      "price": 84.99
-    },
-    {
-      "action": "swap",
-      "species": "Cuishe",
-      "slug": "cuishe",
-      "producer": "El Buho",
-      "from": "https://elbuhomezcal.com/product/cuishe/",
-      "to": "https://caskcartel.com/products/el-buho-especial-cuishe-mezcal",
-      "title": "El Buho Especial Cuishe Mezcal",
-      "shop": "Cask Cartel",
-      "price": 269.99
-    },
-    {
-      "action": "swap",
-      "species": "Cuishe",
-      "slug": "cuishe",
-      "producer": "Cinco Sentidos",
-      "from": "https://www.drink5sentidos.com/buy-cuishe",
-      "to": "https://caskcartel.com/products/5-sentidos-cuishe-batch-telcu07-mezcal",
-      "title": "5 Sentidos Cuishe (Batch #TELCU07) Mezcal",
-      "shop": "Cask Cartel",
-      "price": 169.99
-    },
-    {
-      "action": "swap",
-      "species": "Cuishe",
-      "slug": "cuishe",
-      "producer": "El Jolgorio",
-      "from": "https://casacortes.mx/ecommerce/producto/20",
-      "to": "https://caskcartel.com/products/el-jolgorio-cuixe-mezcal",
-      "title": "El Jolgorio Cuixe Mezcal",
-      "shop": "Cask Cartel",
-      "price": 239.99
-    },
-    {
-      "action": "swap",
-      "species": "Cuishe",
-      "slug": "cuishe",
-      "producer": "Gracias a Dios",
-      "from": "https://thankgad.com/tienda/p/cuishe/",
-      "to": "https://missionliquor.com/products/gracias-a-dios-cuixe-mezcal-750ml-1",
-      "title": "Gracias a Dios Cuixe Mezcal 750ml",
-      "shop": "Mission Wine & Spirits",
-      "price": 79.99
-    },
-    {
-      "action": "swap",
-      "species": "Barril",
-      "slug": "barril",
-      "producer": "Siete Misterios",
-      "from": "https://www.sietemisterios.com/en/#buy-now-container",
-      "to": "https://caskcartel.com/products/siete-misterios-barril-mezcal",
-      "title": "Siete Misterios Barril Mezcal",
-      "shop": "Cask Cartel",
-      "price": 299.99
-    },
-    {
-      "action": "add",
-      "species": "Lumbre",
-      "slug": "lumbre",
-      "producer": "Koch Lumbre",
-      "to": "https://caskcartel.com/products/koch-lumbre-mezcal",
-      "title": "Koch Lumbre Mezcal",
-      "shop": "Cask Cartel",
-      "price": 129.99
-    },
-    {
-      "action": "swap",
-      "species": "Arroqueño",
-      "slug": "arroqueno",
-      "producer": "El Buho",
-      "from": "https://elbuhomezcal.com/product/arroqueno/",
-      "to": "https://caskcartel.com/products/el-buho-2017-especial-arroqueno-artesanal-mezcal",
-      "title": "El Buho 2017 Especial Arroqueno Artesanal Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
-    },
-    {
-      "action": "swap",
-      "species": "Arroqueño",
-      "slug": "arroqueno",
-      "producer": "El Jolgorio",
-      "from": "https://casacortes.mx/ecommerce/producto/12",
-      "to": "https://caskcartel.com/products/el-jolgorio-arroqueno-mezcal-750ml",
-      "title": "El Jolgorio Arroqueno Mezcal",
-      "shop": "Cask Cartel",
-      "price": 299.99
-    },
-    {
-      "action": "swap",
-      "species": "Arroqueño",
-      "slug": "arroqueno",
-      "producer": "Cinco Sentidos",
-      "from": "https://www.drink5sentidos.com/buy-arroqueo",
-      "to": "https://caskcartel.com/products/5-sentidos-arroqueno-tio-pedro-mezcal",
-      "title": "5 Sentidos Arroqueño Tio Pedro Mezcal",
-      "shop": "Cask Cartel",
-      "price": 299.99
-    },
-    {
-      "action": "swap",
-      "species": "Mexicano",
-      "slug": "mexicano",
-      "producer": "La Medida",
-      "from": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-mexicano-chichicapam",
-      "to": "https://caskcartel.com/products/la-medida-mexicano-chichicapam-mexican-mezcal-700ml",
-      "title": "La Medida Mexicano Chichicapam Mexican Mezcal | 700ML",
-      "shop": "Cask Cartel",
-      "price": 309.99
-    },
-    {
-      "action": "add",
-      "species": "Masparillo",
-      "slug": "masparillo",
-      "producer": "Hacienda de",
-      "to": "https://caskcartel.com/products/hacienda-de-banuelos-joven-masparillo-silvestre-mezcal",
-      "title": "Hacienda de Banuelos Joven Masparillo Silvestre Mezcal",
-      "shop": "Cask Cartel",
-      "price": 299.99
-    },
-    {
-      "action": "add",
       "species": "Alto",
       "slug": "alto",
-      "producer": "Palomas Mensajeras",
-      "to": "https://caskcartel.com/products/palomas-mensajeras-maguey-alto-mezcal",
-      "title": "Palomas Mensajeras Maguey Alto Mezcal",
-      "shop": "Cask Cartel",
-      "price": 209.99
+      "producer": "Don Mateo",
+      "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-alto/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Salmiana",
-      "slug": "salmiana",
-      "producer": "Metiche 49",
-      "to": "https://caskcartel.com/products/metiche-49-agave-salmiana-san-luis-potosi-mezcal",
-      "title": "Metiche 49 Agave Salmiana San Luis Potosi Mezcal",
-      "shop": "Cask Cartel",
-      "price": 99.99
+      "species": "Arroqueño",
+      "slug": "arroqueno",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/arroqueno/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Cimarrón",
-      "slug": "cimarron",
-      "producer": "Chacolo",
-      "to": "https://gomadreshop.com/products/chacolo-cimarron-puntas",
-      "title": "Chaco- Cimarron Puntas",
-      "shop": "Madre Shop",
-      "price": 195
+      "species": "Barril",
+      "slug": "barril",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-barril/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
     },
     {
-      "action": "swap",
-      "species": "Cenizo",
-      "slug": "cenizo",
-      "producer": "Sacro Imperio",
-      "from": "https://sacroimperio.com/product/caja-personalizable-joven-250ml/",
-      "to": "https://caskcartel.com/products/sacro-imperio-cenizo-joven-mezcal",
-      "title": "Sacro Imperio Cenizo Joven Mezcal",
-      "shop": "Cask Cartel",
-      "price": 99.99
+      "species": "Bicuixe",
+      "slug": "bicuixe",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-bicuixe/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Verde",
-      "slug": "verde",
-      "producer": "Mezcal de",
-      "to": "https://caskcartel.com/products/mezcal-de-leyendas-maguey-verde-durango",
-      "title": "Mezcal de Leyendas Maguey Verde Durango",
-      "shop": "Cask Cartel",
-      "price": 99.99
+      "species": "Coyote",
+      "slug": "coyote",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/coyote-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Warash",
-      "slug": "warash",
-      "producer": "Tosba Dua",
-      "to": "https://caskcartel.com/products/tosba-dua-warash-mezcal",
-      "title": "Tosba Dua Warash Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/espadin-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Henequén",
-      "slug": "henequen",
-      "producer": "Erstwhile Henequén",
-      "to": "https://caskcartel.com/products/erstwhile-henequen-mezcal",
-      "title": "Erstwhile Henequén Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
-    },
-    {
-      "action": "add",
-      "species": "Pacífica",
-      "slug": "pacifica",
-      "producer": "Aguamiel Bacanora",
-      "to": "https://caskcartel.com/products/aguamiel-bacanora-blanco-41-proof-mezcal",
-      "title": "Aguamiel Bacanora Blanco 41 Proof Mezcal",
-      "shop": "Cask Cartel",
-      "price": 149.99
-    },
-    {
-      "action": "swap",
       "species": "Jabalí",
       "slug": "jabali",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/jabali-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Lumbre",
+      "slug": "lumbre",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/lumbre-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-madrecuixe/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    {
+      "species": "Manso Sahuayo",
+      "slug": "manso_sahuayo",
+      "producer": "Don Mateo",
+      "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-manso-de-sahuayo/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Mexicano",
+      "slug": "mexicano",
       "producer": "El Buho",
-      "from": "https://elbuhomezcal.com/product/jabali/",
-      "to": "https://caskcartel.com/products/el-buho-especial-jabali-mezcal",
-      "title": "El Buho Especial Jabali Mezcal",
-      "shop": "Cask Cartel",
-      "price": 149.99
+      "url": "https://elbuhomezcal.com/product/mexicano/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
     },
     {
-      "action": "add",
-      "species": "Lamparillo",
-      "slug": "lamparillo",
-      "producer": "Ultramundo Lamparillo",
-      "to": "https://caskcartel.com/products/ultramundo-lamparillo-artesanal-joven-mezcal",
-      "title": "Ultramundo Lamparillo Artesanal Joven Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
-    },
-    {
-      "action": "add",
-      "species": "Tepemete",
-      "slug": "tepemete",
-      "producer": "Hacienda de",
-      "to": "https://caskcartel.com/products/hacienda-de-banuelos-joven-tepemete-silvestre-mezcal",
-      "title": "Hacienda de Banuelos Joven Tepemete Silvestre Mezcal",
-      "shop": "Cask Cartel",
-      "price": 279.99
-    },
-    {
-      "action": "add",
-      "species": "Espadilla",
-      "slug": "espadilla",
-      "producer": "Tosba Joven",
-      "to": "https://caskcartel.com/products/tosba-joven-espadilla-mezcal",
-      "title": "Tosba Joven Espadilla Mezcal",
-      "shop": "Cask Cartel",
-      "price": 229.99
-    },
-    {
-      "action": "add",
-      "species": "Castilla",
-      "slug": "castilla",
-      "producer": "Bozal Castilla",
-      "to": "https://caskcartel.com/products/bozal-castilla-reserva-metodo-ancestral-mezcal",
-      "title": "Bozal Castilla Reserva Metodo Ancestral Mezcal",
-      "shop": "Cask Cartel",
-      "price": 199.99
-    },
-    {
-      "action": "add",
-      "species": "Castilla",
-      "slug": "castilla",
-      "producer": "Dos Boots",
-      "to": "https://caskcartel.com/products/dos-boots-ancestral-castilla-mezcal",
-      "title": "Dos Boots Ancestral Castilla Mezcal",
-      "shop": "Cask Cartel",
-      "price": 249.99
-    },
-    {
-      "action": "add",
       "species": "Pulquero",
       "slug": "pulquero",
-      "producer": "El Buho",
-      "to": "https://caskcartel.com/products/el-buho-especial-pulquero-artesanal-mezcal",
-      "title": "El Buho Especial Pulquero Artesanal Mezcal",
-      "shop": "Cask Cartel",
-      "price": 99.99
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/mezcal-pulquero/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    {
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tepeztate-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-tobala/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tobala-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Tobaziche",
+      "slug": "tobaziche",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tobasiche-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    {
+      "species": "Rayo",
+      "slug": "rayo",
+      "producer": "NETA",
+      "url": "https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "GENERIC",
+      "note": "Redirects to the homepage (product probably removed)"
+    },
+    {
+      "species": "Castilla",
+      "slug": "castilla",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-castilla-mezcal",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Reserva (Castilla)\" is sold out"
+    },
+    {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Single Maguey (Madrecuishe)\" is sold out"
     }
   ],
-  "firstStrike": [],
   "noUs": [
+    "Rayo",
     "Cincoañero"
   ],
   "oneUs": [
     "Cimarrón (Derrumbes)",
-    "Warash (Tosba)",
-    "Rayo (NETA)",
     "Wocomahi (Lagrimas de Dolores)",
     "Chahuiqui (Cumbrita de la Sierra (ensemble))",
     "Pulque Chino (NETA)"
   ],
   "blocked": [
     {
-      "species": "Espadilla",
-      "slug": "espadilla",
-      "producer": "Tosba",
-      "url": "https://gomadreshop.com/products/tosba-espadilla?_pos=1&_sid=44efcc9cb&_ss=r"
-    },
-    {
-      "species": "Masparillo",
-      "slug": "masparillo",
-      "producer": "Lamata",
-      "url": "https://gomadreshop.com/products/lamata-1?_pos=10&_sid=abaa5414d&_ss=r"
-    },
-    {
-      "species": "Papalote",
-      "slug": "papalote",
-      "producer": "Don Mateo",
-      "url": "https://gomadreshop.com/products/don-mateo-cupreata"
-    },
-    {
-      "species": "Papalote",
-      "slug": "papalote",
+      "species": "Alto",
+      "slug": "alto",
       "producer": "Hacienda de Bañuelos",
-      "url": "https://gomadreshop.com/products/hacienda-oponguio-cupreata?_pos=2&_sid=61738fe96&_ss=r"
+      "url": "https://gomadreshop.com/products/hacienda-oponguio-inaequidens-frutal?_pos=1&_sid=61738fe96&_ss=r"
     },
     {
-      "species": "Pulquero",
-      "slug": "pulquero",
-      "producer": "MDM",
-      "url": "https://gomadreshop.com/products/mdm-pulquero-reina?_pos=3&_sid=ceaa25d05&_ss=r"
+      "species": "Manso Sahuayo",
+      "slug": "manso_sahuayo",
+      "producer": "La Luna",
+      "url": "https://gomadreshop.com/products/la-luna-3"
     },
     {
-      "species": "Weber Azul",
-      "slug": "weber_azul",
-      "producer": "NETA",
-      "url": "https://gomadreshop.com/products/neta"
+      "species": "Papalote",
+      "slug": "papalote",
+      "producer": "Aguerrido",
+      "url": "https://gomadreshop.com/products/aguerrido-sonido-cupreata-edicion-especial-puntas"
+    },
+    {
+      "species": "Verde",
+      "slug": "verde",
+      "producer": "Lamata",
+      "url": "https://gomadreshop.com/products/lamata-verde-puntas-nuevo-leon-mex"
     }
   ],
   "handChecked": [
+    {
+      "species": "Alto",
+      "slug": "alto",
+      "producer": "Maguey Melate",
+      "url": "https://www.magueymelate.com/product/inaequidens-aged-in-glass-375-ml/",
+      "checkedOn": "2026-12-07"
+    },
     {
       "species": "Arroqueño",
       "slug": "arroqueno",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/arroqueno/",
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-14"
     },
     {
       "species": "Barril",
       "slug": "barril",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/barril/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Chuparrosa",
+      "slug": "chuparrosa",
+      "producer": "Maguey Melate",
+      "url": "https://www.magueymelate.com/product/chuparrosa-375-ml-sergio/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Churique",
+      "slug": "churique",
+      "producer": "Rancho Tepua",
+      "url": "https://lot001brands.com/rancho-tepua/lechuguilla/",
       "checkedOn": "2026-12-07"
     },
     {
@@ -424,17 +304,45 @@
       "checkedOn": "2026-12-07"
     },
     {
+      "species": "Espadilla",
+      "slug": "espadilla",
+      "producer": "Maguey Melate",
+      "url": "https://www.magueymelate.com/product/espadilla-375-ml-noel/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/espadin/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Henequén",
+      "slug": "henequen",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/henequen/",
+      "checkedOn": "2026-12-07"
+    },
+    {
       "species": "Henequén",
       "slug": "henequen",
       "producer": "Erstwhile",
       "url": "https://www.caskers.com/erstwhile-henequen-mezcal",
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-14"
     },
     {
       "species": "Jabalí",
       "slug": "jabali",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/jabali/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Jabalí",
+      "slug": "jabali",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/jabali-silverio/",
       "checkedOn": "2026-12-07"
     },
     {
@@ -445,10 +353,31 @@
       "checkedOn": "2026-12-07"
     },
     {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/madrecuishe-ancestral/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Masparillo",
+      "slug": "masparillo",
+      "producer": "Maguey Melate",
+      "url": "https://www.magueymelate.com/product/maximiliana-375-ml-julio/",
+      "checkedOn": "2026-12-07"
+    },
+    {
       "species": "Tepextate",
       "slug": "tepextate",
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/tepextate/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/tepeztate-ancestral/",
       "checkedOn": "2026-12-07"
     },
     {
@@ -457,1695 +386,56 @@
       "producer": "Del Maguey",
       "url": "https://delmaguey.com/tobala/",
       "checkedOn": "2026-12-07"
+    },
+    {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Erstwhile",
+      "url": "https://www.erstwhilemezcal.com/product/tobala-ancestral/",
+      "checkedOn": "2026-12-07"
     }
   ],
-  "catalogProducts": 3257,
-  "venueMatch": {
-    "stats": {
-      "shopsInVenueData": 385,
-      "shopsConsidered": 150,
-      "shopsRead": 125,
-      "notReadable": [
-        "woodlandwinemerchant.com",
-        "mrbswineandspirits.com",
-        "mrbswineandspirits.com",
-        "mrbswineandspirits.com",
-        "france44.com",
-        "bourbonwineandspirits.com",
-        "houstonliquorstore.com",
-        "thecellardor.com",
-        "bluestreakwine.com",
-        "tahonamercado.com",
-        "garfieldsbeverage.com",
-        "garfieldsbeverage.com",
-        "garfieldsbeverage.com",
-        "garfieldsbeverage.com",
-        "garfieldsbeverage.com",
-        "garfieldsbeverage.com",
-        "independentspiritsinc.com",
-        "toastwines.com",
-        "garfieldsbeverage.com",
-        "winestogo.com",
-        "garfieldsbeverage.com",
-        "finespirits.net",
-        "garfieldsbeverage.com",
-        "noevalleywineandspirits.com",
-        "emiliosbev.com"
-      ],
-      "stoppedEarly": false,
-      "products": 146175
-    },
-    "proposed": 0,
-    "flagged": [
-      {
-        "shop": "Ace Wine & Liquor",
-        "host": "acebevdc.com",
-        "state": "NY",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Cinco Sentidos mexicano",
-          "Tepanal coyote",
-          "Tepanal arroqueno",
-          "Tepanal espadin",
-          "Clase Azul papalote",
-          "Clase Azul cenizo"
-        ]
-      },
-      {
-        "shop": "The Barrel Tap",
-        "host": "thebarreltap.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Siete Misterios arroqueno",
-          "Siete Misterios tobala",
-          "Dixeebe Mezcal madrecuixe",
-          "Dixeebe Mezcal tobala",
-          "Dixeebe Mezcal barril",
-          "Amarás cenizo"
-        ]
-      },
-      {
-        "shop": "Bourbon Concierge",
-        "host": "thebourbonconcierge.com",
-        "state": "DC",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Cinco Sentidos tepextate"
-        ]
-      },
-      {
-        "shop": "Wainscott Main Wine and Spirits",
-        "host": "wainscottmain.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Tlamati weber_azul",
-          "El Jolgorio arroqueno",
-          "El Jolgorio tobaziche"
-        ]
-      },
-      {
-        "shop": "Healthy Spirits",
-        "host": "healthyspirits.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Real Minero arroqueno",
-          "Tosba espadin",
-          "Tosba tepextate",
-          "Dixeebe Mezcal barril",
-          "Dixeebe Mezcal espadin",
-          "Dixeebe Mezcal tobala"
-        ]
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mal Bien espadin",
-          "Mezonte alto",
-          "Pal'alma papalote",
-          "Pal'alma papalote",
-          "Pal'alma espadilla",
-          "Pal'alma castilla"
-        ]
-      },
-      {
-        "shop": "Deer Park Wine and Spirits",
-        "host": "deerparkwines.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Rezpiral tepextate"
-        ]
-      },
-      {
-        "shop": "Woodland Wine Merchant",
-        "host": "woodlandwinemerchant.com",
-        "state": "TN",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Cask",
-        "host": "caskstore.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Don Mateo manso_sahuayo",
-          "Don Mateo papalote",
-          "Ultramundo lamparillo",
-          "Agua del Sol coyote",
-          "NETA weber_azul",
-          "La Medida tobala"
-        ]
-      },
-      {
-        "shop": "Healthy Spirits",
-        "host": "healthyspirits.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Real Minero arroqueno",
-          "Tosba espadin",
-          "Tosba tepextate",
-          "Dixeebe Mezcal barril",
-          "Dixeebe Mezcal espadin",
-          "Dixeebe Mezcal tobala"
-        ]
-      },
-      {
-        "shop": "Cask",
-        "host": "caskstore.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Don Mateo manso_sahuayo",
-          "Don Mateo papalote",
-          "Ultramundo lamparillo",
-          "Agua del Sol coyote",
-          "NETA weber_azul",
-          "La Medida tobala"
-        ]
-      },
-      {
-        "shop": "Handy Liquor",
-        "host": "handyliquor.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Cinco Sentidos espadin",
-          "Cinco Sentidos madrecuixe",
-          "Mezcal Vago tepextate",
-          "Mezcal Vago arroqueno",
-          "Mal Bien espadin",
-          "Mal Bien papalote"
-        ]
-      },
-      {
-        "shop": "MacArthur Beverages",
-        "host": "bassins.com",
-        "state": "DC",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Pal'alma lamparillo"
-        ]
-      },
-      {
-        "shop": "Tillos Liquor Store",
-        "host": "tillosliquorstore.com",
-        "state": "FL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Clase Azul papalote",
-          "El Jolgorio arroqueno",
-          "El Jolgorio coyote"
-        ]
-      },
-      {
-        "shop": "T Edward Wines",
-        "host": "tedwardwines.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Lagrimas de Dolores lamparillo",
-          "Lagrimas de Dolores castilla",
-          "Lagrimas de Dolores castilla",
-          "Lagrimas de Dolores cenizo",
-          "Lagrimas de Dolores cenizo",
-          "Lagrimas de Dolores masparillo"
-        ]
-      },
-      {
-        "shop": "Community Wine and Spirits",
-        "host": "communitywineandspirits.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "NETA tepextate",
-          "NETA cuishe"
-        ]
-      },
-      {
-        "shop": "Cellar Door Wines & Spirits",
-        "host": "cellardoorwinesny.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "La Medida arroqueno"
-        ]
-      },
-      {
-        "shop": "Pogo's Wine & Spirits",
-        "host": "pogoswine.com",
-        "state": "TX",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Mezcalosfera espadin",
-          "Gozona arroqueno",
-          "Tepanal espadin",
-          "Rey Campero espadin",
-          "Amarás espadin",
-          "Maguey Melate jabali"
-        ]
-      },
-      {
-        "shop": "Primo Liquor",
-        "host": "primoliquors.com",
-        "state": "TX",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Rey Campero espadin",
-          "Koch tepextate",
-          "Bozal barril",
-          "Amarás cenizo"
-        ]
-      },
-      {
-        "shop": "Black Bear Wines & Spirits",
-        "host": "blackbearwines.net",
-        "state": "CT",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Rey Campero tepextate",
-          "Rey Campero mexicano",
-          "La Medida espadin",
-          "Cinco Sentidos sierra_negra",
-          "Cinco Sentidos espadin"
-        ]
-      },
-      {
-        "shop": "Mr. B's Wine & Spirits",
-        "host": "mrbswineandspirits.com",
-        "state": "CO",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Mr B's Wine and Spirits",
-        "host": "mrbswineandspirits.com",
-        "state": "CO",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Mr. B's Wine & Spirits",
-        "host": "mrbswineandspirits.com",
-        "state": "CO",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Gnarly Vines",
-        "host": "gnarlyvines.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Grulani espadin",
-          "Grulani mexicano",
-          "Grulani barril",
-          "Grulani coyote",
-          "Grulani espadin",
-          "Grulani jabali"
-        ]
-      },
-      {
-        "shop": "Tustin Wine & Spirits",
-        "host": "tustinwineandspirits.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Clase Azul papalote",
-          "El Jolgorio arroqueno",
-          "El Jolgorio coyote"
-        ]
-      },
-      {
-        "shop": "Barrel Shoppe",
-        "host": "barrelshoppe.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Don Mateo papalote",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "France 44 Wines & Spirits",
-        "host": "france44.com",
-        "state": "MN",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Bourbon Wine & Spirits",
-        "host": "bourbonwineandspirits.com",
-        "state": "CA",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Liquor Depot",
-        "host": "liquordepot.us",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Rey Campero espadin",
-          "Bozal tobaziche",
-          "Bozal cuishe",
-          "Rey Campero cuishe",
-          "Rey Campero mexicano",
-          "Marca Negra espadin"
-        ]
-      },
-      {
-        "shop": "Elemental Spirits Co.",
-        "host": "elementalspirits.co",
-        "state": "GA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal cenizo",
-          "Derrumbes papalote",
-          "El Jolgorio arroqueno",
-          "El Jolgorio tobaziche",
-          "Ultramundo lamparillo"
-        ]
-      },
-      {
-        "shop": "Wally's",
-        "host": "wallywine.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "Stella’s Juice Box",
-        "host": "stellasjuicebox.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Pal'alma papalote",
-          "Lamata masparillo",
-          "El Jolgorio tobala",
-          "El Jolgorio tepextate",
-          "El Jolgorio mexicano",
-          "El Jolgorio madrecuixe"
-        ]
-      },
-      {
-        "shop": "The Liquor Bros",
-        "host": "theliquorbros.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "The Lost Explorer salmiana",
-          "The Lost Explorer tobala",
-          "Burrito Fiestero tepemete",
-          "Burrito Fiestero masparillo"
-        ]
-      },
-      {
-        "shop": "Wally's Wine & Spirits",
-        "host": "wallywine.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "Mission Trails Wine & Spirits",
-        "host": "missiontrailswineandspirits.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Bozal coyote",
-          "Bozal tobala",
-          "Marca Negra tepextate",
-          "Marca Negra espadin",
-          "Marca Negra sierra_negra",
-          "The Lost Explorer madrecuixe"
-        ]
-      },
-      {
-        "shop": "Specs Restaurant Bar Supply",
-        "host": "fatdogbeverages.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "Denver Wine Merchant",
-        "host": "denverwinemerchant.com",
-        "state": "CO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Rancho Tepua pacifica",
-          "Mal Bien papalote",
-          "El Buho espadin",
-          "Mal de Amor madrecuixe",
-          "Koch coyote"
-        ]
-      },
-      {
-        "shop": "The Wine Seller and Spirits Too",
-        "host": "winedispensary.com",
-        "state": "CO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Bozal madrecuixe",
-          "Mezcalosfera espadin",
-          "Mal Bien espadin",
-          "Mal Bien papalote",
-          "El Buho jabali",
-          "Mezcal de Leyendas cenizo"
-        ]
-      },
-      {
-        "shop": "Wine Online Delivery",
-        "host": "wineonlinedelivery.com",
-        "state": "FL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Don Mateo manso_sahuayo",
-          "Ultramundo lamparillo",
-          "Mezcales de Leyenda verde"
-        ]
-      },
-      {
-        "shop": "The Wine & Cheese Place",
-        "host": "wineandcheeseplace.com",
-        "state": "MO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "NETA tepextate",
-          "NETA madrecuixe",
-          "Los Cantiles pacifica",
-          "El Buho espadin",
-          "Rezpiral sierra_negra"
-        ]
-      },
-      {
-        "shop": "Spirit Hub",
-        "host": "spirithub.com",
-        "state": "IL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Erstwhile espadin",
-          "Erstwhile espadin",
-          "Erstwhile madrecuixe"
-        ]
-      },
-      {
-        "shop": "Fiasco Wine & Spirits",
-        "host": "fiascobk.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Cinco Sentidos arroqueno",
-          "Mal Bien papalote",
-          "Gozona castilla",
-          "Mal Bien espadin"
-        ]
-      },
-      {
-        "shop": "Mas Pisto Botanero",
-        "host": "houstonliquorstore.com",
-        "state": "TX",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Feldmans Liquor",
-        "host": "myfeldmans.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Noble Coyote coyote",
-          "Noble Coyote coyote"
-        ]
-      },
-      {
-        "shop": "Spec's Wine, Spirits & Finer Foods",
-        "host": "fatdogbeverages.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "Spec's",
-        "host": "fatdogbeverages.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "Fat Dogs",
-        "host": "fatdogbeverages.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "Kings Wine And Spirits",
-        "host": "kingswineandspirits.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mal Bien espadin",
-          "Bozal cuishe",
-          "Bozal tobaziche",
-          "Amarás cenizo",
-          "Kilinga pacifica",
-          "Kilinga pacifica"
-        ]
-      },
-      {
-        "shop": "The Cellar d'Or",
-        "host": "thecellardor.com",
-        "state": "NY",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Blue Streak Wines and Spirits",
-        "host": "bluestreakwine.com",
-        "state": "NY",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "The Wine & Cheese Place",
-        "host": "wineandcheeseplace.com",
-        "state": "MO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "NETA tepextate",
-          "NETA madrecuixe",
-          "Los Cantiles pacifica",
-          "El Buho espadin",
-          "Rezpiral sierra_negra"
-        ]
-      },
-      {
-        "shop": "The Wine & Cheese Place",
-        "host": "wineandcheeseplace.com",
-        "state": "MO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "NETA tepextate",
-          "NETA madrecuixe",
-          "Los Cantiles pacifica",
-          "El Buho espadin",
-          "Rezpiral sierra_negra"
-        ]
-      },
-      {
-        "shop": "Wally's Las Vegas",
-        "host": "wallywine.com",
-        "state": "NV",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "The Wine Store",
-        "host": "thewinestoremarlboro.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Cinco Sentidos arroqueno",
-          "Cinco Sentidos madrecuixe",
-          "Pal'alma salmiana"
-        ]
-      },
-      {
-        "shop": "Feldman's",
-        "host": "myfeldmans.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Noble Coyote coyote",
-          "Noble Coyote coyote"
-        ]
-      },
-      {
-        "shop": "Country Sips Liquor Market",
-        "host": "countrysips.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "El Jolgorio cuishe",
-          "El Jolgorio espadin",
-          "El Jolgorio barril",
-          "Koch tobala",
-          "Mezcal de Leyendas cuishe",
-          "Koch tepextate"
-        ]
-      },
-      {
-        "shop": "Wine Online Delivery",
-        "host": "wineonlinedelivery.com",
-        "state": "FL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Don Mateo manso_sahuayo",
-          "Ultramundo lamparillo",
-          "Mezcales de Leyenda verde"
-        ]
-      },
-      {
-        "shop": "House of Wine & Liquor Westfield",
-        "host": "houseofwine.com",
-        "state": "NJ",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "El Jolgorio arroqueno",
-          "Del Maguey arroqueno",
-          "Bozal tobaziche",
-          "Mezcal Vago espadin"
-        ]
-      },
-      {
-        "shop": "Specs Liquor",
-        "host": "fatdogbeverages.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "The Wine and Cheese Place",
-        "host": "wineandcheeseplace.com",
-        "state": "MO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "NETA tepextate",
-          "NETA madrecuixe",
-          "Los Cantiles pacifica",
-          "El Buho espadin",
-          "Rezpiral sierra_negra"
-        ]
-      },
-      {
-        "shop": "Roco Wine and Spirits",
-        "host": "rocospirits.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "La Medida tepextate",
-          "La Medida espadin",
-          "The Lost Explorer espadin",
-          "The Lost Explorer tobala",
-          "The Lost Explorer salmiana",
-          "Don Mateo manso_sahuayo"
-        ]
-      },
-      {
-        "shop": "Tahona Mercado San Francisco",
-        "host": "tahonamercado.com",
-        "state": "CA",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Wally's Century Plaza",
-        "host": "wallywine.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "Wally's Wine & Spirits",
-        "host": "wallywine.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "Wally's Market",
-        "host": "wallywine.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos arroqueno",
-          "Real Minero barril",
-          "Amarás espadin",
-          "Real Minero arroqueno"
-        ]
-      },
-      {
-        "shop": "Flatiron Wines & Spirits",
-        "host": "sf.flatiron-wines.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Creador mexicano",
-          "Creador jabali",
-          "Creador espadin",
-          "Don Mateo papalote"
-        ]
-      },
-      {
-        "shop": "Local Vine Wine Beer and Liquor",
-        "host": "localvinestore.com",
-        "state": "GA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal tobaziche",
-          "Siete Misterios espadin",
-          "Ultramundo lamparillo",
-          "Gracias a Dios espadin"
-        ]
-      },
-      {
-        "shop": "Capital City Wine & Spirits",
-        "host": "capitalwineandliquor.com",
-        "state": "GA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mezcal Vago espadin",
-          "Bozal tobaziche",
-          "Bozal cuishe",
-          "Mezcal Vago mexicano",
-          "Mezcal Vago espadin"
-        ]
-      },
-      {
-        "shop": "Gary’s Wine & More",
-        "host": "garyswineandmore.com",
-        "state": "GA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal tobaziche",
-          "Burrito Fiestero cenizo",
-          "Erstwhile espadin",
-          "Bozal cuishe"
-        ]
-      },
-      {
-        "shop": "Daveco Beer, Wine & Spirits",
-        "host": "daveco-liquors.com",
-        "state": "CO",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Rey Campero espadin",
-          "Amarás papalote",
-          "Amarás espadin",
-          "Derrumbes salmiana",
-          "Lagrimas de Dolores castilla",
-          "Mezcal Vago tepextate"
-        ]
-      },
-      {
-        "shop": "Craft City",
-        "host": "craftcity.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Gracias a Dios espadin",
-          "Del Maguey arroqueno",
-          "Amarás coyote",
-          "Amarás arroqueno",
-          "Amarás cenizo",
-          "Cuish cuishe"
-        ]
-      },
-      {
-        "shop": "Vintage Wines Ltd",
-        "host": "vintagewinessd.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mal Bien papalote",
-          "Erstwhile tobala",
-          "Don Mateo manso_sahuayo"
-        ]
-      },
-      {
-        "shop": "Hills Wine & Spirits",
-        "host": "hillsws.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mezcal de Leyendas espadin",
-          "Koch arroqueno",
-          "Koch tepextate",
-          "Koch espadin",
-          "Del Maguey jabali",
-          "Del Maguey tobala"
-        ]
-      },
-      {
-        "shop": "Bottle Barn",
-        "host": "bottlebarn.com",
-        "state": "CO",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "La Luna weber_azul",
-          "Lagrimas de Dolores castilla",
-          "Lagrimas de Dolores cenizo",
-          "Lagrimas de Dolores masparillo",
-          "Amarás espadin"
-        ]
-      },
-      {
-        "shop": "The Town Cellar",
-        "host": "thetowncellar.com",
-        "state": "CT",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "La Medida arroqueno",
-          "El Jolgorio tepextate",
-          "Rancho Tepua pacifica",
-          "Rey Campero espadin",
-          "NETA espadin",
-          "El Jolgorio barril"
-        ]
-      },
-      {
-        "shop": "Sarasota Liquor Locker",
-        "host": "srqliquorlocker.com",
-        "state": "FL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Real Minero espadin",
-          "Real Minero espadin",
-          "Mezcal Vago espadin",
-          "Rey Campero tobala",
-          "El Jolgorio coyote"
-        ]
-      },
-      {
-        "shop": "Johnny's Liquor Store",
-        "host": "johnnyliquorstore.com",
-        "state": "GA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "The Lost Explorer tobala",
-          "Mezcal de Leyendas cuishe",
-          "Bozal jabali",
-          "Del Maguey madrecuixe",
-          "Del Maguey jabali",
-          "El Buho cuishe"
-        ]
-      },
-      {
-        "shop": "Angel's Share Wine and Spirits",
-        "host": "angelsharemd.com",
-        "state": "MD",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Rey Campero madrecuixe",
-          "Mal Bien arroqueno"
-        ]
-      },
-      {
-        "shop": "SB Wine and Spirit",
-        "host": "sbspirit.com",
-        "state": "IL",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Ultramundo lamparillo",
-          "Aguerrido papalote",
-          "Gusto Historico mexicano",
-          "Gusto Historico espadin",
-          "Cinco Sentidos madrecuixe",
-          "Siete Misterios espadin"
-        ]
-      },
-      {
-        "shop": "Liquor Cave Bridgewater",
-        "host": "liquorcave.com",
-        "state": "NJ",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Mezcal de Leyendas cuishe",
-          "Mezcal de Leyendas mexicano",
-          "Koch espadin"
-        ]
-      },
-      {
-        "shop": "Holiday House Liquor",
-        "host": "holidayhouseliquor.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "The Lost Explorer salmiana"
-        ]
-      },
-      {
-        "shop": "Collective Wine & Supply",
-        "host": "collectivewinesupply.com",
-        "state": "NY",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Rey Campero espadin"
-        ]
-      },
-      {
-        "shop": "Shawn Fine Wine & Spirits",
-        "host": "shawnfinewine.com",
-        "state": "NY",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Mal Bien papalote",
-          "Rancho Tepua pacifica"
-        ]
-      },
-      {
-        "shop": "Broadway Spirits",
-        "host": "broadwayspirits.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Siete Misterios coyote"
-        ]
-      },
-      {
-        "shop": "Black Cat Wines",
-        "host": "blackcatwinesbk.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mal Bien espadin"
-        ]
-      },
-      {
-        "shop": "Manhattan Wine Company",
-        "host": "mwcwine.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Koch espadin",
-          "Mal Bien espadin",
-          "Mal Bien papalote"
-        ]
-      },
-      {
-        "shop": "Vino Fine Wine & Spirits",
-        "host": "vinosite.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Pal'alma salmiana",
-          "Gusto Historico jabali"
-        ]
-      },
-      {
-        "shop": "Wheatley Hills Discount Liquor",
-        "host": "wheatleywineandspirits.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Amarás espadin",
-          "Amarás cenizo",
-          "Amarás espadin",
-          "Amarás coyote"
-        ]
-      },
-      {
-        "shop": "Big Tree Bottles",
-        "host": "bigtreebottles.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mal Bien espadin",
-          "Erstwhile henequen",
-          "El Buho arroqueno",
-          "El Buho tepextate",
-          "Pal'alma castilla"
-        ]
-      },
-      {
-        "shop": "Bottle Grove Wine and Spirits",
-        "host": "bottlegrove.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Erstwhile tobala"
-        ]
-      },
-      {
-        "shop": "Roma Wines & Liquors",
-        "host": "romawinesnyc.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "El Jolgorio arroqueno",
-          "El Buho tepextate",
-          "El Buho mexicano",
-          "El Buho espadin",
-          "Mal Bien papalote",
-          "Mal Bien espadin"
-        ]
-      },
-      {
-        "shop": "Harvest Wine Market",
-        "host": "harvestwinemarket.com",
-        "state": "TN",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "The Lost Explorer espadin",
-          "Bozal cuishe"
-        ]
-      },
-      {
-        "shop": "Sheridan Discount Liquor",
-        "host": "sheridandiscountliquor.com",
-        "state": "OK",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Derrumbes salmiana"
-        ]
-      },
-      {
-        "shop": "Bethany Discount Liquor",
-        "host": "bethanydiscountliquor.com",
-        "state": "TX",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "The Lost Explorer espadin",
-          "Mezcal Vago espadin",
-          "Mezcal Vago arroqueno",
-          "Derrumbes papalote",
-          "Amarás coyote",
-          "The Lost Explorer tobala"
-        ]
-      },
-      {
-        "shop": "Grapes the Wine Company",
-        "host": "grapesthewineco.com",
-        "state": "NY",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "El Jolgorio arroqueno"
-        ]
-      },
-      {
-        "shop": "Hi Proof Whisky & Spirits & Wine",
-        "host": "hiproof.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal jabali",
-          "Koch espadin",
-          "Koch tobaziche",
-          "Koch coyote",
-          "Bozal tobala",
-          "Bozal barril"
-        ]
-      },
-      {
-        "shop": "The Wine Hut",
-        "host": "thewinehutnyc.com",
-        "state": "NY",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Cinco Sentidos sierra_negra",
-          "Cinco Sentidos tobala",
-          "Koch espadin",
-          "Koch coyote",
-          "Siete Misterios tobala"
-        ]
-      },
-      {
-        "shop": "Liquors Inc.",
-        "host": "liquorsinc.com",
-        "state": "MA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Rey Campero espadin",
-          "Rey Campero jabali",
-          "Paquera espadin",
-          "Maguey Melate lamparillo"
-        ]
-      },
-      {
-        "shop": "Enotria Events",
-        "host": "enotria.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Del Maguey tepextate",
-          "QuiQuiRiQui espadin",
-          "Rey Campero espadin",
-          "The Lost Explorer espadin",
-          "The Lost Explorer salmiana"
-        ]
-      },
-      {
-        "shop": "Oaks Liquor Market",
-        "host": "oaksliquors.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Del Maguey tobala",
-          "El Jolgorio madrecuixe",
-          "El Jolgorio cuishe"
-        ]
-      },
-      {
-        "shop": "Garfield's Beverage",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage Express",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage Warehouse",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfields Beverage Warehouse",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Independent Spirits",
-        "host": "independentspiritsinc.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Cork Runner Wine and Spirits",
-        "host": "corkrunner.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Amarás espadin",
-          "Entre Maguey tobala",
-          "Bozal espadin",
-          "Bozal cuishe",
-          "Bozal tobaziche"
-        ]
-      },
-      {
-        "shop": "Bar Keeper",
-        "host": "barkeepersilverlake.com",
-        "state": "CA",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Mezcalosfera espadin",
-          "Mal Bien espadin",
-          "Rey Campero espadin",
-          "Real Minero espadin",
-          "Bozal cuishe",
-          "Derrumbes salmiana"
-        ]
-      },
-      {
-        "shop": "Bin Ends",
-        "host": "binendswine.com",
-        "state": "MA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal cuishe",
-          "Noble Coyote coyote"
-        ]
-      },
-      {
-        "shop": "House of Ambrose Wine and Spirits",
-        "host": "houseofambrose.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Bozal cuishe"
-        ]
-      },
-      {
-        "shop": "Toast Wines By Taste",
-        "host": "toastwines.com",
-        "state": "CT",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfields Beverage Warehouse",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "WinesToGo Wine & Spirits",
-        "host": "winestogo.com",
-        "state": "NY",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Liquor Cave Maplewood",
-        "host": "liquorcave.com",
-        "state": "NJ",
-        "reason": "store only or ships within its own state: not proposed",
-        "bottles": [
-          "Mezcal de Leyendas cuishe",
-          "Mezcal de Leyendas mexicano",
-          "Koch espadin"
-        ]
-      },
-      {
-        "shop": "Sailfish Wine And Spirits",
-        "host": "finespirits.net",
-        "state": "FL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Garfield's Beverage Warehouse",
-        "host": "garfieldsbeverage.com",
-        "state": "IL",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "Noe Valley Wine & Spirits",
-        "host": "noevalleywineandspirits.com",
-        "state": "CA",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      },
-      {
-        "shop": "That's It Market",
-        "host": "thatsitbooze.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Mezcal de Leyendas cuishe",
-          "La Medida tobala",
-          "La Medida espadin",
-          "La Medida tepextate",
-          "La Medida arroqueno",
-          "Burrito Fiestero castilla"
-        ]
-      },
-      {
-        "shop": "Oaks Liquor Store",
-        "host": "oaksliquors.com",
-        "state": "CA",
-        "reason": "shipping to US customers not confirmed: check by hand",
-        "bottles": [
-          "Del Maguey tobala",
-          "El Jolgorio madrecuixe",
-          "El Jolgorio cuishe"
-        ]
-      },
-      {
-        "shop": "Emilio's Beverage Warehouse",
-        "host": "emiliosbev.com",
-        "state": "CA",
-        "reason": "catalog not readable by the checker (not Shopify, no sitemap)"
-      }
-    ],
-    "newBrandLeads": [
-      {
-        "shop": "Ace Wine & Liquor",
-        "host": "acebevdc.com",
-        "state": "NY",
-        "species": "espadin",
-        "title": "Dona Vega Espadin Mezcal - 750ml",
-        "url": "https://acebevdc.com/products/dona-vega-espadin-mezcal-750ml"
-      },
-      {
-        "shop": "Ace Wine & Liquor",
-        "host": "acebevdc.com",
-        "state": "NY",
-        "species": "madrecuixe",
-        "title": "Fidencio Madrecuixe Mezcal",
-        "url": "https://acebevdc.com/products/fidencio-madrecuixe-mezcal"
-      },
-      {
-        "shop": "Ace Wine & Liquor",
-        "host": "acebevdc.com",
-        "state": "NY",
-        "species": "espadin",
-        "title": "La Colula Espadin Joven Mezcal - 750ml",
-        "url": "https://acebevdc.com/products/la-colula-espadin-joven-mezcal-750ml"
-      },
-      {
-        "shop": "Ace Wine & Liquor",
-        "host": "acebevdc.com",
-        "state": "NY",
-        "species": "madrecuixe",
-        "title": "Cruz de Fuego Mezcal Artesanal Madrecuishe - 750ml",
-        "url": "https://acebevdc.com/products/cruz-de-fuego-mezcal-artesanal-madrecuishe-750ml"
-      },
-      {
-        "shop": "The Barrel Tap",
-        "host": "thebarreltap.com",
-        "state": "CA",
-        "species": "papalote",
-        "title": "Sanzekan Eufemio Sánchez Papalote Joven Agave Spirit 750mL",
-        "url": "https://thebarreltap.com/products/sanzekan-eufemio-sanchez-papalote-joven"
-      },
-      {
-        "shop": "Bourbon Concierge",
-        "host": "thebourbonconcierge.com",
-        "state": "DC",
-        "species": "espadilla",
-        "title": "Zinacantan Espadilla Mezcal",
-        "url": "https://thebourbonconcierge.com/products/zincantan-espadilla-mezcal"
-      },
-      {
-        "shop": "Wainscott Main Wine and Spirits",
-        "host": "wainscottmain.com",
-        "state": "NY",
-        "species": "espadin",
-        "title": "Agua Magica Espadín Capón Maestro Mezcal 750ml",
-        "url": "https://wainscottmain.com/products/agua-magica-espadin-capon-maestro-mezcal-750ml"
-      },
-      {
-        "shop": "Healthy Spirits",
-        "host": "healthyspirits.com",
-        "state": "CA",
-        "species": "alto",
-        "title": "tokua inaequidens agave spirit 750ml",
-        "url": "https://www.healthyspirits.com/products/tokua-inaequidens-agave-spirit-750ml"
-      },
-      {
-        "shop": "Healthy Spirits",
-        "host": "healthyspirits.com",
-        "state": "CA",
-        "species": "papalote",
-        "title": "tokua cupreata agave spirit 750ml",
-        "url": "https://www.healthyspirits.com/products/tokua-cupreata-agave-spirit-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "El Occidental Espadín Mezcal 750ML",
-        "url": "https://sftequilashop.com/products/el-occidental-espadin-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "weber_azul",
-        "title": "Giver Spirits “Tequilana” CA Agave Spirit 375ML",
-        "url": "https://sftequilashop.com/products/giver-spirits-ca-agave-spirit-375ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "madrecuixe",
-        "title": "Puntiagudo Madrecuishe Agave Spirit 750ml",
-        "url": "https://sftequilashop.com/products/puntiagudo-madrecuishe-agave-spirit-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "pulquero",
-        "title": "Puntiagudo Pulquero Agave Spirit 750ml",
-        "url": "https://sftequilashop.com/products/puntiagudo-pulquero-agave-spirit-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "Origen Raíz Espadin Capón Valentín Cortés Oaxaca Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/origen-raiz-espadin-capon-valentin-cortes-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "Benesin San Juan del Río Espadín 48% ABV Artesanal Mezcal",
-        "url": "https://sftequilashop.com/products/benesin-san-juan-del-rio-espadin-48-abv-artesanal-mezcal"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "arroqueno",
-        "title": "Fuego Y Humo Arroqueño Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/fuego-y-humo-arroqueno-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "verde",
-        "title": "Campanilla Maguey Verde-Quiotero - Maria De La Luz Martinez 750ml",
-        "url": "https://sftequilashop.com/products/campanilla-maguey-verde-quiotero-maria-de-la-luz-martinez-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "Mezcal Meteoro Joven Espadín 750ML",
-        "url": "https://sftequilashop.com/products/mezcal-meteoro-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "papalote",
-        "title": "Rayo Seco Cupreata Agave Spirits 750ML",
-        "url": "https://sftequilashop.com/products/rayo-seco-cupreata-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "coyote",
-        "title": "Convite Mezcal Coyote 700ML",
-        "url": "https://sftequilashop.com/products/convite-mezcal-tepextate-is"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "pulquero",
-        "title": "MDM Pulquero Lachiguizo Miahuatlan Oaxacan Agave Spirit 750ml",
-        "url": "https://sftequilashop.com/products/mdm-pulquero-lachiguizo-miahuatlan-oaxacan-agave-spirit-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "madrecuixe",
-        "title": "Dos Boots Madrecuishe Artesanal Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/dos-boots-madrecuishe-artesanal-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "arroqueno",
-        "title": "Salvadores Mezcal Arroqueño 750ML",
-        "url": "https://sftequilashop.com/products/salvadores-mezcal-arroqueno-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "jabali",
-        "title": "Salvadores Mezcal Jabalí 750ML",
-        "url": "https://sftequilashop.com/products/salvadores-mezcal-jabali-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tobaziche",
-        "title": "Perro Verde Tobasiche Artesanal Mezcal 700ml",
-        "url": "https://sftequilashop.com/products/perro-verde-tobasiche-artesanal-mezcal-700ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "Perro Verde  Espadín Artesanal Mezcal 700ml",
-        "url": "https://sftequilashop.com/products/perro-verde-espadin-artesanal-mezcal-700ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tobala",
-        "title": "El Occidental Puebla Tobalá (Potatorum) Mezcal 750ML",
-        "url": "https://sftequilashop.com/products/el-occidental-puebla-tobala-potatorum-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "papalote",
-        "title": "El Occidental Guerrero Papalote (Cupreata) Mezcal 750ML",
-        "url": "https://sftequilashop.com/products/el-occidental-guerrero-papalote-cupreata-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tepextate",
-        "title": "Salvadores Tepeztate Joven Mezcal Artesanal 750ML",
-        "url": "https://sftequilashop.com/products/salvadores-marmorata-tepeztate-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tepextate",
-        "title": "La Tierra de Acre Mezcal Tepeztate 750ml",
-        "url": "https://sftequilashop.com/products/la-tierra-de-acre-mezcal-tepeztate-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "La Tierra de Acre Mezcal Espadín 1L",
-        "url": "https://sftequilashop.com/products/la-tierra-de-acre-mezcal-espadin-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "mexicano",
-        "title": "Bixhidú Ancestral Mezcal Mexicano Amarillo 47.9% 750ML",
-        "url": "https://sftequilashop.com/products/bixhidu-mezcal-mexicano-amarillo-47-9-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tepextate",
-        "title": "Cómplice de Pasión Tepeztate Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/complice-de-pasion-tepeztate-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "arroqueno",
-        "title": "Origen Raíz del Espíritu Mezcal Arroqueño 750ML",
-        "url": "https://sftequilashop.com/products/origen-raiz-del-espiritu-arroqueno-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tepextate",
-        "title": "Los Perdidos Tepeztate Reposado (109.2 proof) 750ML",
-        "url": "https://sftequilashop.com/products/los-perdidos-tepeztate-reposado-109-2-proof-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "arroqueno",
-        "title": "Los Perdidos Arroqueño Reposado (99.6 proof) 750ML",
-        "url": "https://sftequilashop.com/products/los-perdidos-arroqueno-reposado-99-6-proof-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tobala",
-        "title": "Soluro 1610 Tobalá Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/soluro-1610-tobala-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "espadin",
-        "title": "Soluro 1610 Espadín Mezcal 750ml",
-        "url": "https://sftequilashop.com/products/soluro-1610-espadin-mezcal-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "madrecuixe",
-        "title": "The ImpEx Collection, Madrecuixe by Felipe Cortes 750ML",
-        "url": "https://sftequilashop.com/products/the-impex-collection-madrecuixe-by-felipe-cortes-750ml"
-      },
-      {
-        "shop": "San Francisco Tequila Shop",
-        "host": "sftequilashop.com",
-        "state": "CA",
-        "species": "tobala",
-        "title": "The ImpEx Collection, Tobalá Capón Victor Ramos 750ML",
-        "url": "https://sftequilashop.com/products/the-impex-collection-tobala-capon-victor-ramos-750ml"
-      }
-    ]
-  },
+  "catalogProducts": 3269,
+  "venueMatch": null,
   "newHosts": [],
-  "suspendedHosts": [],
+  "suspendedHosts": [
+    {
+      "host": "mezcalelcortijo.com",
+      "failing": 6,
+      "total": 6,
+      "why": "6 of its 6 links failed in one run",
+      "species": [
+        "Arroqueño",
+        "Barril",
+        "Bicuixe",
+        "Madrecuixe",
+        "Pulquero",
+        "Tobalá"
+      ]
+    },
+    {
+      "host": "grulani.com",
+      "failing": 7,
+      "total": 7,
+      "why": "7 of its 7 links failed in one run",
+      "species": [
+        "Coyote",
+        "Espadín",
+        "Jabalí",
+        "Lumbre",
+        "Tepextate",
+        "Tobalá",
+        "Tobaziche"
+      ]
+    }
+  ],
   "handReviews": {
-    "ok": 20,
+    "ok": 26,
     "failing": 7,
-    "dropped": 23,
+    "dropped": 31,
     "error": null
   },
   "adminUrl": "https://admin.mezcalomano.com/directory",
-  "pullRequest": "https://github.com/kimbersykes87-source/Mezcalomano/pull/113",
-  "runUrl": "https://github.com/kimbersykes87-source/Mezcalomano/actions/runs/49181365435"
+  "pullRequest": "",
+  "runUrl": "https://github.com/kimbersykes87-source/Mezcalomano/actions/runs/50083228977"
 }

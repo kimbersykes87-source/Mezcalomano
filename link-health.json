@@ -1,4 +1,214 @@
 {
-  "updated": "2026-12-13T23:53:34.925Z",
-  "links": {}
+  "updated": "2026-12-17T15:04:14.861Z",
+  "links": {
+    "alto|https://mezcaldonmateo.com/product/mezcal-don-mateo-alto/": {
+      "species": "Alto",
+      "slug": "alto",
+      "producer": "Don Mateo",
+      "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-alto/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "arroqueno|https://mezcalelcortijo.com/producto/arroqueno/": {
+      "species": "Arroqueño",
+      "slug": "arroqueno",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/arroqueno/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "barril|https://mezcalelcortijo.com/producto/maestros-mezcaleros-barril/": {
+      "species": "Barril",
+      "slug": "barril",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-barril/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "bicuixe|https://mezcalelcortijo.com/producto/maestros-mezcaleros-bicuixe/": {
+      "species": "Bicuixe",
+      "slug": "bicuixe",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-bicuixe/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "coyote|https://grulani.com/en/mezcales/coyote-3/": {
+      "species": "Coyote",
+      "slug": "coyote",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/coyote-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "espadin|https://grulani.com/en/mezcales/espadin-3/": {
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/espadin-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "jabali|https://grulani.com/en/mezcales/jabali-3/": {
+      "species": "Jabalí",
+      "slug": "jabali",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/jabali-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "lumbre|https://grulani.com/en/mezcales/lumbre-3/": {
+      "species": "Lumbre",
+      "slug": "lumbre",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/lumbre-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "madrecuixe|https://mezcalelcortijo.com/producto/maestros-mezcaleros-madrecuixe/": {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-madrecuixe/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "manso_sahuayo|https://mezcaldonmateo.com/product/mezcal-don-mateo-manso-de-sahuayo/": {
+      "species": "Manso Sahuayo",
+      "slug": "manso_sahuayo",
+      "producer": "Don Mateo",
+      "url": "https://mezcaldonmateo.com/product/mezcal-don-mateo-manso-de-sahuayo/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "mexicano|https://elbuhomezcal.com/product/mexicano/": {
+      "species": "Mexicano",
+      "slug": "mexicano",
+      "producer": "El Buho",
+      "url": "https://elbuhomezcal.com/product/mexicano/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "pulquero|https://mezcalelcortijo.com/producto/mezcal-pulquero/": {
+      "species": "Pulquero",
+      "slug": "pulquero",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/mezcal-pulquero/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "tepextate|https://grulani.com/en/mezcales/tepeztate-3/": {
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tepeztate-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "tobala|https://mezcalelcortijo.com/producto/maestros-mezcaleros-tobala/": {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Cortijo",
+      "url": "https://mezcalelcortijo.com/producto/maestros-mezcaleros-tobala/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (ETIMEDOUT, three times)"
+    },
+    "tobala|https://grulani.com/en/mezcales/tobala-3/": {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tobala-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "tobaziche|https://grulani.com/en/mezcales/tobasiche-3/": {
+      "species": "Tobaziche",
+      "slug": "tobaziche",
+      "producer": "Grulani",
+      "url": "https://grulani.com/en/mezcales/tobasiche-3/",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "rayo|https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez": {
+      "species": "Rayo",
+      "slug": "rayo",
+      "producer": "NETA",
+      "url": "https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "GENERIC",
+      "note": "Redirects to the homepage (product probably removed)"
+    },
+    "castilla|https://shop.magueyspirits.com/products/bozal-castilla-mezcal": {
+      "species": "Castilla",
+      "slug": "castilla",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-castilla-mezcal",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Reserva (Castilla)\" is sold out"
+    },
+    "madrecuixe|https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal": {
+      "species": "Madrecuixe",
+      "slug": "madrecuixe",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-madrecuishe-single-maguey-mezcal",
+      "firstFailed": "2026-12-17",
+      "lastFailed": "2026-12-17",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Single Maguey (Madrecuishe)\" is sold out"
+    }
+  }
 }
