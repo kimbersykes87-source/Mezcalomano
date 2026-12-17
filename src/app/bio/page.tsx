@@ -86,7 +86,7 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
           <span className="bio-art bio-art-map">
             <Image src="/assets/bio/find-map.webp" alt="" width={480} height={220} sizes="200px" />
           </span>
-          <span className="bio-tile-title">Find mezcal near you</span>
+          <span className="bio-tile-title">Mezcal near you</span>
           <span className="bio-tile-text">Where you can find a bottle</span>
         </a>
         <a className="bio-tile" href={go("directory")}>
@@ -97,7 +97,7 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
             <Image src="/assets/matrix/cards/tobala.png" alt="" width={512} height={512} sizes="60px" />
           </span>
           <span className="bio-tile-title">Meet the 40 agaves</span>
-          <span className="bio-tile-text">From Alto to Wocomahi, one page each</span>
+          <span className="bio-tile-text">From Alto to Wocomahi</span>
         </a>
       </div>
 
