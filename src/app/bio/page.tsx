@@ -19,10 +19,20 @@ import "./bio.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Mezcalómano: the Discovery Deck, Find and the agave directory",
+  title: { absolute: "Mezcalómano: the Discovery Deck, Find and the agave directory" },
   description: "Shop the Discovery Deck, find mezcal near you, and meet the 40 agaves.",
   alternates: { canonical: "/bio" },
   robots: { index: false, follow: true },
+  // Pinterest claim for mezcalomano.com/bio, so the Pinterest profile can link here (public code, not a secret).
+  other: { "p:domain_verify": "6f9bf9bcb751fefa4b866396a728d019" },
+};
+
+const refHost = (r: string | null) => {
+  try {
+    return r ? new URL(r).hostname : "";
+  } catch {
+    return "";
+  }
 };
 
 const Arrow = () => (
@@ -33,9 +43,11 @@ const Arrow = () => (
 
 export default async function BioPage({ searchParams }: { searchParams: Promise<{ s?: string | string[] }> }) {
   const { s } = await searchParams;
-  const platform = bioPlatform(s);
-  const visitId = randomBytes(8).toString("hex");
   const h = await headers();
+  // Pinterest's profile link can't carry ?s=pin (claimed URLs only), so a visit from pinterest.com counts as Pinterest.
+  const fromPinterest = /(^|\.)pinterest\.[a-z.]+$/i.test(refHost(h.get("referer")));
+  const platform = s ? bioPlatform(s) : fromPinterest ? "pin" : "other";
+  const visitId = randomBytes(8).toString("hex");
   const own = isOwnBrowser(h.get("cookie"));
 
   if (!own) {
