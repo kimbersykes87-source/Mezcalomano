@@ -129,7 +129,7 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
 
   const bulk = shown.filter((p) => needsMe(p, who));
   const bulkAction = who === "siona" ? "siona_ok" : "confirm";
-  const bulkLabel = who === "siona" ? `OK the words on all ${bulk.length} shown` : `Confirm all ${bulk.length} shown`;
+  const bulkLabel = who === "siona" ? `Approve all ${bulk.length} shown` : `Confirm all ${bulk.length} shown`;
 
   return (
     <div className="sr sch">
@@ -204,7 +204,7 @@ export default function ScheduleBoard({ initial, initialWho }: { initial: Post[]
       </div>
 
       {msg ? <p className="adm-msg">{msg}</p> : null}
-      {!who ? <p className="adm-empty">Pick who you are above. Siona OKs the words; Kimber confirms.</p> : null}
+      {!who ? <p className="adm-empty">Pick who you are above. Siona approves the words; Kimber confirms.</p> : null}
       {days.length === 0 ? <p className="adm-empty">{filter === "mine" ? "Nothing needs you right now." : "No posts here."}</p> : null}
 
       {days.map(([day, list]) => (
@@ -353,11 +353,11 @@ function PostCard({
                 who === "siona" ? (
                   p.siona_ok_at ? (
                     <button className="adm-btn" disabled={busy} onClick={() => send("siona_undo", [p.id])}>
-                      Take back my OK
+                      Take back my approval
                     </button>
                   ) : (
                     <button className="adm-btn adm-btn-primary" disabled={busy} onClick={() => send("siona_ok", [p.id])}>
-                      Words OK
+                      Approve
                     </button>
                   )
                 ) : p.confirmed_at ? (
