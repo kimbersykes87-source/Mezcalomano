@@ -23,7 +23,7 @@ export default async function Page() {
         <div>
           <h1 className="adm-live-title">Social schedule</h1>
           <p className="adm-sub">
-            Every planned Instagram, TikTok and Pinterest post. Siona OKs the words, Kimber confirms, and then it goes out on its own at the
+            Every planned Instagram, TikTok and Pinterest post. Siona approves the words, Kimber confirms, and then it goes out on its own at the
             time shown (or Claude puts it in the app&apos;s own scheduler, where it says so). Editing the words clears both OKs; changing the
             time clears Kimber&apos;s confirm.
           </p>

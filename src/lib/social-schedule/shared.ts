@@ -49,7 +49,7 @@ export function stage(p: Post): { label: string; tone: "ok" | "bad" | "wait" | "
   if (p.status === "failed") return { label: "Failed", tone: "bad" };
   if (p.status === "cancelled") return { label: "Cancelled", tone: "none" };
   if (p.status === "preparing" || p.status === "publishing") return { label: "Posting now", tone: "wait" };
-  if (!p.siona_ok_at) return { label: "Needs Siona's OK", tone: "wait" };
+  if (!p.siona_ok_at) return { label: "Needs Siona's approval", tone: "wait" };
   if (!p.confirmed_at) return { label: "Needs Kimber's confirm", tone: "wait" };
   return { label: p.route === "api" ? "Confirmed, posts automatically" : "Confirmed, Claude schedules it", tone: "ok" };
 }
