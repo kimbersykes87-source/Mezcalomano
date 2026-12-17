@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { agaveInfo } from "@/lib/agave-info-server";
 import { AgaveChips } from "@/components/AgaveCard";
-import { SITE_URL } from "@/lib/site-seo";
+import { OG_IMAGE_PATH, SITE_URL } from "@/lib/site-seo";
 import { getPublicVenues, venuesLayerOn, type PublicVenue } from "@/lib/venues-public";
 import {
   chainKey, checkedLine, cityKey, fmtMiles, hasOnlineShop, hostOf, miles, placeLine, typeLabel,
@@ -47,11 +47,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const v = f.venue;
     const title = `${v.name}, ${placeLine(v)}: Agaves Beyond Espadín`;
     const description = `${typeLabel(v)} in ${placeLine(v)} with ${v.species.length} agaves beyond espadín on its ${v.type === "store" ? "shelf" : "menu"}. Directions, and when we last checked.`;
-    return { title, description, alternates: { canonical: `/find/${v.slug}` }, robots, openGraph: { title, description, url: `/find/${v.slug}` } };
+    return { title, description, alternates: { canonical: `/find/${v.slug}` }, robots, openGraph: { title, description, url: `/find/${v.slug}`, images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630 }] } };
   }
   const title = `Agaves Beyond Espadín in ${f.label}`;
   const description = `${f.venues.length} bars, restaurants and shops in ${f.label} whose own menus or shelves list agaves other than espadín.`;
-  return { title, description, alternates: { canonical: `/find/${f.key}` }, robots, openGraph: { title, description, url: `/find/${f.key}` } };
+  return { title, description, alternates: { canonical: `/find/${f.key}` }, robots, openGraph: { title, description, url: `/find/${f.key}`, images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630 }] } };
 }
 
 function ldJson(data: object) {

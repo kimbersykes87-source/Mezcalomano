@@ -25,7 +25,7 @@ import { AgaveCard } from "@/components/AgaveCard";
 type Box = { w: number; s: number; e: number; n: number };
 type Kind = "all" | "drink" | "buy";
 type Snap = "peek" | "half" | "full";
-type Suggestion = { kind: "city" | "state" | "place"; label: string; sub: string; key: string; box?: Box; center?: Point; slug?: string };
+type Suggestion = { kind: "city" | "state" | "place"; label: string; sub: string; key: string; box?: Box; center?: Point; slug?: string; city?: string };
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 const US_BOX: Box = { w: -125, s: 24, e: -66.5, n: 49.5 };
@@ -81,6 +81,10 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   const [origin, setOrigin] = useState<Point | null>(null);
   const [area, setArea] = useState<Box | null>(null);
   const [areaLabel, setAreaLabel] = useState("");
+  // A city search or city link lists that city's own places; "Show N more nearby" widens it to the whole box.
+  const [cityScope, setCityScope] = useState<string | null>(null);
+  // Without WebGL the map cannot draw; the list, search and city links still work.
+  const [mapFailed, setMapFailed] = useState(false);
   const addHref = `/find/add${preview ? "?preview=venues" : ""}`;
   const [locating, setLocating] = useState(false);
   const [note, setNote] = useState("");
@@ -268,7 +272,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }), [venues, kind, species]);
 
   const listed = useMemo(() => {
-    const pool = savedOnly ? base.filter((v) => saved.includes(v.slug)) : area ? base.filter((v) => inBox(area, v)) : base;
+    const pool = savedOnly ? base.filter((v) => saved.includes(v.slug))
+      : area ? base.filter((v) => inBox(area, v) && (!cityScope || cityKey(v) === cityScope)) : base;
     const rows = pool.map((v) => ({ v, d: origin ? miles(origin, v) : null }));
     if (origin) rows.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
     else rows.sort((a, b) => a.v.name.localeCompare(b.v.name));
@@ -284,7 +289,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       out.push(row);
     }
     return out;
-  }, [base, area, origin, saved, savedOnly]);
+  }, [base, area, origin, saved, savedOnly, cityScope]);
 
   const nearestOverall = useMemo(() => {
     if (!origin || !base.length) return null;
@@ -294,7 +299,11 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }, [base, origin]);
   const nearCount = useMemo(() => (origin ? base.filter((v) => miles(origin, v) <= NEAR_MI).length : 0), [base, origin]);
 
-  useEffect(() => setShown(PAGE), [kind, species, area, origin]);
+  useEffect(() => setShown(PAGE), [kind, species, area, origin, cityScope]);
+  // Places in the searched box but outside the city itself (suburbs, the next borough), offered behind a button.
+  const nearbyExtra = useMemo(() => (area && cityScope && !savedOnly
+    ? new Set(base.filter((v) => inBox(area, v) && cityKey(v) !== cityScope).map((v) => `${chainKey(v)}|${cityKey(v) ?? v.slug}`)).size : 0),
+  [base, area, cityScope, savedOnly]);
 
   // How many places list each agave or group (the agave card uses this for group chips too).
   const speciesCount = useMemo(() => {
@@ -329,39 +338,47 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     }
     const starts = (s: string) => fold(s).split(/[\s,.-]+/).some((w) => w.startsWith(q)) || fold(s).startsWith(q);
     const out: Suggestion[] = [];
+    // Counts follow the agave and type filters, and match what the list will show for that pick.
+    const rows = (vs: PublicVenue[]) => new Set(vs.map((v) => `${chainKey(v)}|${cityKey(v) ?? v.slug}`)).size;
     for (const [ck, vs] of cities) {
       const [city, region] = ck.split("|");
-      // The count is what the list will show: everything inside the city's box, so nearby suburbs count too.
-      const cbox = city && starts(city) ? boxOf(vs, 2) : null;
-      const n = cbox ? venues.filter((v) => inBox(cbox, v)).length : 0;
-      if (cbox) out.push({ kind: "city", label: `${city}, ${region}`, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `c:${ck}`, box: cbox, center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
+      if (!city || !starts(city)) continue;
+      const key = cityKey(vs[0]) ?? undefined;
+      const n = rows(base.filter((v) => cityKey(v) === key));
+      out.push({ kind: "city", label: `${city}, ${region}`, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `c:${ck}`, box: boxOf(vs, 2), city: key,
+        center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
     }
     for (const [st, vs] of states) {
       const name = STATE_NAMES[st] ?? st;
-      if (starts(name) || fold(st) === q) out.push({ kind: "state", label: name, sub: `${vs.length} places`, key: `s:${st}`, box: boxOf(vs, 5) });
+      const n = rows(base.filter((v) => v.region === st));
+      if (starts(name) || fold(st) === q) out.push({ kind: "state", label: name, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `s:${st}`, box: boxOf(vs, 5) });
+    }
+    // States with nothing yet still come up, so a search for one says so instead of doing nothing.
+    for (const [st, name] of Object.entries(STATE_NAMES)) {
+      if (!states.has(st) && (starts(name) || fold(st) === q)) out.push({ kind: "state", label: name, sub: "nothing yet", key: `s:${st}` });
     }
     for (const v of venues) if (starts(v.name)) out.push({ kind: "place", label: v.name, sub: `${typeLabel(v)} · ${placeLine(v)}`, key: `p:${v.slug}`, slug: v.slug });
     const rank = { city: 0, state: 1, place: 2 };
     return out.sort((a, b) => rank[a.kind] - rank[b.kind] || a.label.localeCompare(b.label)).slice(0, 8);
-  }, [query, venues]);
+  }, [query, venues, base]);
 
   function pick(s: Suggestion) {
     setSuggestOpen(false);
     setNote("");
     if (s.kind === "place" && s.slug) { setQuery(s.label); openVenue(s.slug); return; }
-    if (!s.box) return;
+    if (!s.box) { setQuery(s.label); setNote(`Nothing in ${s.label} on the map yet. Know a place there? Add it below.`); return; }
     showResults();
     setQuery(s.label);
     setArea(s.box);
     setAreaLabel(s.label);
-   
+    setCityScope(s.kind === "city" ? s.city ?? null : null);
     if (s.center && !device) setOrigin(s.center);
     if (s.kind === "state") setOrigin(device ?? null);
     fitBox(s.box);
     if (isMobile) setSnap("half");
   }
   function clearSearch() {
-    setQuery(""); setArea(null); setAreaLabel(""); setNote("");
+    setQuery(""); setArea(null); setAreaLabel(""); setNote(""); setCityScope(null);
     setOrigin(device ?? ipPoint ?? null);
   }
 
@@ -373,7 +390,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       (pos) => {
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         showResults();
-        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setQuery(""); setLocating(false);
+        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setCityScope(null); setQuery(""); setLocating(false);
         fitNear(p);
       },
       () => { setLocating(false); setNote("We could not get your location. Search for a city instead."); },
@@ -400,7 +417,14 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       const lib = await loadMaplibre();
       if (cancelled || !mapEl.current) return;
       libRef.current = lib;
-      const map = new lib.Map({ container: mapEl.current, style: STYLE_URL, bounds: [[US_BOX.w, US_BOX.s], [US_BOX.e, US_BOX.n]], fitBoundsOptions: { padding: 24 }, attributionControl: false });
+      let map: maplibregl.Map;
+      try {
+        map = new lib.Map({ container: mapEl.current, style: STYLE_URL, bounds: [[US_BOX.w, US_BOX.s], [US_BOX.e, US_BOX.n]], fitBoundsOptions: { padding: 24 }, attributionControl: false });
+      } catch {
+        // No WebGL (some locked-down or older browsers): no map, but the list and city links still work.
+        setMapFailed(true);
+        return;
+      }
       mapRef.current = map;
       map.addControl(new lib.NavigationControl({ showCompass: false }), "top-right");
       // Map credits are a text line under the list (required by OpenStreetMap and OpenFreeMap), not an (i) on the map.
@@ -502,15 +526,16 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
 
   // Links from the city pages: /find?in=chicago-il opens the map on that city.
   useEffect(() => {
-    if (!mapReady || !venues || !pendingIn.current) return;
+    if (!venues || !pendingIn.current) return;
     const key = pendingIn.current;
     pendingIn.current = null;
     const vs = venues.filter((v) => cityKey(v) === key);
     if (!vs.length) return;
-    initialFitDone.current = true;
-    pick({ kind: "city", label: placeLine(vs[0]), sub: "", key: `c:${key}`, box: boxOf(vs, 2),
+    // With the map already up, pick() fits it to the city now; otherwise the first-view fit below does it.
+    if (readyRef.current) initialFitDone.current = true;
+    pick({ kind: "city", label: placeLine(vs[0]), sub: "", key: `c:${key}`, box: boxOf(vs, 2), city: key,
       center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
-  }, [mapReady, venues]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [venues]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // First view: near the visitor's rough city when we know it, else the lower 48.
   useEffect(() => {
@@ -518,8 +543,10 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     initialFitDone.current = true;
     const sel = selected ? venues.find((v) => v.slug === selected) : null;
     if (sel) { mapRef.current?.jumpTo({ center: [sel.lng, sel.lat], zoom: 14 }); return; }
+    // A city link (?in=) may have set the area before the map was ready.
+    if (area) { fitBox(area); return; }
     if (origin) fitNear(origin);
-  }, [mapReady, venues, origin, selected, fitNear]);
+  }, [mapReady, venues, origin, selected, fitNear, area, fitBox]);
   useEffect(() => { if (mapReady && ipPoint && !initialFitDone.current && venues) { initialFitDone.current = true; fitNear(ipPoint); } }, [ipPoint, mapReady, venues, fitNear]);
 
   // The list shows what is on the map after the visitor moves it. An open place stays open.
@@ -529,6 +556,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     const b = map.getBounds();
     setArea({ w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() });
     setAreaLabel("this area");
+    setCityScope(null);
     setSavedOnly(false);
     const c = map.getCenter();
     if (!device) setOrigin({ lat: c.lat, lng: c.lng });
@@ -627,6 +655,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
         : listed.length === 0 ? (
           <div className="f-empty">
             <p>Nothing here yet{species ? ` that lists ${nameOf(species)}` : ""}.</p>
+            {nearbyExtra > 0 ? <p>{nearbyExtra} nearby, outside {areaLabel.split(",")[0]}. <button type="button" className="f-linkbtn" onClick={() => setCityScope(null)}>Show them</button></p> : null}
             {nearestOverall ? (
               <p>
                 The nearest is {fmtMiles(nearestOverall.d)} away in {placeLine(nearestOverall.v)}.{" "}
@@ -640,6 +669,12 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
           <>
             {!area && origin && nearestOverall && nearestOverall.d > 25 ? (
               <p className="f-far">The nearest place is {fmtMiles(nearestOverall.d)} away. We add more as we read more menus.{buyLink ? <> Or {buyLink}.</> : null}</p>
+            ) : null}
+            {nearbyExtra > 0 ? (
+              <p className="f-far">
+                {nearbyExtra} more nearby, outside {areaLabel.split(",")[0]}.{" "}
+                <button type="button" className="f-linkbtn" onClick={() => setCityScope(null)}>Show them too</button>
+              </p>
             ) : null}
             <ol className="f-rows">
               {visible.map(({ v, d, others }) => {
@@ -694,7 +729,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
             onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); if (!e.target.value) clearSearch(); }}
             onFocus={() => setSuggestOpen(true)}
             onBlur={() => setTimeout(() => setSuggestOpen(false), 150)}
-            onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) { e.preventDefault(); pick(suggestions[0]); (e.target as HTMLInputElement).blur(); } }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") { setSuggestOpen(false); return; }
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              if (suggestions[0]) { pick(suggestions[0]); (e.target as HTMLInputElement).blur(); }
+              else if (query.trim().length >= 2 && venues) { setSuggestOpen(false); setNote(`We have nothing for "${query.trim()}" yet. Try a nearby city or a state, or add a place you know.`); }
+            }}
             autoComplete="off"
             role="combobox"
             aria-expanded={suggestOpen && suggestions.length > 0}
@@ -786,6 +827,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
         {isMobile ? searchBar : null}
         <div className="f-mapbox">
           <div className="f-map" ref={mapEl} aria-hidden="true" />
+          {mapFailed ? <p className="f-mapfail">The map cannot load in this browser. The list still shows every place.</p> : null}
           <p className="f-legend" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- the same pins as on the map */}
             <span><img className="f-pin" src={PIN.bar} alt="" width={18} height={18} /> Bar or restaurant</span>
