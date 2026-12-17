@@ -49,7 +49,7 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
 
   return (
     <main className="bio">
-      <img className="bio-logo" src="/assets/brand/logos/mezcalomano_lockup_stacked_white.svg" alt="Mezcalómano" width={160} height={60} />
+      <img className="bio-logo" src="/assets/brand/logos/mezcalomano_lockup_stacked_dark.svg" alt="Mezcalómano, Beyond Espadín" width={160} height={60} />
 
       <a className="bio-hero" href={go("shop")}>
         <Image
@@ -83,14 +83,11 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
           <span className="bio-go">
             <Arrow />
           </span>
-          <span className="bio-art">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
+          <span className="bio-art bio-art-map">
+            <Image src="/assets/bio/find-map.webp" alt="" width={480} height={220} sizes="200px" />
           </span>
           <span className="bio-tile-title">Find mezcal near you</span>
-          <span className="bio-tile-text">Bars and shops pouring the agave you love</span>
+          <span className="bio-tile-text">Where you can find a bottle</span>
         </a>
         <a className="bio-tile" href={go("directory")}>
           <span className="bio-go">
@@ -100,7 +97,7 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
             <Image src="/assets/matrix/cards/tobala.png" alt="" width={512} height={512} sizes="60px" />
           </span>
           <span className="bio-tile-title">Meet the 40 agaves</span>
-          <span className="bio-tile-text">From Tobalá to Tepextate, one page each</span>
+          <span className="bio-tile-text">From Alto to Wocomahi, one page each</span>
         </a>
       </div>
 
@@ -123,8 +120,8 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
             <path d="M11 8.5c-1.8.4-3 1.9-3 3.6 0 1.2.5 2.1 1.3 2.4M12.5 8c2.2 0 3.5 1.5 3.5 3.3 0 2.2-1.2 3.9-2.9 3.9-.9 0-1.6-.7-1.4-1.6L10 21" />
           </svg>
         </a>
-        <span>Beyond Espadín</span>
       </p>
+      <p className="bio-tag">Beyond Espadín</p>
       <SiteAnalytics />
     </main>
   );
