@@ -7,6 +7,8 @@ import PeriodSwitch from "./PeriodSwitch";
 import LineChart from "./LineChart";
 import AdminActions from "./AdminActions";
 import CampaignLinks from "./CampaignLinks";
+import BioLinks from "./BioLinks";
+import { bioSummary } from "@/lib/admin/bio";
 import { campaignSummary } from "@/lib/admin/campaigns";
 import { ga4Traffic, fmtDuration } from "@/lib/admin/ga4-traffic";
 
@@ -112,12 +114,13 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const { p = "7" } = await searchParams;
   const key = PERIODS.some((x) => x.key === p) ? p : "7";
   const { from, to } = periodRange(key);
-  const [summary, runs, ig, campaigns, ga4] = await Promise.all([
+  const [summary, runs, ig, campaigns, ga4, bio] = await Promise.all([
     buildSummary(from, to, { compare: !isCumulative(key) }),
     latestRuns(),
     latestInstagram(),
     campaignSummary(from, to),
     ga4Traffic(from, to),
+    bioSummary(from, to),
   ]);
   const ga4On = ga4.status === "connected";
   const cur = summary.current;
@@ -198,6 +201,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
       <nav className="adm-sections" aria-label="Sections">
         <a href="#campaigns">Campaign links</a>
+        <a href="#bio">Link in bio</a>
         <a href="#sales">Sales</a>
         <a href="#traffic">Traffic</a>
         <a href="#audience">Audience</a>
@@ -213,6 +217,8 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
       </section>
 
       <CampaignLinks data={campaigns} />
+
+      <BioLinks data={bio} />
 
       <section className="adm-section" id="sales">
         <h2>Sales</h2>

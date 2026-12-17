@@ -1,0 +1,35 @@
+/* Link in bio page (src/app/bio/page.tsx). Colors from docs/brand-tokens.json only. */
+.bio{width:100%;max-width:440px;margin:0 auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px;text-align:left;font-stretch:100%;font-weight:300;letter-spacing:.03em;color:#FFFFFF}
+.bio a{color:inherit;text-decoration:none}
+.bio :focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.bio img{display:block;max-width:100%}
+.bio-logo{height:50px;width:auto;margin:2px auto 4px}
+.bio-hero,.bio-tile{border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.bio-hero{display:block;overflow:hidden}
+.bio-hero-img{width:100%;height:auto;aspect-ratio:16/7.4;object-fit:cover;object-position:50% 45%}
+.bio-hero-body{display:block;padding:12px 14px 14px}
+.bio-eyebrow{display:flex;align-items:center;gap:10px;font-weight:400;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#D4D3CB}
+.bio-eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:#B86744;flex:none}
+.bio-title,.bio-tile-title{display:block;font-weight:700;font-stretch:75%;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.bio-title{font-size:28px;margin:6px 0 2px}
+.bio-lede{display:block;font-size:14px;line-height:1.4;color:#E6E4DA}
+.bio-price{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px;font-weight:400;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#D4D3CB}
+.bio-price strong{font-weight:700;font-stretch:75%;font-size:30px;letter-spacing:.03em;color:#84866D}
+.bio-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:999px;background:#DFB725;color:#14150F;font-weight:400;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.bio-btn svg{width:20px;height:20px}
+.bio-fine{display:block;margin-top:8px;text-align:center;font-size:11.5px;color:#B9B8B0}
+.bio-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bio-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px}
+.bio-art{height:64px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:radial-gradient(circle at 50% 60%,rgba(132,134,109,.45),rgba(132,134,109,0) 70%)}
+.bio-art img{height:60px;width:auto}
+.bio-art-map{background:none;overflow:hidden}
+.bio-art-map img{width:100%;height:100%;object-fit:cover}
+.bio-tile-title{font-size:18px}
+.bio-tile-text{font-size:12px;line-height:1.35;color:#D4D3CB}
+.bio-go{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#84866D;display:grid;place-items:center}
+.bio-go svg{width:14px;height:14px}
+.bio-foot{display:flex;justify-content:center;align-items:center;gap:22px;margin:6px 0 0}
+.bio-tag{margin:0;text-align:center;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#D4D3CB}
+.bio-foot svg{width:22px;height:22px;color:#FFFFFF}
+.bio-hero:hover .bio-btn{filter:brightness(1.06)}
+.bio-tile:hover{border-color:rgba(255,255,255,.3)}
