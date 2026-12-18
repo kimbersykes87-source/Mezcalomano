@@ -22,7 +22,7 @@ on:
         default: "120"
       site_checks:
         description: "Max leads read on their Overture website this run (no Google call)"
-        default: "200"
+        default: "800"
       check_region:
         description: "Leads to check: US (all states) or a metro such as London"
         default: "US"
@@ -69,7 +69,7 @@ jobs:
           IN_SEARCH: ${{ inputs.search || '140' }}
           IN_CHECK: ${{ inputs.check || '25' }}
           IN_MATCH: ${{ inputs.match || '120' }}
-          IN_SITE: ${{ inputs.site_checks || '200' }}
+          IN_SITE: ${{ inputs.site_checks || '800' }}
           IN_CHECK_REGION: ${{ inputs.check_region || 'US' }}
           IN_CITIES: ${{ inputs.cities }}
           IN_REGION: ${{ inputs.region || 'US' }}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Google discovery, free tier only (Kimber 2026-12-08: "Never incur a cost").
 //
-//   node scripts/venues/google_leads.mjs [--search=140] [--match=0] [--site-checks=200] [--check=25] [--check-region=US] [--dry-run]
+//   node scripts/venues/google_leads.mjs [--search=140] [--match=0] [--site-checks=800] [--check=25] [--check-region=US] [--dry-run]
 //   node scripts/venues/google_leads.mjs --cities=scripts/venues/seeds/london_areas.csv --region=GB --queries="mezcal bar|tequila bar|mezcal shop"
 //     (abroad: --region is the Text Search regionCode; the cities file is city,state with the state column holding the metro, e.g. London)
 //
@@ -167,7 +167,7 @@ async function checkSite(url, type, table) {
 async function main() {
   const args = parseArgs();
   const maxSearch = Number(args.search ?? 140), maxCheck = Number(args.check ?? 25), dry = Boolean(args["dry-run"]);
-  const maxMatch = Number(args.match ?? 0), maxSite = Number(args["site-checks"] ?? 200);
+  const maxMatch = Number(args.match ?? 0), maxSite = Number(args["site-checks"] ?? 800);
   const checkRegion = String(args["check-region"] ?? "US");
   const SEARCHTEXT_DAILY = 145; // the Google project quota is 150 a day; search and match share it
   const region = String(args.region ?? "US").toUpperCase();
