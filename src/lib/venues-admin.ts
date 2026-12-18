@@ -336,7 +336,7 @@ const SUBMISSION_BUCKET = "venue-submissions";
 
 export type SubmissionItem = {
   id: string;
-  kind: "drinker" | "venue";
+  kind: "drinker" | "venue" | "lead";
   name: string;
   address: string | null;
   city: string | null;
@@ -389,7 +389,7 @@ export async function submissionsQueue(db: SupabaseClient): Promise<SubmissionIt
     const maybe = key ? nearby.filter((v) => v.region === r.region && (normName(v.name) === key ||
       (key.length >= 5 && (normName(v.name).includes(key) || key.includes(normName(v.name)))))) : [];
     return {
-      id: r.id, kind: r.kind === "venue" ? "venue" : "drinker", name: r.name, address: r.address, city: r.city, state: r.region,
+      id: r.id, kind: r.kind === "venue" || r.kind === "lead" ? r.kind : "drinker", name: r.name, address: r.address, city: r.city, state: r.region,
       type: r.venue_type, agaves: r.agaves ?? [], website: r.website, menu_url: r.menu_url,
       photo_url: r.photo_path ? signed.get(r.photo_path) ?? null : null, email: r.email, role: r.role, message: r.message,
       lat: r.lat, lng: r.lng, geocode_note: r.geocode_note, created_at: r.created_at,
@@ -427,7 +427,8 @@ export type SubmissionDecision = {
 /**
  * One tap on a community add. Approve makes the place live with tier "submitted" ("Submitted on [date]", no expiry),
  * or adds its agaves to the listed place it updates. Reject keeps the row on file with the reason. Either way the
- * photo stays private.
+ * photo stays private. A "lead" (our own lead check found the agaves on the place's website) is approved as a
+ * website_only place, so the nightly run re-reads its site like any other.
  */
 export async function decideSubmission(db: SupabaseClient, item: SubmissionDecision, caller: Caller): Promise<{ ok: boolean; error?: string; applied?: boolean; slug?: string }> {
   const id = typeof item.submission_id === "string" ? item.submission_id.trim() : "";
@@ -449,8 +450,9 @@ export async function decideSubmission(db: SupabaseClient, item: SubmissionDecis
 
   const agaves: string[] = (sub.agaves ?? []).filter((a: string) => a && a !== "espadin");
   if (agaves.length < 2) return { ok: false, error: "needs at least two agaves" };
-  const claimKind = sub.kind === "venue" ? "owner_confirmed" : "community";
-  const sourceKind = sub.kind === "venue" ? "owner" : "community";
+  const isLead = sub.kind === "lead";
+  const claimKind = sub.kind === "venue" ? "owner_confirmed" : isLead ? "species_listed" : "community";
+  const sourceKind = sub.kind === "venue" ? "owner" : isLead ? (sub.venue_type === "store" ? "catalog_product" : "menu_line") : "community";
 
   let venueId: string | null = sub.venue_id ?? null;
   let slug: string | undefined;
@@ -485,13 +487,16 @@ export async function decideSubmission(db: SupabaseClient, item: SubmissionDecis
       slug, name: sub.name, name_normalized: slugPart(sub.name).replace(/-/g, " ") || sub.name.toLowerCase(), address: sub.address, city, region,
       country_code: "US", lat: pLat, lng: pLng, geom: `SRID=4326;POINT(${pLng} ${pLat})`, geohash7: geohash7(pLat, pLng),
       website: sub.website, website_domain: domain, status: "published", venue_type: sub.venue_type ?? "bar",
-      chain_status: "unknown", verification_tier: "submitted", first_seen_at: sub.created_at, last_checked_at: sub.created_at,
+      chain_status: "unknown", verification_tier: isLead ? "website_only" : "submitted", first_seen_at: sub.created_at, last_checked_at: sub.created_at,
       pin_verified_at: now, owner_confirmed_at: sub.kind === "venue" ? now : null,
-      notes: `Community add ${sub.id} (${sub.kind}), approved by ${reviewedBy} ${now.slice(0, 10)}`,
+      notes: `${isLead ? "Lead" : "Community add"} ${sub.id} (${sub.kind}), approved by ${reviewedBy} ${now.slice(0, 10)}`,
     }).select("id").single();
     if (vErr || !made) return { ok: false, error: vErr?.message ?? "could not make the place" };
     venueId = made.id;
-    await db.from("venue_sources").insert({ venue_id: venueId, source: "submission", source_id: sub.id, raw: { kind: sub.kind, menu_url: sub.menu_url } });
+    const overtureId = isLead ? String(sub.geocode_note ?? "").match(/^Overture (\S+)/)?.[1] : undefined;
+    await db.from("venue_sources").insert(overtureId
+      ? { venue_id: venueId, source: "overture", source_id: overtureId, licence: "CDLA-Permissive-2.0", raw: { kind: sub.kind, submission: sub.id } }
+      : { venue_id: venueId, source: "submission", source_id: sub.id, raw: { kind: sub.kind, menu_url: sub.menu_url } });
   }
 
   const { data: have } = await db.from("venue_claims").select("species_slug").eq("venue_id", venueId).eq("state", "approved");
@@ -499,7 +504,7 @@ export async function decideSubmission(db: SupabaseClient, item: SubmissionDecis
   const claims = agaves.filter((a) => !already.has(a)).map((a) => ({
     venue_id: venueId, kind: claimKind, source_kind: sourceKind, species_slug: a, state: "approved", confidence: "normal",
     reviewed_by: reviewedBy, reviewed_at: now, created_at: sub.created_at,
-    line_text: `${sub.kind === "venue" ? "Sent by the venue" : "Spotted by a drinker"} on ${String(sub.created_at).slice(0, 10)}`,
+    line_text: `${sub.kind === "venue" ? "Sent by the venue" : isLead ? "Listed on their website" : "Spotted by a drinker"} on ${String(sub.created_at).slice(0, 10)}`,
   }));
   if (claims.length) {
     const { error: cErr } = await db.from("venue_claims").insert(claims);

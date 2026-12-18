@@ -70,7 +70,7 @@ function Card({ item }: { item: SubmissionItem }) {
           </p>
         </div>
         <div className="vr-score">
-          {item.kind === "venue" ? "From the venue" : "Drinker spot"}
+          {item.kind === "venue" ? "From the venue" : item.kind === "lead" ? "Found by lead check" : "Drinker spot"}
           <span>{item.updates ? `updates ${item.updates.name}` : "new place"}</span>
         </div>
       </div>
@@ -81,7 +81,7 @@ function Card({ item }: { item: SubmissionItem }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.photo_url} alt={`Photo sent for ${item.name}`} style={{ maxWidth: "100%", maxHeight: 420, borderRadius: 8, display: "block", margin: "8px 0" }} />
         </a>
-      ) : <p className="adm-sub">No photo.</p>}
+      ) : item.kind === "lead" ? null : <p className="adm-sub">No photo.</p>}
       {item.message ? <p className="adm-sub">“{item.message}”</p> : null}
       {item.address ? <p className="adm-sub">{item.address}</p> : null}
       {item.kind === "venue" ? <p className="adm-sub">{item.role ? `${item.role}, ` : ""}{item.email} (not verified: reply from hola@ if in doubt)</p> : item.email ? <p className="adm-sub">Contact: {item.email}</p> : null}
