@@ -60,7 +60,8 @@ jobs:
       - name: Install menu tools (pdftotext) and DuckDB (Overture reads)
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils
-          pip install --quiet duckdb==1.4.2
+          python3 -m venv "$RUNNER_TEMP/duckdb" && "$RUNNER_TEMP/duckdb/bin/pip" install --quiet duckdb==1.4.2
+          echo "OVERTURE_PYTHON=$RUNNER_TEMP/duckdb/bin/python3" >> "$GITHUB_ENV"
       - run: npm ci
       - run: node --test scripts/venues/test/google_leads.test.mjs
       - name: Search and check leads

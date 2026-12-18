@@ -37,7 +37,7 @@ import { analyzeMenu } from "./lib/extract.mjs";
 import { fetchPage } from "./lib/menu_fetch.mjs";
 import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
 import { getClient, parseArgs } from "./lib/stage.mjs";
-import { indexPlaces, findWebsite } from "./lib/website_finder.mjs";
+import { indexPlaces, findWebsite, haversineM } from "./lib/website_finder.mjs";
 import { execFileSync } from "node:child_process";
 
 export const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
@@ -53,6 +53,14 @@ export function bboxOf(points, pad = 0.005) {
   return [Math.min(...lngs) - pad, Math.min(...lats) - pad, Math.max(...lngs) + pad, Math.max(...lats) + pad];
 }
 
+/** Places within maxM of the median point: a search for "Columbus, OH" can also return Columbus, GA. */
+export function nearCentre(points, maxM = 50000) {
+  if (!points.length) return [];
+  const med = (xs) => { const a = [...xs].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+  const lat = med(points.map((p) => p.lat)), lng = med(points.map((p) => p.lng));
+  return points.filter((p) => haversineM(lat, lng, p.lat, p.lng) <= maxM);
+}
+
 /** Match Google places (name and pin, held in memory only) to Overture places with a website. */
 export function matchToOverture(googlePlaces, overturePlaces) {
   const index = indexPlaces(overturePlaces);
@@ -65,7 +73,7 @@ export function matchToOverture(googlePlaces, overturePlaces) {
 }
 
 function overtureInBbox(bbox) {
-  const out = execFileSync("python3", ["-I", "scripts/venues/overture_bbox.py", ...bbox.map((n) => n.toFixed(5))], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, timeout: 15 * 60 * 1000 });
+  const out = execFileSync(process.env.OVERTURE_PYTHON || "python3", ["-I", "scripts/venues/overture_bbox.py", ...bbox.map((n) => n.toFixed(5))], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, timeout: 15 * 60 * 1000 });
   return JSON.parse(out).places;
 }
 
@@ -235,9 +243,12 @@ async function main() {
       if (!places.size) continue;
       mt.cities++;
       let overture = [];
-      try { overture = overtureInBbox(bboxOf([...places.values()])); } catch (e) { console.error(`overture ${c.city}: ${String(e.message).slice(0, 200)}`); continue; }
+      const near = nearCentre([...places.values()]);
+      try { overture = overtureInBbox(bboxOf(near)); } catch (e) { console.error(`overture ${c.city}: ${String(e.message).slice(0, 200)}`); continue; }
       const known = new Set(pool.map((l) => l.place_id));
-      const results = matchToOverture([...places.values()], overture);
+      const nearIds = new Set(near.map((p) => p.place_id));
+      // Places far from the city centre are not matched (their website, if any, comes from Place Details later).
+      const results = matchToOverture([...places.values()], overture).map((r) => (nearIds.has(r.place_id) ? r : { ...r, overture_id: null, website: null, closed: false }));
       for (const r of results) {
         const g = places.get(r.place_id);
         const row = { matched_at: new Date().toISOString(), overture_id: r.overture_id, website: r.website, match: r.website ? "overture" : "no_match", lead_type: leadType(g.types) };

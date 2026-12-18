@@ -77,3 +77,9 @@ test("a lead matches the Overture place with the same name nearby, not a namesak
   const [w, s, e, n] = bboxOf(g);
   assert.ok(w < -97.7393 && e > -97.70 && s < 30.2669 && n > 30.30);
 });
+
+test("a search's far-away namesake town is left out of the Overture box", async () => {
+  const { nearCentre } = await import("../google_leads.mjs");
+  const pts = [{ place_id: "a", lat: 39.96, lng: -83.0 }, { place_id: "b", lat: 39.98, lng: -82.98 }, { place_id: "c", lat: 39.95, lng: -83.01 }, { place_id: "ga", lat: 32.46, lng: -84.99 }];
+  assert.deepEqual(nearCentre(pts).map((p) => p.place_id), ["a", "b", "c"]);
+});
