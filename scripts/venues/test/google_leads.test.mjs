@@ -48,3 +48,32 @@ test("check order puts the emptiest states first, then the emptiest cities", asy
   ];
   assert.deepEqual(byStateCoverage(leads, counts).map((l) => l.place_id), ["b", "e", "c", "f", "d", "a"]);
 });
+
+test("match step uses Text Search Pro fields only, never an Enterprise field", async () => {
+  const { PRO_MASK } = await import("../google_leads.mjs");
+  for (const f of ["websiteUri", "rating", "priceLevel", "PhoneNumber", "regularOpeningHours", "userRatingCount", "reviews", "editorialSummary"]) assert.ok(!PRO_MASK.includes(f), f);
+  assert.ok(PRO_MASK.includes("places.displayName") && PRO_MASK.includes("places.location"));
+});
+
+test("US checks skip London leads (they used to sort first as an empty state)", async () => {
+  const { inCheckRegion, byStateCoverage, cityKey } = await import("../google_leads.mjs");
+  const leads = [{ place_id: "l", city: "Soho", region: "London" }, { place_id: "t", city: "Austin", region: "TX" }, { place_id: "o", city: "Columbus", region: "OH" }];
+  const counts = new Map([[cityKey("Austin", "TX"), 5]]);
+  assert.deepEqual(byStateCoverage(leads.filter((l) => inCheckRegion(l, "US")), counts).map((l) => l.place_id), ["o", "t"]);
+  assert.deepEqual(leads.filter((l) => inCheckRegion(l, "London")).map((l) => l.place_id), ["l"]);
+});
+
+test("a lead matches the Overture place with the same name nearby, not a namesake across town", async () => {
+  const { matchToOverture, bboxOf } = await import("../google_leads.mjs");
+  const g = [{ place_id: "g1", name: "Las Perlas", lat: 30.2669, lng: -97.7393 }, { place_id: "g2", name: "Nowhere Bar", lat: 30.30, lng: -97.70 }];
+  const o = [
+    { id: "o1", name: "Las Perlas", website: "https://lasperlas.example", lat: 30.2670, lng: -97.7394, status: "open" },
+    { id: "o2", name: "Las Perlas", website: "https://other.example", lat: 30.35, lng: -97.75, status: "open" },
+  ];
+  const r = matchToOverture(g, o);
+  assert.equal(r[0].overture_id, "o1");
+  assert.equal(r[0].website, "https://lasperlas.example");
+  assert.equal(r[1].website, null);
+  const [w, s, e, n] = bboxOf(g);
+  assert.ok(w < -97.7393 && e > -97.70 && s < 30.2669 && n > 30.30);
+});
