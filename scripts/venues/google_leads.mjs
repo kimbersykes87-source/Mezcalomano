@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Google discovery, free tier only (Kimber 2026-12-08: "Never incur a cost").
 //
-//   node scripts/venues/google_leads.mjs [--search=140] [--check=25] [--dry-run]
+//   node scripts/venues/google_leads.mjs [--search=140] [--match=0] [--site-checks=800] [--check=25] [--check-region=US] [--dry-run]
 //   node scripts/venues/google_leads.mjs --cities=scripts/venues/seeds/london_areas.csv --region=GB --queries="mezcal bar|tequila bar|mezcal shop"
 //     (abroad: --region is the Text Search regionCode; the cities file is city,state with the state column holding the metro, e.g. London)
 //
@@ -11,6 +11,16 @@
 // 2. check: Place Details for at most --check leads a run (Google's free monthly allowance for that SKU is
 //    1,000; the project quota is capped at 30 a day as a second guard). Only the website is used, and only to
 //    read the place's own site; the evidence (agaves) always comes from that site, never from Google.
+//
+// 1b. match (--match, Kimber 2026-12-18): Text Search Pro (field mask PRO_MASK: name, pin, types, status; Google's
+//    free allowance for that SKU is 5,000 a month and the project's SearchText quota of 150 a day keeps it under that)
+//    re-runs searches already done, and each unchecked lead's name and pin are matched IN MEMORY to an Overture place
+//    (overture_bbox.py). Only the Overture id and the Overture website are stored. Never add a websiteUri, phone,
+//    rating or hours field to PRO_MASK: those move every call to the Enterprise SKU (1,000 free a month).
+// 2a. site checks (--site-checks): leads with an Overture website are read on their own site, no Google call.
+// 2b. check (--check): Place Details only for leads Overture could not match.
+// --check-region: US (default) checks only US state leads; a metro such as London checks only that metro's leads.
+//    (Until 18 Dec 2026 London leads counted as an empty state and took 250 of the first 255 checks.)
 //
 // Google terms: place IDs may be stored indefinitely; other Google content may not be cached. So venue_leads
 // keeps the place ID, the query, the outcome and the site's own domain (read from the site, not shown as
@@ -27,8 +37,48 @@ import { analyzeMenu } from "./lib/extract.mjs";
 import { fetchPage } from "./lib/menu_fetch.mjs";
 import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
 import { getClient, parseArgs } from "./lib/stage.mjs";
+import { indexPlaces, findWebsite, haversineM } from "./lib/website_finder.mjs";
+import { execFileSync } from "node:child_process";
+
+export const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+/** Leads the check step may take: US state leads for "US", otherwise only that metro (e.g. "London"). */
+export function inCheckRegion(lead, checkRegion = "US") {
+  const r = String(lead.region ?? "").trim();
+  return checkRegion.toUpperCase() === "US" ? US_STATES.has(r.toUpperCase()) : r.toLowerCase() === checkRegion.toLowerCase();
+}
+
+/** Bounding box around a set of points, padded (degrees). */
+export function bboxOf(points, pad = 0.005) {
+  const lats = points.map((p) => p.lat), lngs = points.map((p) => p.lng);
+  return [Math.min(...lngs) - pad, Math.min(...lats) - pad, Math.max(...lngs) + pad, Math.max(...lats) + pad];
+}
+
+/** Places within maxM of the median point: a search for "Columbus, OH" can also return Columbus, GA. */
+export function nearCentre(points, maxM = 50000) {
+  if (!points.length) return [];
+  const med = (xs) => { const a = [...xs].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+  const lat = med(points.map((p) => p.lat)), lng = med(points.map((p) => p.lng));
+  return points.filter((p) => haversineM(lat, lng, p.lat, p.lng) <= maxM);
+}
+
+/** Match Google places (name and pin, held in memory only) to Overture places with a website. */
+export function matchToOverture(googlePlaces, overturePlaces) {
+  const index = indexPlaces(overturePlaces);
+  const byId = new Map(overturePlaces.map((p) => [p.id, p]));
+  return googlePlaces.map((g) => {
+    const m = findWebsite({ name: g.name, lat: g.lat, lng: g.lng }, index);
+    const o = m ? byId.get(m.place_id) : null;
+    return { place_id: g.place_id, overture_id: m?.place_id ?? null, website: m?.website ?? null, closed: o?.status === "closed" || o?.status === "permanently_closed" };
+  });
+}
+
+function overtureInBbox(bbox) {
+  const out = execFileSync(process.env.OVERTURE_PYTHON || "python3", ["-I", "scripts/venues/overture_bbox.py", ...bbox.map((n) => n.toFixed(5))], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, timeout: 15 * 60 * 1000 });
+  return JSON.parse(out).places;
+}
 
 export const SEARCH_MASK = "places.id,nextPageToken"; // IDs Only: the free SKU. Do not add fields.
+export const PRO_MASK = "places.id,places.displayName,places.location,places.types,places.businessStatus,nextPageToken"; // Pro SKU only.
 export const DETAILS_MASK = "websiteUri,types,businessStatus";
 export const QUERIES = ["mezcal bar", "mezcal liquor store"];
 const API = "https://places.googleapis.com/v1";
@@ -79,10 +129,10 @@ export function leadType(types = []) {
   return types.includes("liquor_store") ? "store" : types.includes("restaurant") && !types.includes("bar") ? "restaurant" : "bar";
 }
 
-async function searchText(key, textQuery, pageToken, regionCode = "US") {
+async function searchText(key, textQuery, pageToken, regionCode = "US", mask = SEARCH_MASK) {
   const r = await fetch(`${API}/places:searchText`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": SEARCH_MASK },
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": mask },
     body: JSON.stringify({ textQuery, regionCode, pageSize: 20, ...(pageToken ? { pageToken } : {}) }),
   });
   if (!r.ok) throw new Error(`searchText ${r.status}: ${(await r.text()).slice(0, 200)}`);
@@ -117,6 +167,9 @@ async function checkSite(url, type, table) {
 async function main() {
   const args = parseArgs();
   const maxSearch = Number(args.search ?? 140), maxCheck = Number(args.check ?? 25), dry = Boolean(args["dry-run"]);
+  const maxMatch = Number(args.match ?? 0), maxSite = Number(args["site-checks"] ?? 800);
+  const checkRegion = String(args["check-region"] ?? "US");
+  const SEARCHTEXT_DAILY = 145; // the Google project quota is 150 a day; search and match share it
   const region = String(args.region ?? "US").toUpperCase();
   if (!/^[A-Z]{2}$/.test(region)) throw new Error(`--region must be a two letter country code, got ${region}`);
   const queries = args.queries ? String(args.queries).split("|").map((q) => q.trim()).filter(Boolean) : QUERIES;
@@ -152,37 +205,122 @@ async function main() {
   }
   console.log(`search: ${calls} calls, ${found} place ids`);
 
-  // 2. Check: a few unchecked leads read through their own website.
-  // Every unchecked lead, not only the oldest 2,000, so an empty state reaches the front however late it was searched.
-  const pool = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await db.from("venue_leads").select("place_id, city, region").is("checked_at", null).order("found_at").range(from, from + 999);
-    if (error) throw new Error(error.message);
-    pool.push(...(data ?? []));
-    if (!data || data.length < 1000) break;
-  }
-  const leads = byStateCoverage(pool, counts).slice(0, maxCheck);
-  const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
-  const tally = {};
-  for (const l of leads ?? []) {
-    let outcome = "no_site", domain = null, venueId = null, species = [];
-    const d = await details(key, l.place_id);
-    if (d.businessStatus && d.businessStatus !== "OPERATIONAL") outcome = "closed";
-    else if (d.websiteUri) {
-      domain = websiteDomain(d.websiteUri);
-      if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
-      else {
-        const { data: v } = await db.from("venues").select("id").eq("website_domain", domain).limit(1);
-        if (v?.length) { outcome = "already_listed"; venueId = v[0].id; }
-        else {
-          const r = await checkSite(d.websiteUri, leadType(d.types), table);
-          species = r.species ?? [];
-          outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
+  // 1b. Match: re-run done searches with Text Search Pro, match unchecked leads to Overture (in memory), keep Overture data only.
+  const loadPool = async () => {
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("venue_leads").select("place_id, city, region, query, matched_at, match, website, overture_id, lead_type").is("checked_at", null).order("found_at").range(from, from + 999);
+      if (error) throw new Error(error.message);
+      rows.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+    return rows.filter((l) => inCheckRegion(l, checkRegion));
+  };
+  let pool = await loadPool();
+  const matchBudget = Math.min(maxMatch, SEARCHTEXT_DAILY - calls);
+  if (matchBudget > 0) {
+    const unmatched = byStateCoverage(pool.filter((l) => !l.matched_at && l.query), counts);
+    const queries = [...new Set(unmatched.map((l) => l.query))];
+    const byCity = new Map(); // one Overture read per city
+    for (const q of queries) { const l = unmatched.find((x) => x.query === q); const k = cityKey(l.city, l.region); if (!byCity.has(k)) byCity.set(k, { city: l.city, region: l.region, queries: [] }); byCity.get(k).queries.push(q); }
+    let mcalls = 0;
+    const mt = { matched: 0, no_match: 0, closed: 0, new_leads: 0, cities: 0 };
+    for (const c of byCity.values()) {
+      if (mcalls >= matchBudget) break;
+      const places = new Map();
+      let complete = true;
+      for (const q of c.queries) {
+        let token;
+        do {
+          if (mcalls >= matchBudget) { complete = false; break; }
+          const res = await searchText(key, q, token, region, PRO_MASK);
+          mcalls++;
+          for (const p of res.places ?? []) if (p.location && p.displayName?.text) places.set(p.id, { place_id: p.id, name: p.displayName.text, lat: p.location.latitude, lng: p.location.longitude, status: p.businessStatus, types: p.types ?? [], query: q });
+          token = res.nextPageToken;
+          if (token) await new Promise((r) => setTimeout(r, 2000));
+        } while (token);
+      }
+      if (!places.size) continue;
+      mt.cities++;
+      let overture = [];
+      const near = nearCentre([...places.values()]);
+      try { overture = overtureInBbox(bboxOf(near)); } catch (e) { console.error(`overture ${c.city}: ${String(e.message).slice(0, 200)}`); continue; }
+      const known = new Set(pool.map((l) => l.place_id));
+      const nearIds = new Set(near.map((p) => p.place_id));
+      // Places far from the city centre are not matched (their website, if any, comes from Place Details later).
+      const results = matchToOverture([...places.values()], overture).map((r) => (nearIds.has(r.place_id) ? r : { ...r, overture_id: null, website: null, closed: false }));
+      for (const r of results) {
+        const g = places.get(r.place_id);
+        const row = { matched_at: new Date().toISOString(), overture_id: r.overture_id, website: r.website, match: r.website ? "overture" : "no_match", lead_type: leadType(g.types) };
+        if (g.status && g.status !== "OPERATIONAL") { row.checked_at = row.matched_at; row.outcome = "closed"; mt.closed++; }
+        else if (r.closed) { row.checked_at = row.matched_at; row.outcome = "closed"; mt.closed++; }
+        else mt[r.website ? "matched" : "no_match"]++;
+        if (dry) continue;
+        if (!known.has(r.place_id)) {
+          // A place this search did not return before: keep its ID (allowed indefinitely) as a new lead.
+          const { error } = await db.from("venue_leads").upsert({ place_id: r.place_id, query: g.query, city: c.city, region: c.region }, { onConflict: "place_id", ignoreDuplicates: true });
+          if (error) throw new Error(error.message);
+          mt.new_leads++;
         }
+        // Only leads not yet checked are touched.
+        const { error } = await db.from("venue_leads").update(row).eq("place_id", r.place_id).is("checked_at", null);
+        if (error) throw new Error(error.message);
+      }
+      // Leads these searches no longer return: Overture cannot be asked without a pin, so Place Details takes them.
+      if (complete && !dry) {
+        const gone = unmatched.filter((l) => c.queries.includes(l.query) && !places.has(l.place_id)).map((l) => l.place_id);
+        for (let i = 0; i < gone.length; i += 200) {
+          const { error } = await db.from("venue_leads").update({ matched_at: new Date().toISOString(), match: "no_match" }).in("place_id", gone.slice(i, i + 200)).is("checked_at", null);
+          if (error) throw new Error(error.message);
+        }
+        mt.no_match += gone.length;
       }
     }
-    tally[outcome] = (tally[outcome] ?? 0) + 1;
-    if (!dry) await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome, website_domain: domain, venue_id: venueId, species, lead_type: leadType(d.types) }).eq("place_id", l.place_id);
+    calls += mcalls;
+    console.log(`match: ${mcalls} Pro calls, ${JSON.stringify(mt)}`);
+    if (!dry) pool = await loadPool();
+  }
+
+  // 2. Check: read each lead's own website for its agaves.
+  const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
+  const tally = {};
+  const seen = new Map(); // domain -> result, so a chain or a shared site is read once per run
+  async function checkLead(url, type) {
+    let outcome = "no_site", venueId = null, species = [];
+    const domain = websiteDomain(url);
+    if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
+    else {
+      const { data: v } = await db.from("venues").select("id").eq("website_domain", domain).limit(1);
+      if (v?.length) { outcome = "already_listed"; venueId = v[0].id; }
+      else {
+        const r = seen.get(domain) ?? await checkSite(url, type, table);
+        seen.set(domain, r);
+        species = r.species ?? [];
+        outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
+      }
+    }
+    return { outcome, domain, venueId, species };
+  }
+  const save = async (l, res, type) => {
+    tally[res.outcome] = (tally[res.outcome] ?? 0) + 1;
+    if (!dry) await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome: res.outcome, website_domain: res.domain, venue_id: res.venueId, species: res.species, ...(type ? { lead_type: type } : {}) }).eq("place_id", l.place_id);
+  };
+
+  // 2a. Leads with an Overture website: no Google call at all.
+  const withSite = byStateCoverage(pool.filter((l) => l.match === "overture" && l.website), counts).slice(0, maxSite);
+  for (const l of withSite) {
+    await save(l, await checkLead(l.website, l.lead_type ?? "bar"));
+  }
+
+  // 2b. Place Details (Enterprise, 1,000 free a month) only where Overture had no match; unmatched leads only if none.
+  const noMatch = pool.filter((l) => l.match === "no_match");
+  const leads = byStateCoverage(noMatch.length ? noMatch : pool.filter((l) => !l.matched_at), counts).slice(0, maxCheck);
+  for (const l of leads) {
+    const d = await details(key, l.place_id);
+    let res = { outcome: "no_site", domain: null, venueId: null, species: [] };
+    if (d.businessStatus && d.businessStatus !== "OPERATIONAL") res.outcome = "closed";
+    else if (d.websiteUri) res = await checkLead(d.websiteUri, leadType(d.types));
+    await save(l, res, leadType(d.types));
   }
   console.log("check:", JSON.stringify(tally));
 }
