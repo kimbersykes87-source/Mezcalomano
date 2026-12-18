@@ -330,6 +330,9 @@ async function main() {
     if (dry) return;
     await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome: res.outcome, website_domain: res.domain, venue_id: res.venueId, species: res.species, note: res.note ?? null, ...(type ? { lead_type: type } : {}) }).eq("place_id", l.place_id);
     if (res.outcome === "qualifies") {
+      // One card per website: a chain or a county board's site (several leads) goes to the queue once.
+      const { data: dup } = await db.from("venue_submissions").select("id").eq("kind", "lead").ilike("website", `%${res.domain}%`).limit(1);
+      if (dup?.length) { tally.already_queued = (tally.already_queued ?? 0) + 1; return; }
       const { error } = await db.from("venue_submissions").insert(leadSubmission({ ...l, lead_type: type ?? l.lead_type }, res, url));
       if (error) console.error(`review queue ${res.domain}: ${error.message}`); else tally.to_review = (tally.to_review ?? 0) + 1;
     }
