@@ -240,15 +240,23 @@ async function main() {
     for (const q of queries) { const l = unmatched.find((x) => x.query === q); const k = cityKey(l.city, l.region); if (!byCity.has(k)) byCity.set(k, { city: l.city, region: l.region, queries: [] }); byCity.get(k).queries.push(q); }
     let mcalls = 0;
     const mt = { matched: 0, no_match: 0, closed: 0, new_leads: 0, cities: 0 };
+    let quotaOut = false;
     for (const c of byCity.values()) {
-      if (mcalls >= matchBudget) break;
+      if (mcalls >= matchBudget || quotaOut) break;
       const places = new Map();
       let complete = true;
       for (const q of c.queries) {
+        if (quotaOut) break;
         let token;
         do {
           if (mcalls >= matchBudget) { complete = false; break; }
-          const res = await searchText(key, q, token, region, PRO_MASK);
+          let res;
+          try { res = await searchText(key, q, token, region, PRO_MASK); }
+          catch (e) {
+            // The daily quota is the $0 guard: when it is used up, stop matching and go on to the site checks.
+            if (/ 429/.test(String(e.message))) { console.log("match: daily SearchText quota used up, stopping the match step"); complete = false; quotaOut = true; break; }
+            throw e;
+          }
           mcalls++;
           for (const p of res.places ?? []) if (p.location && p.displayName?.text) places.set(p.id, { place_id: p.id, name: p.displayName.text, lat: p.location.latitude, lng: p.location.longitude, status: p.businessStatus, types: p.types ?? [], query: q });
           token = res.nextPageToken;
