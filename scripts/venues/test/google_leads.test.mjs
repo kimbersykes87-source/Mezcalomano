@@ -83,3 +83,18 @@ test("a search's far-away namesake town is left out of the Overture box", async 
   const pts = [{ place_id: "a", lat: 39.96, lng: -83.0 }, { place_id: "b", lat: 39.98, lng: -82.98 }, { place_id: "c", lat: 39.95, lng: -83.01 }, { place_id: "ga", lat: 32.46, lng: -84.99 }];
   assert.deepEqual(nearCentre(pts).map((p) => p.place_id), ["a", "b", "c"]);
 });
+
+test("a qualifying lead becomes a review-queue row with Overture's name and pin, never Google's", async () => {
+  const { leadSubmission } = await import("../google_leads.mjs");
+  const lead = { place_id: "ChIJx", city: "Portland", region: "ME", lead_type: "store",
+    overture: { id: "ov1", name: "RSVP Discount Beverage", address: "887 Forest Ave", city: "Portland", region: "ME", lat: 43.67, lng: -70.28 } };
+  const row = leadSubmission(lead, { domain: "rsvp.example", species: ["tobala", "papalote"] }, "https://rsvp.example");
+  assert.equal(row.kind, "lead");
+  assert.equal(row.name, "RSVP Discount Beverage");
+  assert.equal(row.lat, 43.67);
+  assert.equal(row.geocode_note, "Overture ov1");
+  assert.deepEqual(row.agaves, ["tobala", "papalote"]);
+  const bare = leadSubmission({ place_id: "ChIJy", city: "Austin", region: "TX", lead_type: "bar" }, { domain: "bar.example", species: ["a", "b"] }, "https://bar.example");
+  assert.equal(bare.name, "bar.example");
+  assert.equal(bare.lat, null);
+});

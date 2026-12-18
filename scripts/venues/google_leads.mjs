@@ -68,8 +68,23 @@ export function matchToOverture(googlePlaces, overturePlaces) {
   return googlePlaces.map((g) => {
     const m = findWebsite({ name: g.name, lat: g.lat, lng: g.lng }, index);
     const o = m ? byId.get(m.place_id) : null;
-    return { place_id: g.place_id, overture_id: m?.place_id ?? null, website: m?.website ?? null, closed: o?.status === "closed" || o?.status === "permanently_closed" };
+    const overture = o ? { id: o.id, name: o.name, address: o.address ?? null, city: o.city ?? null, region: o.region ?? null, zip: o.zip ?? null, lat: o.lat, lng: o.lng } : null;
+    return { place_id: g.place_id, overture_id: m?.place_id ?? null, website: m?.website ?? null, overture, closed: o?.status === "closed" || o?.status === "permanently_closed" };
   });
+}
+
+/** A qualifying lead as a review-queue row (kind "lead"). Name, address and pin come from Overture when matched;
+ *  a lead found through Place Details has only its website, so the reviewer adds the pin (no Google data is kept). */
+export function leadSubmission(lead, res, url) {
+  const o = lead.overture ?? null;
+  const region = String(o?.region ?? lead.region ?? "").toUpperCase().slice(0, 3) || null;
+  return {
+    kind: "lead", review_state: "open", verification_state: "unverified", consent_at: new Date().toISOString(), // no person involved
+    name: o?.name ?? res.domain, address: o?.address ?? null, city: o?.city ?? lead.city ?? null, region,
+    lat: o?.lat ?? null, lng: o?.lng ?? null, website: url ?? null, venue_type: lead.lead_type ?? "bar", agaves: res.species,
+    geocode_note: o ? `Overture ${o.id}` : "no pin: from the website only",
+    message: `Lead check found ${res.species.length} agaves on ${res.domain} (${String(lead.city ?? "")}, ${String(lead.region ?? "")} search). Check the site before approving.`,
+  };
 }
 
 function overtureInBbox(bbox) {
@@ -153,7 +168,7 @@ async function checkSite(url, type, table) {
     if (range.botCheck) return { readable: false, reason: "bot_check", species: [] };
   }
   const home = await politeGet(url);
-  if (!home.ok) return { readable: false, reason: home.reason, species: [] };
+  if (!home.ok) return { readable: false, reason: [home.reason, home.status].filter(Boolean).join(" "), species: [] };
   const pages = [{ html: home.text }];
   for (const link of pickMenuLinks(home.text ?? "", url, 3)) {
     const p = await fetchPage(link);
@@ -209,7 +224,7 @@ async function main() {
   const loadPool = async () => {
     const rows = [];
     for (let from = 0; ; from += 1000) {
-      const { data, error } = await db.from("venue_leads").select("place_id, city, region, query, matched_at, match, website, overture_id, lead_type").is("checked_at", null).order("found_at").range(from, from + 999);
+      const { data, error } = await db.from("venue_leads").select("place_id, city, region, query, matched_at, match, website, overture_id, overture, lead_type").is("checked_at", null).order("found_at").range(from, from + 999);
       if (error) throw new Error(error.message);
       rows.push(...(data ?? []));
       if (!data || data.length < 1000) break;
@@ -248,10 +263,10 @@ async function main() {
       const known = new Set(pool.map((l) => l.place_id));
       const nearIds = new Set(near.map((p) => p.place_id));
       // Places far from the city centre are not matched (their website, if any, comes from Place Details later).
-      const results = matchToOverture([...places.values()], overture).map((r) => (nearIds.has(r.place_id) ? r : { ...r, overture_id: null, website: null, closed: false }));
+      const results = matchToOverture([...places.values()], overture).map((r) => (nearIds.has(r.place_id) ? r : { ...r, overture_id: null, website: null, overture: null, closed: false }));
       for (const r of results) {
         const g = places.get(r.place_id);
-        const row = { matched_at: new Date().toISOString(), overture_id: r.overture_id, website: r.website, match: r.website ? "overture" : "no_match", lead_type: leadType(g.types) };
+        const row = { matched_at: new Date().toISOString(), overture_id: r.overture_id, website: r.website, overture: r.overture, match: r.website ? "overture" : "no_match", lead_type: leadType(g.types) };
         if (g.status && g.status !== "OPERATIONAL") { row.checked_at = row.matched_at; row.outcome = "closed"; mt.closed++; }
         else if (r.closed) { row.checked_at = row.matched_at; row.outcome = "closed"; mt.closed++; }
         else mt[r.website ? "matched" : "no_match"]++;
@@ -286,7 +301,7 @@ async function main() {
   const tally = {};
   const seen = new Map(); // domain -> result, so a chain or a shared site is read once per run
   async function checkLead(url, type) {
-    let outcome = "no_site", venueId = null, species = [];
+    let outcome = "no_site", venueId = null, species = [], note = null;
     const domain = websiteDomain(url);
     if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
     else {
@@ -297,19 +312,25 @@ async function main() {
         seen.set(domain, r);
         species = r.species ?? [];
         outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
+        if (!r.readable) note = r.reason ?? null;
       }
     }
-    return { outcome, domain, venueId, species };
+    return { outcome, domain, venueId, species, note };
   }
-  const save = async (l, res, type) => {
+  const save = async (l, res, type, url) => {
     tally[res.outcome] = (tally[res.outcome] ?? 0) + 1;
-    if (!dry) await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome: res.outcome, website_domain: res.domain, venue_id: res.venueId, species: res.species, ...(type ? { lead_type: type } : {}) }).eq("place_id", l.place_id);
+    if (dry) return;
+    await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome: res.outcome, website_domain: res.domain, venue_id: res.venueId, species: res.species, note: res.note ?? null, ...(type ? { lead_type: type } : {}) }).eq("place_id", l.place_id);
+    if (res.outcome === "qualifies") {
+      const { error } = await db.from("venue_submissions").insert(leadSubmission({ ...l, lead_type: type ?? l.lead_type }, res, url));
+      if (error) console.error(`review queue ${res.domain}: ${error.message}`); else tally.to_review = (tally.to_review ?? 0) + 1;
+    }
   };
 
   // 2a. Leads with an Overture website: no Google call at all.
   const withSite = byStateCoverage(pool.filter((l) => l.match === "overture" && l.website), counts).slice(0, maxSite);
   for (const l of withSite) {
-    await save(l, await checkLead(l.website, l.lead_type ?? "bar"));
+    await save(l, await checkLead(l.website, l.lead_type ?? "bar"), undefined, l.website);
   }
 
   // 2b. Place Details (Enterprise, 1,000 free a month) only where Overture had no match; unmatched leads only if none.
@@ -320,7 +341,7 @@ async function main() {
     let res = { outcome: "no_site", domain: null, venueId: null, species: [] };
     if (d.businessStatus && d.businessStatus !== "OPERATIONAL") res.outcome = "closed";
     else if (d.websiteUri) res = await checkLead(d.websiteUri, leadType(d.types));
-    await save(l, res, leadType(d.types));
+    await save(l, res, leadType(d.types), d.websiteUri);
   }
   console.log("check:", JSON.stringify(tally));
 }

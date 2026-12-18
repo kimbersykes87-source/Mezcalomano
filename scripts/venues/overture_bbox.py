@@ -5,7 +5,7 @@ the Overture id is stored on the lead for attribution.
 
 Usage: python3 -I scripts/venues/overture_bbox.py WEST SOUTH EAST NORTH [--release 2026-12-16.0]
 Without --release the newest release on the public S3 bucket is used. Needs: pip install duckdb.
-Output: [{"id", "name", "website", "lat", "lng", "status"}, ...]
+Output: {"release", "places": [{"id", "name", "website", "address", "city", "region", "zip", "lat", "lng", "status"}, ...]}
 """
 import json, re, sys, urllib.request
 import duckdb
@@ -27,9 +27,11 @@ if not release:
 con = duckdb.connect()
 con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; SET enable_progress_bar=false;")
 rows = con.execute(f"""
-  SELECT id, names.primary AS name, websites[1] AS website, (bbox.ymin + bbox.ymax) / 2 AS lat, (bbox.xmin + bbox.xmax) / 2 AS lng, operating_status AS status
+  SELECT id, names.primary AS name, websites[1] AS website, addresses[1].freeform AS address, addresses[1].locality AS city,
+         addresses[1].region AS region, addresses[1].postcode AS zip, (bbox.ymin + bbox.ymax) / 2 AS lat, (bbox.xmin + bbox.xmax) / 2 AS lng, operating_status AS status
   FROM read_parquet('s3://overturemaps-us-west-2/release/{release}/theme=places/type=place/*', hive_partitioning=1)
   WHERE bbox.xmin BETWEEN ? AND ? AND bbox.ymin BETWEEN ? AND ? AND websites IS NOT NULL AND len(websites) > 0
 """, [west, east, south, north]).fetchall()
-out = [{"id": r[0], "name": r[1], "website": r[2], "lat": r[3], "lng": r[4], "status": r[5]} for r in rows if r[1] and r[2]]
+out = [{"id": r[0], "name": r[1], "website": r[2], "address": r[3], "city": r[4], "region": (r[5] or "").replace("US-", "") or None,
+        "zip": r[6], "lat": r[7], "lng": r[8], "status": r[9]} for r in rows if r[1] and r[2]]
 json.dump({"release": release, "places": out}, sys.stdout)
