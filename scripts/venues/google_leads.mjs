@@ -316,7 +316,12 @@ async function main() {
       const { data: v } = await db.from("venues").select("id").eq("website_domain", domain).limit(1);
       if (v?.length) { outcome = "already_listed"; venueId = v[0].id; }
       else {
-        const r = seen.get(domain) ?? await checkSite(url, type, table);
+        // One broken site (a bad link, a PDF the reader chokes on) must not stop the whole run.
+        let r = seen.get(domain);
+        if (!r) {
+          try { r = await checkSite(url, type, table); }
+          catch (e) { console.error(`site ${domain}: ${String(e?.message ?? e).slice(0, 200)}`); r = { readable: false, reason: `error: ${String(e?.message ?? e).slice(0, 120)}`, species: [] }; }
+        }
         seen.set(domain, r);
         species = r.species ?? [];
         outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";

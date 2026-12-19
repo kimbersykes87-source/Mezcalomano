@@ -3,6 +3,8 @@
 // Stored in a non public column with its source and page; never added to the public map or geojson.
 // Outreach rules: B2B only, sent from hola@mezcalomano.com with a real opt out, honour removals at once.
 
+import { safeDecode } from "./text.mjs";
+
 const ROLE_PREFERENCE = ["hola", "info", "hello", "contact", "orders", "sales", "store", "shop", "bar", "events", "manager", "owner", "mezcal"];
 const BAD_LOCAL = /^(noreply|no-reply|donotreply|do-not-reply|webmaster|postmaster|abuse|privacy|unsubscribe|support@shopify)/i;
 const BAD_DOMAIN = /(^|\.)(example\.com|sentry\.io|wixpress\.com|sentry-next\.wixpress\.com|shopify\.com|squarespace\.com|godaddy\.com|wordpress\.com|yourdomain\.com|domain\.com|email\.com|test\.com)$/i;
@@ -20,7 +22,7 @@ export function deobfuscate(text) {
 export function extractEmails(html) {
   const text = deobfuscate(html);
   const found = new Set();
-  for (const m of text.matchAll(/mailto:([^"'?\s>]+)/gi)) found.add(decodeURIComponent(m[1]).toLowerCase());
+  for (const m of text.matchAll(/mailto:([^"'?\s>]+)/gi)) found.add(safeDecode(m[1]).toLowerCase());
   for (const m of text.matchAll(EMAIL_RE)) found.add(m[0].toLowerCase());
   return [...found].filter((e) => {
     const [local, domain] = e.split("@");

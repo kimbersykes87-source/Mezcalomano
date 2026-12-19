@@ -3,6 +3,7 @@
 // the slug words. Cheap (1 to 6 requests per site) and needs no platform detection.
 
 import { analyzeMenu } from "./extract.mjs";
+import { safeDecode } from "./text.mjs";
 
 const MAX_CHILD_SITEMAPS = 6;
 const MAX_URLS = 20000;
@@ -18,7 +19,7 @@ export function parseSitemap(xml) {
 export function slugTitle(url) {
   try {
     const seg = new URL(url).pathname.split("/").filter(Boolean).pop() ?? "";
-    return decodeURIComponent(seg).replace(/\.(html?|php)$/i, "").replace(/[-_+]+/g, " ").trim();
+    return safeDecode(seg).replace(/\.(html?|php)$/i, "").replace(/[-_+]+/g, " ").trim();
   } catch { return ""; }
 }
 
