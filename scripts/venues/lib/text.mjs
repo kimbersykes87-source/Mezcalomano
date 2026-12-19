@@ -1,5 +1,11 @@
 // Text helpers shared by the venues pipeline. No network, no dependencies.
 
+/** decodeURIComponent that never throws: a stray "%" or a bad byte in a web address returns the input as it was. */
+export function safeDecode(input) {
+  const s = String(input ?? "");
+  try { return decodeURIComponent(s); } catch { return s; }
+}
+
 /** Lowercase, strip accents (NFD marks), keep letters, digits and spaces. */
 export function foldAccents(input) {
   return String(input ?? "")

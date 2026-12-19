@@ -24,3 +24,15 @@ test("finds a contact page link and falls back to Overture", async () => {
   assert.equal(o.email, "owner@b.com");
   assert.equal(o.source, "overture");
 });
+
+test("a malformed web address never throws (Venues Google leads run 19 Dec 2026 died on 'URI malformed')", async () => {
+  const { safeDecode } = await import("../lib/text.mjs");
+  assert.equal(safeDecode("caf%C3%A9"), "café");
+  assert.equal(safeDecode("100%-agave"), "100%-agave");
+  assert.equal(safeDecode("%E9"), "%E9");
+  assert.doesNotThrow(() => extractEmails('<a href="mailto:info%ZZ@bar.com">x</a>'));
+  const { menuLinks } = await import("../lib/menu_reader.mjs");
+  assert.doesNotThrow(() => menuLinks('<a href="/menus/100%-agave-menu">Menu</a><a href="/drinks%E9">Drinks</a>', "https://bar.com/"));
+  const { rangeLinks } = await import("../lib/shop_range.mjs");
+  assert.doesNotThrow(() => rangeLinks('<a href="/mezcal/100%-agave">Mezcal</a>', "https://shop.com/"));
+});
