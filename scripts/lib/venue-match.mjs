@@ -167,7 +167,9 @@ async function sitemapProducts(host, { fetchImpl, UA }) {
     for (const k of kids) { const r = await get(fetchImpl, k, UA, "application/xml"); if (r.status === 200) urls.push(...locs(r.text)); }
   }
   const prods = urls.filter((u) => /mezcal|mescal|agave|maguey|destilado|ancestral/i.test(u)).map((u) => {
-    const seg = decodeURIComponent(new URL(u).pathname.split("/").filter(Boolean).pop() || "").replace(/\.(html?|php)$/i, "");
+    let seg = new URL(u).pathname.split("/").filter(Boolean).pop() || "";
+    try { seg = decodeURIComponent(seg); } catch { /* keep the raw segment */ }
+    seg = seg.replace(/\.(html?|php)$/i, "");
     return { title: seg.replace(/[-_+]+/g, " "), url: u, available: null, price: 0, type: "" };
   });
   return prods.length ? { platform: "sitemap", products: prods } : null;

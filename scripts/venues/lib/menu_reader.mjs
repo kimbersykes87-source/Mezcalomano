@@ -5,7 +5,7 @@
 
 import { politeGet } from "./http.mjs";
 import { pdfToText, ocrImage } from "./menu_fetch.mjs";
-import { htmlToText } from "./text.mjs";
+import { htmlToText, safeDecode } from "./text.mjs";
 
 export const MAX_MENU_PAGES = 8;
 const HINT = /(menu|menus|carta|drink|drinks|bebidas|bar[-_]?menu|\bbar\b|cocktail|spirits|agave|mezcal|tequila|beverage|happy[-_ ]?hour|wine[-_ ]?list|libations|liquor)/i;
@@ -69,7 +69,7 @@ export function menuLinks(html, baseUrl, limit = 10) {
     const sameSite = href.host.replace(/^www\./, "") === base.host.replace(/^www\./, "");
     const platform = PLATFORMS.some((p) => p.re.test(href.host));
     if (!sameSite && !file && !platform) continue;
-    if (!HINT.test(decodeURIComponent(href.pathname)) && !HINT.test(label)) continue;
+    if (!HINT.test(safeDecode(href.pathname)) && !HINT.test(label)) continue;
     if (/(instagram|facebook|reservations?|careers|jobs|gift|privacy|login|cart)/i.test(href.pathname)) continue;
     const key = href.toString();
     if (seen.has(key)) continue;

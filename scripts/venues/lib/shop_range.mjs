@@ -15,7 +15,7 @@
 import { analyzeCatalog, fetchCatalog, getWithBackoff, normalizeProducts } from "./catalog.mjs";
 import { karwinskiiForms } from "./decide.mjs";
 import { ESPADIN_SLUG } from "./aliases.mjs";
-import { htmlToText } from "./text.mjs";
+import { htmlToText, safeDecode } from "./text.mjs";
 
 export const MAX_LISTING_PAGES = 15;
 export const MAX_LISTINGS = 3;
@@ -37,7 +37,7 @@ export function rangeLinks(html, baseUrl, limit = MAX_LISTINGS) {
     try { href = new URL(m[1].replace(/&amp;/g, "&"), base); } catch { continue; }
     if (href.hostname.replace(/^www\./, "") !== base.hostname.replace(/^www\./, "") || !/^https?:$/.test(href.protocol)) continue;
     const label = clean(m[2]);
-    if (!RANGE_WORD.test(decodeURIComponent(href.pathname)) && !RANGE_WORD.test(label)) continue;
+    if (!RANGE_WORD.test(safeDecode(href.pathname)) && !RANGE_WORD.test(label)) continue;
     if (NOT_A_LISTING.test(href.pathname)) continue;
     // Country copies of the same listing (/uk/..., /au/...) add nothing.
     if (/^\/[a-z]{2}\//.test(href.pathname) && !/^\/(p|c)\//.test(href.pathname)) continue;
