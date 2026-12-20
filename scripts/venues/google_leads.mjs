@@ -189,7 +189,8 @@ async function main() {
   if (!/^[A-Z]{2}$/.test(region)) throw new Error(`--region must be a two letter country code, got ${region}`);
   const queries = args.queries ? String(args.queries).split("|").map((q) => q.trim()).filter(Boolean) : QUERIES;
   const key = process.env.GOOGLE_PLACES_KEY;
-  if (!key) throw new Error("GOOGLE_PLACES_KEY is not set");
+  const recheck = Boolean(args["recheck-unreadable"]);
+  if (!key && !recheck) throw new Error("GOOGLE_PLACES_KEY is not set");
   const db = getClient();
 
   // 1. Search: next cities not searched in the last 90 days.
@@ -342,6 +343,28 @@ async function main() {
       if (error) console.error(`review queue ${res.domain}: ${error.message}`); else tally.to_review = (tally.to_review ?? 0) + 1;
     }
   };
+
+  // --recheck-unreadable[=N]: re-read leads whose site blocked us or failed to connect (not robots, noindex or bot
+  // checks, which are respected). Meant for a home connection (Kimber's PC), where many 403s from GitHub's servers open.
+  if (recheck) {
+    const limit = Number(args["recheck-unreadable"]) > 1 ? Number(args["recheck-unreadable"]) : 500;
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("venue_leads").select("place_id, city, region, website, website_domain, lead_type, overture")
+        .eq("outcome", "unreadable").or("note.like.blocked*,note.like.parse_error*,note.like.timeout*").range(from, from + 999);
+      if (error) throw new Error(error.message);
+      rows.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+    const todo = rows.filter((l) => inCheckRegion(l, checkRegion) && (l.website || l.website_domain)).slice(0, limit);
+    console.log(`recheck: ${todo.length} of ${rows.length} unreadable leads`);
+    for (const l of todo) {
+      const url = l.website || `https://${l.website_domain}/`;
+      await save(l, await checkLead(url, l.lead_type ?? "bar"), undefined, url);
+    }
+    console.log("recheck:", JSON.stringify(tally));
+    return;
+  }
 
   // 2a. Leads with an Overture website: no Google call at all.
   const withSite = byStateCoverage(pool.filter((l) => l.match === "overture" && l.website), counts).slice(0, maxSite);
