@@ -17,7 +17,7 @@ export const CONTENT_DATES = {
   /** /types-of-agave page copy and layout. Its lists follow speciesData, so the sitemap uses the later of the two. */
   typesOfAgave: "2026-12-15",
   /** Last change to the species CSV that seeds Supabase. */
-  speciesData: "2026-12-20",
+  speciesData: "2026-12-21",
 } as const;
 
 /** Midday UTC so the date never shifts across time zones. */
