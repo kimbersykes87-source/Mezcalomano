@@ -3,11 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ScheduleCalendar from "./ScheduleCalendar";
 import MediaLightbox from "./MediaLightbox";
+import MediaStill from "./MediaStill";
 import { isReviewer, reviewerName, REVIEWERS, type Reviewer } from "@/lib/social-review/shared";
 import {
   editable,
   etTime,
   FORMAT_NAME,
+  isVideo,
   isoToUkInput,
   PLATFORM_NAME,
   stage,
@@ -23,8 +25,6 @@ type Filter = "all" | "mine" | "failed" | Platform;
 function setReviewerCookie(who: Reviewer) {
   document.cookie = `mm_reviewer=${who}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=strict; secure`;
 }
-
-const isVideo = (u: string) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
 
 const dayHeading = (day: string) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -275,12 +275,10 @@ function PostCard({
         <div className="sch-media">
           {p.media.map((u, i) => (
             <div key={i} className="sch-thumb">
-              {isVideo(u) ? (
-                <video src={`${u}#t=0.5`} preload="metadata" muted controls playsInline poster={p.cover_url ?? undefined} />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={u} alt="" loading="lazy" onClick={() => setZoom(i)} />
-              )}
+              <button type="button" className="sch-still" onClick={() => setZoom(i)} aria-label={isVideo(u) ? "Play video" : "View image"}>
+                <MediaStill src={u} />
+                {isVideo(u) ? <span className="sch-play" aria-hidden>▶</span> : null}
+              </button>
               <button type="button" className="sch-zoom" onClick={() => setZoom(i)} aria-label="View full screen" title="View full screen">
                 ⤢
               </button>
