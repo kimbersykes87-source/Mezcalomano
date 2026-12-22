@@ -2,6 +2,16 @@
 
 All notable changes to the Mezcalómano marketing site project.
 
+## [2026-12-21] /schedule: stills instead of videos, media on R2
+
+### Changed
+- /schedule shows a small still for each file and loads a video only when it is opened. Before, every visit fetched
+  dozens of full videos, which put the Supabase organization over its free cached egress quota.
+
+### Added
+- `scripts/social-schedule/media-to-r2.mjs`: moves scheduled posts' media from Supabase Storage to
+  media.mezcalomano.com, makes the stills and repoints the rows. `--clean` lists or deletes unused Supabase files.
+
 ## [2026-12-14] Admin Social: Pinterest
 
 ### Added

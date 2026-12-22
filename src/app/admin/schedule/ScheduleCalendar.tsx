@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import MediaStill from "./MediaStill";
 import { ukDay, type Platform, type Post } from "@/lib/social-schedule/shared";
 
 /** One calendar item: the posts of the same title at the same time (a TikTok and its Reel share a card). */
@@ -14,7 +15,6 @@ type Item = {
 type Tone = "ready" | "kimber" | "siona" | "done" | "bad";
 
 const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const isVideo = (u: string) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
 
 /** Campaign colours, keyed by the campaign name without its number. */
 const COLOURS: Record<string, string> = {
@@ -141,7 +141,7 @@ function Logo({ platform }: { platform: Platform }) {
 
 function Thumb({ it, size }: { it: Item; size: "card" | "mini" | "big" }) {
   const withMedia = it.posts.find((p) => p.cover_url || p.media.length);
-  const src = withMedia ? withMedia.cover_url || withMedia.media[0] : null;
+  const src = withMedia ? withMedia.media[0] || withMedia.cover_url : null;
   const platforms = [...new Set(it.posts.map((p) => p.platform))];
   const carousel = it.posts.some((p) => p.format === "carousel");
   const tone = toneOf(it);
@@ -151,12 +151,7 @@ function Thumb({ it, size }: { it: Item; size: "card" | "mini" | "big" }) {
       style={{ ["--cc" as string]: colour(it.campaign) }}
     >
       {src ? (
-        isVideo(src) ? (
-          <video src={`${src}#t=1`} preload="metadata" muted playsInline />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" loading="lazy" />
-        )
+        <MediaStill src={src} />
       ) : (
         <span className="schc-none">No file yet</span>
       )}

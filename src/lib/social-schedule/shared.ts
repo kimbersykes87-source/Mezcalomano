@@ -54,6 +54,14 @@ export function stage(p: Post): { label: string; tone: "ok" | "bad" | "wait" | "
   return { label: p.route === "api" ? "Confirmed, posts automatically" : "Confirmed, Claude schedules it", tone: "ok" };
 }
 
+export const isVideo = (u: string) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
+
+/**
+ * The small still that sits beside a media file ("x.mp4" has "x_thumb.jpg"), made by scripts/social-schedule/media-to-r2.mjs.
+ * Only for our own pages. It is never sent to a platform: that is cover_url.
+ */
+export const thumbUrl = (u: string) => u.replace(/\.[a-z0-9]+(\?.*)?$/i, "_thumb.jpg");
+
 export const editable = (p: Post) => p.status === "waiting" || p.status === "failed";
 
 /** "Mon 21 Dec, 00:00 UK" and "7:00 PM ET" for a timestamp. */

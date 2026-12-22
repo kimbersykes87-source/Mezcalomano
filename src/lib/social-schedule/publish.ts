@@ -4,7 +4,7 @@ import { pinterestCall, pinterestLiveToken } from "@/lib/metrics/pinterest";
 import { serviceClient } from "@/lib/metrics/store";
 import { bizGet, bizLiveToken, bizPostAuth } from "@/lib/metrics/tiktok-business";
 import { logAction } from "./server";
-import { PLATFORM_NAME, ukTime, type Post } from "./shared";
+import { isVideo, PLATFORM_NAME, ukTime, type Post } from "./shared";
 
 /**
  * The publisher. /api/cron/publish runs this every 5 minutes (Supabase pg_cron).
@@ -51,7 +51,6 @@ async function graphGetTok<T>(path: string, token: string, fields: string): Prom
   return json;
 }
 
-const isVideo = (u: string) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
 
 type IgState = { children?: string[]; id?: string };
 

@@ -281,4 +281,35 @@ export async function bizPostAuth<T>(path: string, token: string, body: Record<s
   return json.data;
 }
 
+/** Where scheduled videos are served from. TikTok only fetches a video from an address the app has proved it owns. */
+const MEDIA_PREFIX = "https://media.mezcalomano.com/social/";
+
+export type UrlProperty = { property_type?: number; url?: string; property_status?: number; signature?: string; file_name?: string };
+
+/**
+ * Ownership of MEDIA_PREFIX at TikTok. "add" returns a signature and file name: publish that file (its only content the
+ * signature) straight under the prefix, then "verify". property_status 1 = verified, 2 = failed, try again.
+ */
+export async function bizUrlProperty(step: "list" | "add" | "verify"): Promise<UrlProperty[]> {
+  const { id, secret } = appKeys();
+  if (step === "list") {
+    const url = new URL(`${API}/business/property/list/`);
+    url.searchParams.set("app_id", id);
+    url.searchParams.set("secret", secret);
+    const res = await fetch(url, { cache: "no-store" });
+    const json = (await res.json().catch(() => ({}))) as Envelope<{ url_property_info_list?: UrlProperty[] }>;
+    if (json.code !== 0) throw new Error(`TikTok Business property list: ${json.message || `HTTP ${res.status}`} (code ${json.code ?? "?"})`);
+    return json.data?.url_property_info_list ?? [];
+  }
+  const res = await fetch(`${API}/business/property/${step}/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ app_id: id, secret, url_property_meta: { property_type: 2, url: MEDIA_PREFIX } }),
+    cache: "no-store",
+  });
+  const json = (await res.json().catch(() => ({}))) as Envelope<{ url_property_info?: UrlProperty }>;
+  if (json.code !== 0) throw new Error(`TikTok Business property ${step}: ${json.message || `HTTP ${res.status}`} (code ${json.code ?? "?"})`);
+  return json.data?.url_property_info ? [json.data.url_property_info] : [];
+}
+
 export { bizGet };

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { isVideo } from "@/lib/social-schedule/shared";
 
-const isVideo = (u: string) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(u);
 
 type Props = { items: string[]; start: number; title?: string; onClose: () => void };
 
