@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { SubmissionItem } from "@/lib/venues-admin";
+import { isWebAddressName } from "@/lib/venue-name";
 
 /**
  * Community adds (DECISIONS 2026-12-08): places sent by drinkers (/find/add) and by venues (/find/list-your-place).
@@ -30,11 +31,14 @@ function Card({ item }: { item: SubmissionItem }) {
   const [mode, setMode] = useState<"none" | "reject" | "fix">("none");
   const [reason, setReason] = useState("");
   const [pin, setPin] = useState(item.lat != null && item.lng != null ? `${item.lat}, ${item.lng}` : "");
+  const badName = isWebAddressName(item.name);
+  const [name, setName] = useState(badName ? "" : item.name);
+  const [address, setAddress] = useState(item.address ?? "");
   const [city, setCity] = useState(item.city ?? "");
   const [state, setState] = useState(item.state ?? "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const needsFix = !item.updates && (item.lat == null || !item.city || !item.state);
+  const needsFix = !item.updates && (item.lat == null || !item.city || !item.state || badName || (item.kind === "lead" && !item.address));
 
   const act = async (body: object, ok: Done) => {
     setBusy(true);
@@ -46,14 +50,17 @@ function Card({ item }: { item: SubmissionItem }) {
       setDone(r.slug ? { ...ok, note: r.slug } : ok);
     } else {
       setErr(r.error ?? "Failed");
-      if (/pin|city/.test(r.error ?? "")) setMode("fix");
+      if (/pin|city|name|address/.test(r.error ?? "")) setMode("fix");
     }
   };
   const approve = (extra: object = {}) => act({ action: "approve", ...extra }, { state: "approved" });
   const approveFixed = () => {
     const m = pin.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
     if (!m) return setErr("Paste the latitude and longitude, like 40.7128, -74.0060");
-    approve({ lat: Number(m[1]), lng: Number(m[2]), city: city.trim(), state: state.trim() });
+    if (!name.trim() || isWebAddressName(name)) return setErr("Type the place's real name, not its web address.");
+    if (item.kind === "lead" && !address.trim()) return setErr("Add the street address.");
+    if (!city.trim() || !/^[A-Z]{2}$/.test(state.trim())) return setErr("Add the city and the two letter state.");
+    approve({ lat: Number(m[1]), lng: Number(m[2]), name: name.trim(), address: address.trim(), city: city.trim(), state: state.trim() });
   };
   const finished = done && done.state !== "error";
   const osm = item.lat != null && item.lng != null ? `https://www.openstreetmap.org/?mlat=${item.lat}&mlon=${item.lng}#map=18/${item.lat}/${item.lng}` : null;
@@ -113,10 +120,10 @@ function Card({ item }: { item: SubmissionItem }) {
       {!finished && (
         <div className="vr-actions">
           <button className="adm-btn adm-btn-primary" disabled={busy} onClick={() => (needsFix ? setMode("fix") : approve())}>
-            {needsFix ? "Approve (add the pin first)" : "Approve"}
+            {needsFix ? "Approve (add details first)" : "Approve"}
           </button>
           <button className="adm-btn" disabled={busy} onClick={() => setMode(mode === "reject" ? "none" : "reject")}>Reject</button>
-          {!item.updates && <button className="adm-btn" disabled={busy} onClick={() => setMode(mode === "fix" ? "none" : "fix")}>Fix pin or city</button>}
+          {!item.updates && <button className="adm-btn" disabled={busy} onClick={() => setMode(mode === "fix" ? "none" : "fix")}>Fix details</button>}
         </div>
       )}
 
@@ -135,6 +142,8 @@ function Card({ item }: { item: SubmissionItem }) {
       {mode === "fix" && !finished && (
         <form className="vr-form" onSubmit={(e) => { e.preventDefault(); approveFixed(); }}>
           <label>Latitude, longitude (right click the spot on a map and copy)<input value={pin} onChange={(e) => setPin(e.target.value)} inputMode="decimal" /></label>
+          <label>Name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={200} /></label>
+          <label>Street address<input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={300} /></label>
           <label>City<input value={city} onChange={(e) => setCity(e.target.value)} /></label>
           <label>State (two letters)<input value={state} onChange={(e) => setState(e.target.value.toUpperCase().slice(0, 2))} /></label>
           <button className="adm-btn adm-btn-primary" disabled={busy}>Save and approve</button>

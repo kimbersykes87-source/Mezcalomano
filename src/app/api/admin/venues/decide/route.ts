@@ -7,7 +7,7 @@ import { authorise, decide, decideSubmission, venuesDb, type DecideItem, type Su
  * Body: { items: [{ decision_id, action: "approve" | "reject" | "edit_pin", reason?, lat?, lng? }] } (at most 500),
  * or one item on its own. The sheet's "Publish approved" and "Remove rejected" menu items send their rows here.
  *
- * Community adds send { submission_id, action: "approve" | "reject", reason?, lat?, lng?, city?, state?, merge_into? } instead.
+ * Community adds send { submission_id, action: "approve" | "reject", reason?, lat?, lng?, name?, address?, city?, state?, merge_into? } instead.
  * Approve puts the place live, reject hides it (never deleted). applied: true when the place's status changed.
  * Any change refreshes the public site's cached venue list.
  * Auth: admin login, or Bearer VENUES_SHEET_TOKEN.
