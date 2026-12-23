@@ -35,6 +35,8 @@ import { politeGet, pickMenuLinks } from "./lib/http.mjs";
 import { fetchShopRange, summarizeRange } from "./lib/shop_range.mjs";
 import { analyzeMenu } from "./lib/extract.mjs";
 import { fetchPage } from "./lib/menu_fetch.mjs";
+import { contactLinks } from "./lib/contact.mjs";
+import { siteDetails } from "./lib/site_details.mjs";
 import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
 import { getClient, parseArgs } from "./lib/stage.mjs";
 import { indexPlaces, findWebsite, haversineM } from "./lib/website_finder.mjs";
@@ -74,15 +76,17 @@ export function matchToOverture(googlePlaces, overturePlaces) {
 }
 
 /** A qualifying lead as a review-queue row (kind "lead"). Name, address and pin come from Overture when matched;
- *  a lead found through Place Details has only its website, so the reviewer adds the pin (no Google data is kept). */
-export function leadSubmission(lead, res, url) {
-  const o = lead.overture ?? null;
-  const region = String(o?.region ?? lead.region ?? "").toUpperCase().slice(0, 3) || null;
+ *  a lead found through Place Details has only its website, so the name and address are what the site itself says
+ *  (site, from siteDetails) and the reviewer adds the pin (no Google data is kept). The search city is never used as
+ *  the place's city: a Columbus OH search found a shop in Bellevue KY (2026-12-23). */
+export function leadSubmission(lead, res, url, site = null) {
+  const o = lead.overture ?? site;
+  const region = String(o?.region ?? "").toUpperCase().slice(0, 3) || null;
   return {
     kind: "lead", review_state: "open", verification_state: "unverified", consent_at: new Date().toISOString(), // no person involved
-    name: o?.name ?? res.domain, address: o?.address ?? null, city: o?.city ?? lead.city ?? null, region,
+    name: o?.name ?? res.domain, address: o?.address ?? null, city: o?.city ?? null, region,
     lat: o?.lat ?? null, lng: o?.lng ?? null, website: url ?? null, venue_type: lead.lead_type ?? "bar", agaves: res.species,
-    geocode_note: o ? `Overture ${o.id}` : "no pin: from the website only",
+    geocode_note: lead.overture ? `Overture ${lead.overture.id}` : "no pin: from the website only",
     message: `Lead check found ${res.species.length} agaves on ${res.domain} (${String(lead.city ?? "")}, ${String(lead.region ?? "")} search). Check the site before approving.`,
   };
 }
@@ -177,6 +181,25 @@ async function checkSite(url, type, table) {
   const species = new Set();
   for (const p of pages) for (const s of analyzeMenu({ html: p.html, text: p.text, format: p.format === "pdf" ? "pdf" : "html" }, table).distinctNonEspadin) species.add(s);
   return { readable: true, species: [...species], qualifies: species.size >= 2 };
+}
+
+/** Name and address from the site's home page, and its contact page when the home page has no address. */
+async function readSiteDetails(url) {
+  try {
+    const home = await politeGet(url);
+    if (!home.ok) return null;
+    const pages = [home.text ?? ""];
+    if (!siteDetails(pages).address) {
+      for (const link of contactLinks(pages[0], url, 1)) {
+        const p = await politeGet(link);
+        if (p.ok) pages.push(p.text ?? "");
+      }
+    }
+    return siteDetails(pages);
+  } catch (e) {
+    console.error(`site details ${url}: ${String(e?.message ?? e).slice(0, 200)}`);
+    return null; // the reviewer types them on the card
+  }
 }
 
 async function main() {
@@ -338,7 +361,8 @@ async function main() {
       // One card per website: a chain or a county board's site (several leads) goes to the queue once.
       const { data: dup } = await db.from("venue_submissions").select("id").eq("kind", "lead").ilike("website", `%${res.domain}%`).limit(1);
       if (dup?.length) { tally.already_queued = (tally.already_queued ?? 0) + 1; return; }
-      const { error } = await db.from("venue_submissions").insert(leadSubmission({ ...l, lead_type: type ?? l.lead_type }, res, url));
+      const site = l.overture ? null : await readSiteDetails(url);
+      const { error } = await db.from("venue_submissions").insert(leadSubmission({ ...l, lead_type: type ?? l.lead_type }, res, url, site));
       if (error) console.error(`review queue ${res.domain}: ${error.message}`); else tally.to_review = (tally.to_review ?? 0) + 1;
     }
   };

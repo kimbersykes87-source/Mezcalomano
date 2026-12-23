@@ -97,4 +97,15 @@ test("a qualifying lead becomes a review-queue row with Overture's name and pin,
   const bare = leadSubmission({ place_id: "ChIJy", city: "Austin", region: "TX", lead_type: "bar" }, { domain: "bar.example", species: ["a", "b"] }, "https://bar.example");
   assert.equal(bare.name, "bar.example");
   assert.equal(bare.lat, null);
+  assert.equal(bare.city, null); // the search city is not the place's city
+  assert.equal(bare.region, null);
+  assert.match(bare.message, /Austin, TX search/);
+});
+
+test("a lead with no Overture match takes its name and address from its own site", async () => {
+  const { leadSubmission } = await import("../google_leads.mjs");
+  const site = { name: "The Party Source", address: "95 Riviera Dr", city: "Bellevue", region: "KY" };
+  const row = leadSubmission({ place_id: "ChIJz", city: "Columbus", region: "OH", lead_type: "store" }, { domain: "thepartysource.com", species: ["a", "b"] }, "http://thepartysource.com/", site);
+  assert.deepEqual([row.name, row.address, row.city, row.region, row.lat], ["The Party Source", "95 Riviera Dr", "Bellevue", "KY", null]);
+  assert.equal(row.geocode_note, "no pin: from the website only");
 });

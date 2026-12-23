@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { isLoggedIn } from "@/lib/admin/auth";
+import { isWebAddressName } from "@/lib/venue-name";
 
 /**
  * Venues automation (handoff 4 Dec 2026): data for the review page and the two Drive sheets, and the
@@ -418,6 +419,8 @@ export type SubmissionDecision = {
   /** Optional corrections from the review card. */
   lat?: number;
   lng?: number;
+  name?: string;
+  address?: string;
   city?: string;
   state?: string;
   /** Approve into this listed place instead of making a new one (a likely duplicate). */
@@ -479,12 +482,16 @@ export async function decideSubmission(db: SupabaseClient, item: SubmissionDecis
     const region = (item.state ?? sub.region ?? "").toString().trim().toUpperCase().slice(0, 2) || null;
     const city = (item.city ?? sub.city ?? "").toString().trim() || null;
     if (!region || !city) return { ok: false, error: "add the city and state, then approve" };
-    slug = await freeSlug(db, [slugPart(sub.name), slugPart(city), region.toLowerCase()].filter(Boolean).join("-"));
+    const name = String(item.name ?? sub.name ?? "").trim().slice(0, 200);
+    const address = String(item.address ?? sub.address ?? "").trim().slice(0, 300) || null;
+    if (!name || isWebAddressName(name)) return { ok: false, error: "the name is still a web address: type the place's real name, then approve" };
+    if (isLead && !address) return { ok: false, error: "add the street address, then approve" };
+    slug = await freeSlug(db, [slugPart(name), slugPart(city), region.toLowerCase()].filter(Boolean).join("-"));
     let domain: string | null = null;
     try { domain = sub.website ? new URL(sub.website).hostname.replace(/^www\./, "").toLowerCase() : null; } catch { domain = null; }
     const pLat = Math.round(lat * 1e6) / 1e6, pLng = Math.round(lng * 1e6) / 1e6;
     const { data: made, error: vErr } = await db.from("venues").insert({
-      slug, name: sub.name, name_normalized: slugPart(sub.name).replace(/-/g, " ") || sub.name.toLowerCase(), address: sub.address, city, region,
+      slug, name, name_normalized: slugPart(name).replace(/-/g, " ") || name.toLowerCase(), address, city, region,
       country_code: "US", lat: pLat, lng: pLng, geom: `SRID=4326;POINT(${pLng} ${pLat})`, geohash7: geohash7(pLat, pLng),
       website: sub.website, website_domain: domain, status: "published", venue_type: sub.venue_type ?? "bar",
       chain_status: "unknown", verification_tier: isLead ? "website_only" : "submitted", first_seen_at: sub.created_at, last_checked_at: sub.created_at,
