@@ -10,8 +10,9 @@ import "./bio.css";
 /**
  * Link in bio page for our social profiles: mezcalomano.com/bio?s=ig, ?s=tt, ?s=pin.
  * The shop is the hero (the one yellow button, it leaves the site); Find and the
- * agave directory sit underneath as olive tiles. No site header or footer, so it
- * fits one phone screen and loads fast in the Instagram and TikTok browsers.
+ * agave directory sit underneath as olive tiles, each with its own button. No site
+ * header or footer. The page is exactly one screen tall (100dvh, see bio.css): the
+ * shop photo takes whatever height is left, so all three tiles fit on any phone.
  * Each open is logged as a 'view' in Supabase `bio_events`; the buttons go
  * through /bio/go/<target>, which logs the 'tap'. See src/lib/bio.ts.
  */
@@ -64,52 +65,51 @@ export default async function BioPage({ searchParams }: { searchParams: Promise<
       <img className="bio-logo" src="/assets/brand/logos/mezcalomano_lockup_stacked_dark.svg" alt="Mezcalómano, Beyond Espadín" width={160} height={60} />
 
       <a className="bio-hero" href={go("shop")}>
-        <Image
-          className="bio-hero-img"
-          src="/assets/photos/home_hero_mobile_1200x900.webp"
-          alt="The Discovery Deck box on a spread of agave playing cards"
-          width={1200}
-          height={900}
-          sizes="(max-width: 440px) 100vw, 440px"
-          priority
-        />
+        <span className="bio-hero-img">
+          <Image
+            src="/assets/photos/home_hero_mobile_1200x900.webp"
+            alt="The Discovery Deck box on a spread of agave playing cards"
+            fill
+            sizes="(max-width: 440px) 100vw, 440px"
+            priority
+          />
+        </span>
         <span className="bio-hero-body">
-          <span className="bio-eyebrow">The Discovery Deck</span>
-          <span className="bio-title">40 agaves. One deck.</span>
-          <span className="bio-lede">Play cards, learn about mezcal.</span>
+          <span className="bio-title">The Discovery Deck</span>
           <span className="bio-price">
             <strong>$29.99</strong>Free US shipping
           </span>
-          <span className="bio-btn">
-            Shop the deck
+          <span className="bio-btn bio-btn-shop">
+            Shop
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M8 7h9v9" />
             </svg>
           </span>
-          <span className="bio-fine">Ships in 2 business days. 30-day refunds.</span>
         </span>
       </a>
 
       <div className="bio-tiles">
         <a className="bio-tile" href={go("find")}>
-          <span className="bio-go">
-            <Arrow />
-          </span>
           <span className="bio-art bio-art-map">
             <Image src="/assets/bio/find-map.webp" alt="" width={480} height={220} sizes="200px" />
           </span>
           <span className="bio-tile-title">Mezcal near you</span>
           <span className="bio-tile-text">Where you can find a bottle</span>
-        </a>
-        <a className="bio-tile" href={go("directory")}>
-          <span className="bio-go">
+          <span className="bio-btn bio-btn-tile">
+            Venue finder
             <Arrow />
           </span>
+        </a>
+        <a className="bio-tile" href={go("directory")}>
           <span className="bio-art">
             <Image src="/assets/matrix/cards/tobala.png" alt="" width={512} height={512} sizes="60px" />
           </span>
           <span className="bio-tile-title">Meet the 40 agaves</span>
           <span className="bio-tile-text">From Alto to Wocomahi</span>
+          <span className="bio-btn bio-btn-tile">
+            Mezcal directory
+            <Arrow />
+          </span>
         </a>
       </div>
 
