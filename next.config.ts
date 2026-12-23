@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Short social profile links: mezcalomano.com/ig and /tt show the link-in-bio page (address stays short)
+  // and count the visit for that platform, same as /bio?s=ig and /bio?s=tt. See src/app/bio/page.tsx.
+  rewrites: async () => ({
+    beforeFiles: [
+      { source: "/ig", destination: "/bio?s=ig" },
+      { source: "/tt", destination: "/bio?s=tt" },
+    ],
+    afterFiles: [],
+    fallback: [],
+  }),
   redirects: async () => [
     { source: "/buy", destination: "https://shop.mezcalomano.com/products/discovery-deck", permanent: false },
     { source: "/shop", destination: "https://shop.mezcalomano.com/products/discovery-deck", permanent: false },
