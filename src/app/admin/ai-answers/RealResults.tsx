@@ -1,7 +1,7 @@
 import { AI_RESULT_DAYS, aiResults } from "@/lib/admin/ai-results";
 import { fmtNumber } from "@/lib/admin/summary";
 
-const BING_URL = "https://www.bing.com/webmasters/aiperformance?siteUrl=https://mezcalomano.com/";
+const BING_URL = "https://www.bing.com/webmasters";
 const plain = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 function Tile({ label, value, note }: { label: string; value: string; note: string }) {
@@ -30,7 +30,7 @@ export default async function RealResults() {
     <section className="adm-section">
       <h2>What it brings in, last {AI_RESULT_DAYS} days</h2>
       {errors.length > 0 && <p className="adm-note">{errors.join(". ")}.</p>}
-      <div className="adm-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
+      <div className="adm-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))" }}>
         <Tile
           label="Site visits from AI assistants"
           value={r.site.data ? fmtNumber(r.site.data.visits) : "no data"}
@@ -49,7 +49,7 @@ export default async function RealResults() {
           <a href="/api/ga4/connect">Connect Search Console</a>: sign in as hola@ and tick the Search Console box.
         </p>
       )}
-      <div className="adm-cols">
+      <div className="adm-cols" style={{ alignItems: "start" }}>
         {r.site.data && r.site.data.pages.length > 0 && (
           <table className="adm-table">
             <thead>
@@ -93,7 +93,7 @@ export default async function RealResults() {
       </div>
       <p className="adm-sub" style={{ marginTop: 10 }}>
         An AI visitor who reads the site first and then buys is not counted as an AI order. Bing has no feed for Copilot, so check it by hand:{" "}
-        <a href={BING_URL}>Bing AI Performance</a>.
+        <a href={BING_URL}>Bing Webmaster Tools</a>, AI Performance.
       </p>
     </section>
   );

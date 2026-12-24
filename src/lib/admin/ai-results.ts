@@ -58,6 +58,7 @@ async function siteVisits(from: string, to: string) {
 async function shopVisits(from: string, to: string) {
   const s = await buildSummary(from, to, { compare: false });
   const rows = s.current.top("web_shop", "visits_by_referrer", 500);
+  if (!rows.length) throw new Error("no referrers stored for this period");
   return { visits: rows.filter((r) => classifyReferrer(r.name) === "ai").reduce((n, r) => n + r.value, 0) };
 }
 
