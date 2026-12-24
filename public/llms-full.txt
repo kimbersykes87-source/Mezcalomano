@@ -12,7 +12,8 @@
 ## Main pages
 
 - [Home](https://mezcalomano.com/): the Discovery Deck.
-- [Agave directory](https://mezcalomano.com/directory): all 40 agaves, with size, range, flavor notes and producers. One page per species at https://mezcalomano.com/directory/{slug}.
+- [Agave directory](https://mezcalomano.com/directory): all 40 agaves, with size, range and flavor notes. Each agave has its own page at https://mezcalomano.com/directory/{slug}, which names the producers who bottle it, links to US shops that sell it, and counts the US bars, restaurants and shops that list it.
+- [Find it near you](https://mezcalomano.com/find): map of US bars, restaurants and shops whose own menus or shelves list agaves other than espadín, with a page for each city, for example https://mezcalomano.com/find/new-york-ny, and for each place. To see one agave on the map, use https://mezcalomano.com/find?agave={slug}.
 - [Map of Mexico](https://mezcalomano.com/map): where each agave grows.
 - [Small Pours](https://mezcalomano.com/small-pours): short answers on agave and mezcal.
 - [Sources](https://mezcalomano.com/sources): where our facts come from.

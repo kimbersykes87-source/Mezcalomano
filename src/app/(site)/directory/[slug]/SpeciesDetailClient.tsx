@@ -10,6 +10,7 @@ import type { Species } from "@/types/species";
 import { cardImageAlt, compassWords, managementLabel, sizeClassLabel, uniqueProducerNames } from "@/lib/species-meta";
 import WhereToFind from "@/components/WhereToFind";
 import FindCta from "@/components/FindCta";
+import type { VenueSummary } from "@/lib/venue-summary";
 import { ParcelIcon } from "@/components/VisitOrderIcons";
 
 /** The compass cell holds three words in this order. */
@@ -99,12 +100,14 @@ export default function SpeciesDetailClient({
   rail,
   faq = [],
   related = [],
+  venues = null,
 }: {
   species: Species;
   image: string | null;
   rail: AgaveCard[];
   faq?: { q: string; a: string }[];
   related?: { slug: string; title: string }[];
+  venues?: VenueSummary | null;
 }) {
   const slug = speciesDirectorySlug(species);
   // Chahuiqui's "(ensemble)" label lives in the producer names in the CSV.
@@ -188,7 +191,7 @@ export default function SpeciesDetailClient({
                   {usProducerCount > 0 ? <><b className="d-cta-n">{usProducerCount}</b> <span className="d-cta-w">{usProducerCount === 1 ? "maker" : "makers"}</span></> : null}
                 </a>
               ) : null}
-              <FindCta slug={slug} />
+              <FindCta slug={slug} total={venues?.total ?? 0} />
             </div>
           </div>
           <div className="d-img">
@@ -339,7 +342,7 @@ export default function SpeciesDetailClient({
         </section>
       ) : null}
 
-      <WhereToFind slug={slug} name={species.common_name} />
+      <WhereToFind slug={slug} name={species.common_name} summary={venues} />
 
       {faq.length > 0 ? (
         <section className="d-sec d-faq" aria-labelledby="faq-title">

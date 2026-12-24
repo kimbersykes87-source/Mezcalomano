@@ -8,7 +8,9 @@ import { speciesDirectorySlug, toSlug } from "@/lib/slug";
 import SpeciesDetailClient from "./SpeciesDetailClient";
 import { fetchAllSpecies } from "@/lib/species-list-server";
 import { toAgaveCard } from "@/lib/agave-cards";
-import { speciesMetaDescription, speciesTitle } from "@/lib/species-meta";
+import { speciesMetaDescription, speciesTitle, uniqueProducerNames } from "@/lib/species-meta";
+import { producerLinks } from "@/lib/producers";
+import { venueSummaryFor, whereToFindFaq } from "@/lib/venue-summary";
 import { faqForSlug } from "@/lib/species-faq";
 import { publishedPosts } from "@/lib/small-pours";
 import type { PostBlock } from "@/lib/small-pours/types";
@@ -114,7 +116,10 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
   const all = await fetchAllSpecies();
   const rail = all.map((s) => toAgaveCard(s, resolveMatrixImagePathForCommonName(s.common_name)));
   const image = resolveMatrixImagePathForCommonName(species.common_name) ?? species.image_url;
-  const faq = faqForSlug(pathSlug);
+  const venues = await venueSummaryFor(pathSlug);
+  const usProducers = uniqueProducerNames(producerLinks(species).filter((p) => p.us && p.url).map((p) => p.name)).length;
+  const whereFaq = whereToFindFaq(species.common_name, venues, usProducers);
+  const faq = [...faqForSlug(pathSlug), ...(whereFaq ? [whereFaq] : [])];
   const faqLd = faq.length
     ? {
         "@context": "https://schema.org",
@@ -137,6 +142,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
         rail={rail}
         faq={faq}
         related={relatedPosts(pathSlug)}
+        venues={venues}
       />
     </>
   );
