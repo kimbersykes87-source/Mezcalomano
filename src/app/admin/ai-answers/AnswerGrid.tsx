@@ -10,6 +10,7 @@ const OUTCOMES: Record<Outcome, { label: string; style: React.CSSProperties; das
   named: { label: "Named us", style: { background: "var(--adm-yellow)", color: "#1f211e" } },
   linked: { label: "Linked only", style: { background: "rgba(223,183,37,0.35)" } },
   passed: { label: "Not us", style: {} },
+  unknown: { label: "Not named", style: {} },
   memory: { label: "Memory", style: { color: "var(--adm-muted)" }, dashed: true },
   "no-overview": { label: "No overview", style: { color: "var(--adm-muted)" }, dashed: true },
   none: { label: "n/a", style: { color: "var(--adm-muted)" } },
@@ -79,6 +80,7 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
                           style={{
                             minWidth: 56,
                             minHeight: 36,
+                            padding: "0 6px",
                             border: on ? "2px solid var(--adm-text)" : `1px ${o.dashed ? "dashed" : "solid"} var(--adm-line)`,
                             background: "transparent",
                             color: "var(--adm-text)",

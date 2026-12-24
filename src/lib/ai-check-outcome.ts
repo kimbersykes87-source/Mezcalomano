@@ -4,14 +4,14 @@ import type { Cell, Summary } from "@/lib/ai-check-admin";
 const majority = (n: number, d: number) => n * 2 > d;
 
 /** What one AI did with one question. Several answers (a re-ask, or older runs) count by majority. */
-export type Outcome = "none" | "named" | "linked" | "memory" | "passed" | "no-overview";
+export type Outcome = "none" | "named" | "linked" | "memory" | "passed" | "unknown" | "no-overview";
 export function outcome(c: Cell | undefined): Outcome {
   if (!c || !c.answers) return "none";
   if (majority(c.mentioned, c.answers)) return "named";
   if (majority(c.linked, c.answers)) return "linked";
   if (c.source === "google" && c.empty === c.answers) return "no-overview";
-  if (typeof c.searched === "number" && !majority(c.searched, c.answers)) return "memory";
-  return "passed";
+  if (typeof c.searched !== "number") return "unknown"; // not recorded before 2026-12-24
+  return majority(c.searched, c.answers) ? "passed" : "memory";
 }
 
 /** Questions that count as visibility: the accuracy question names us, so it is left out. */
