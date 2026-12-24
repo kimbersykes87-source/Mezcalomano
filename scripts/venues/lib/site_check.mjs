@@ -25,10 +25,11 @@ const STOP = new Set(["robots", "noindex", "blocked"]);
 const bareHost = (h) => h.replace(/^www\./, "");
 const pageKey = (u) => { const x = new URL(u); return `${bareHost(x.host)}${x.pathname.replace(/\/+$/, "")}${x.search}`; };
 
-const AGAVE = /\b(mezcal(es|eria)?|mescal|agaves?|maguey|raicilla|destilados?)\b/;
-const SPIRITS = /\b(spirits?|liquors?|tequilas?|bottles?|back ?bar|bar (menu|list|book)|whisk(e)?ys?|licores)\b/;
-const DRINKS = /\b(drinks?|beverages?|bebidas|cocktails?|cocteles|cocteleria|libations|bar|sips|happy hour|pours?|flights?|tragos)\b/;
-const MENU = /\b(menus?|carta|karta|wine list|lista)\b/;
+// Long words count anywhere ("DrinkMenu2026.pdf"), short ones only on their own ("bar", not "barbecue").
+const AGAVE = /mezcal|mescal|agave|maguey|raicilla|\bdestilados?\b/;
+const SPIRITS = /spirits|liquor|tequila|whisk(e)?y|\b(spirit|bottles?|back ?bar|bar (menu|list|book)|licores)\b/;
+const DRINKS = /drinks|beverage|bebidas|cocktail|coctel|\b(drink|libations|bar|sips|happy hour|pours?|flights?|tragos)\b/;
+const MENU = /menu|\b(carta|karta|wine list|lista)\b/;
 const FOOD = /\b(food|brunch|breakfast|lunch|dinner|kids|dessert|postres|catering|takeout|to go|tacos|vegan|group|banquet|party)\b/;
 const JUNK = /\b(instagram|facebook|careers?|jobs?|employment|gifts?|gift ?cards?|privacy|terms|policy|accessibility|log ?in|sign ?(in|up)|account|cart|checkout|press|news|blog|contact|directions|reservations?|reserve|book|events?|weddings?|gallery|photos?|donate|faq|merch|newsletter|subscribe|rewards|franchise|investors?|sitemap|feed)\b/;
 const ASSET = /\.(jpe?g|png|webp|gif|svg|ico|css|js|xml|mp4|zip|docx?|ics)$/i;
@@ -39,11 +40,13 @@ const words = (s) => decodeEntities(String(s ?? "")).normalize("NFD").replace(/[
 export function linkScore(path, label = "") {
   const t = `${words(safeDecode(path))} | ${words(label)}`;
   if (AGAVE.test(t)) return 6;
-  if (JUNK.test(t) && !MENU.test(t)) return 0;
+  // "Beverage Book.pdf" is a list, "Book a table at the bar" is not: a PDF is never junk because of its name.
+  const pdf = /\.pdf$/i.test(path);
+  if (JUNK.test(t) && !MENU.test(t) && !pdf) return 0;
   if (SPIRITS.test(t)) return 5;
   if (DRINKS.test(t)) return 4;
   if (MENU.test(t)) return FOOD.test(t) ? 2 : 3;
-  if (/\.pdf$/i.test(path)) return 2;
+  if (pdf) return 2;
   return FOOD.test(t) ? 0 : 1;
 }
 

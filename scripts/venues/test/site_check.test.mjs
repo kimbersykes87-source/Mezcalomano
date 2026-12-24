@@ -71,6 +71,10 @@ test("link scores", () => {
   assert.equal(linkScore("/careers", "Jobs"), 0);
   assert.equal(linkScore("/poison", "Poison"), 1);
   assert.equal(linkScore("/files/spring-26.pdf", "Spring"), 2);
+  assert.equal(linkScore("/media/x_Beverage%20Book.pdf", "Beverages"), 4);
+  assert.equal(linkScore("/reserve", "Book a table at the bar"), 0);
+  assert.equal(linkScore("/s/NewDrinkMenu26.pdf", "Drinks"), 4);
+  assert.equal(linkScore("/barbecue", "Barbecue"), 1);
   assert.ok(linkScore("/carta", "Carta") >= 3);
 });
 
