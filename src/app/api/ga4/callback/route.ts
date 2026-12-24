@@ -28,7 +28,7 @@ export async function GET(request: Request) {
       return page("Wrong account", `This link only connects ${adminEmail()}. Nothing was saved.`, 403);
     }
     await saveGa4Tokens(t, email);
-    const res = page("GA4 connected", "The dashboard can now read Google Analytics. Open the dashboard to see GA4 figures on the Campaign links card. You can close this page.");
+    const res = page("GA4 connected", "The dashboard can now read Google Analytics, and Search Console if you ticked its box. Open the dashboard to see GA4 figures on the Campaign links card, and AI answers for Search Console. You can close this page.");
     res.cookies.set("mm_ga4_state", "", { path: "/api/ga4", maxAge: 0 });
     return res;
   } catch (err) {

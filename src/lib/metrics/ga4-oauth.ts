@@ -6,7 +6,7 @@ import { adminEmail } from "@/lib/admin/auth";
  * service account key (the Workspace org policy blocks key creation).
  *
  * Setup (Google Cloud project mezcalomano-admin, signed in as hola@):
- *   Google Analytics Data API enabled; Google Auth Platform audience Internal;
+ *   Google Analytics Data API and Search Console API enabled; Google Auth Platform audience Internal;
  *   Web client with redirect https://admin.mezcalomano.com/api/ga4/callback.
  * Vercel env: GA4_OAUTH_CLIENT_ID, GA4_OAUTH_CLIENT_SECRET, GA4_PROPERTY_ID (561249993).
  * Connect once at /api/ga4/connect. The refresh token is kept in admin_tokens
@@ -16,7 +16,8 @@ import { adminEmail } from "@/lib/admin/auth";
 
 export const GA4_PROVIDER = "ga4";
 export const GA4_REDIRECT_PATH = "/api/ga4/callback";
-const SCOPES = "openid email https://www.googleapis.com/auth/analytics.readonly";
+// Search Console (read only) added 2026-12-24 for the AI answers page. A sign-in from before then still works for GA4.
+const SCOPES = "openid email https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/webmasters.readonly";
 
 const env = (name: string) => process.env[name]?.trim() || null;
 
