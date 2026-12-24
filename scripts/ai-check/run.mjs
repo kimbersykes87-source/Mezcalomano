@@ -91,7 +91,7 @@ if (!flag("report-only")) {
         const raw = { at, source: src, qid: q.id, run, model: r.model, error, text: r.text, links: r.links, raw: r.raw };
         fs.appendFileSync(answersFile(src), JSON.stringify({ row, raw }) + "\n");
         done++;
-        console.log(`${src} ${q.id} run ${run}: ${error ? "ERROR " + error.slice(0, 120) : (s.mentioned ? "mentioned" : "not mentioned")} (${done}/${planned})`);
+        console.log(`${src} ${q.id} run ${run}: ${error ? "ERROR " + error.slice(0, 120) : (s.empty ? "no answer shown" : s.mentioned ? "named us" : r.searched === false ? "not named, from memory" : "not named")}${isAccuracy(q) && !error ? ` [facts: ${s.factsHit.join(", ") || "none"}${s.wrong.length ? `; wrong: ${s.wrong.join(", ")}` : ""}]` : ""} (${done}/${planned})`);
         if (!dry) await sleep(cfg.delayMs);
         // A change since the previous run (we appeared or vanished): ask again, so one odd answer is not news.
         if (run === baseRuns && !forcedRuns && !error && !isAccuracy(q)) {
