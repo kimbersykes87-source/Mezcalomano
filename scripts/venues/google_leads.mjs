@@ -31,10 +31,8 @@
 
 import fs from "node:fs";
 import { buildAliasTable } from "./lib/aliases.mjs";
-import { politeGet, pickMenuLinks } from "./lib/http.mjs";
-import { fetchShopRange, summarizeRange } from "./lib/shop_range.mjs";
-import { analyzeMenu } from "./lib/extract.mjs";
-import { fetchPage } from "./lib/menu_fetch.mjs";
+import { politeGet } from "./lib/http.mjs";
+import { checkSite } from "./lib/site_check.mjs";
 import { contactLinks } from "./lib/contact.mjs";
 import { siteDetails } from "./lib/site_details.mjs";
 import { websiteDomain, isAggregatorDomain } from "./lib/resolve.mjs";
@@ -43,6 +41,12 @@ import { indexPlaces, findWebsite, haversineM } from "./lib/website_finder.mjs";
 import { execFileSync } from "node:child_process";
 
 export const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+/** Leads checked before this were read by the first site check; --recheck reads them again with lib/site_check.mjs. */
+export const SITE_CHECK_SINCE = "2026-12-25T00:00:00Z";
+const SITE_WORKERS = 8;
+/** A site that refused us (robots.txt, noindex, a bot check, 401/403) is not asked again; 429 only means "slow down". */
+export const worthRecheck = (l) => l.outcome !== "unreadable" || !/^(robots|noindex|blocked(?! 429)|bot_check)/.test(l.note ?? "");
+
 /** Leads the check step may take: US state leads for "US", otherwise only that metro (e.g. "London"). */
 export function inCheckRegion(lead, checkRegion = "US") {
   const r = String(lead.region ?? "").trim();
@@ -85,9 +89,9 @@ export function leadSubmission(lead, res, url, site = null) {
   return {
     kind: "lead", review_state: "open", verification_state: "unverified", consent_at: new Date().toISOString(), // no person involved
     name: o?.name ?? res.domain, address: o?.address ?? null, city: o?.city ?? null, region,
-    lat: o?.lat ?? null, lng: o?.lng ?? null, website: url ?? null, venue_type: lead.lead_type ?? "bar", agaves: res.species,
+    lat: o?.lat ?? null, lng: o?.lng ?? null, website: url ?? null, venue_type: lead.lead_type ?? "bar", agaves: res.species, menu_url: res.menuUrl ?? null,
     geocode_note: lead.overture ? `Overture ${lead.overture.id}` : "no pin: from the website only",
-    message: `Lead check found ${res.species.length} agaves on ${res.domain} (${String(lead.city ?? "")}, ${String(lead.region ?? "")} search). Check the site before approving.`,
+    message: `Lead check found ${res.species.length} agaves on ${res.domain} (${String(lead.city ?? "")}, ${String(lead.region ?? "")} search). Check the site before approving.${res.lines?.length ? ` It says: ${res.lines.join(" / ").slice(0, 600)}` : ""}`,
   };
 }
 
@@ -164,25 +168,6 @@ async function details(key, id) {
   return r.json();
 }
 
-async function checkSite(url, type, table) {
-  if (type === "store") {
-    // The shop's whole mezcal range (lib/shop_range.mjs), not only the page it lands on. A bot check is unreadable.
-    const range = await fetchShopRange(url, politeGet);
-    if (range.ok) { const s = summarizeRange(range.products, table); return { readable: true, species: s.agaves, qualifies: s.agaves.length >= 2 }; }
-    if (range.botCheck) return { readable: false, reason: "bot_check", species: [] };
-  }
-  const home = await politeGet(url);
-  if (!home.ok) return { readable: false, reason: [home.reason, home.status].filter(Boolean).join(" "), species: [] };
-  const pages = [{ html: home.text }];
-  for (const link of pickMenuLinks(home.text ?? "", url, 3)) {
-    const p = await fetchPage(link);
-    if (p.ok && (p.text || p.html)) pages.push({ html: p.html, text: p.format === "pdf" ? p.text : undefined, format: p.format });
-  }
-  const species = new Set();
-  for (const p of pages) for (const s of analyzeMenu({ html: p.html, text: p.text, format: p.format === "pdf" ? "pdf" : "html" }, table).distinctNonEspadin) species.add(s);
-  return { readable: true, species: [...species], qualifies: species.size >= 2 };
-}
-
 /** Name and address from the site's home page, and its contact page when the home page has no address. */
 async function readSiteDetails(url) {
   try {
@@ -205,7 +190,7 @@ async function readSiteDetails(url) {
 async function main() {
   const args = parseArgs();
   const maxSearch = Number(args.search ?? 140), maxCheck = Number(args.check ?? 25), dry = Boolean(args["dry-run"]);
-  const maxMatch = Number(args.match ?? 0), maxSite = Number(args["site-checks"] ?? 800);
+  const maxMatch = Number(args.match ?? 0), maxSite = Number(args["site-checks"] ?? 800), maxRecheck = Number(args.recheck ?? 0);
   const checkRegion = String(args["check-region"] ?? "US");
   const SEARCHTEXT_DAILY = 145; // the Google project quota is 150 a day; search and match share it
   const region = String(args.region ?? "US").toUpperCase();
@@ -330,9 +315,9 @@ async function main() {
   // 2. Check: read each lead's own website for its agaves.
   const table = buildAliasTable(fs.readFileSync("data/Species_Final - Website.csv", "utf8"));
   const tally = {};
-  const seen = new Map(); // domain -> result, so a chain or a shared site is read once per run
+  const seen = new Map(); // domain -> promise of its result, so a chain or a shared site is read once per run
   async function checkLead(url, type) {
-    let outcome = "no_site", venueId = null, species = [], note = null;
+    let outcome = "no_site", venueId = null, species = [], note = null, menuUrl = null, lines = [];
     const domain = websiteDomain(url);
     if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
     else {
@@ -340,18 +325,21 @@ async function main() {
       if (v?.length) { outcome = "already_listed"; venueId = v[0].id; }
       else {
         // One broken site (a bad link, a PDF the reader chokes on) must not stop the whole run.
-        let r = seen.get(domain);
-        if (!r) {
-          try { r = await checkSite(url, type, table); }
-          catch (e) { console.error(`site ${domain}: ${String(e?.message ?? e).slice(0, 200)}`); r = { readable: false, reason: `error: ${String(e?.message ?? e).slice(0, 120)}`, species: [] }; }
+        if (!seen.has(domain)) {
+          seen.set(domain, checkSite(url, type, table).catch((e) => {
+            const why = String(e?.message ?? e);
+            console.error(`site ${domain}: ${why.slice(0, 200)}`);
+            return { readable: false, reason: `error: ${why.slice(0, 120)}`, species: [] };
+          }));
         }
-        seen.set(domain, r);
+        const r = await seen.get(domain);
+        ({ menuUrl = null, lines = [] } = r);
         species = r.species ?? [];
         outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
-        if (!r.readable) note = r.reason ?? null;
+        note = (r.readable ? r.note : r.reason) ?? null;
       }
     }
-    return { outcome, domain, venueId, species, note };
+    return { outcome, domain, venueId, species, note, menuUrl, lines };
   }
   const save = async (l, res, type, url) => {
     tally[res.outcome] = (tally[res.outcome] ?? 0) + 1;
@@ -367,10 +355,36 @@ async function main() {
     }
   };
 
+  // Different sites are read side by side (one request a second per host still holds); results are saved one at a
+  // time, so two leads of one chain never make two cards.
+  let saving = Promise.resolve();
+  const checkAll = async (list) => {
+    const todo = [...list];
+    await Promise.all(Array.from({ length: SITE_WORKERS }, async () => {
+      for (let l = todo.shift(); l; l = todo.shift()) {
+        const lead = l, res = await checkLead(lead.website, lead.lead_type ?? "bar");
+        saving = saving.then(() => save(lead, res, undefined, lead.website));
+        await saving;
+      }
+    }));
+  };
+
   // 2a. Leads with an Overture website: no Google call at all.
   const withSite = byStateCoverage(pool.filter((l) => l.match === "overture" && l.website), counts).slice(0, maxSite);
-  for (const l of withSite) {
-    await save(l, await checkLead(l.website, l.lead_type ?? "bar"), undefined, l.website);
+  await checkAll(withSite);
+
+  // 2a2. Second look: leads the first site check called "no agaves" or could not read (it missed whole mezcal lists).
+  if (maxRecheck > 0) {
+    const old = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await db.from("venue_leads").select("place_id, city, region, website, overture, lead_type, note, outcome").in("outcome", ["no_agaves", "one_agave", "unreadable"]).lt("checked_at", SITE_CHECK_SINCE).not("website", "is", null).order("place_id").range(from, from + 999);
+      if (error) throw new Error(error.message);
+      old.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
+    }
+    const again = old.filter((l) => inCheckRegion(l, checkRegion) && worthRecheck(l));
+    console.log(`recheck: ${again.length} left from the first site check`);
+    await checkAll(byStateCoverage(again, counts).slice(0, maxRecheck));
   }
 
   // 2b. Place Details (Enterprise, 1,000 free a month) only where Overture had no match; unmatched leads only if none.

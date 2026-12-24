@@ -32,6 +32,12 @@ on:
       region:
         description: "Text Search region code (US, GB)"
         default: "US"
+      recheck:
+        description: "Max leads to read again that the first site check called no agaves or could not read"
+        default: "800"
+      eval_only:
+        description: "yes, or a sample like 160,60 (known places, past no agaves) = only measure the site check (reads websites, writes nothing)"
+        default: ""
       queries:
         description: "Queries separated by | (blank = mezcal bar|mezcal liquor store)"
         default: ""
@@ -63,9 +69,18 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/duckdb" && "$RUNNER_TEMP/duckdb/bin/pip" install --quiet duckdb==1.4.2
           echo "OVERTURE_PYTHON=$RUNNER_TEMP/duckdb/bin/python3" >> "$GITHUB_ENV"
       - run: npm ci
-      - run: node --test scripts/venues/test/google_leads.test.mjs
-      - name: Search and check leads
+      - run: node --test scripts/venues/test/google_leads.test.mjs scripts/venues/test/site_check.test.mjs
+      - name: Measure the site check
+        if: ${{ inputs.eval_only && inputs.eval_only != '' }}
         env:
+          IN_EVAL: ${{ inputs.eval_only }}
+        run: |
+          [[ "$IN_EVAL" =~ ^[0-9]+,[0-9]+$ ]] || IN_EVAL=160,240
+          node scripts/venues/site_check_eval.mjs --known="${IN_EVAL%,*}" --none="${IN_EVAL#*,}"
+      - name: Search and check leads
+        if: ${{ !inputs.eval_only }}
+        env:
+          IN_RECHECK: ${{ inputs.recheck || '800' }}
           IN_SEARCH: ${{ inputs.search || '140' }}
           IN_CHECK: ${{ inputs.check || '25' }}
           IN_MATCH: ${{ inputs.match || '120' }}
@@ -75,7 +90,7 @@ jobs:
           IN_REGION: ${{ inputs.region || 'US' }}
           IN_QUERIES: ${{ inputs.queries }}
         run: |
-          args=(--search="$IN_SEARCH" --check="$IN_CHECK" --match="$IN_MATCH" --site-checks="$IN_SITE" --check-region="$IN_CHECK_REGION" --region="$IN_REGION")
+          args=(--search="$IN_SEARCH" --check="$IN_CHECK" --match="$IN_MATCH" --site-checks="$IN_SITE" --recheck="$IN_RECHECK" --check-region="$IN_CHECK_REGION" --region="$IN_REGION")
           [ -n "$IN_CITIES" ] && args+=(--cities="$IN_CITIES")
           [ -n "$IN_QUERIES" ] && args+=(--queries="$IN_QUERIES")
           node scripts/venues/google_leads.mjs "${args[@]}"
