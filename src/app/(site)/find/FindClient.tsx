@@ -7,8 +7,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { loadMaplibre } from "@/lib/maplibre";
 import type { PublicVenue } from "@/lib/venues-public";
 import {
-  STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, isAppleDevice, miles,
-  placeLine, typeLabel, hasOnlineShop, readSaved, writeSaved, type AgaveInfo, type Point,
+  STATE_NAMES, RARE_MAX, chainKey, checkedLine, cityKey, directionsUrl, fmtMiles, fold, hostOf, inScope, isAppleDevice, miles,
+  placeLine, stateFromKey, typeLabel, hasOnlineShop, readSaved, writeSaved, type AgaveInfo, type Point,
 } from "@/lib/venues-shared";
 import { ParcelIcon } from "@/components/VisitOrderIcons";
 import { AgaveCard } from "@/components/AgaveCard";
@@ -25,7 +25,7 @@ import { AgaveCard } from "@/components/AgaveCard";
 type Box = { w: number; s: number; e: number; n: number };
 type Kind = "all" | "drink" | "buy";
 type Snap = "peek" | "half" | "full";
-type Suggestion = { kind: "city" | "state" | "place"; label: string; sub: string; key: string; box?: Box; center?: Point; slug?: string; city?: string };
+type Suggestion = { kind: "city" | "state" | "place"; label: string; sub: string; key: string; box?: Box; center?: Point; slug?: string; scope?: string };
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 const US_BOX: Box = { w: -125, s: 24, e: -66.5, n: 49.5 };
@@ -81,8 +81,8 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   const [origin, setOrigin] = useState<Point | null>(null);
   const [area, setArea] = useState<Box | null>(null);
   const [areaLabel, setAreaLabel] = useState("");
-  // A city search or city link lists that city's own places; "Show N more nearby" widens it to the whole box.
-  const [cityScope, setCityScope] = useState<string | null>(null);
+  // A city or state search or link lists that city's or state's own places; "Show N more nearby" widens it to the whole box.
+  const [scope, setScope] = useState<string | null>(null);
   // Without WebGL the map cannot draw; the list, search and city links still work.
   const [mapFailed, setMapFailed] = useState(false);
   const addHref = `/find/add${preview ? "?preview=venues" : ""}`;
@@ -273,7 +273,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
 
   const listed = useMemo(() => {
     const pool = savedOnly ? base.filter((v) => saved.includes(v.slug))
-      : area ? base.filter((v) => inBox(area, v) && (!cityScope || cityKey(v) === cityScope)) : base;
+      : area ? base.filter((v) => inBox(area, v) && (!scope || inScope(v, scope))) : base;
     const rows = pool.map((v) => ({ v, d: origin ? miles(origin, v) : null }));
     if (origin) rows.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
     else rows.sort((a, b) => a.v.name.localeCompare(b.v.name));
@@ -289,7 +289,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       out.push(row);
     }
     return out;
-  }, [base, area, origin, saved, savedOnly, cityScope]);
+  }, [base, area, origin, saved, savedOnly, scope]);
 
   const nearestOverall = useMemo(() => {
     if (!origin || !base.length) return null;
@@ -299,11 +299,11 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
   }, [base, origin]);
   const nearCount = useMemo(() => (origin ? base.filter((v) => miles(origin, v) <= NEAR_MI).length : 0), [base, origin]);
 
-  useEffect(() => setShown(PAGE), [kind, species, area, origin, cityScope]);
+  useEffect(() => setShown(PAGE), [kind, species, area, origin, scope]);
   // Places in the searched box but outside the city itself (suburbs, the next borough), offered behind a button.
-  const nearbyExtra = useMemo(() => (area && cityScope && !savedOnly
-    ? new Set(base.filter((v) => inBox(area, v) && cityKey(v) !== cityScope).map((v) => `${chainKey(v)}|${cityKey(v) ?? v.slug}`)).size : 0),
-  [base, area, cityScope, savedOnly]);
+  const nearbyExtra = useMemo(() => (area && scope && !savedOnly
+    ? new Set(base.filter((v) => inBox(area, v) && !inScope(v, scope)).map((v) => `${chainKey(v)}|${cityKey(v) ?? v.slug}`)).size : 0),
+  [base, area, scope, savedOnly]);
 
   // How many places list each agave or group (the agave card uses this for group chips too).
   const speciesCount = useMemo(() => {
@@ -345,13 +345,13 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       if (!city || !starts(city)) continue;
       const key = cityKey(vs[0]) ?? undefined;
       const n = rows(base.filter((v) => cityKey(v) === key));
-      out.push({ kind: "city", label: `${city}, ${region}`, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `c:${ck}`, box: boxOf(vs, 2), city: key,
+      out.push({ kind: "city", label: `${city}, ${region}`, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `c:${ck}`, box: boxOf(vs, 2), scope: key,
         center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
     }
     for (const [st, vs] of states) {
       const name = STATE_NAMES[st] ?? st;
       const n = rows(base.filter((v) => v.region === st));
-      if (starts(name) || fold(st) === q) out.push({ kind: "state", label: name, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `s:${st}`, box: boxOf(vs, 5) });
+      if (starts(name) || fold(st) === q) out.push({ kind: "state", label: name, sub: `${n} ${n === 1 ? "place" : "places"}`, key: `s:${st}`, box: boxOf(vs, 5), scope: st });
     }
     // States with nothing yet still come up, so a search for one says so instead of doing nothing.
     for (const [st, name] of Object.entries(STATE_NAMES)) {
@@ -371,14 +371,14 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     setQuery(s.label);
     setArea(s.box);
     setAreaLabel(s.label);
-    setCityScope(s.kind === "city" ? s.city ?? null : null);
+    setScope(s.scope ?? null);
     if (s.center && !device) setOrigin(s.center);
     if (s.kind === "state") setOrigin(device ?? null);
     fitBox(s.box);
     if (isMobile) setSnap("half");
   }
   function clearSearch() {
-    setQuery(""); setArea(null); setAreaLabel(""); setNote(""); setCityScope(null);
+    setQuery(""); setArea(null); setAreaLabel(""); setNote(""); setScope(null);
     setOrigin(device ?? ipPoint ?? null);
   }
 
@@ -390,7 +390,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
       (pos) => {
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         showResults();
-        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setCityScope(null); setQuery(""); setLocating(false);
+        setDevice(p); setOrigin(p); setArea(null); setAreaLabel(""); setScope(null); setQuery(""); setLocating(false);
         fitNear(p);
       },
       () => { setLocating(false); setNote("We could not get your location. Search for a city instead."); },
@@ -524,16 +524,19 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     map.setFilter("venue-hover", ["==", ["get", "slug"], hovered ?? ""]);
   }, [selected, hovered, mapReady]);
 
-  // Links from the city pages: /find?in=chicago-il opens the map on that city.
+  // Links: /find?in=chicago-il opens the map on that city, /find?in=arizona on the whole state.
   useEffect(() => {
     if (!venues || !pendingIn.current) return;
     const key = pendingIn.current;
     pendingIn.current = null;
     const vs = venues.filter((v) => cityKey(v) === key);
-    if (!vs.length) return;
+    const st = vs.length ? null : stateFromKey(key);
+    const inState = st ? venues.filter((v) => v.region === st) : [];
+    if (!vs.length && !inState.length) return;
     // With the map already up, pick() fits it to the city now; otherwise the first-view fit below does it.
     if (readyRef.current) initialFitDone.current = true;
-    pick({ kind: "city", label: placeLine(vs[0]), sub: "", key: `c:${key}`, box: boxOf(vs, 2), city: key,
+    if (st) { pick({ kind: "state", label: STATE_NAMES[st], sub: "", key: `s:${st}`, box: boxOf(inState, 5), scope: st }); return; }
+    pick({ kind: "city", label: placeLine(vs[0]), sub: "", key: `c:${key}`, box: boxOf(vs, 2), scope: key,
       center: { lat: vs.reduce((a, v) => a + v.lat, 0) / vs.length, lng: vs.reduce((a, v) => a + v.lng, 0) / vs.length } });
   }, [venues]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -556,7 +559,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
     const b = map.getBounds();
     setArea({ w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() });
     setAreaLabel("this area");
-    setCityScope(null);
+    setScope(null);
     setSavedOnly(false);
     const c = map.getCenter();
     if (!device) setOrigin({ lat: c.lat, lng: c.lng });
@@ -655,7 +658,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
         : listed.length === 0 ? (
           <div className="f-empty">
             <p>Nothing here yet{species ? ` that lists ${nameOf(species)}` : ""}.</p>
-            {nearbyExtra > 0 ? <p>{nearbyExtra} nearby, outside {areaLabel.split(",")[0]}. <button type="button" className="f-linkbtn" onClick={() => setCityScope(null)}>Show them</button></p> : null}
+            {nearbyExtra > 0 ? <p>{nearbyExtra} nearby, outside {areaLabel.split(",")[0]}. <button type="button" className="f-linkbtn" onClick={() => setScope(null)}>Show them</button></p> : null}
             {nearestOverall ? (
               <p>
                 The nearest is {fmtMiles(nearestOverall.d)} away in {placeLine(nearestOverall.v)}.{" "}
@@ -673,7 +676,7 @@ export default function FindClient({ info, preview, initialSpecies }: { info: Re
             {nearbyExtra > 0 ? (
               <p className="f-far">
                 {nearbyExtra} more nearby, outside {areaLabel.split(",")[0]}.{" "}
-                <button type="button" className="f-linkbtn" onClick={() => setCityScope(null)}>Show them too</button>
+                <button type="button" className="f-linkbtn" onClick={() => setScope(null)}>Show them too</button>
               </p>
             ) : null}
             <ol className="f-rows">
