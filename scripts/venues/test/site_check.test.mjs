@@ -114,7 +114,7 @@ test("review card carries the menu link and the lines; refused sites are not rea
 
 test("a form's reCAPTCHA notice does not hide a short menu; a real bot check still does", () => {
   const menu = "# Mezcal\n400 Conejos Cuishe $17\n400 Conejos Tobalá $22\n";
-  const notices = ["reCAPTCHA helps prevent automated form spam.\nThe submit button will be disabled until you complete the CAPTCHA.", "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply."];
+  const notices = ["This site is protected by reCAPTCHA.", "reCAPTCHA helps prevent automated form spam.\nThe submit button will be disabled until you complete the CAPTCHA.", "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply."];
   for (const n of notices) assert.equal(analyzeMenu({ text: menu + n }, table).distinctNonEspadin.length, 2);
   assert.equal(analyzeMenu({ text: "Please complete the captcha to continue" }, table).status, "blocked");
 });
