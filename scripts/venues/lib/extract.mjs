@@ -13,6 +13,8 @@ import { capLine, foldAccents, htmlToText, looksImageOnly, toMatchText } from ".
 export const FAILURE_REASONS = ["blocked", "no_menu_found", "image_only", "no_species", "timeout", "parse_error"];
 
 const BLOCK_PHRASES = /(verify you are (a )?human|just a moment|attention required|access denied|are you a robot|enable javascript and cookies|request blocked|pardon our interruption|checking your browser|captcha|bot detection|unusual traffic)/i;
+// A newsletter or contact form's reCAPTCHA notice is not a bot check: it hid every short menu page on BentoBox sites.
+const FORM_NOTICE = /^.*(re|h)captcha.*(privacy|terms|spam).*$|^.*submit button.*captcha.*$/gim;
 
 const COCKTAIL_RE = /\b(cocktail|cocktails|coctel|cocteles|margarita|margaritas|paloma|negroni|old fashioned|mule|spritz|sour|highball|martini|daiquiri|mojito|infused|shaken|stirred|garnish|garnished|syrup|bitters|served with|topped with|rinse|twist on|riff)\b/;
 const MARKETING_RE = /\b(we|our|ours|we're|nuestro|nuestra|nuestros|nuestras|welcome|bienvenidos?|since \d{4}|desde \d{4}|passion|journey|story|history|love|experience|discover|come in|visit us)\b/;
@@ -244,7 +246,7 @@ export function analyzeMenu(input, table) {
   };
   const text = input.text ?? (input.html ? htmlToText(input.html) : "");
 
-  if ([401, 403, 429].includes(input.httpStatus) || (text.length < 2500 && BLOCK_PHRASES.test(text))) {
+  if ([401, 403, 429].includes(input.httpStatus) || (text.length < 2500 && BLOCK_PHRASES.test(text.replace(FORM_NOTICE, "")))) {
     return { ...result, status: "blocked", failureReason: "blocked" };
   }
   const bare = text.replace(/\s+/g, "");

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { buildAliasTable } from "../lib/aliases.mjs";
 import { checkSite, embeddedMenuText, linkScore, openSite, scoredLinks } from "../lib/site_check.mjs";
 import { hasNoindex, isAllowed, parseRobots } from "../lib/robots.mjs";
+import { analyzeMenu } from "../lib/extract.mjs";
 import { menuLinks } from "../lib/menu_reader.mjs";
 import { throttle } from "../lib/http.mjs";
 import { leadSubmission, worthRecheck } from "../google_leads.mjs";
@@ -109,4 +110,11 @@ test("review card carries the menu link and the lines; refused sites are not rea
   assert.equal(worthRecheck({ outcome: "unreadable", note: "blocked 403" }), false);
   assert.equal(worthRecheck({ outcome: "unreadable", note: "parse_error 404" }), true);
   assert.equal(worthRecheck({ outcome: "no_agaves", note: null }), true);
+});
+
+test("a form's reCAPTCHA notice does not hide a short menu; a real bot check still does", () => {
+  const menu = "# Mezcal\n400 Conejos Cuishe $17\n400 Conejos Tobalá $22\n";
+  const notices = ["reCAPTCHA helps prevent automated form spam.\nThe submit button will be disabled until you complete the CAPTCHA.", "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply."];
+  for (const n of notices) assert.equal(analyzeMenu({ text: menu + n }, table).distinctNonEspadin.length, 2);
+  assert.equal(analyzeMenu({ text: "Please complete the captcha to continue" }, table).status, "blocked");
 });
