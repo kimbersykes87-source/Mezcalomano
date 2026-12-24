@@ -44,6 +44,14 @@ test("no menu read is not the same as no agaves", async () => {
   assert.deepEqual([read.readable, read.species], [true, []]);
 });
 
+test("a drinks page that would not open is unreadable; 429 gets one more try after the wait", async () => {
+  const shut = await checkSite("https://c.com/", "bar", table, { get: site({ "https://c.com/": `${FILLER}${FILLER}${FILLER}<a href="/drinks">Drinks</a><a href="/lunch">Lunch menu</a>`, "https://c.com/lunch": FILLER, "https://c.com/drinks": { ok: false, reason: "timeout" } }).get });
+  assert.deepEqual([shut.readable, shut.reason], [false, "menu page timeout"]);
+  let n = 0; const waits = [];
+  const r = await openSite("https://w.com/", async (u) => ((n += 1) === 1 ? { ok: false, reason: "blocked", status: 429, retryAfter: 5 } : { ok: true, url: u, text: "ok" }), async (ms) => { waits.push(ms); });
+  assert.deepEqual([r.ok, waits], [true, [5000]]);
+});
+
 test("a dead deep link or http address falls back to the site root; a refusal does not", async () => {
   const s = site({ "https://www.x.com/": "ok" });
   assert.equal((await openSite("http://x.com/old/page", s.get)).openedUrl, "https://www.x.com/");

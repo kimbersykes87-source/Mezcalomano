@@ -84,7 +84,8 @@ export async function politeGet(url, { etag, lastModified } = {}) {
   if ([401, 403].includes(res.status)) return { ok: false, reason: "blocked", status: res.status };
   if (!res.ok) return { ok: false, reason: "parse_error", status: res.status };
   const contentType = res.headers.get("content-type") || "";
-  const body = Buffer.from(await res.arrayBuffer());
+  let body;
+  try { body = Buffer.from(await res.arrayBuffer()); } catch (err) { return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error", cause: err?.cause?.code }; }
   const isText = /text\/html|text\/plain|xml/.test(contentType) || contentType === "";
   const text = isText ? body.toString("utf8") : undefined;
   if (text && BOT_CHECK_PAGE.test(text.slice(0, 4000))) return { ok: false, reason: "blocked", botCheck: true, status: res.status };

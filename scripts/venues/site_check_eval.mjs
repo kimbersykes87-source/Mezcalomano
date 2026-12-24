@@ -59,6 +59,7 @@ await Promise.all(Array.from({ length: 60 }, async () => {
     const k = `${j.set} ${j.type === "store" ? "store" : "bar"}`;
     ((tally[k] ??= {})[`${label(old)} -> ${label(now)}`] ??= []).push(id(j.key));
     if (!now.readable) { const r = `${k}: ${now.reason}`.replace(/moved to .*/, "moved"); (reasons[r] ??= []).push(id(j.key)); }
+    if (j.set === "known" && !now.qualifies && now.trace) console.log(`trace ${id(j.key)} ${now.reason ?? ""} | ${now.trace.join(", ")}`);
     pages += now.pages ?? 0;
     finished += 1;
   }

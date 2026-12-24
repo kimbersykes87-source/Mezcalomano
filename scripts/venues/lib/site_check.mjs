@@ -20,6 +20,7 @@ export const MAX_DEPTH = 3;
 /** Pages with no menu word in their link ("Poison" at Batch) are only guesses: at most this many. */
 export const MAX_GUESSES = 4;
 
+const sleepMs = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const STOP = new Set(["robots", "noindex", "blocked"]);
 const bareHost = (h) => h.replace(/^www\./, "");
 const pageKey = (u) => { const x = new URL(u); return `${bareHost(x.host)}${x.pathname.replace(/\/+$/, "")}${x.search}`; };
@@ -107,13 +108,20 @@ export function embeddedMenuText(html) {
 }
 
 /** Open the site: the address as given, then https, www or no www, and the site root for a dead deep link. */
-export async function openSite(url, get = politeGet) {
+export async function openSite(url, get = politeGet, sleep = sleepMs) {
   const u = new URL(/^https?:/i.test(url) ? url : `https://${url}`);
   const bare = bareHost(u.host);
-  let first = null;
+  let first = null, waited = false;
   for (const v of new Set([u.toString(), `https://${u.host}${u.pathname}${u.search}`, `https://${u.host}/`, `https://${bare}/`, `https://www.${bare}/`])) {
     const r = await get(v);
     if (r.ok) return { ...r, openedUrl: r.url ?? v };
+    if (r.reason === "blocked" && r.status === 429 && !waited) {
+      // "Slow down": wait as long as the site asks (30 s when it does not say, 60 s at most) and try once more.
+      waited = true;
+      await sleep(1000 * Math.min(60, r.retryAfter ?? 30));
+      const again = await get(v);
+      if (again.ok) return { ...again, openedUrl: again.url ?? v };
+    }
     first ??= r;
     if (STOP.has(r.reason)) return r;
   }
@@ -123,7 +131,7 @@ export async function openSite(url, get = politeGet) {
 /**
  * Read a place's website.
  * menuUrl is the page that shows the most agaves and lines quotes one line per agave, for the review card.
- * @returns {{readable:boolean, qualifies:boolean, species:string[], reason?:string, note?:string, pages:number, menuUrl?:string, lines?:string[]}}
+ * @returns {{readable:boolean, qualifies:boolean, species:string[], reason?:string, note?:string, pages:number, menuUrl?:string, lines?:string[], trace?:string[]}}
  */
 export async function checkSite(url, type, table, { get = politeGet, maxPages = MAX_PAGES, sleep } = {}) {
   const species = new Set(), lines = new Map();
@@ -143,7 +151,7 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
     } else if (range.botCheck) return { readable: false, reason: "bot_check", species: [], qualifies: false, pages: 0 };
   }
 
-  const home = await openSite(url, get);
+  const home = await openSite(url, get, sleep);
   if (!home.ok) {
     if (shopRead) return done();
     return { readable: false, reason: [home.reason, home.status].filter(Boolean).join(" ") + (home.cause ? ` (${home.cause})` : ""), species: [], qualifies: false, pages: 0 };
@@ -151,7 +159,8 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
   const site = home.openedUrl;
   const moved = bareHost(new URL(site).host) !== bareHost(new URL(/^https?:/i.test(url) ? url : `https://${url}`).host) ? `moved to ${bareHost(new URL(site).host)}` : null;
   const seen = new Set([pageKey(site), pageKey(url)]), queue = [];
-  let pages = 0, menuText = 0, homeText = 0, pictures = 0, shells = 0, guesses = 0, mezcalSeen = false;
+  let pages = 0, menuText = 0, homeText = 0, pictures = 0, shells = 0, guesses = 0, mezcalSeen = false, closed = null;
+  const trace = [];
 
   const read = (res, u, depth, score) => {
     pages += 1;
@@ -179,6 +188,7 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
       }
     }
     const chars = text.replace(/\s+/g, " ").length;
+    trace.push(`${score}:${format} ${chars}`);
     if (score >= 2) menuText += chars; else homeText += chars;
     if (/mezcal|mescal/i.test(text)) mezcalSeen = true;
     if (!chars) return;
@@ -196,12 +206,17 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
     if (species.size >= 2 && next.score < 4) break;
     if (next.score < 2 && (guesses += 1) > MAX_GUESSES) break;
     const res = await get(next.url);
-    if (res.ok) read(res, next.url, next.depth, next.score);
+    if (res.ok) read(res, res.url ?? next.url, next.depth, next.score);
+    else {
+      trace.push(`${next.score}:${[res.reason, res.status].filter(Boolean).join(" ")}`);
+      // A page named after drinks or menus that would not open: its agaves are unknown, not zero.
+      if (next.score >= 3 && res.status !== 404) closed ??= res.reason;
+    }
   }
 
-  if (species.size || shopRead || menuText >= 300) return done({ pages, note: moved });
-  // Nothing that looks like a menu was read, so "no agaves" would be a guess.
-  const why = pictures ? "menu is a picture" : shells ? "menu needs a browser" : "no menu page found";
-  if (why === "no menu page found" && homeText >= 1500 && !mezcalSeen) return done({ pages, note: moved });
-  return { readable: false, reason: [why, moved].filter(Boolean).join("; "), species: [], qualifies: false, pages };
+  if (species.size) return done({ pages, note: moved, trace });
+  // Nothing that looks like a menu was read, or its drinks page would not open, so "no agaves" would be a guess.
+  const why = closed ? `menu page ${closed}` : pictures && menuText < 300 ? "menu is a picture" : shells && menuText < 300 ? "menu needs a browser" : menuText < 300 && !shopRead ? "no menu page found" : null;
+  if (!why || (why === "no menu page found" && homeText >= 1500 && !mezcalSeen)) return done({ pages, note: moved, trace });
+  return { readable: false, reason: [why, moved].filter(Boolean).join("; "), species: [], qualifies: false, pages, trace };
 }

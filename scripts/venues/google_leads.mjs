@@ -44,8 +44,8 @@ export const US_STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN I
 /** Leads checked before this were read by the first site check; --recheck reads them again with lib/site_check.mjs. */
 export const SITE_CHECK_SINCE = "2026-12-25T00:00:00Z";
 const SITE_WORKERS = 8;
-/** A site that refused us (robots.txt, noindex, a bot check, 401/403/429) is not asked again. */
-export const worthRecheck = (l) => l.outcome !== "unreadable" || !/^(robots|noindex|blocked|bot_check)/.test(l.note ?? "");
+/** A site that refused us (robots.txt, noindex, a bot check, 401/403) is not asked again; 429 only means "slow down". */
+export const worthRecheck = (l) => l.outcome !== "unreadable" || !/^(robots|noindex|blocked(?! 429)|bot_check)/.test(l.note ?? "");
 
 /** Leads the check step may take: US state leads for "US", otherwise only that metro (e.g. "London"). */
 export function inCheckRegion(lead, checkRegion = "US") {

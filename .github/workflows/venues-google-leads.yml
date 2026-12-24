@@ -36,7 +36,7 @@ on:
         description: "Max leads to read again that the first site check called no agaves or could not read"
         default: "800"
       eval_only:
-        description: "yes = only measure the site check (reads websites, writes nothing)"
+        description: "yes, or a sample like 160,60 (known places, past no agaves) = only measure the site check (reads websites, writes nothing)"
         default: ""
       queries:
         description: "Queries separated by | (blank = mezcal bar|mezcal liquor store)"
@@ -71,10 +71,14 @@ jobs:
       - run: npm ci
       - run: node --test scripts/venues/test/google_leads.test.mjs scripts/venues/test/site_check.test.mjs
       - name: Measure the site check
-        if: ${{ inputs.eval_only == 'yes' }}
-        run: node scripts/venues/site_check_eval.mjs
+        if: ${{ inputs.eval_only && inputs.eval_only != '' }}
+        env:
+          IN_EVAL: ${{ inputs.eval_only }}
+        run: |
+          [[ "$IN_EVAL" =~ ^[0-9]+,[0-9]+$ ]] || IN_EVAL=160,240
+          node scripts/venues/site_check_eval.mjs --known="${IN_EVAL%,*}" --none="${IN_EVAL#*,}"
       - name: Search and check leads
-        if: ${{ inputs.eval_only != 'yes' }}
+        if: ${{ !inputs.eval_only }}
         env:
           IN_RECHECK: ${{ inputs.recheck || '800' }}
           IN_SEARCH: ${{ inputs.search || '140' }}
