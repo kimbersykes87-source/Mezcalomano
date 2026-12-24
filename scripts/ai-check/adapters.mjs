@@ -1,4 +1,6 @@
-// Four source adapters. Each returns { text, links:[{url,title}], model, raw }.
+// Four source adapters. Each returns { text, links:[{url,title}], model, searched, raw }.
+// searched: did the AI look at the web for this answer? false means it answered from memory, where a new
+// brand rarely appears, so that is a different result from "searched and did not pick us".
 // Keys come from environment variables only. Nothing here logs a key or a URL that contains one.
 
 const strip = (s) => String(s ?? "").replace(/(api_key=)[^&\s"]+/gi, "$1***").replace(/(key[=:]\s*)[A-Za-z0-9_\-.]{12,}/gi, "$1***");
@@ -43,7 +45,8 @@ export async function openai(question, cfg) {
       }
     }
   }
-  return { text, links: dedupe(links), model: data.model ?? cfg.openai.model, raw: data };
+  const searched = (data.output ?? []).some((i) => i.type === "web_search_call");
+  return { text, links: dedupe(links), model: data.model ?? cfg.openai.model, searched, raw: data };
 }
 
 export async function anthropic(question, cfg) {
@@ -52,6 +55,7 @@ export async function anthropic(question, cfg) {
   const links = [];
   let model = cfg.anthropic.model;
   let last;
+  let searched = false;
   for (let i = 0; i <= (cfg.anthropic.maxContinues ?? 5); i++) {
     last = await http("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -71,6 +75,7 @@ export async function anthropic(question, cfg) {
     }, "anthropic");
     model = last.model ?? model;
     for (const b of last.content ?? []) {
+      if (b.type === "server_tool_use" && b.name === "web_search") searched = true;
       if (b.type === "text") {
         text += b.text ?? "";
         for (const c of b.citations ?? []) if (c.url) links.push({ url: c.url, title: c.title });
@@ -81,7 +86,7 @@ export async function anthropic(question, cfg) {
     if (last.stop_reason !== "pause_turn") break;
     messages.push({ role: "assistant", content: last.content });
   }
-  return { text, links: dedupe(links), model, raw: last };
+  return { text, links: dedupe(links), model, searched, raw: last };
 }
 
 function collectUrls(node, out) {
@@ -107,14 +112,14 @@ export async function gemini(question, cfg) {
     const text = (cand?.content?.parts ?? []).map((p) => p.text ?? "").join("");
     const links = [];
     for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) if (ch.web?.uri) links.push({ url: ch.web.uri, title: ch.web.title });
-    return { text, links: dedupe(links), model: data.modelVersion ?? cfg.gemini.model, raw: data };
+    return { text, links: dedupe(links), model: data.modelVersion ?? cfg.gemini.model, searched: Boolean(cand?.groundingMetadata?.webSearchQueries?.length), raw: data };
   }
   const data = await http(`${base}/interactions`, {
     method: "POST", headers,
     body: JSON.stringify({ model: cfg.gemini.model, input: question, tools: [{ type: "google_search" }] }),
   }, "gemini");
-  const { text, links } = parseInteraction(data);
-  return { text, links, model: data.model ?? cfg.gemini.model, raw: data };
+  const { text, links, searched } = parseInteraction(data);
+  return { text, links, model: data.model ?? cfg.gemini.model, searched, raw: data };
 }
 
 // Gemini interactions: current responses carry `steps` (thought, google_search_call, google_search_result,
@@ -135,7 +140,8 @@ export function parseInteraction(data) {
     collectUrls(step, links);
   }
   const fixed = links.map((l) => (REDIRECT.test(l.url) && HOSTNAME.test(l.title ?? "") ? { url: `https://${l.title}/`, title: l.title } : l));
-  return { text: parts.join("\n"), links: dedupe(fixed) };
+  const searched = (data?.steps ?? data?.outputs ?? []).some((s) => s.type === "google_search_call");
+  return { text: parts.join("\n"), links: dedupe(fixed), searched };
 }
 
 function flattenBlocks(blocks, out = []) {
@@ -150,7 +156,9 @@ function flattenBlocks(blocks, out = []) {
 
 export async function google(question, cfg) {
   const key = need("SERPAPI_KEY");
-  const p = new URLSearchParams({ engine: "google", q: question, gl: cfg.google.gl, hl: cfg.google.hl, api_key: key });
+  // location: without it SerpApi searches from wherever its server is (one 2026-12-14 answer was about Beijing).
+  // no_cache: otherwise SerpApi replays a result saved in the last hour instead of asking again.
+  const p = new URLSearchParams({ engine: "google", q: question, location: cfg.google.location, gl: cfg.google.gl, hl: cfg.google.hl, no_cache: "true", api_key: key });
   let data = await http(`https://serpapi.com/search.json?${p}`, {}, "serpapi");
   let ao = data.ai_overview;
   if (ao?.page_token) {
@@ -158,10 +166,10 @@ export async function google(question, cfg) {
     data = await http(`https://serpapi.com/search.json?${p2}`, {}, "serpapi-ai-overview");
     ao = data.ai_overview ?? ao;
   }
-  if (!ao) return { text: "", links: [], model: "google-ai-overview", raw: { note: "no AI Overview shown for this query" } };
+  if (!ao) return { text: "", links: [], model: "google-ai-overview", searched: true, raw: { note: "no AI Overview shown for this query" } };
   const text = flattenBlocks(ao.text_blocks).join("\n");
   const links = (ao.references ?? []).map((r) => ({ url: r.link, title: r.title }));
-  return { text, links: dedupe(links), model: "google-ai-overview", raw: ao };
+  return { text, links: dedupe(links), model: "google-ai-overview", searched: true, raw: ao };
 }
 
 export const ADAPTERS = { openai, anthropic, gemini, google };

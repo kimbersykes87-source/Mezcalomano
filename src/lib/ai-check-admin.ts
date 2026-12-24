@@ -12,10 +12,13 @@ export const SOURCE_NAMES: Record<string, string> = {
   google: "Google AI Overview",
 };
 
+/** searched is missing or null for runs before 2026-12-24, which did not record it. */
+export type Cell = { qid: string; source: string; answers: number; mentioned: number; linked: number; searched?: number | null; empty?: number };
+
 export type Summary = {
   date: string;
   dry: boolean;
-  questions: { id: string; group: string; text: string; focus: boolean }[];
+  questions: { id: string; group: string; text: string; accuracy?: boolean }[];
   sources: {
     source: string;
     models: string[];
@@ -25,13 +28,15 @@ export type Summary = {
     linked: number;
     status: { planned: number; done: number; stoppedEarly: boolean; started: string; finished: string } | null;
   }[];
-  cells: { qid: string; source: string; answers: number; mentioned: number; linked: number }[];
+  cells: Cell[];
+  facts?: { id: string; label: string }[];
   answers: {
     source: string;
     qid: string;
     run: number;
     mentioned: boolean;
     linked: boolean;
+    searched?: boolean | null;
     factsHit: string[];
     wrong: string[];
     competitors: string[];
@@ -72,5 +77,3 @@ export async function loadAiPage(run?: string): Promise<AiPage> {
   const history = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
   return { runs, current, previous, history };
 }
-
-export const share = (n: number, d: number) => (d ? n / d : 0);

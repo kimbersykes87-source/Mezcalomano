@@ -1,18 +1,21 @@
 {
-  "_note": "Source: MAP_00_INDEX key facts, checked 2026-11-07. Update here when the facts change. Siona owns this file.",
+  "_note": "Source: MAP_00_INDEX key facts, checked 2026-12-24. Update here when the facts change. Siona owns this file.",
   "brandPattern": "mezcal[oó]mano|discovery deck",
   "domainPattern": "mezcalomano\\.com",
   "facts": [
     { "id": "price", "label": "Price $29.99", "pattern": "29\\.99" },
     { "id": "species", "label": "40 agave species", "pattern": "\\b40\\b[^.\\n]{0,30}(agave|species)" },
-    { "id": "ships", "label": "Ships from Nov 30", "pattern": "(nov(ember)?\\.?\\s*30|30\\s*nov)" },
+    { "id": "stock", "label": "In stock", "pattern": "\\bin stock\\b" },
     { "id": "usonly", "label": "US addresses only", "pattern": "(u\\.?s\\.?|united states)[^.\\n]{0,40}(only|addresses)" },
     { "id": "seller", "label": "Seller That's SaaS Limited", "pattern": "that.?s saas" },
-    { "id": "directory", "label": "Directory at mezcalomano.com/directory", "pattern": "mezcalomano\\.com/directory" }
+    { "id": "directory", "label": "Directory at mezcalomano.com/directory", "pattern": "mezcalomano\\.com/directory" },
+    { "id": "shop", "label": "Shop link", "pattern": "shop\\.mezcalomano\\.com" }
   ],
   "wrongPatterns": [
     { "id": "price_39", "label": "Wrong price $39.99", "pattern": "(?<![0-9])\\$?39\\.99" },
     { "id": "weight_150", "label": "Wrong weight 150 g", "pattern": "150\\s?g\\b" },
+    { "id": "weight_99", "label": "Old weight 99 g (now 108.5 g)", "pattern": "(?<![0-9.])99\\s?g(rams)?\\b" },
+    { "id": "preorder", "label": "Says pre-order (in stock since 2026-11-17)", "pattern": "pre-?orders?\\b" },
     { "id": "gente", "label": "Gente de Mezcal / Mezcalomano Kit (unknown partner)", "pattern": "gente de mezcal|mezcalomano kit" }
   ],
   "competitors": ["TUYO", "Agave ID Cards", "Mezcalistas", "Agave Atlas", "Mezcal Culture", "Ruth Bancroft", "Jose Cuervo", "Maguey Melate", "Agave Mixtape"]

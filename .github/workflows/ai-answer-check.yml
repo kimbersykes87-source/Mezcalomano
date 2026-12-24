@@ -15,8 +15,10 @@
 # If a source mostly fails, is cut short or saves nothing, the report job fails and GitHub emails the repo owner.
 # Results go to the bot-reports branch, never to main.
 # Test by hand: Actions > AI answer check > Run workflow. dry_run ticked costs nothing. A small live test:
-# untick dry_run, questions 2, runs 1 (about 8 paid calls in total).
-# Monthly: the 10 targeted questions (core in questions.json), 1 run each and 3 on Q1 to Q3 (about $2.60).
+# untick dry_run, questions 2 (about 8 paid calls in total). A manual run is saved to the admin page and emailed
+# only with publish ticked, so a small test never shows up as the month's result.
+# Monthly: the 10 targeted questions (core in questions.json), asked once each per AI, and twice more only when an
+# AI starts or stops naming us compared with the previous run (about $1.50).
 name: AI answer check
 
 on:
@@ -32,13 +34,17 @@ on:
         description: "Comma list of sources: openai,anthropic,gemini,google"
         default: "openai,anthropic,gemini,google"
       questions:
-        description: "Only the first N questions (0 = all). Use 2 for a cheap live test"
+        description: "Only the first N questions (0 = all), or ids such as Q1,Q2,Q14"
         default: "0"
       runs:
-        description: "Runs per question (blank = config.json: 1, and 3 on Q1 to Q3). Use 1 for a cheap live test"
+        description: "Force this many asks per question (blank = once, re-asked only when the result changed)"
         default: ""
+      publish:
+        description: "Save this run to the admin page and send the email (leave off for tests)"
+        type: boolean
+        default: false
       all_questions:
-        description: "Ask all 20 questions, not just the 10 targeted ones (an occasional full check)"
+        description: "Ask all 24 questions, not just the 10 targeted ones (a full check, about twice a year)"
         type: boolean
         default: false
 
@@ -141,6 +147,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
           EXTRA=""
           if [ "$QUESTIONS" != "0" ]; then EXTRA="--questions $QUESTIONS"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" != "true" ]; then EXTRA="$EXTRA --no-email"; fi
           node scripts/ai-check/run.mjs $DRY $EXTRA $ALLQ --report-only --only "$ONLY" --date "${{ needs.gate.outputs.date }}" --out ai-check-results
       - name: Keep the combined results (artifact, 90 days)
         if: always()
@@ -151,7 +158,7 @@ jobs:
           retention-days: 90
           if-no-files-found: ignore
       - name: Push results to the bot-reports branch
-        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        if: always() && (github.event_name == 'schedule' || (inputs.publish && !inputs.dry_run))
         run: |
           git config user.name "ai-check-bot"
           git config user.email "ai-check-bot@users.noreply.github.com"
