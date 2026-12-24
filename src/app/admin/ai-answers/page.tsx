@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -5,6 +6,7 @@ import { loadAiPage, SOURCE_NAMES, type AiPage } from "@/lib/ai-check-admin";
 import { change, tally, visibilityIds } from "@/lib/ai-check-outcome";
 import LineChart from "../LineChart";
 import AnswerGrid from "./AnswerGrid";
+import RealResults from "./RealResults";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -56,6 +58,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
           <strong>The AI answer check could not load.</strong> {error}
         </div>
       )}
+      <Suspense fallback={<p className="adm-empty">Loading visits, orders and Google&apos;s AI figures…</p>}>
+        <RealResults />
+      </Suspense>
+
       {!error && !cur && <p className="adm-empty">No AI answer check has finished yet.</p>}
 
       {cur && (

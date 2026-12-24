@@ -16,6 +16,8 @@ import { TEST_DISCOUNT_CODES } from "./exclude";
 
 type Money = { shopMoney: { amount: string } };
 
+type JourneyVisit = { referrerUrl: string | null; utmParameters: { source: string | null } | null } | null;
+
 export type OrderNode = {
   name: string;
   createdAt: string;
@@ -28,6 +30,7 @@ export type OrderNode = {
   totalRefundedSet: Money;
   currentTotalPriceSet: Money;
   shippingAddress: { country: string | null } | null;
+  customerJourneySummary: { firstVisit: JourneyVisit; lastVisit: JourneyVisit } | null;
   lineItems: {
     nodes: { sku: string | null; name: string; currentQuantity: number; discountedTotalSet: Money }[];
   };
@@ -48,6 +51,10 @@ const ORDERS = /* GraphQL */ `
         totalRefundedSet { shopMoney { amount } }
         currentTotalPriceSet { shopMoney { amount } }
         shippingAddress { country }
+        customerJourneySummary {
+          firstVisit { referrerUrl utmParameters { source } }
+          lastVisit { referrerUrl utmParameters { source } }
+        }
         lineItems(first: 50) { nodes { sku name currentQuantity discountedTotalSet { shopMoney { amount } } } }
       }
     }
