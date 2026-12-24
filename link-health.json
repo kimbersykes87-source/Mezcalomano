@@ -1,16 +1,49 @@
 {
-  "updated": "2026-12-20T14:38:20.224Z",
+  "updated": "2026-12-24T15:42:41.709Z",
   "links": {
+    "cuishe|https://mezcalcolores.com/producto/mezcal-cuishe/": {
+      "species": "Cuishe",
+      "slug": "cuishe",
+      "producer": "Mezcal Colores",
+      "url": "https://mezcalcolores.com/producto/mezcal-cuishe/",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "espadin|https://mezcalcolores.com/producto/mezcal-maguey-espadin/": {
+      "species": "Espadín",
+      "slug": "espadin",
+      "producer": "Mezcal Colores",
+      "url": "https://mezcalcolores.com/producto/mezcal-maguey-espadin/",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
     "jabali|https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-jabali-cuna": {
       "species": "Jabalí",
       "slug": "jabali",
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-jabali-cuna",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-20",
-      "strikes": 1,
+      "lastFailed": "2026-12-24",
+      "strikes": 2,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
+    },
+    "jabali|https://mezcalcolores.com/producto/mezcal-maguey-jabali/": {
+      "species": "Jabalí",
+      "slug": "jabali",
+      "producer": "Mezcal Colores",
+      "url": "https://mezcalcolores.com/producto/mezcal-maguey-jabali/",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
     },
     "lyobaa_coyote|https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-coyote-750-ml-a-iyobaa": {
       "species": "Lyobaa Coyote",
@@ -18,8 +51,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-coyote-750-ml-a-iyobaa",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-20",
-      "strikes": 1,
+      "lastFailed": "2026-12-24",
+      "strikes": 2,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
@@ -29,10 +62,21 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-madrecuishe",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-20",
-      "strikes": 1,
+      "lastFailed": "2026-12-24",
+      "strikes": 2,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
+    },
+    "tepextate|https://missionliquor.com/products/gracias-a-dios-tepextate-mezcal-750ml-1": {
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Gracias a Dios",
+      "url": "https://missionliquor.com/products/gracias-a-dios-tepextate-mezcal-750ml-1",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "Product removed from the shop (Shopify returns 404 for it)"
     },
     "tepextate|https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tepeztate": {
       "species": "Tepextate",
@@ -40,10 +84,32 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tepeztate",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-20",
-      "strikes": 1,
+      "lastFailed": "2026-12-24",
+      "strikes": 2,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
+    },
+    "tepextate|https://mezcalcolores.com/producto/mezcal-tepeztate/": {
+      "species": "Tepextate",
+      "slug": "tepextate",
+      "producer": "Mezcal Colores",
+      "url": "https://mezcalcolores.com/producto/mezcal-tepeztate/",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
+    },
+    "tobala|https://mezcalcolores.com/producto/mezcal-tobala/": {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Mezcal Colores",
+      "url": "https://mezcalcolores.com/producto/mezcal-tobala/",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "DEAD",
+      "note": "No response (UND_ERR_CONNECT_TIMEOUT, three times)"
     },
     "tobaziche|https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobasiche-chichicapam-750-ml": {
       "species": "Tobaziche",
@@ -51,21 +117,32 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobasiche-chichicapam-750-ml",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-20",
-      "strikes": 1,
+      "lastFailed": "2026-12-24",
+      "strikes": 2,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
-    "rayo|https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez": {
-      "species": "Rayo",
-      "slug": "rayo",
-      "producer": "NETA",
-      "url": "https://www.drinqy.com/shop/p/neta-rayo-primitivo-vasquez",
-      "firstFailed": "2026-12-17",
-      "lastFailed": "2026-12-20",
-      "strikes": 2,
-      "verdict": "DEAD",
-      "note": "marked gone by hand on 2026-12-17"
+    "barril|https://shop.magueyspirits.com/products/bozal-barill-mezcal-reserva": {
+      "species": "Barril",
+      "slug": "barril",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-barill-mezcal-reserva",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Reserva (Barril)\" is sold out"
+    },
+    "tobala|https://shop.magueyspirits.com/products/bozal-tobala-reserva-mezcal": {
+      "species": "Tobalá",
+      "slug": "tobala",
+      "producer": "Bozal",
+      "url": "https://shop.magueyspirits.com/products/bozal-tobala-reserva-mezcal",
+      "firstFailed": "2026-12-24",
+      "lastFailed": "2026-12-24",
+      "strikes": 1,
+      "verdict": "INFO",
+      "note": "\"Bozal Mezcal Reserva (Tobala)\" is sold out"
     }
   }
 }
