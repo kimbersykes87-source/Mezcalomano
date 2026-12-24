@@ -2,17 +2,19 @@
 
 import { useState } from "react";
 import type { Summary } from "@/lib/ai-check-admin";
+import { outcome, type Outcome } from "@/lib/ai-check-outcome";
 
 const SOURCES = ["openai", "anthropic", "gemini", "google"];
 
-function cellStyle(n: number, d: number): React.CSSProperties {
-  if (!d) return { color: "var(--adm-muted)" };
-  const a = n / d;
-  if (n === 0) return { color: "var(--adm-muted)" };
-  if (a < 0.5) return { background: "rgba(223,183,37,0.22)" };
-  if (a < 1) return { background: "rgba(223,183,37,0.5)" };
-  return { background: "var(--adm-yellow)", color: "#1f211e" };
-}
+const OUTCOMES: Record<Outcome, { label: string; style: React.CSSProperties; dashed?: boolean }> = {
+  named: { label: "Named us", style: { background: "var(--adm-yellow)", color: "#1f211e" } },
+  linked: { label: "Linked only", style: { background: "rgba(223,183,37,0.35)" } },
+  passed: { label: "Not us", style: {} },
+  unknown: { label: "Not named", style: {} },
+  memory: { label: "Memory", style: { color: "var(--adm-muted)" }, dashed: true },
+  "no-overview": { label: "No overview", style: { color: "var(--adm-muted)" }, dashed: true },
+  none: { label: "n/a", style: { color: "var(--adm-muted)" } },
+};
 
 /** Question by service grid. Clicking a cell shows what that service actually said, with our name highlighted. */
 export default function AnswerGrid({ summary, names }: { summary: Summary; names: Record<string, string> }) {
@@ -40,7 +42,7 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
     <div className="adm-cols" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", alignItems: "start", marginBottom: 16 }}>
       <section className="adm-section" style={{ gridColumn: "span 1", margin: 0 }}>
         <h2>By question</h2>
-        <p className="adm-sub" style={{ margin: "-6px 0 10px" }}>Answers that named us, out of times asked. Pick a cell to read them.</p>
+        <p className="adm-sub" style={{ margin: "-6px 0 10px" }}>Not us: it looked and chose others. Memory: it did not search the web. Pick a cell to read the answer.</p>
         <div style={{ overflowX: "auto" }}>
           <table className="adm-table">
             <thead>
@@ -59,9 +61,11 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
                   <th scope="row" style={{ fontWeight: 400, color: "var(--adm-text)" }}>
                     <span style={{ color: "var(--adm-muted)", marginRight: 6 }}>{qq.id}</span>
                     {qq.text}
+                    {qq.accuracy && <span style={{ color: "var(--adm-muted)" }}> (facts check, not in the totals)</span>}
                   </th>
                   {sources.map((s) => {
                     const c = summary.cells.find((x) => x.qid === qq.id && x.source === s);
+                    const o = OUTCOMES[outcome(c)];
                     const on = sel?.qid === qq.id && sel?.source === s;
                     return (
                       <td key={s} style={{ textAlign: "center", padding: 3 }}>
@@ -72,11 +76,12 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
                             setI(0);
                           }}
                           aria-pressed={on}
-                          aria-label={`${names[s]} on ${qq.id}: ${c?.mentioned ?? 0} of ${c?.answers ?? 0}`}
+                          aria-label={`${names[s]} on ${qq.id}: ${o.label}`}
                           style={{
                             minWidth: 56,
                             minHeight: 36,
-                            border: on ? "2px solid var(--adm-text)" : "1px solid var(--adm-line)",
+                            padding: "0 6px",
+                            border: on ? "2px solid var(--adm-text)" : `1px ${o.dashed ? "dashed" : "solid"} var(--adm-line)`,
                             background: "transparent",
                             color: "var(--adm-text)",
                             fontFamily: "inherit",
@@ -84,10 +89,11 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
                             fontWeight: 600,
                             fontVariantNumeric: "tabular-nums",
                             cursor: "pointer",
-                            ...cellStyle(c?.mentioned ?? 0, c?.answers ?? 0),
+                            ...o.style,
                           }}
                         >
-                          {c?.answers ? `${c.mentioned}/${c.answers}` : "n/a"}
+                          {o.label}
+                          {c && c.answers > 1 ? ` ${c.mentioned}/${c.answers}` : ""}
                         </button>
                       </td>
                     );
@@ -121,9 +127,16 @@ export default function AnswerGrid({ summary, names }: { summary: Summary; names
               </blockquote>
               <p className="adm-sub" style={{ margin: "8px 0" }}>
                 {a.mentioned ? "Names us" : "Does not name us"}
+                {a.searched === false ? " · answered from memory, no web search" : ""}
                 {a.ourLinks.length ? ` · links ${a.ourLinks.map((u) => u.replace(/^https?:\/\//, "")).join(", ")}` : ""}
                 {a.competitors.length ? ` · also names ${a.competitors.join(", ")}` : ""}
               </p>
+              {q.accuracy && summary.facts && (
+                <p className="adm-sub" style={{ margin: "0 0 8px" }}>
+                  Facts it gave: {summary.facts.filter((f) => a.factsHit.includes(f.id)).map((f) => f.label).join(", ") || "none"}. Not mentioned:{" "}
+                  {summary.facts.filter((f) => !a.factsHit.includes(f.id)).map((f) => f.label).join(", ") || "none"}.
+                </p>
+              )}
               {answers.length > 1 && (
                 <div style={{ display: "flex", gap: 8 }}>
                   <button type="button" className="adm-btn" style={{ minHeight: 44 }} onClick={() => setI((n) => (n + answers.length - 1) % answers.length)}>

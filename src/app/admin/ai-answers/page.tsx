@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/auth";
-import { loadAiPage, share, SOURCE_NAMES, type AiPage } from "@/lib/ai-check-admin";
+import { loadAiPage, SOURCE_NAMES, type AiPage } from "@/lib/ai-check-admin";
+import { change, tally, visibilityIds } from "@/lib/ai-check-outcome";
 import LineChart from "../LineChart";
 import AnswerGrid from "./AnswerGrid";
 
@@ -26,6 +27,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
   }
   const cur = data?.current ?? null;
   const prev = data?.previous ?? null;
+  // The trend compares like with like: only questions asked in every run shown.
+  const trendIds = cur ? visibilityIds(cur).filter((id) => data!.history.every((h) => h.questions.some((q) => q.id === id))) : [];
 
   return (
     <div className="adm-wrap">
@@ -33,8 +36,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
         <div>
           <h1 className="adm-live-title">AI answers</h1>
           <p className="adm-sub">
-            Do ChatGPT, Claude, Gemini and Google&apos;s AI Overview name or link Mezcalómano for our 10 target questions? Asked on
-            the first Monday of each month: once each, three times on the deck and directory questions (Q1 to Q3).
+            Do ChatGPT, Claude, Gemini and Google&apos;s AI Overview name or link Mezcalómano when people ask what our deck and site
+            answer? Each question is asked once on the first Monday of the month, and twice more only if the result changed.
           </p>
         </div>
         {data && data.runs.length > 1 && (
@@ -76,10 +79,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
 
           <section className="adm-grid" aria-label="By service" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))" }}>
             {cur.sources.map((s) => {
-              const p = prev?.sources.find((x) => x.source === s.source);
-              const now = share(s.mentioned, s.answers);
-              const before = p ? share(p.mentioned, p.answers) : null;
-              const diff = before === null ? null : Math.round((now - before) * 100);
+              const t = tally(cur, s.source);
+              const moved = prev ? change(cur, prev, s.source) : null;
               return (
                 <div key={s.source} className="adm-tile" style={{ borderTopColor: COLORS[s.source] }}>
                   <div className="adm-tile-label">
@@ -88,23 +89,31 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
                   <div style={{ display: "flex", gap: 20 }}>
                     <div>
                       <div className="adm-tile-value">
-                        {s.mentioned}/{s.answers}
+                        {t.named}/{t.asked}
                       </div>
-                      <div className="adm-tile-change">mentioned us</div>
+                      <div className="adm-tile-change">named us</div>
                     </div>
                     <div>
                       <div className="adm-tile-value">
-                        {s.linked}/{s.answers}
+                        {t.linked}/{t.asked}
                       </div>
-                      <div className="adm-tile-change">linked our site</div>
+                      <div className="adm-tile-change">linked us</div>
                     </div>
+                    {t.searched !== null && (
+                      <div>
+                        <div className="adm-tile-value">
+                          {t.searched}/{t.asked}
+                        </div>
+                        <div className="adm-tile-change">searched the web</div>
+                      </div>
+                    )}
                   </div>
                   <div className="adm-tile-change">
                     {s.errors ? <span className="adm-down">{s.errors} failed calls. </span> : null}
-                    {diff === null ? "First run, no change yet" : diff === 0 ? "Same share as last run" : (
-                      <span className={diff > 0 ? "adm-up" : "adm-down"}>
-                        {diff > 0 ? "+" : ""}
-                        {diff} points on last run
+                    {!moved ? "No earlier answers to compare" : moved.diff === 0 ? `No change on the ${moved.shared} questions also asked last run` : (
+                      <span className={moved.diff > 0 ? "adm-up" : "adm-down"}>
+                        {moved.diff > 0 ? "+" : ""}
+                        {moved.diff} on the {moved.shared} questions also asked last run
                       </span>
                     )}
                   </div>
@@ -117,18 +126,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
 
           <div className="adm-cols">
             <section className="adm-section">
-              <h2>Share of answers that mention us, by run</h2>
+              <h2>Share of questions where we are named, by run</h2>
               {data!.history.length < 2 ? (
                 <p className="adm-empty">The trend starts with the next monthly run.</p>
               ) : (
                 <LineChart
-                  label="Percent of answers that mention Mezcalómano, per run and service"
+                  label="Percent of questions where Mezcalómano is named, per run and service"
                   series={cur.sources.map((s) => ({
                     name: SOURCE_NAMES[s.source] ?? s.source,
                     color: COLORS[s.source] ?? "#84866d",
                     points: data!.history.map((h) => {
-                      const x = h.sources.find((y) => y.source === s.source);
-                      return { day: h.date, value: x && x.answers ? Math.round(share(x.mentioned, x.answers) * 100) : null };
+                      const x = tally(h, s.source, trendIds);
+                      return { day: h.date, value: x.asked ? Math.round((x.named / x.asked) * 100) : null };
                     }),
                   }))}
                 />

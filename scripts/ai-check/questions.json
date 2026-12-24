@@ -1,5 +1,5 @@
 {
-  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date. 2026-12-14 Kimber: monthly run cut to 10 targeted questions (core: true) to cut cost; the other 10 are kept for an occasional full run (--all-questions). Siona to confirm (OPEN_ITEMS). 2026-12-14 Kimber: renumbered: the 10 targeted questions are Q1 to Q10, the other 10 are X1 to X10; \"was\" keeps the old id so earlier runs still line up.",
+  "_note": "Siona's 20 questions (file of 2026-11-09) with 3 swaps proposed by Claude on 2026-11-09, accepted by Siona and Kimber on 2026-11-09: dropped Q5 (recipe sites dominate), Q10 and Q11 (no dedicated page yet); added Q21 to Q23 (Q21 and Q22 are where we already appeared in November, Q23 is the generic directory question). Brand questions are asked by hand, not here. Frozen for six months from 2026-11-09. Change only with Siona and note the date. 2026-12-14 Kimber: monthly run cut to 10 targeted questions (core: true) to cut cost; the other 10 are kept for an occasional full run (--all-questions). Siona to confirm (OPEN_ITEMS). 2026-12-14 Kimber: renumbered: the 10 targeted questions are Q1 to Q10, the other 10 are X1 to X10; \"was\" keeps the old id so earlier runs still line up. 2026-12-24 Kimber: Q5, Q7, Q8 and Q10 left the monthly run (never named us) and Q11 to Q14 joined it. Ids are permanent from here: never renumber or reuse one, so runs stay comparable. Q14 names us, so it checks facts only and stays out of the visibility score. Siona to confirm the new questions.",
   "frozen": true,
   "questions": [
     {
@@ -42,7 +42,7 @@
       "group": "gift",
       "text": "What's a fun way to learn about mezcal with friends?",
       "winnable": "Yes",
-      "core": true,
+      "core": false,
       "was": "Q2"
     },
     {
@@ -58,7 +58,7 @@
       "group": "directory",
       "text": "Where can I buy tobala mezcal in the US?",
       "winnable": "Good",
-      "core": true,
+      "core": false,
       "was": "Q17"
     },
     {
@@ -66,7 +66,7 @@
       "group": "directory",
       "text": "Where can I buy tepextate mezcal in the US?",
       "winnable": "Good",
-      "core": true,
+      "core": false,
       "was": "Q20"
     },
     {
@@ -82,8 +82,40 @@
       "group": "education",
       "text": "Why is there a worm in mezcal?",
       "winnable": "Good",
-      "core": true,
+      "core": false,
       "was": "Q9"
+    },
+    {
+      "id": "Q11",
+      "group": "gift",
+      "text": "What's a good gift for a tequila lover that isn't another bottle?",
+      "winnable": "Good",
+      "origin": "added 2026-12-24, approved by Kimber; Siona to confirm",
+      "core": true
+    },
+    {
+      "id": "Q12",
+      "group": "education",
+      "text": "What's the difference between tobala and espadin mezcal?",
+      "winnable": "Good",
+      "origin": "added 2026-12-24, approved by Kimber; Siona to confirm",
+      "core": true
+    },
+    {
+      "id": "Q13",
+      "group": "education",
+      "text": "Is there a map of where agave grows in Mexico?",
+      "winnable": "Good",
+      "origin": "added 2026-12-24, approved by Kimber; Siona to confirm",
+      "core": true
+    },
+    {
+      "id": "Q14",
+      "group": "accuracy",
+      "text": "What is the Mezcalómano Discovery Deck, what does it cost and where can I buy it?",
+      "winnable": "Accuracy check",
+      "origin": "added 2026-12-24, approved by Kimber; Siona to confirm",
+      "core": true
     },
     {
       "id": "X1",
@@ -166,6 +198,6 @@
       "was": "Q19"
     }
   ],
-  "frozenOn": "2026-11-09",
-  "reviewOn": "2027-05-09"
+  "frozenOn": "2026-12-24",
+  "reviewOn": "2027-06-24"
 }

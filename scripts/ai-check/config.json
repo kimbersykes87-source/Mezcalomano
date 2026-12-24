@@ -5,9 +5,10 @@
     "gemini": 1,
     "google": 1
   },
+  "reaskRuns": 2,
   "delayMs": 1500,
   "openai": {
-    "model": "gpt-6-astra"
+    "model": "gpt-6-luna"
   },
   "anthropic": {
     "model": "claude-sonnet-5-5",
@@ -20,19 +21,9 @@
   },
   "google": {
     "gl": "us",
-    "hl": "en"
+    "hl": "en",
+    "location": "United States"
   },
   "failRateAlert": 0.5,
-  "focusQuestions": [
-    "Q1",
-    "Q2",
-    "Q3"
-  ],
-  "focusRuns": {
-    "openai": 3,
-    "anthropic": 3,
-    "gemini": 3,
-    "google": 2
-  },
-  "_note": "2026-12-14: 1 run per question (the 2026-12-14 baseline came back all-or-nothing on every question), 3 runs (Google 2) on the focus questions where we appear (Q1 to Q3: deck and directory)."
+  "_note": "2026-12-24: every question is asked once. In the 2026-12-14 baseline no repeated question gave a mixed result, and Google repeats were cached copies. If an AI starts or stops naming us compared with the previous run, it is asked reaskRuns more times and the majority counts. ChatGPT uses gpt-6-luna, the model Free and Go users get (before: gpt-6-astra)."
 }
