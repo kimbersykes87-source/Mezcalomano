@@ -1101,6 +1101,9 @@ body:has(.f-root) .s-news{display:none}
 .d-find b{display:block;font-size:21px;line-height:1.1;font-weight:700;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase}
 .d-find li span{display:block;margin-top:6px;font-size:14px;color:#D4D3CB}
 .d-find .d-maplink{margin-top:20px}
+.d-find-cities{margin:20px 0 0;font-size:17px;font-weight:300;line-height:1.7;color:#E6E4DA}
+.d-find-cities b{display:inline;font-size:inherit;font-weight:400;font-stretch:100%;letter-spacing:0;text-transform:none}
+.d-find-cities a{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:900px){.d-find ol{grid-template-columns:1fr}}
 
 /* Community add forms: /find/add and /find/list-your-place (2026-12-08) */
