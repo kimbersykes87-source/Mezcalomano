@@ -38,7 +38,7 @@ function ruleMatches(rulePath, path) {
 /** Longest matching rule wins; Allow wins ties. No robots groups means allowed. */
 export function isAllowed(groups, path, bot = BOT_NAME) {
   const name = bot.toLowerCase();
-  const specific = groups.filter((g) => g.agents.some((a) => a !== "*" && name.includes(a)));
+  const specific = groups.filter((g) => g.agents.some((a) => a && a !== "*" && name.includes(a)));
   const star = groups.filter((g) => g.agents.includes("*"));
   const use = specific.length > 0 ? specific : star;
   let best = null;
@@ -51,10 +51,13 @@ export function isAllowed(groups, path, bot = BOT_NAME) {
   return best ? best.allow : true;
 }
 
+const NOINDEX = /(^|[\s,])(noindex|none)\s*(,|$)/i;
+
 /** True when headers or HTML ask robots not to index the page. */
 export function hasNoindex(headers, html) {
   const xr = typeof headers?.get === "function" ? headers.get("x-robots-tag") : headers?.["x-robots-tag"];
-  if (xr && /noindex|none/i.test(xr)) return true;
+  // "none" is its own directive; "max-image-preview:none" is not.
+  if (xr && NOINDEX.test(xr)) return true;
   const metas = String(html || "").match(/<meta\s+[^>]*name=["']robots["'][^>]*>/gi) || [];
-  return metas.some((m) => /content=["'][^"']*(noindex|none)/i.test(m));
+  return metas.some((m) => NOINDEX.test(m.match(/content=["']([^"']*)["']/i)?.[1] ?? ""));
 }

@@ -10,8 +10,9 @@ export const MIN_INTERVAL_MS = 1000;
 export async function throttle(host, now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms))) {
   const last = lastRequestAt.get(host) || 0;
   const wait = last + MIN_INTERVAL_MS - now();
+  // Claim the slot before waiting, so parallel readers of one host still queue a second apart.
+  lastRequestAt.set(host, now() + Math.max(0, wait));
   if (wait > 0) await sleep(wait);
-  lastRequestAt.set(host, now());
 }
 
 async function rawGet(url, extraHeaders = {}, timeoutMs = 15000) {
@@ -69,8 +70,12 @@ export async function politeGet(url, { etag, lastModified } = {}) {
   try {
     res = await rawGet(url, cond);
   } catch (err) {
-    return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error" };
+    return { ok: false, reason: err?.name === "TimeoutError" ? "timeout" : "parse_error", cause: err?.cause?.code };
   }
+  // A redirect to another host lands under that host's own robots.txt.
+  const finalUrl = res.url || url;
+  const f = new URL(finalUrl);
+  if (f.host !== u.host && !isAllowed(await robotsFor(finalUrl), `${f.pathname}${f.search}`)) return { ok: false, reason: "robots" };
   if (res.status === 304) return { ok: true, notModified: true, status: 304 };
   // A Cloudflare (or similar) bot check is a block: recorded and skipped, never worked around.
   if (isBotCheck(res.status, res.headers)) return { ok: false, reason: "blocked", botCheck: true, status: res.status };
@@ -85,7 +90,7 @@ export async function politeGet(url, { etag, lastModified } = {}) {
   if (text && BOT_CHECK_PAGE.test(text.slice(0, 4000))) return { ok: false, reason: "blocked", botCheck: true, status: res.status };
   if (hasNoindex(res.headers, text)) return { ok: false, reason: "noindex", status: res.status };
   return {
-    ok: true, status: res.status, contentType, body, text,
+    ok: true, status: res.status, url: finalUrl, contentType, body, text,
     etag: res.headers.get("etag") || undefined,
     lastModified: res.headers.get("last-modified") || undefined,
   };

@@ -70,7 +70,7 @@ export function menuLinks(html, baseUrl, limit = 10) {
     const platform = PLATFORMS.some((p) => p.re.test(href.host));
     if (!sameSite && !file && !platform) continue;
     if (!HINT.test(safeDecode(href.pathname)) && !HINT.test(label)) continue;
-    if (/(instagram|facebook|reservations?|careers|jobs|gift|privacy|login|cart)/i.test(href.pathname)) continue;
+    if (/(instagram|facebook|reservations?|careers|jobs|gift|privacy|login|cart(?!a))/i.test(href.pathname)) continue;
     const key = href.toString();
     if (seen.has(key)) continue;
     seen.add(key);
