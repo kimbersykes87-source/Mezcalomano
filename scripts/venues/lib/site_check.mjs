@@ -65,14 +65,14 @@ export function scoredLinks(html, baseUrl) {
     if (k === pageKey(base)) return;
     if (!best.has(k) || best.get(k).score < score) best.set(k, { url: u.toString(), score });
   };
-  for (const m of String(html ?? "").matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/gi)) {
+  for (const m of String(html ?? "").matchAll(/<a\s([^>]{0,4000})>([\s\S]{0,6000}?)<\/a>/gi)) {
     const href = m[1].match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i);
     if (!href) continue;
     const extra = [...`${m[1]} ${m[2]}`.matchAll(/\b(?:aria-label|title|alt)\s*=\s*["']([^"']*)["']/gi)].map((x) => x[1]).join(" ");
     add(href[1] ?? href[2] ?? href[3], `${m[2].replace(/<[^>]+>/g, " ")} ${extra}`);
   }
   // A menu platform inside a frame is the menu itself, whatever its address says.
-  for (const m of String(html ?? "").matchAll(/<iframe\s[^>]*?\b(?:data-)?src\s*=\s*["']([^"']+)["']/gi)) add(m[1], "", 3);
+  for (const m of String(html ?? "").matchAll(/<iframe\s[^>]{0,2000}?\b(?:data-)?src\s*=\s*["']([^"']+)["']/gi)) add(m[1], "", 3);
   return [...best.values()].sort((a, b) => b.score - a.score);
 }
 
@@ -125,14 +125,14 @@ export async function openSite(url, get = politeGet) {
  * menuUrl is the page that shows the most agaves and lines quotes one line per agave, for the review card.
  * @returns {{readable:boolean, qualifies:boolean, species:string[], reason?:string, note?:string, pages:number, menuUrl?:string, lines?:string[]}}
  */
-export async function checkSite(url, type, table, { get = politeGet, maxPages = MAX_PAGES } = {}) {
+export async function checkSite(url, type, table, { get = politeGet, maxPages = MAX_PAGES, sleep } = {}) {
   const species = new Set(), lines = new Map();
   let menuUrl = null, most = 0;
   const done = (extra) => ({ readable: true, species: [...species], qualifies: species.size >= 2, pages: 0, menuUrl, lines: [...lines.values()], ...extra });
   let shopRead = false;
   if (type === "store") {
     // The shop's whole mezcal range (lib/shop_range.mjs), not only the page it lands on. A bot check is unreadable.
-    const range = await fetchShopRange(url, get);
+    const range = await fetchShopRange(url, get, { sleep });
     if (range.ok) {
       const s = summarizeRange(range.products, table);
       for (const a of s.agaves) species.add(a);
