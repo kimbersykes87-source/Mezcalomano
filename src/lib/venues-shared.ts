@@ -54,9 +54,12 @@ export function checkedLine(v: Pick<PublicVenue, "checked" | "type"> & { tier?: 
   if (Number.isNaN(dt.getTime())) return null;
   // DRAFT wording (Kimber 2026-12-08), pending Siona's sign-off.
   if (v.tier === "sales") {
-    // DECISIONS 2026-12-07 wording; only Iowa publishes store-level sales so far.
+    // DECISIONS 2026-12-07 wording. Iowa publishes store purchases; Ohio sent stock on hand per store (records
+    // request, 2026-12-24), so its line says in stock rather than bought.
+    const month = dt.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    if (v.region === "OH") return `In stock at this store in ${month}, Ohio state stock data`;
     const state = v.region === "IA" ? "Iowa" : "State";
-    return `Bought by this store in ${dt.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}, ${state} state sales data`;
+    return `Bought by this store in ${month}, ${state} state sales data`;
   }
   if (v.tier === "submitted") return `Submitted on ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
   return v.type === "store"
