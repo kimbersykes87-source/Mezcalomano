@@ -33,6 +33,16 @@ export function cityKey(v: Pick<PublicVenue, "city" | "region">): string | null 
   return c ? `${c}-${v.region.toLowerCase()}` : null;
 }
 
+/** URL key for a whole state: "arizona", "new-mexico". */
+const stateSlug = (name: string) => fold(name).replace(/[^a-z0-9]+/g, "-");
+/** The state code a key such as "arizona" stands for, or null. City keys always end in a state code, so the two never mix. */
+export const stateFromKey = (key: string): string | null =>
+  Object.entries(STATE_NAMES).find(([, name]) => stateSlug(name) === key.toLowerCase())?.[0] ?? null;
+
+/** Is a place inside a search scope: a state code ("AZ") or a city key ("chicago-il")? */
+export const inScope = (v: Pick<PublicVenue, "city" | "region">, scope: string): boolean =>
+  scope in STATE_NAMES ? v.region === scope : cityKey(v) === scope;
+
 /** Same business in more than one place: same name, ignoring case, accents and punctuation. */
 export const chainKey = (v: Pick<PublicVenue, "name">) => fold(v.name).replace(/[^a-z0-9]+/g, "");
 
