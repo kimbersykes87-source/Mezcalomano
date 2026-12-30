@@ -2,6 +2,15 @@
 
 All notable changes to the Mezcalómano marketing site project.
 
+## [2026-12-30] Pinterest: ready for Standard access
+
+### Fixed
+- Connect Pinterest now also asks for `boards:write`, which Create Pin needs. Reconnect once after this is live.
+
+### Added
+- admin /pinterest-test: sends a planned image pin to Pinterest's sandbox (visible only to us), for the demo video
+  Pinterest wants with the Standard access request. The live connection and the schedule are not touched.
+
 ## [2026-12-21] /schedule: stills instead of videos, media on R2
 
 ### Changed
