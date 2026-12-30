@@ -37,8 +37,12 @@ export async function testablePins(): Promise<Post[]> {
   return (data ?? []) as Post[];
 }
 
-/** Sandbox boards are separate from the real ones, so the board is made there the first time it is needed. */
-async function sandboxBoard(token: string, name: string): Promise<string> {
+/**
+ * The sandbox cannot use our real boards but refuses a board with the same name as one, so test pins go to "<board> (test)",
+ * made the first time it is needed and visible only to us.
+ */
+async function sandboxBoard(token: string, realName: string): Promise<string> {
+  const name = `${realName} (test)`;
   let bookmark: string | null | undefined;
   for (let page = 0; page < 10; page++) {
     const q = new URLSearchParams({ page_size: "250", ...(bookmark ? { bookmark } : {}) });

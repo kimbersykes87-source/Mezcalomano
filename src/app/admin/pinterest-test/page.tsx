@@ -51,7 +51,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
           </p>
         ) : (
           <p>
-            <a href="/api/pinterest/connect?test=1">Connect with Pinterest</a>. You approve the access on Pinterest&apos;s own page; we never see the
+            <a className="adm-btn adm-btn-primary" href="/api/pinterest/connect?test=1">
+              Connect with Pinterest
+            </a>{" "}
+            You approve the access on Pinterest&apos;s own page; we never see the
             password.
           </p>
         )}
@@ -87,7 +90,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
                 </p>
                 <form method="post" action="/api/pinterest/test-pin">
                   <input type="hidden" name="id" value={p.id} />
-                  <button type="submit">Send this pin to Pinterest</button>
+                  <button type="submit" className="adm-btn adm-btn-primary">Send this pin to Pinterest</button>
                 </form>
               </div>
             </div>
