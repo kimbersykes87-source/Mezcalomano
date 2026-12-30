@@ -118,3 +118,14 @@ test("a form's reCAPTCHA notice does not hide a short menu; a real bot check sti
   for (const n of notices) assert.equal(analyzeMenu({ text: menu + n }, table).distinctNonEspadin.length, 2);
   assert.equal(analyzeMenu({ text: "Please complete the captcha to continue" }, table).status, "blocked");
 });
+
+test("an old address that redirects says where it moved, so the lead check can match the listed site", async () => {
+  const get = async (u) => (u === "https://ghostdonkeyphx.com/"
+    ? { ok: true, status: 200, url: "https://www.ghostdonkeybar.com/", contentType: "text/html", text: LIST }
+    : { ok: false, reason: "parse_error", status: 404 });
+  const r = await checkSite("https://ghostdonkeyphx.com/", "bar", table, { get });
+  assert.equal(r.movedTo, "ghostdonkeybar.com");
+  assert.equal(r.note, "moved to ghostdonkeybar.com");
+  const same = await checkSite("https://b.com/", "bar", table, { get: site({ "https://b.com/": LIST }).get });
+  assert.equal(same.movedTo, null);
+});

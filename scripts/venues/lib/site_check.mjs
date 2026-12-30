@@ -160,7 +160,8 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
     return { readable: false, reason: [home.reason, home.status].filter(Boolean).join(" ") + (home.cause ? ` (${home.cause})` : ""), species: [], qualifies: false, pages: 0 };
   }
   const site = home.openedUrl;
-  const moved = bareHost(new URL(site).host) !== bareHost(new URL(/^https?:/i.test(url) ? url : `https://${url}`).host) ? `moved to ${bareHost(new URL(site).host)}` : null;
+  const movedTo = bareHost(new URL(site).host) !== bareHost(new URL(/^https?:/i.test(url) ? url : `https://${url}`).host) ? bareHost(new URL(site).host).toLowerCase() : null;
+  const moved = movedTo ? `moved to ${movedTo}` : null;
   const seen = new Set([pageKey(site), pageKey(url)]), queue = [];
   let pages = 0, menuText = 0, homeText = 0, pictures = 0, shells = 0, guesses = 0, mezcalSeen = false, closed = null;
   const trace = [];
@@ -217,9 +218,9 @@ export async function checkSite(url, type, table, { get = politeGet, maxPages = 
     }
   }
 
-  if (species.size) return done({ pages, note: moved, trace });
+  if (species.size) return done({ pages, note: moved, movedTo, trace });
   // Nothing that looks like a menu was read, or its drinks page would not open, so "no agaves" would be a guess.
   const why = closed ? `menu page ${closed}` : pictures && menuText < 300 ? "menu is a picture" : shells && menuText < 300 ? "menu needs a browser" : menuText < 300 && !shopRead ? "no menu page found" : null;
-  if (!why || (why === "no menu page found" && homeText >= 1500 && !mezcalSeen)) return done({ pages, note: moved, trace });
-  return { readable: false, reason: [why, moved].filter(Boolean).join("; "), species: [], qualifies: false, pages, trace };
+  if (!why || (why === "no menu page found" && homeText >= 1500 && !mezcalSeen)) return done({ pages, note: moved, movedTo, trace });
+  return { readable: false, reason: [why, moved].filter(Boolean).join("; "), species: [], qualifies: false, pages, movedTo, trace };
 }

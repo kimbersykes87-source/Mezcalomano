@@ -317,7 +317,7 @@ async function main() {
   const tally = {};
   const seen = new Map(); // domain -> promise of its result, so a chain or a shared site is read once per run
   async function checkLead(url, type) {
-    let outcome = "no_site", venueId = null, species = [], note = null, menuUrl = null, lines = [];
+    let outcome = "no_site", venueId = null, species = [], note = null, menuUrl = null, lines = [], movedTo = null;
     const domain = websiteDomain(url);
     if (!domain || isAggregatorDomain(domain)) outcome = "no_site";
     else {
@@ -337,9 +337,16 @@ async function main() {
         species = r.species ?? [];
         outcome = !r.readable ? "unreadable" : r.qualifies ? "qualifies" : species.length ? "one_agave" : "no_agaves";
         note = (r.readable ? r.note : r.reason) ?? null;
+        movedTo = r.movedTo ?? null;
+        // An old address that now redirects to a site already on the map (a chain's city domains all moving to one
+        // site, Ghost Donkey 2026-12-29) is that listed place, not a new one.
+        if (movedTo && !isAggregatorDomain(movedTo)) {
+          const { data: m } = await db.from("venues").select("id").eq("website_domain", movedTo).limit(1);
+          if (m?.length) { outcome = "already_listed"; venueId = m[0].id; }
+        }
       }
     }
-    return { outcome, domain, venueId, species, note, menuUrl, lines };
+    return { outcome, domain, movedTo, venueId, species, note, menuUrl, lines };
   }
   const save = async (l, res, type, url) => {
     tally[res.outcome] = (tally[res.outcome] ?? 0) + 1;
@@ -347,7 +354,10 @@ async function main() {
     await db.from("venue_leads").update({ checked_at: new Date().toISOString(), outcome: res.outcome, website_domain: res.domain, venue_id: res.venueId, species: res.species, note: res.note ?? null, ...(type ? { lead_type: type } : {}) }).eq("place_id", l.place_id);
     if (res.outcome === "qualifies") {
       // One card per website: a chain or a county board's site (several leads) goes to the queue once.
-      const { data: dup } = await db.from("venue_submissions").select("id").eq("kind", "lead").ilike("website", `%${res.domain}%`).limit(1);
+      // The site it redirects to counts too, so two old addresses of one moved site make one card.
+      const domains = [res.domain, res.movedTo].filter(Boolean);
+      const { data: dup } = await db.from("venue_submissions").select("id").eq("kind", "lead")
+        .or(domains.map((d) => `website.ilike.*${d}*`).join(",")).limit(1);
       if (dup?.length) { tally.already_queued = (tally.already_queued ?? 0) + 1; return; }
       const site = l.overture ? null : await readSiteDetails(url);
       const { error } = await db.from("venue_submissions").insert(leadSubmission({ ...l, lead_type: type ?? l.lead_type }, res, url, site));
