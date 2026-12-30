@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { isLoggedIn } from "@/lib/admin/auth";
 import { PIN_REDIRECT_PATH, PIN_SCOPES } from "@/lib/metrics/pinterest";
 
-/** One-time (and re-connect) link: sends the account owner to Pinterest's consent screen. Logged-in admin only. */
+/** One-time (and re-connect) link: sends the account owner to Pinterest's consent screen. Logged-in admin only.
+ * With ?test=1 the approval connects Pinterest's sandbox for /admin/pinterest-test and leaves the live connection alone. */
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -11,7 +12,8 @@ export async function GET(request: Request) {
   const id = process.env.PINTEREST_APP_ID?.trim();
   if (!id) return new NextResponse("Pinterest is not configured (PINTEREST_APP_ID missing).", { status: 500 });
 
-  const state = randomBytes(16).toString("hex");
+  const test = new URL(request.url).searchParams.get("test") === "1";
+  const state = `${test ? "test-" : ""}${randomBytes(16).toString("hex")}`;
   const origin = new URL(request.url).origin;
   const url = new URL("https://www.pinterest.com/oauth/");
   url.searchParams.set("client_id", id);

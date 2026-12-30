@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { pinExpectedUsername, pinterestAccount, pinterestToken, PIN_REDIRECT_PATH, savePinterestTokens } from "@/lib/metrics/pinterest";
+import { pinExpectedUsername, pinterestAccount, pinterestToken, PIN_REDIRECT_PATH, PIN_SANDBOX_API, PIN_SANDBOX_PROVIDER, savePinterestTokens } from "@/lib/metrics/pinterest";
 
 /** Pinterest returns here after approval: checks state and account, saves the tokens. Tokens are never shown or logged. */
 export const dynamic = "force-dynamic";
@@ -21,19 +21,25 @@ export async function GET(request: Request) {
     return page("Pinterest was not connected", "The approval did not complete. Please open the connect link again.", 400);
   }
 
+  // A state made by /api/pinterest/connect?test=1 (checked against the cookie above) belongs to the sandbox.
+  const test = state.startsWith("test-");
+  const api = test ? PIN_SANDBOX_API : undefined;
   try {
-    const t = await pinterestToken({
-      grant_type: "authorization_code",
-      code,
-      redirect_uri: `${url.origin}${PIN_REDIRECT_PATH}`,
-    });
-    const acct = await pinterestAccount(t.access_token!);
+    const t = await pinterestToken(
+      {
+        grant_type: "authorization_code",
+        code,
+        redirect_uri: `${url.origin}${PIN_REDIRECT_PATH}`,
+      },
+      api
+    );
+    const acct = await pinterestAccount(t.access_token!, api);
     const username = (acct.username ?? "").toLowerCase();
     if (username !== pinExpectedUsername()) {
       return page("Wrong account", `This link only connects pinterest.com/${pinExpectedUsername()}. Nothing was saved.`, 403);
     }
-    await savePinterestTokens(t, acct.username ?? "", acct.id ?? null);
-    const res = page("Pinterest connected", `pinterest.com/${acct.username} is connected to the Mezcalómano dashboard. You can close this page.`);
+    await savePinterestTokens(t, acct.username ?? "", acct.id ?? null, test ? PIN_SANDBOX_PROVIDER : undefined);
+    const res = test ? NextResponse.redirect(new URL("/pinterest-test", url.origin), 303) : page("Pinterest connected", `pinterest.com/${acct.username} is connected to the Mezcalómano dashboard. You can close this page.`);
     res.cookies.set("mm_pin_state", "", { path: "/api/pinterest", maxAge: 0 });
     return res;
   } catch (err) {

@@ -20,12 +20,19 @@ import { saveMetrics, serviceClient, type MetricRow } from "./store";
  *   DAILY_WINDOW days are re-read every night and replaced.
  */
 
-// pins:write lets the scheduler create pins (a reconnect is needed after this was added on 2026-12-16).
-export const PIN_SCOPES = process.env.PINTEREST_SCOPES?.trim() || "user_accounts:read,pins:read,pins:write,boards:read";
+// Create Pin needs all four of boards:read, boards:write, pins:read and pins:write (Pinterest API reference, checked
+// 2026-12-30). A reconnect at /api/pinterest/connect is needed after this list changes; boards:write was added 2026-12-30.
+export const PIN_SCOPES = process.env.PINTEREST_SCOPES?.trim() || "user_accounts:read,pins:read,pins:write,boards:read,boards:write";
 export const PIN_REDIRECT_PATH = "/api/pinterest/callback";
 export const pinExpectedUsername = () => (process.env.PINTEREST_EXPECTED_USERNAME?.trim() || "mezcalomano").toLowerCase();
 
 const API = "https://api.pinterest.com/v5";
+/**
+ * Pinterest's sandbox: same API, separate tokens, and its pins are visible only to us. While the app has Trial access
+ * this is the only place it may create pins. Used by /admin/pinterest-test, never by the scheduler. No video pins.
+ */
+export const PIN_SANDBOX_API = "https://api-sandbox.pinterest.com/v5";
+export const PIN_SANDBOX_PROVIDER = "pinterest_sandbox";
 const DAILY_WINDOW = 30;
 const MAX_PINS = 60;
 
@@ -39,11 +46,11 @@ type TokenResponse = {
   message?: string;
 };
 
-export async function pinterestToken(params: Record<string, string>): Promise<TokenResponse> {
+export async function pinterestToken(params: Record<string, string>, api = API): Promise<TokenResponse> {
   const id = process.env.PINTEREST_APP_ID?.trim();
   const secret = process.env.PINTEREST_APP_SECRET?.trim();
   if (!id || !secret) throw new Error("PINTEREST_APP_ID or PINTEREST_APP_SECRET is not set");
-  const res = await fetch(`${API}/oauth/token`, {
+  const res = await fetch(`${api}/oauth/token`, {
     method: "POST",
     headers: {
       Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`,
@@ -64,12 +71,12 @@ function refreshSecondsLeft(t: TokenResponse): number | null {
   return null;
 }
 
-export async function savePinterestTokens(t: TokenResponse, username: string, accountId: string | null) {
+export async function savePinterestTokens(t: TokenResponse, username: string, accountId: string | null, provider = "pinterest") {
   const left = refreshSecondsLeft(t);
   const { error } = await serviceClient()
     .from("admin_tokens")
     .upsert({
-      provider: "pinterest",
+      provider,
       account_id: accountId,
       account_name: username,
       token: t.access_token,
@@ -81,8 +88,8 @@ export async function savePinterestTokens(t: TokenResponse, username: string, ac
   if (error) throw new Error(`saving Pinterest token: ${error.message}`);
 }
 
-async function get<T>(accessToken: string, path: string, query: Record<string, string> = {}): Promise<T> {
-  const url = new URL(`${API}${path}`);
+async function get<T>(accessToken: string, path: string, query: Record<string, string> = {}, api = API): Promise<T> {
+  const url = new URL(`${api}${path}`);
   for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
   const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" });
   const json = (await res.json().catch(() => ({}))) as T & { code?: number; message?: string };
@@ -101,7 +108,7 @@ export type PinterestAccount = {
   monthly_views?: number;
 };
 
-export const pinterestAccount = (accessToken: string) => get<PinterestAccount>(accessToken, "/user_account");
+export const pinterestAccount = (accessToken: string, api = API) => get<PinterestAccount>(accessToken, "/user_account", {}, api);
 
 type Analytics = Record<
   string,
@@ -282,8 +289,8 @@ export async function pinterestLiveToken(): Promise<string> {
 }
 
 /** Authenticated JSON call to the Pinterest API (used for creating pins). */
-export async function pinterestCall<T>(token: string, method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${API}${path}`, {
+export async function pinterestCall<T>(token: string, method: "GET" | "POST", path: string, body?: unknown, api = API): Promise<T> {
+  const res = await fetch(`${api}${path}`, {
     method,
     headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
