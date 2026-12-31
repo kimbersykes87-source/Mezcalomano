@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:26:09.828Z",
+  "updated": "2026-12-31T16:24:20.334Z",
   "links": {
     "jabali|https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-jabali-cuna": {
       "species": "Jabalí",
@@ -7,8 +7,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-jabali-cuna",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-27",
-      "strikes": 3,
+      "lastFailed": "2026-12-31",
+      "strikes": 4,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
@@ -18,8 +18,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-coyote-750-ml-a-iyobaa",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-27",
-      "strikes": 3,
+      "lastFailed": "2026-12-31",
+      "strikes": 4,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
@@ -29,8 +29,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-madrecuishe",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-27",
-      "strikes": 3,
+      "lastFailed": "2026-12-31",
+      "strikes": 4,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
@@ -40,8 +40,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tepeztate",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-27",
-      "strikes": 3,
+      "lastFailed": "2026-12-31",
+      "strikes": 4,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     },
@@ -51,8 +51,8 @@
       "producer": "La Medida",
       "url": "https://espiritusmisticos.site/la-medida/productos/la-medida-mezcal-artesanal-joven-100-agave-tobasiche-chichicapam-750-ml",
       "firstFailed": "2026-12-20",
-      "lastFailed": "2026-12-27",
-      "strikes": 3,
+      "lastFailed": "2026-12-31",
+      "strikes": 4,
       "verdict": "DEAD",
       "note": "No response (CERT_HAS_EXPIRED, three times)"
     }
